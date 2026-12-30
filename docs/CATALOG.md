@@ -27,6 +27,60 @@ resolution. The sample gives no information about the rest of France.
 The original RPG source note points to IGN terms. Check reuse rights
 before redistribution.
 
+## Synchronize the pilot
+
+After initialization run the following command using the same database.
+It fetches and validates both sources before committing any changes.
+
+```sh
+python -m orbitrisk.catalog.sync --department 33 --start 2016 --end 2025
+```
+
+These are also the defaults. Use `--source climate` or `--source towns`
+for a single connector. Synchronization is explicit. No scheduled job
+or network access on opening the catalog is required. The climate connector
+targets two-digit numeric departments with matching archives, from 1950
+through completed calendar years. Only Gironde was verified online.
+
+- [Météo-France monthly data](https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles)
+  are discovered through the data.gouv.fr index. Missing or overlapping
+  archive periods abort the import. The pilot takes measured precipitation
+  sums (RR in mm) and monthly averages of daily (minimum + maximum) / 2
+  (TM in °C). It keeps quality code 1 and a daily count equal to the number
+  of calendar days, independently for each metric. See the
+  [field dictionary](https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/MENS/MENSQ_descriptif_champs.csv).
+  Dates use the first of each month as its label. Each point includes station
+  ID, name, field, quality and archive URL. A missing station-month is never
+  filled. Coverage of the full period across stations does not imply a
+  continuous record at each station. These measurements alone do not
+  diagnose drought.
+- The [administrative API](https://geo.api.gouv.fr/decoupage-administratif/communes)
+  supplies municipal centers. The edition is the UTC retrieval date.
+  It is a current snapshot, with no reconstruction of past boundaries.
+
+Connectors hash normalized metadata and sorted observations. Repeating
+the same input reuses the dataset. Corrections, different periods or a
+different municipal snapshot date create independent revisions.
+The initial Gironde sync returned 3,411 rainfall measurements at 38 stations,
+2,700 temperature measurements at 29 stations and 534 municipal centers.
+Counts may vary as upstream records are revised.
+
+## Compare layers
+
+Choose **Catalogue**, filter by topic, then **Superposer**. Repeat to add
+more layers. Each new layer frames its extent. Use the target icon to
+return to a layer, and **Couches** to collapse the legend. Select dates
+independently for each measurement series and click a station to read
+the overlapping values, dates and units. The initial selection uses the
+latest available date. The year filter in the catalog selects datasets only.
+The side panel and bottom timeline still control cadastral comparisons.
+
+Small datasets load in full for the chosen date (up to 5,000 measurements
+in a dataset or 600 vector features). Larger layers load by viewport,
+with a zoom prompt above 5,000 visible features. All layers are read-only.
+The catalog and overlays use local data. External IGN basemaps retain
+the [existing map privacy considerations](MAP.md).
+
 ## Bring another source
 
 Create a JSON manifest next to the files and run

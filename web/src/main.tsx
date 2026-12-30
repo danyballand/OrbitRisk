@@ -1,4 +1,4 @@
-import { Catalog } from "./Catalog";
+import { Catalog, type Dataset } from "./Catalog";
 import { ObjectHistory, type Anchor, example } from "./History";
 import { History } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -127,6 +127,14 @@ function App() {
   const [focus, setFocus] = useState<Change | null>(null);
   const [menu, setMenu] = useState("");
   const [anchor, setAnchor] = useState<Anchor | null>(null);
+  const [overlays, setOverlays] = useState<Dataset[]>([]);
+  function toggle(d: Dataset) {
+    setOverlays((prev) =>
+      prev.some((item) => item.key === d.key)
+        ? prev.filter((item) => item.key !== d.key)
+        : [...prev, d],
+    );
+  }
   const [catalog, setCatalog] = useState(false);
   const [modal, setModal] = useState("");
   const [token, setToken] = useState(
@@ -315,6 +323,8 @@ function App() {
       <main>
         <section className="workspace">
           <MapView
+            overlays={overlays}
+            toggle={toggle}
             basemap={basemap}
             setBase={setBase}
             city={city}
@@ -592,7 +602,14 @@ function App() {
           </div>
         </aside>
       </main>
-      {catalog && <Catalog token={token} close={() => setCatalog(false)} />}
+      {catalog && (
+        <Catalog
+          layers={overlays}
+          toggle={toggle}
+          token={token}
+          close={() => setCatalog(false)}
+        />
+      )}
       {anchor && (
         <ObjectHistory
           plan={basemap !== "none"}

@@ -100,3 +100,61 @@
     gap: 7px;
   }
 }
+.catalogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.catalogActions button:first-child {
+  color: white;
+  background: var(--blue);
+}
+.overlayPanel {
+  position: absolute;
+  top: 80px;
+  left: 15px;
+  width: min(254px, 65%);
+  padding: 12px;
+  max-height: calc(100% - 245px);
+  overflow: auto;
+  font-size: 12px;
+  z-index: 2;
+}
+.overlayRow {
+  border-left: 4px solid;
+  margin: 12px 0;
+  padding-left: 9px;
+}
+.overlayRow > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.overlayRow b {
+  flex: 1;
+}
+.overlayRow select {
+  margin-top: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+  padding: 4px;
+  font: inherit;
+}
+.overlayPanel small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+.maplibregl-popup-content {
+  white-space: pre-line;
+  padding: 14px 22px 14px 14px;
+}
+@media (max-height: 500px) {
+  .overlayPanel {
+    max-height: 42%;
+  }
+}

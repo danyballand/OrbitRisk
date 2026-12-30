@@ -2,7 +2,7 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
-[Browse the spatial data catalog](docs/CATALOG.md) and import dated GeoJSON or CSV observations.
+[Browse the spatial data catalog](docs/CATALOG.md) to overlay ten years of monthly weather observations in Gironde, inspect station values and import dated GeoJSON or CSV observations.
 
 [Follow a building or parcel across editions](docs/OBJECT_HISTORY.md), including branches and uncertain matches.
 

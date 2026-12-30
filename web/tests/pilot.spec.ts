@@ -142,3 +142,37 @@ test("catalogue RPG et cadastre", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 });
+
+test("monthly weather and vector overlays", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  async function add(topic: string) {
+    await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+    await page.getByLabel("Thème").selectOption(topic);
+    await page.getByRole("button", { name: "Superposer" }).first().click();
+  }
+  await add("precipitation");
+  const rain = page.getByLabel("Date · Précipitations mensuelles");
+  await expect(rain.locator("option")).toHaveCount(120);
+  await expect(page.locator(".overlayRow")).toContainText(" mm");
+  await rain.selectOption("2016-02-01");
+  await expect(page.locator(".overlayRow")).toContainText(" mm");
+  await add("temperature");
+  await expect(page.locator(".overlayRow").last()).toContainText(" °C");
+  await expect(rain).toHaveValue("2016-02-01");
+  await rain.selectOption("2025-12-01");
+  await expect(async () => {
+    await page.mouse.click(541, 426);
+    const popup = page.locator(".maplibregl-popup-content");
+    await expect(popup).toContainText("°C", { timeout: 900 });
+    await expect(popup).toContainText("mm", { timeout: 900 });
+  }).toPass({ timeout: 11000 });
+  await page.getByLabel("Retirer Température moyenne mensuelle").click();
+  await page.getByLabel("Retirer Précipitations mensuelles").click();
+  await add("vignes");
+  await expect(page.locator(".overlayRow")).toContainText("10 dans la couche");
+  await page.getByRole("button", { name: /Retirer Vignes/ }).click();
+  await expect(page.locator(".overlayPanel")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

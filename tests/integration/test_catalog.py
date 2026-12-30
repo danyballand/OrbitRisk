@@ -75,6 +75,10 @@ def test_catalog(db, tmp_path, monkeypatch):
     assert client.get(url + "/dataset-999/features").status_code == 404
     assert client.get(f"{url}/{key}/features?limit=2").json()["next_after"] == 2
     assert client.get(f"{url}/{key}/features?after=2").json()["features"][0]["id"] == 3
+    coverage = client.get(f"{url}/{rain}/coverage").json()
+    assert coverage == {"bbox": [1, 44, 2, 45], "dates": ["2020-03-01", "2022-03-01"]}
+    assert client.get(url + "/cadastre-1/coverage").json()["dates"] == []
+    assert client.get(url + "/dataset-999/coverage").status_code == 404
     endpoint = f"{url}/{rain}/features"
     assert client.get(endpoint + "?start=2021-01-01&end=2021-12-31").json()["features"] == []
     values = client.get(endpoint + "?bbox=0,43,1.1,45").json()["features"]
@@ -101,3 +105,20 @@ def test_atomic_import(db, tmp_path):
         ingest(db, path)
     assert db.execute("SELECT count(*) FROM orbitrisk.dataset").fetchone() == (0,)
     migrate(db, "down")
+
+
+def test_atomic_sync(db, monkeypatch):
+    from orbitrisk.catalog import sync
+
+    point = {
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [-1, 44]},
+        "properties": {"nom": "Test", "code": "33281"},
+    }
+    monkeypatch.setattr(sync, "download", lambda url: json.dumps(point).encode())
+    batch = sync.towns("33")
+    with pytest.raises(ValueError, match="Empty"):
+        sync.publish(db, [batch, (batch[0], [])])
+    assert db.execute("SELECT count(*) FROM orbitrisk.dataset").fetchone() == (0,)
+    keys = sync.publish(db, [batch])
+    assert sync.publish(db, [batch]) == keys

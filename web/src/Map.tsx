@@ -1,3 +1,5 @@
+import { Overlays } from "./Overlays";
+import type { Dataset } from "./Catalog";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { setWorkerUrl } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
@@ -181,6 +183,8 @@ function init(m: GLMap) {
   m.addControl(new ScaleControl({ maxWidth: 85 }), "bottom-left");
 }
 type Props = {
+  overlays: Dataset[];
+  toggle: (d: Dataset) => void;
   basemap: "plan" | "photo" | "none";
   setBase: (b: "plan" | "photo" | "none") => void;
   city: City;
@@ -233,7 +237,7 @@ export function MapView(props: Props) {
         style: base,
         center: city.center,
         zoom: city.zoom,
-        minZoom: 10,
+        minZoom: 3,
         maxZoom: 20,
         attributionControl: false,
         dragRotate: false,
@@ -298,7 +302,8 @@ export function MapView(props: Props) {
           : "#687783",
     );
     if (map.getZoom() < 13.8) {
-      setMessage("Zoomez pour sélectionner un objet.");
+      if (!props.overlays.length)
+        setMessage("Zoomez pour sélectionner un objet.");
       return;
     }
     const controller = new AbortController();
@@ -328,7 +333,7 @@ export function MapView(props: Props) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [map, move, city, layer, edition, token, basemap]);
+  }, [map, move, city, layer, edition, token, basemap, props.overlays.length]);
   useEffect(() => {
     if (!map) return;
     map.getSource<GeoJSONSource>("changes")!.setData(
@@ -419,6 +424,12 @@ export function MapView(props: Props) {
           setPoints([...points, [e.lngLat.lng, e.lngLat.lat]]);
         return;
       }
+      if (
+        map
+          .queryRenderedFeatures(e.point)
+          .some((f) => f.layer.id.startsWith("catalog-"))
+      )
+        return;
       const fs = map.queryRenderedFeatures(e.point, {
         layers: ["gain", "loss", "objects", "excluded"],
       });
@@ -485,6 +496,16 @@ export function MapView(props: Props) {
         ref={host}
         aria-label="Carte cadastrale interactive"
       />
+      {map && props.overlays.length > 0 && (
+        <Overlays
+          map={map}
+          move={move}
+          layers={props.overlays}
+          toggle={props.toggle}
+          token={token}
+          drawing={drawing}
+        />
+      )}
       {fatal && (
         <div className="notice">
           WebGL indisponible. Activez l’accélération graphique.

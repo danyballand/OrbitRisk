@@ -3,7 +3,7 @@ import { Download, X } from "lucide-react";
 import { cities, number } from "./data";
 import "./catalog.css";
 
-type Dataset = {
+export type Dataset = {
   key: string;
   title: string;
   topic: string;
@@ -19,8 +19,10 @@ type Dataset = {
   sha256: string;
 };
 const place = (code: string) =>
-  cities.find((c) => c.code === code)?.name ?? code;
-async function read(path: string, token: string, signal: AbortSignal) {
+  code === "33"
+    ? "Gironde"
+    : (cities.find((c) => c.code === code)?.name ?? code);
+export async function read(path: string, token: string, signal: AbortSignal) {
   const r = await fetch("/v2/catalog" + path, {
     headers: { "X-API-Key": token },
     signal,
@@ -37,9 +39,13 @@ async function read(path: string, token: string, signal: AbortSignal) {
 }
 
 export function Catalog({
+  layers,
+  toggle,
   token,
   close,
 }: {
+  layers: Dataset[];
+  toggle: (d: Dataset) => void;
   token: string;
   close: () => void;
 }) {
@@ -179,14 +185,24 @@ export function Catalog({
                 {d.key} · SHA-256 {d.sha256}
               </details>
             </div>
-            <button disabled={!!busy} onClick={() => download(d)}>
-              <Download />
-              {busy === d.key
-                ? "Préparation…"
-                : d.records > 500
-                  ? "Extrait GeoJSON"
-                  : "GeoJSON"}
-            </button>
+            <div className="catalogActions">
+              <button
+                onClick={() => {
+                  toggle(d);
+                  close();
+                }}
+              >
+                {layers.some((l) => l.key === d.key) ? "Retirer" : "Superposer"}
+              </button>
+              <button disabled={!!busy} onClick={() => download(d)}>
+                <Download />
+                {busy === d.key
+                  ? "Préparation…"
+                  : d.records > 500
+                    ? "Extrait GeoJSON"
+                    : "GeoJSON"}
+              </button>
+            </div>
           </div>
         ))}
       </div>

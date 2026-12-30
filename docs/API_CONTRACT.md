@@ -371,3 +371,12 @@ For measurements the date range filters individual observations.
 Vector geometry is returned for overlapping editions. Original attributes
 are nested in properties.source. Missing datasets return 404, invalid
 filters 422, unavailable storage 503 and query timeouts 504.
+
+## GET `/v2/catalog/{key}/coverage`
+
+Authenticated as above. Returns bbox in WGS84 west, south, east, north
+order (null for no usable geometry) and dates as a sorted array of distinct
+observation dates. Vector snapshots have an empty dates array and use the
+edition interval in the inventory. Monthly weather observations are keyed
+to the first day of their month. Coverage is for the whole dataset.
+A date in this list can still lack observations at a particular station.

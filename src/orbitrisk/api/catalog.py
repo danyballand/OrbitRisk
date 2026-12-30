@@ -131,3 +131,33 @@ def features(
         ),
         media_type="application/geo+json",
     )
+
+
+@router.get("/{key}/coverage")
+def coverage(key: str) -> dict[str, Any]:
+    """Full geographic bounds and actual observation dates, without inferred values."""
+    with connection() as db:
+        item = db.execute("SELECT key FROM orbitrisk.catalog WHERE key=%s", (key,)).fetchone()
+        if not item:
+            raise HTTPException(404, "Unknown dataset")
+        if key.startswith("cadastre-"):
+            sql = """SELECT ST_Extent(ST_Transform(geom,4326)) AS bounds,
+                ARRAY[]::date[] AS dates FROM orbitrisk.feature_version WHERE release_id=%s"""
+        else:
+            sql = """SELECT ST_Extent(geom) AS bounds,
+                array_agg(DISTINCT observed_on ORDER BY observed_on)
+                    FILTER (WHERE observed_on IS NOT NULL) AS dates
+                FROM orbitrisk.observation WHERE dataset_id=%s"""
+        row = db.execute(
+            """SELECT ST_XMin(bounds) AS west,ST_YMin(bounds) AS south,
+            ST_XMax(bounds) AS east,ST_YMax(bounds) AS north,dates FROM ("""
+            + sql
+            + ") AS coverage",
+            (int(key.split("-")[1]),),
+        ).fetchone()
+        return {
+            "bbox": [row[k] for k in ("west", "south", "east", "north")]
+            if row["west"] is not None
+            else None,
+            "dates": row["dates"] or [],
+        }

@@ -108,6 +108,13 @@ def ingest(db: psycopg.Connection[Any], path: Path) -> str:
                     raise ValueError("Duplicate observation for date and location")
                 seen.add(key)
             rows.append(row)
+    return save(db, spec, rows, digest.hexdigest())
+
+
+def save(db: psycopg.Connection[Any], spec: Manifest, rows: list[Row], checksum: str) -> str:
+    if not rows:
+        raise ValueError("Empty dataset")
+    meta = spec.model_dump(mode="json", exclude={"files"})
     with db.transaction():
         result = db.execute(
             """INSERT INTO orbitrisk.dataset
@@ -115,11 +122,11 @@ def ingest(db: psycopg.Connection[Any], path: Path) -> str:
           VALUES (%(topic)s,%(title)s,%(source)s,%(source_url)s,%(license)s,%(territory)s,
           %(kind)s,%(unit)s,%(start_date)s,%(end_date)s,%(sha256)s)
           ON CONFLICT (sha256) DO NOTHING RETURNING id""",
-            {**meta, "sha256": digest.hexdigest()},
+            {**meta, "sha256": checksum},
         ).fetchone()
         if not result:
             result = db.execute(
-                "SELECT id FROM orbitrisk.dataset WHERE sha256=%s", (digest.hexdigest(),)
+                "SELECT id FROM orbitrisk.dataset WHERE sha256=%s", (checksum,)
             ).fetchone()
             if not result:
                 raise ValueError("Concurrent import, retry")
