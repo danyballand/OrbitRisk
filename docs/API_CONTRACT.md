@@ -380,3 +380,19 @@ observation dates. Vector snapshots have an empty dates array and use the
 edition interval in the inventory. Monthly weather observations are keyed
 to the first day of their month. Coverage is for the whole dataset.
 A date in this list can still lack observations at a particular station.
+
+## POST `/v2/catalog/{key}/series` and GET `/v2/catalog/{key}/raster/{day}`
+
+Both routes use X-API-Key. The series route accepts an optional WGS84
+polygonal GeoJSON Feature as its body and optional inclusive start, end
+and site query parameters. Its response contains dataset metadata, a sites
+dictionary, the selected site and a series array. Each series has cadence,
+missing, slope and points with date, value, count and anomaly. Nulls denote
+missing data or an unavailable statistic. The site key all selects a
+raster mean. Invalid periods or vector datasets return 422, unknown sites
+or empty selections 404 and more than 100,000 observations 413.
+
+For raster datasets the coverage route also returns minimum and maximum
+across the whole stack. Its dates include all-masked frames. The raster
+route returns the original image/tiff by ISO date or 404. See the
+[method and limits](TIME_SERIES.md).

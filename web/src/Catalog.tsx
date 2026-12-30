@@ -1,3 +1,5 @@
+import { Series } from "./Series";
+import type { Area } from "./data";
 import { useEffect, useRef, useState } from "react";
 import { Download, X } from "lucide-react";
 import { cities, number } from "./data";
@@ -7,7 +9,7 @@ export type Dataset = {
   key: string;
   title: string;
   topic: string;
-  kind: "measurement" | "vector";
+  kind: "measurement" | "vector" | "raster";
   territory: string;
   unit: string | null;
   source: string;
@@ -39,16 +41,19 @@ export async function read(path: string, token: string, signal: AbortSignal) {
 }
 
 export function Catalog({
+  area,
   layers,
   toggle,
   token,
   close,
 }: {
+  area?: Area;
   layers: Dataset[];
   toggle: (d: Dataset) => void;
   token: string;
   close: () => void;
 }) {
+  const [analysis, setAnalysis] = useState<Dataset>();
   const dialog = useRef<HTMLDialogElement>(null);
   const [items, setItems] = useState<Dataset[]>();
   const [error, setError] = useState("");
@@ -105,9 +110,19 @@ export function Catalog({
     <dialog
       ref={dialog}
       className="catalog"
-      onCancel={close}
+      onCancel={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
       aria-label="Catalogue des données"
     >
+      {analysis && (
+        <Series
+          dataset={analysis}
+          token={token}
+          area={area}
+          close={() => setAnalysis(undefined)}
+        />
+      )}
       <div className="catalogHead">
         <h2>Catalogue des données</h2>
         <button aria-label="Fermer le catalogue" onClick={close}>
@@ -172,7 +187,9 @@ export function Catalog({
                 {number(d.records)}{" "}
                 {d.kind === "measurement"
                   ? "mesures (" + d.unit + ")"
-                  : "objets"}{" "}
+                  : d.kind === "raster"
+                    ? "cellules datées"
+                    : "objets"}{" "}
                 ·{" "}
                 <a href={d.source_url} target="_blank" rel="noreferrer">
                   {d.source}
@@ -186,6 +203,9 @@ export function Catalog({
               </details>
             </div>
             <div className="catalogActions">
+              {d.kind !== "vector" && (
+                <button onClick={() => setAnalysis(d)}>Analyser</button>
+              )}
               <button
                 onClick={() => {
                   toggle(d);

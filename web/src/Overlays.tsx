@@ -10,7 +10,12 @@ import { type Dataset, read } from "./Catalog";
 import { empty, number } from "./data";
 import type { FeatureCollection } from "geojson";
 
-type Coverage = { bbox: [number, number, number, number]; dates: string[] };
+type Coverage = {
+  minimum: number;
+  maximum: number;
+  bbox: [number, number, number, number];
+  dates: string[];
+};
 type Props = {
   map: GLMap;
   move: number;
@@ -70,18 +75,38 @@ function Layer({
       type: "fill",
       source: id,
       filter: ["==", "$type", "Polygon"],
-      paint: { "fill-color": color, "fill-opacity": 0.23 },
+      paint: {
+        "fill-color":
+          d.kind === "raster"
+            ? [
+                "interpolate",
+                ["linear"],
+                ["get", "ratio"],
+                0,
+                "#ffeeab",
+                0.5,
+                "#29adac",
+                1,
+                "#213a93",
+              ]
+            : color,
+        "fill-opacity": d.kind === "raster" ? 0.81 : 0.23,
+      },
     });
     map.addLayer({
       id: id + "-stroke",
       type: "line",
       source: id,
       filter: ["!=", "$type", "Point"],
-      paint: { "line-color": color, "line-width": 2 },
+      paint: {
+        "line-color": color,
+        "line-width": d.kind === "raster" ? 0.6 : 2,
+      },
     });
     map.addLayer({
       id: id + "-point",
       type: "circle",
+      filter: ["==", "$type", "Point"],
       source: id,
       paint: {
         "circle-color": color,
@@ -140,8 +165,17 @@ function Layer({
               const date =
                 orig?.period === "month"
                   ? day.slice(0, 7)
-                  : day || d.start_date;
+                  : d.topic === "rain_grid"
+                    ? day.slice(0, 4)
+                    : day || d.start_date;
               f.properties = {
+                ratio:
+                  d.kind === "raster"
+                    ? coverage.maximum === coverage.minimum
+                      ? 0.5
+                      : (p.value - coverage.minimum) /
+                        (coverage.maximum - coverage.minimum)
+                    : 0,
                 label:
                   name +
                   " · " +
@@ -157,7 +191,7 @@ function Layer({
             setStatus(
               values.length
                 ? values.length +
-                    " points · " +
+                    (d.kind === "raster" ? " cellules · " : " points · ") +
                     number(Math.min(...values), 2) +
                     " à " +
                     number(Math.max(...values), 2) +
@@ -202,7 +236,11 @@ function Layer({
         >
           {coverage.dates.map((date) => (
             <option key={date} value={date}>
-              {d.source.includes("MENSQ") ? date.slice(0, 7) : date}
+              {d.source.includes("MENSQ")
+                ? date.slice(0, 7)
+                : d.topic === "rain_grid"
+                  ? date.slice(0, 4)
+                  : date}
             </option>
           ))}
         </select>
@@ -212,7 +250,41 @@ function Layer({
           {d.start_date !== d.end_date ? " → " + d.end_date : ""}
         </small>
       )}
+      {d.kind === "raster" && coverage && day && (
+        <>
+          <div className="gridScale">
+            {number(coverage.minimum, 1)}
+            <i />
+            {number(coverage.maximum, 1)} {d.unit}
+          </div>
+          <button
+            onClick={async () => {
+              try {
+                const r = await read(
+                  "/" + d.key + "/raster/" + day,
+                  token,
+                  new AbortController().signal,
+                );
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(await r.blob());
+                a.download = day + ".tif";
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+              } catch (e) {
+                setStatus((e as Error).message);
+              }
+            }}
+          >
+            GeoTIFF
+          </button>
+        </>
+      )}
       <small>{status}</small>
+      {d.topic === "rain_grid" && (
+        <small>
+          Seules les mailles avec station suivie sur dix ans sont colorées.
+        </small>
+      )}
     </div>
   );
 }

@@ -122,3 +122,70 @@ def test_atomic_sync(db, monkeypatch):
     assert db.execute("SELECT count(*) FROM orbitrisk.dataset").fetchone() == (0,)
     keys = sync.publish(db, [batch])
     assert sync.publish(db, [batch]) == keys
+
+
+def test_raster_series(db, tmp_path, monkeypatch):
+    import numpy as np
+    import rasterio
+    from rasterio.transform import from_origin
+
+    files = ["2021-01-01.tif", "2022-01-01.tif", "2023-01-01.tif"]
+    for name, pixels in zip(files, [[0, 10], [-9999, -9999], [4, 12]], strict=True):
+        with rasterio.open(
+            tmp_path / name,
+            "w",
+            driver="GTiff",
+            width=2,
+            height=1,
+            transform=from_origin(1, 45, 1, 1),
+            crs="EPSG:4326",
+            dtype="float32",
+            count=1,
+            nodata=-9999,
+        ) as image:
+            image.write(np.asarray([pixels], dtype="float32"), 1)
+    spec = tmp_path / "frames.json"
+    spec.write_text(
+        json.dumps(
+            dict(
+                topic="test",
+                kind="raster",
+                title="Test",
+                unit="mm",
+                territory="test",
+                license="test",
+                source="fixture",
+                source_url="https://example.org",
+                start_date="2021-01-01",
+                end_date="2023-12-31",
+                files=files,
+            )
+        )
+    )
+    key = ingest(db, spec)
+    assert ingest(db, spec) == key
+    db.row_factory = psycopg.rows.dict_row
+    monkeypatch.setattr(catalog, "connection", lambda: nullcontext(db))
+    client = TestClient(app, headers={"X-API-Key": "dev-orbitrisk-key"})
+    url = "/v2/catalog/" + key
+    c = client.get(url + "/coverage").json()
+    assert c["minimum"] == 0 and c["maximum"] == 12 and len(c["dates"]) == 3
+    assert client.get(url + "/raster/2022-01-01").content == (tmp_path / files[1]).read_bytes()
+    assert client.get(url + "/raster/2025-01-01").status_code == 404
+    response = client.post(url + "/series").json()
+    assert [p["value"] for p in response["series"][0]["points"]] == [5, None, 8]
+    area = {
+        "type": "Feature",
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[1, 44], [2, 44], [2, 45], [1, 45], [1, 44]]],
+        },
+    }
+    response = client.post(url + "/series", json=area).json()
+    assert [p["value"] for p in response["series"][0]["points"]] == [0, None, 4]
+    assert client.post(url + "/series?site=invalid").status_code == 404
+    assert client.post(url + "/series?start=2026-01-01").status_code == 422
+    with rasterio.open(tmp_path / files[1], "r+") as image:
+        image.transform = from_origin(2, 45, 1, 1)
+    with pytest.raises(ValueError, match="grid changed"):
+        ingest(db, spec)

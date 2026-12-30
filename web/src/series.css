@@ -1,0 +1,99 @@
+.seriesDialog {
+  width: min(870px, 96vw);
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  color: inherit;
+  font-size: 13px;
+}
+.seriesDialog::backdrop {
+  background: #15213866;
+}
+.seriesDialog h2 {
+  margin-bottom: 5px;
+}
+.seriesDialog small,
+.seriesDialog p {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 12px;
+}
+.seriesDialog label {
+  display: block;
+  margin: 10px 0;
+}
+.seriesLine,
+.seriesCompare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.seriesDialog select,
+.seriesDialog button {
+  font: inherit;
+  background: #f3f6fc;
+  border: 1px solid #e3eafa;
+  border-radius: 8px;
+  padding: 7px;
+  color: #2948a8;
+  max-width: 100%;
+}
+.seriesDialog button[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+.seriesPlot {
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  cursor: crosshair;
+  fill: #566986;
+  stroke-width: 1;
+}
+.seriesDialog input[type="range"] {
+  width: 89%;
+  margin-left: 7%;
+  accent-color: var(--blue);
+}
+.seriesCompare {
+  background: #f4f7fc;
+  padding: 14px;
+  border-radius: 12px;
+}
+.seriesCompare select {
+  background: white;
+  margin: 6px 6px 0 0;
+}
+.seriesCompare b {
+  display: block;
+  font-size: 18px;
+  margin-top: 6px;
+}
+.gridScale i {
+  flex: 1;
+  background: linear-gradient(90deg, #ffeeab, #29adac, #213a93);
+  height: 7px;
+  border-radius: 5px;
+}
+.gridScale {
+  margin: 8px 0;
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  .seriesDialog {
+    padding: 14px;
+  }
+  .seriesCompare {
+    padding: 8px;
+  }
+  .seriesPlot {
+    font-size: 16px;
+  }
+  .seriesDialog select {
+    font-size: 12px;
+  }
+}

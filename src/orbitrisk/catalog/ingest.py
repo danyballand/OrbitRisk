@@ -24,7 +24,7 @@ class Manifest(BaseModel):
     source_url: HttpUrl
     license: str = Field(min_length=1)
     territory: str = Field(min_length=1)
-    kind: Literal["vector", "measurement"]
+    kind: Literal["vector", "measurement", "raster"]
     unit: str | None = Field(default=None, min_length=1)
     start_date: date
     end_date: date
@@ -34,8 +34,8 @@ class Manifest(BaseModel):
     def check_fields(self) -> Self:
         if self.end_date < self.start_date:
             raise ValueError("Inverted dates")
-        if (self.kind == "measurement") != bool(self.unit):
-            raise ValueError("Only measurements require a unit")
+        if (self.kind != "vector") != bool(self.unit):
+            raise ValueError("Measurements and rasters require a unit")
         return self
 
 
@@ -89,6 +89,10 @@ def initialize(db: psycopg.Connection[Any]) -> None:
 
 def ingest(db: psycopg.Connection[Any], path: Path) -> str:
     spec = Manifest.model_validate_json(path.read_bytes())
+    if spec.kind == "raster":
+        from orbitrisk.catalog.raster import import_frames
+
+        return import_frames(db, spec, path.parent)
     meta = spec.model_dump(mode="json", exclude={"files"})
     digest = hashlib.sha256(json.dumps(meta, sort_keys=True).encode())
     rows: list[Row] = []

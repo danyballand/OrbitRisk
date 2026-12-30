@@ -176,3 +176,43 @@ test("monthly weather and vector overlays", async ({ page }) => {
   await expect(page.locator(".overlayPanel")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("time series, gaps, raster and exports", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  const filter = page.getByLabel("Thème");
+  await filter.selectOption("precipitation");
+  const analyze = page
+    .getByRole("button", { name: "Analyser", exact: true })
+    .first();
+  await analyze.click();
+  const site = page.getByLabel("Site étudié");
+  await site.selectOption("33281001");
+  await expect(page.locator(".seriesCompare")).toContainText("927,24");
+  await page.getByRole("button", { name: "Mois", exact: true }).click();
+  await expect(page.locator(".seriesDialog")).toContainText("120/120 valeurs");
+  await page.getByText("Voir les écarts").click();
+  const csv = page.waitForEvent("download");
+  await page.getByRole("button", { name: "CSV", exact: true }).click();
+  expect((await csv).suggestedFilename()).toContain("month.csv");
+  await site.selectOption("33445001");
+  await expect(page.locator(".seriesDialog")).toContainText("8/120 valeurs");
+  await page.getByRole("button", { name: "Années", exact: true }).click();
+  await expect(page.locator(".seriesCompare")).toContainText("Non calculé");
+  await page.keyboard.press("Escape");
+  await expect(filter).toBeVisible();
+  await filter.selectOption("rain_grid");
+  await analyze.click();
+  await expect(page.locator(".seriesDialog")).toContainText("13 cellules");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Superposer" }).first().click();
+  const row = page.locator(".overlayRow");
+  await expect(row).toContainText("13 cellules");
+  await row.locator("select").selectOption("2022-01-01");
+  const frame = page.waitForEvent("download");
+  await row.getByText("GeoTIFF").click();
+  expect((await frame).suggestedFilename()).toBe("2022-01-01.tif");
+  expect(errors).toEqual([]);
+});

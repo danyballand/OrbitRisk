@@ -6,13 +6,32 @@ CREATE TABLE IF NOT EXISTS orbitrisk.dataset (
     source_url text NOT NULL,
     license text NOT NULL,
     territory text NOT NULL,
-    kind text NOT NULL CHECK (kind IN ('vector','measurement')),
+    kind text NOT NULL CHECK (kind IN ('vector','measurement','raster')),
     unit text,
     start_date date NOT NULL,
     end_date date NOT NULL CHECK (end_date >= start_date),
     sha256 text NOT NULL UNIQUE,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CHECK ((unit IS NOT NULL) = (kind = 'measurement'))
+    CHECK ((unit IS NOT NULL) = (kind <> 'vector'))
+);
+-- Upgrade the two checks from the phase 6 schema without changing existing IDs.
+DO $$
+BEGIN
+    IF EXISTS (SELECT FROM pg_constraint WHERE conrelid='orbitrisk.dataset'::regclass
+            AND conname='dataset_kind_check' AND pg_get_constraintdef(oid) NOT LIKE '%raster%') THEN
+        ALTER TABLE orbitrisk.dataset DROP CONSTRAINT dataset_kind_check,
+            DROP CONSTRAINT dataset_check1;
+        ALTER TABLE orbitrisk.dataset ADD CONSTRAINT dataset_kind_check
+            CHECK (kind IN ('vector','measurement','raster')),
+            ADD CONSTRAINT dataset_check1 CHECK ((unit IS NOT NULL) = (kind <> 'vector'));
+    END IF;
+END $$;
+CREATE TABLE IF NOT EXISTS orbitrisk.raster_frame (
+    dataset_id bigint REFERENCES orbitrisk.dataset(id),
+    observed_on date,
+    geotiff bytea NOT NULL,
+    footprint geometry(Polygon,4326) NOT NULL,
+    PRIMARY KEY (dataset_id,observed_on)
 );
 CREATE TABLE IF NOT EXISTS orbitrisk.observation (
     dataset_id bigint REFERENCES orbitrisk.dataset(id),

@@ -123,7 +123,7 @@ date,longitude,latitude,value
 Missing dates remain absent. Never encode a missing reading as zero.
 One observation per date and coordinate pair is supported. A rainfall
 reading alone does not establish drought. Daily point data and snapshots
-are supported here. Raster ingestion and derived time series remain future work.
+are supported here. See [time series and raster imports](TIME_SERIES.md) for analysis and dated GeoTIFFs.
 
 Inputs are loaded into memory for this pilot. The SHA-256 key covers
 normalized metadata and the ordered file digests. Identical reruns reuse

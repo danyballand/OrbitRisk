@@ -604,6 +604,7 @@ function App() {
       </main>
       {catalog && (
         <Catalog
+          area={selection?.area}
           layers={overlays}
           toggle={toggle}
           token={token}

@@ -1,15 +1,21 @@
 """Read-only, authenticated discovery and spatial extraction."""
 
+import json
+from collections import defaultdict
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
+from statistics import fmean
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from orbitrisk.api.auth import require_api_key
+from orbitrisk.geo.aoi import geometry_from_feature
+from orbitrisk.schemas.request import GeoJSONFeature
+from orbitrisk.timeseries.catalog import observations, summarize
 
 router = APIRouter(prefix="/v2/catalog", dependencies=[Depends(require_api_key)])
 
@@ -44,7 +50,7 @@ def catalog(
     period: Annotated[tuple[date, date], Depends(interval)],
     topic: str | None = None,
     territory: str | None = None,
-    kind: Literal["vector", "measurement"] | None = None,
+    kind: Literal["vector", "measurement", "raster"] | None = None,
 ) -> dict[str, Any]:
     with connection() as db:
         rows = db.execute(
@@ -137,12 +143,16 @@ def features(
 def coverage(key: str) -> dict[str, Any]:
     """Full geographic bounds and actual observation dates, without inferred values."""
     with connection() as db:
-        item = db.execute("SELECT key FROM orbitrisk.catalog WHERE key=%s", (key,)).fetchone()
+        item = db.execute("SELECT key,kind FROM orbitrisk.catalog WHERE key=%s", (key,)).fetchone()
         if not item:
             raise HTTPException(404, "Unknown dataset")
         if key.startswith("cadastre-"):
             sql = """SELECT ST_Extent(ST_Transform(geom,4326)) AS bounds,
                 ARRAY[]::date[] AS dates FROM orbitrisk.feature_version WHERE release_id=%s"""
+        elif item["kind"] == "raster":
+            sql = """SELECT ST_Extent(footprint) AS bounds,
+                array_agg(observed_on ORDER BY observed_on)
+               AS dates FROM orbitrisk.raster_frame WHERE dataset_id=%s"""
         else:
             sql = """SELECT ST_Extent(geom) AS bounds,
                 array_agg(DISTINCT observed_on ORDER BY observed_on)
@@ -155,9 +165,112 @@ def coverage(key: str) -> dict[str, Any]:
             + ") AS coverage",
             (int(key.split("-")[1]),),
         ).fetchone()
+        limits = {}
+        if item["kind"] == "raster":
+            limits = db.execute(
+                """SELECT min(value) AS minimum,max(value) AS maximum
+                FROM orbitrisk.observation WHERE dataset_id=%s""",
+                (int(key.split("-")[1]),),
+            ).fetchone()
         return {
+            **limits,
             "bbox": [row[k] for k in ("west", "south", "east", "north")]
             if row["west"] is not None
             else None,
             "dates": row["dates"] or [],
         }
+
+
+@router.get("/{key}/raster/{day}")
+def raster_frame(key: str, day: date) -> Response:
+    with connection() as db:
+        row = db.execute(
+            """SELECT geotiff FROM orbitrisk.raster_frame
+            WHERE 'dataset-'||dataset_id=%s AND observed_on=%s""",
+            (key, day),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404, "Unknown frame")
+        return Response(bytes(row["geotiff"]), media_type="image/tiff")
+
+
+@router.post("/{key}/series")
+def series(
+    key: str,
+    period: Annotated[tuple[date, date], Depends(interval)],
+    site: str | None = None,
+    area: GeoJSONFeature | None = None,
+) -> dict[str, Any]:
+    geometry = None
+    if area:
+        try:
+            geometry_from_feature(area.model_dump())
+        except (ValueError, TypeError, IndexError) as exc:
+            raise HTTPException(422, "Invalid analysis polygon") from exc
+        geometry = json.dumps(area.geometry.model_dump())
+    with connection() as db:
+        item = db.execute("SELECT * FROM orbitrisk.catalog WHERE key=%s", (key,)).fetchone()
+        if not item:
+            raise HTTPException(404, "Unknown dataset")
+        if item["kind"] == "vector":
+            raise HTTPException(422, "Expected measurements or a raster")
+        start = max(period[0], item["start_date"])
+        end = min(period[1], item["end_date"])
+        if start > end:
+            raise HTTPException(422, "Outside dataset interval")
+        identifier = int(key.split("-")[1])
+        raster = item["kind"] == "raster"
+        dates = []
+        if raster:
+            dates = [
+                r["observed_on"]
+                for r in db.execute(
+                    """SELECT observed_on
+                FROM orbitrisk.raster_frame WHERE dataset_id=%s AND observed_on BETWEEN %s AND %s
+                ORDER BY observed_on""",
+                    (identifier, start, end),
+                )
+            ]
+        rows = db.execute(
+            """SELECT observed_on,value,properties,
+            coalesce(properties->>'station',properties->>'name',ST_AsText(geom)) AS site
+            FROM orbitrisk.observation WHERE dataset_id=%s AND observed_on BETWEEN %s AND %s
+            AND (%s::text IS NULL OR ST_Covers(ST_GeomFromGeoJSON(%s),ST_Centroid(geom)))
+            ORDER BY observed_on,ordinal LIMIT 100001""",
+            (identifier, start, end, geometry, geometry),
+        ).fetchall()
+    if len(rows) > 100000:
+        raise HTTPException(413, "Narrow the area or date range")
+    sites: dict[str, str] = {}
+    groups: dict[str, dict[date, float]] = defaultdict(dict)
+    for r in rows:
+        code = r["site"]
+        sites[code] = r["properties"].get("name", code)
+        groups[code][r["observed_on"]] = r["value"]
+    if not sites:
+        raise HTTPException(404, "No observations in this selection")
+    if raster:
+        sites = {"all": "Moyenne des cellules disponibles", **sites}
+    if site is None:
+        site = "all" if raster else min(groups, key=lambda k: (-len(groups[k]), sites[k]))
+    if site not in sites:
+        raise HTTPException(404, "Unknown site")
+    if raster:
+        by_day: dict[date, list[float]] = defaultdict(list)
+        for k, values in groups.items():
+            if site == "all" or k == site:
+                for day, v in values.items():
+                    by_day[day].append(v)
+        yearly = item["topic"] == "rain_grid" and len({d.year for d in dates}) == len(dates)
+        result = [
+            summarize(
+                [(d, fmean(by_day[d]) if by_day[d] else None, len(by_day[d])) for d in dates],
+                "year" if yearly else "frame",
+            )
+        ]
+    else:
+        try:
+            result = observations(start, end, groups[site], rows[0]["properties"].get("field"))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+    return {"dataset": item, "sites": sites, "site": site, "series": result}
