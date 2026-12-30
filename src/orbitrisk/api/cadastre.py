@@ -115,3 +115,31 @@ def features(
         },
         media_type="application/geo+json",
     )
+
+
+@router.get("/history")
+def object_history(
+    commune: Annotated[str, Query(pattern=r"^[0-9A-Z]{5}$")],
+    edition: date,
+    layer: Layer,
+    ordinal: Annotated[int, Query(ge=1, le=2147483647)],
+) -> Response:
+    """Versioned footprint family with separate, unconfirmed candidates."""
+    try:
+        import psycopg
+
+        from orbitrisk.cadastre.history import history
+    except ImportError as exc:
+        raise HTTPException(503, "Install the spatial extra") from exc
+    try:
+        with psycopg.connect("", connect_timeout=5) as conn:
+            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            conn.execute("SET LOCAL statement_timeout = '10s'")
+            data = history(conn, commune, layer, edition, ordinal)
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except psycopg.Error as exc:
+        raise HTTPException(503, "Lineage database unavailable") from exc
+    return JSONResponse(data, media_type="application/geo+json")

@@ -1,0 +1,174 @@
+.historyOpen,
+.historyAction {
+  color: var(--blue);
+  font-size: 13px;
+}
+.historyAction {
+  background: #edf2ff;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 6px 0;
+}
+.historyDialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  width: min(1240px, 96vw);
+  height: min(820px, 94dvh);
+  color: inherit;
+  overflow: hidden;
+}
+.historyDialog::backdrop {
+  background: #0d183678;
+}
+.historyTop,
+.historyLegend,
+.historyDates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.historyTop {
+  padding: 0 20px;
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.historyTop select {
+  color: inherit;
+  font: inherit;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.historyBody {
+  display: grid;
+  grid-template-columns: 1fr 355px;
+  height: calc(100% - 64px);
+}
+.historyVisual {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-height: 0;
+  min-width: 0;
+  background: #f4f6fb;
+  position: relative;
+}
+.historyMap {
+  min-height: 0;
+}
+.historyLegend {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: white;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 3px 12px #20335115;
+  pointer-events: none;
+}
+.historyLegend b,
+.historyPanel a,
+.historyVersion button {
+  color: var(--blue);
+}
+.historyDialog strong {
+  color: #95620e;
+}
+.historyDates {
+  gap: 4px;
+  padding: 12px;
+}
+.historyDates button {
+  flex: 1;
+  flex-direction: column;
+  background: white;
+  border-radius: 10px;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.historyDates button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.historyVisual > small {
+  padding: 0 14px 10px;
+  color: var(--muted);
+}
+.historyPanel {
+  padding: 22px;
+  overflow: auto;
+  line-height: 1.55;
+  border-left: 1px solid var(--line);
+  font-size: 13px;
+}
+.historyPanel h2 {
+  margin: 2px 0 16px;
+}
+.historyPanel h3 {
+  margin: 16px 0 4px;
+  font-size: 13px;
+}
+.historyEvent,
+.historyVersion {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.historyEvent b {
+  font-size: 17px;
+}
+.historyPanel p,
+.historyPanel small {
+  color: var(--muted);
+}
+.historyEvent summary {
+  margin-top: 8px;
+  color: var(--blue);
+  cursor: pointer;
+}
+.historyVersion button {
+  display: flex;
+  margin-top: 6px;
+}
+.historyDialog > p {
+  padding: 24px;
+}
+@media (max-width: 850px) {
+  .historyOpen span {
+    display: none;
+  }
+  .historyBody {
+    grid-template-columns: 100%;
+    grid-template-rows: 48% 52%;
+  }
+  .historyTop {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .historyTop select {
+    max-width: 48%;
+  }
+  .historyDates {
+    padding: 6px;
+  }
+  .historyDates button,
+  .historyLegend {
+    font-size: 11px;
+    padding: 7px 2px;
+  }
+  .historyLegend {
+    gap: 5px;
+    left: 4px;
+    top: 4px;
+  }
+  .historyPanel {
+    padding: 14px;
+  }
+  .historyVisual > small {
+    font-size: 10px;
+    padding: 0 8px 4px;
+  }
+}

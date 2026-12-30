@@ -332,3 +332,21 @@ and the V2 method identifier. Disable cache to refresh a changing source catalog
 ## POST `/v2/cadastre/compare`
 
 See [fixed-area coverage changes](CADASTRE_CHANGES.md#api) for inputs, formats and coverage rules.
+
+## GET `/v2/cadastre/history`
+
+Requires X-API-Key and the [built pilot graph](OBJECT_HISTORY.md).
+Example query `?commune=33281&layer=batiments&edition=2020-01-01&ordinal=599`.
+Layer accepts batiments or parcelles. The positive ordinal is local to
+the selected release. Return type is application/geo+json.
+
+The FeatureCollection includes method, layer, editions and events. WGS84
+features include release, ordinal, entity_id, source_id, source_url, sha256,
+edition, commune, quality, area_m2 and previous_event / next_event references.
+The requested feature has anchor=true. Filter linked=true for family members.
+Unconfirmed alternatives are included with linked=false. Event IDs are local
+to a run. Each event includes kind, reason, iou, gain_m2, loss_m2 and candidate
+pairs keyed by [release, ordinal] with before_fraction, after_fraction,
+distance_m and same_source_id. Metrics can be null for missing counterparts.
+Unknown anchors return 404, missing graph or conflicting catalog 409,
+invalid inputs 422 and unavailable spatial storage 503.

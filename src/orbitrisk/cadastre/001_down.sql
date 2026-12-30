@@ -6,6 +6,7 @@ BEGIN
         RAISE EXCEPTION 'Refusing to remove imported releases';
     END IF;
 END $$;
+DROP TABLE IF EXISTS orbitrisk.lineage_node, orbitrisk.lineage_event, orbitrisk.lineage_run;
 DROP VIEW orbitrisk.release_inventory;
 DROP FUNCTION orbitrisk.normalize_polygon(jsonb);
 DROP TABLE orbitrisk.feature_version;

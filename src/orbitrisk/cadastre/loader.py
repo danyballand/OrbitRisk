@@ -17,6 +17,7 @@ def migrate(conn: Connection[Any], direction: Literal["up", "down"] = "up") -> N
         conn.execute(script.read_text(encoding="utf-8"))
         if direction == "up":
             conn.execute(script.with_name("002_up.sql").read_text(encoding="utf-8"))
+            conn.execute(script.with_name("003_up.sql").read_text(encoding="utf-8"))
 
 
 def archive_path(root: Path, release: VectorRelease) -> Path:

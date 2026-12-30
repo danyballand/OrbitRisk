@@ -197,3 +197,35 @@ def test_full_area_cache_isolated_from_custom_areas(database, tmp_path):
     database.execute("UPDATE orbitrisk.source_release SET sha256='newrevision'")
     compare(database, comparison_request(), cache_dir=tmp_path)
     assert len(list(tmp_path.glob("*.json"))) == 2
+
+
+def test_family_history(database, monkeypatch):
+    from orbitrisk.cadastre import lineage
+    from orbitrisk.cadastre.history import history
+
+    monkeypatch.setattr(lineage, "COMMUNES", ("33423",))
+    with pytest.raises(ValueError, match="Missing"):
+        lineage.build(database, "batiments")
+    for d in lineage.EDITIONS:
+        add_map(database, d.year, "communes", [(0, 0, 100, 100)])
+        shapes = (
+            [(0, 0, 20, 10), (30, 0, 40, 10)]
+            if d.year == 2020
+            else [(0, 0, 10, 10), (10, 0, 20, 10), (35, 0, 45, 10)]
+        )
+        add_map(database, d.year, "batiments", shapes)
+    database.execute(
+        "UPDATE orbitrisk.source_release SET edition='2025-12-01' WHERE edition='2025-01-01'"
+    )
+    database.execute("UPDATE orbitrisk.source_release SET sha256=md5(id::text)")
+    run = lineage.build(database, "batiments")
+    assert lineage.build(database, "batiments") == run
+    family = history(database, "33423", "batiments", lineage.EDITIONS[-1], 1)
+    assert len(family["features"]) == 7
+    assert len({f["properties"]["entity_id"] for f in family["features"]}) == 3
+    assert family["events"][0]["kind"] == "split"
+    uncertain = history(database, "33423", "batiments", lineage.EDITIONS[0], 2)
+    assert [e["kind"] for e in uncertain["events"]] == ["review"]
+    assert [f["properties"]["linked"] for f in uncertain["features"]] == [True, False]
+    with pytest.raises(LookupError):
+        history(database, "33423", "batiments", lineage.EDITIONS[0], 999)

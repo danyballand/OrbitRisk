@@ -1,3 +1,5 @@
+import { ObjectHistory, type Anchor, example } from "./History";
+import { History } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -114,6 +116,7 @@ function Timeline({
   );
 }
 function App() {
+  const [basemap, setBase] = useState<"plan" | "photo" | "none">("plan");
   const [city, setCity] = useState(cities[0]);
   const [range, setRange] = useState([0, 3]);
   const [mode, setMode] = useState<Mode>("changes");
@@ -122,6 +125,7 @@ function App() {
   const [drawing, setDrawing] = useState(false);
   const [focus, setFocus] = useState<Change | null>(null);
   const [menu, setMenu] = useState("");
+  const [anchor, setAnchor] = useState<Anchor | null>(null);
   const [modal, setModal] = useState("");
   const [token, setToken] = useState(
     sessionStorage.getItem("orbit-key") ?? defaultKey,
@@ -254,6 +258,14 @@ function App() {
           )}
         </div>
         <div className="spacer" />
+        <button
+          className="historyOpen"
+          aria-label="Historiques d’exemple"
+          onClick={() => setAnchor(example)}
+        >
+          <History />
+          <span>Historiques</span>
+        </button>
         <span className="status">
           <i className={error ? "bad" : ""} />
           {error ? "Analyse indisponible" : "Cadastre local"}
@@ -293,6 +305,8 @@ function App() {
       <main>
         <section className="workspace">
           <MapView
+            basemap={basemap}
+            setBase={setBase}
             city={city}
             layer={layer}
             mode={mode}
@@ -356,6 +370,22 @@ function App() {
                   <X />
                 </button>
               </div>
+            )}
+            {selection?.area.properties?.ordinal && (
+              <button
+                className="historyAction"
+                onClick={() =>
+                  setAnchor({
+                    commune: city.code,
+                    layer,
+                    edition: selection.area.properties!.edition,
+                    ordinal: selection.area.properties!.ordinal,
+                  })
+                }
+              >
+                <History />
+                Suivre cet objet
+              </button>
             )}
             {error ? (
               <div className="error">
@@ -552,6 +582,14 @@ function App() {
           </div>
         </aside>
       </main>
+      {anchor && (
+        <ObjectHistory
+          plan={basemap !== "none"}
+          initial={anchor}
+          token={token}
+          close={() => setAnchor(null)}
+        />
+      )}
       {modal && (
         <div className="backdrop" onClick={() => setModal("")}>
           <section

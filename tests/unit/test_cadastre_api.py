@@ -75,3 +75,12 @@ def test_viewport_requires_auth_and_rejects_large_requests():
     assert client.get(url, params=params, headers=HEADERS).status_code == 422
     params.update(east=-1.05)
     assert client.get(url, params=params, headers=HEADERS).status_code == 422
+
+
+def test_history_requires_api_key_and_positive_ordinal():
+    url = "/v2/cadastre/history"
+    params = dict(commune="33281", layer="parcelles", edition="2020-01-01", ordinal=1)
+    client = TestClient(app)
+    assert client.get(url, params=params).status_code == 401
+    params["ordinal"] = 0
+    assert client.get(url, params=params, headers=HEADERS).status_code == 422

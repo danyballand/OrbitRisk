@@ -35,6 +35,9 @@ test("pilot, feature selection, changes, drawing, dates and exports", async ({
     });
   }).toPass({ timeout: 12000 });
   await expect(total).toBeVisible();
+  await button("Suivre cet objet").click();
+  await expect(page.locator(".historyPanel")).toContainText("Bâtiment");
+  await button("Retour à la carte").click();
   await page.getByTitle("Revenir à la commune").click();
   await button("Dessiner une zone").click();
   for (const [x, y] of [
@@ -83,4 +86,39 @@ test("mobile, plan cadastral et chronologie", async ({ page }) => {
   await expect(page.locator(".count")).toContainText("276");
   await page.getByRole("button", { name: "Localiser sur la carte" }).click();
   await expect(page.locator(".proof")).toContainText("m²");
+});
+test("lineage, branches and unresolved matches", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Historiques d’exemple" }).click();
+  const panel = page.locator(".historyPanel");
+  await expect(panel).toContainText("Division");
+  await expect(panel.getByText("Suivre cette branche")).toHaveCount(2);
+  await panel.getByText("Suivre cette branche").last().click();
+  await expect(panel).toContainText("25,78");
+  await expect(panel).not.toContainText("N° 610");
+  await page.getByText("Toutes les branches").click();
+  const select = page.getByLabel("Exemples de Mérignac");
+  await select.selectOption({ label: "Division parcellaire" });
+  await expect(panel).toContainText("Parcelle n° 21888");
+  await expect(panel).toContainText("Division");
+  for (const label of [
+    "Fusion",
+    "Extension candidate",
+    "Contour stable",
+    "À vérifier",
+  ]) {
+    await select.selectOption({ label });
+    await expect(panel).toContainText(label);
+  }
+  await expect(panel).toContainText("Non confirmé");
+  await page.locator(".historyDates button").last().click();
+  await expect(panel).toContainText("Aucun objet relié");
+  const file = page.waitForEvent("download");
+  await panel.getByText(/GeoJSON/).click();
+  expect((await file).suggestedFilename()).toContain("2028.geojson");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

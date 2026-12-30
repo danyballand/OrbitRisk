@@ -30,6 +30,8 @@ context, not historical imagery. Selecting Cadastre seul hides the external
 basemap. IGN tile requests reveal the viewed tile coordinates to the provider.
 The local API processes drawings and spatial measurements.
 
+See [object history](OBJECT_HISTORY.md) to follow successive versions and branches.
+
 ## Install from a checkout
 
 Set up the [pilot database](CADASTRE.md) and [boundary releases](CADASTRE_CHANGES.md).
@@ -38,6 +40,8 @@ Use a recent Node installation (tested on Node 25), npm and a WebGL2 browser.
 
 ```bash
 (cd web && npm ci && npm run build)
+python -m orbitrisk.cadastre init
+python -m orbitrisk.cadastre.lineage
 python scripts/prepare_map.py
 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
 ```

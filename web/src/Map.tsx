@@ -44,7 +44,7 @@ const tiles = (layer: string, format: string) =>
   layer +
   "&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/" +
   format;
-const base: StyleSpecification = {
+export const base: StyleSpecification = {
   version: 8,
   sources: {
     plan: {
@@ -181,6 +181,8 @@ function init(m: GLMap) {
   m.addControl(new ScaleControl({ maxWidth: 85 }), "bottom-left");
 }
 type Props = {
+  basemap: "plan" | "photo" | "none";
+  setBase: (b: "plan" | "photo" | "none") => void;
   city: City;
   layer: Layer;
   mode: Mode;
@@ -216,7 +218,7 @@ export function MapView(props: Props) {
   const [map, setMap] = useState<GLMap>();
   const [move, setMove] = useState(0);
   const [points, setPoints] = useState<Position[]>([]);
-  const [basemap, setBase] = useState<"plan" | "photo" | "none">("plan");
+  const { basemap, setBase } = props;
   const [layers, setLayers] = useState(false);
   const [message, setMessage] = useState("");
   const [fatal, setFatal] = useState(false);
