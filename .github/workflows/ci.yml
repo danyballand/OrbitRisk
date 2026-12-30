@@ -7,6 +7,17 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: orbitrisk_test
+          POSTGRES_PASSWORD: local_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d orbitrisk_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,8 +26,13 @@ jobs:
       - name: Install GDAL runtime
         run: sudo apt-get update && sudo apt-get install -y gdal-bin libgdal-dev
       - name: Install package
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev,spatial]"
       - name: Lint
         run: ruff check .
       - name: Test
+        env:
+          ORBITRISK_TEST_DB: orbitrisk_test
+          PGHOST: 127.0.0.1
+          PGUSER: postgres
+          PGPASSWORD: local_ci_only
         run: pytest

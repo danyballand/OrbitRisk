@@ -1,0 +1,15 @@
+#!/bin/sh
+# Use the private socket of the OrbitRisk development cluster on this Mac.
+set -eu
+cd "$(dirname "$0")/.."
+home="$HOME/Library/Application Support/OrbitRisk"
+export PGDATA="$home/pg17" PGHOST="$home/socket" PGPORT=55432 PGDATABASE=orbitrisk
+export PATH="$home/Postgres.app/Contents/Versions/17/bin:$PWD/.venv/bin:$PATH"
+if [ ! -f "$PGDATA/PG_VERSION" ]; then
+    echo "Missing local cluster. See docs/CADASTRE.md for portable setup." >&2
+    exit 1
+fi
+if ! pg_ctl -D "$PGDATA" status >/dev/null; then
+    pg_ctl -D "$PGDATA" -l "$home/postgres.log" start >&2
+fi
+exec .venv/bin/python -m orbitrisk.cadastre "$@"

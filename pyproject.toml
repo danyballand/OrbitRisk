@@ -32,6 +32,7 @@ dependencies = [
 orbitrisk = "orbitrisk.cli:main"
 
 [project.optional-dependencies]
+spatial = ["psycopg[binary]>=3.2,<4"]
 dev = [
   "pytest>=8.2",
   "pytest-cov>=5.0",
@@ -70,3 +71,6 @@ module = [
   "shapely.*",
 ]
 ignore_missing_imports = true
+
+[tool.setuptools.package-data]
+"orbitrisk.cadastre" = ["*.sql"]
