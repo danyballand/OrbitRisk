@@ -350,3 +350,24 @@ pairs keyed by [release, ordinal] with before_fraction, after_fraction,
 distance_m and same_source_id. Metrics can be null for missing counterparts.
 Unknown anchors return 404, missing graph or conflicting catalog 409,
 invalid inputs 422 and unavailable spatial storage 503.
+
+## GET `/v2/catalog` and `/v2/catalog/{key}/features`
+
+Both endpoints require X-API-Key and the [catalog schema](CATALOG.md).
+Use inclusive ISO dates in start and end. The inventory returns a datasets
+array filtered by interval overlap and optional exact topic, territory and
+kind (vector or measurement). Keys identify individual releases.
+
+The second endpoint returns a GeoJSON FeatureCollection with dataset
+metadata and next_after. Set after to that ordinal for the next page,
+keeping filters unchanged. A null cursor ends the result. Limit defaults
+to 500 and accepts 1 through 5,000. For example, request
+`/v2/catalog/dataset-1/features?bbox=-1,44,0,46&limit=5` if that key exists.
+The optional WGS84 box is west,south,east,north without antimeridian
+crossing. Intersections return whole geometries. Quarantined cadastral
+geometries are omitted, so the declared record count can exceed results.
+
+For measurements the date range filters individual observations.
+Vector geometry is returned for overlapping editions. Original attributes
+are nested in properties.source. Missing datasets return 404, invalid
+filters 422, unavailable storage 503 and query timeouts 504.

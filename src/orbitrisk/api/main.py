@@ -5,17 +5,19 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from orbitrisk.api.cadastre import router as cadastre_router
+from orbitrisk.api.catalog import router as catalog_router
 from orbitrisk.api.routes import router, v2_router
 
 app = FastAPI(
     title="OrbitRisk API",
     version="0.1.0",
-    description="Risk-as-a-Service API for parametric crop insurance.",
+    description="Spatial and temporal data, cadastral change and agricultural risk.",
 )
 
 app.include_router(router)
 app.include_router(v2_router)
 app.include_router(cadastre_router)
+app.include_router(catalog_router)
 
 
 @app.get("/health")

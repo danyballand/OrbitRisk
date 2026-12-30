@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Browse the spatial data catalog](docs/CATALOG.md) and import dated GeoJSON or CSV observations.
+
 [Follow a building or parcel across editions](docs/OBJECT_HISTORY.md), including branches and uncertain matches.
 
 A technical prototype that turns satellite images into an auditable drought-stress record for a vineyard parcel, built for parametric crop insurance pilots.

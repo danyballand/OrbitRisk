@@ -32,6 +32,8 @@ The local API processes drawings and spatial measurements.
 
 See [object history](OBJECT_HISTORY.md) to follow successive versions and branches.
 
+Use **Catalogue** to [browse sources and download samples](CATALOG.md).
+
 ## Install from a checkout
 
 Set up the [pilot database](CADASTRE.md) and [boundary releases](CADASTRE_CHANGES.md).
@@ -42,6 +44,7 @@ Use a recent Node installation (tested on Node 25), npm and a WebGL2 browser.
 (cd web && npm ci && npm run build)
 python -m orbitrisk.cadastre init
 python -m orbitrisk.cadastre.lineage
+python -m orbitrisk.catalog examples/catalog_vignes.json
 python scripts/prepare_map.py
 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
 ```

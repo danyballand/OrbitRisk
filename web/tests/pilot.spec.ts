@@ -122,3 +122,23 @@ test("lineage, branches and unresolved matches", async ({ page }) => {
   await expect(panel).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("catalogue RPG et cadastre", async ({ page }) => {
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Catalogue des données" });
+  await dialog.getByLabel("Thème").selectOption("vignes");
+  await expect(dialog).toContainText("10 objets");
+  await dialog.getByLabel("Année").fill("2022");
+  await expect(dialog).toContainText("0 résultat");
+  await dialog.getByLabel("Année").fill("2023");
+  const file = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "GeoJSON" }).first().click();
+  expect((await file).suggestedFilename()).toContain("dataset-");
+  await dialog.getByLabel("Thème").selectOption("batiments");
+  await dialog.getByLabel("Territoire").selectOption("33281");
+  await dialog.getByLabel("Année").fill("2020");
+  await expect(dialog).toContainText("Extrait GeoJSON");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});

@@ -1,0 +1,23 @@
+{
+  "topic": "vignes",
+  "title": "Vignes du RPG · 10 parcelles témoins",
+  "territory": "Échantillon viticole français",
+  "kind": "vector",
+  "source": "IGN RPG 2023 WFS",
+  "source_url": "https://data.geopf.fr/wfs",
+  "license": "See IGN/cartes.gouv.fr RPG terms of use",
+  "start_date": "2023-01-01",
+  "end_date": "2023-12-31",
+  "files": [
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_beziers_01_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_bordeaux_right_bank_01_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_bordeaux_right_bank_02_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_medoc_01_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_medoc_02_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_minervois_01_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_minervois_02_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_pic_saint_loup_01_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_pic_saint_loup_02_crop_mask.geojson",
+    "../data/rpg/rpg_2023_vineyard_candidates/fr_rpg23_sauternes_01_crop_mask.geojson"
+  ]
+}

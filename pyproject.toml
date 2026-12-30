@@ -74,3 +74,4 @@ ignore_missing_imports = true
 
 [tool.setuptools.package-data]
 "orbitrisk.cadastre" = ["*.sql"]
+"orbitrisk.catalog" = ["*.sql"]

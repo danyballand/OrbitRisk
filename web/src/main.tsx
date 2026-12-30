@@ -1,3 +1,4 @@
+import { Catalog } from "./Catalog";
 import { ObjectHistory, type Anchor, example } from "./History";
 import { History } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -126,6 +127,7 @@ function App() {
   const [focus, setFocus] = useState<Change | null>(null);
   const [menu, setMenu] = useState("");
   const [anchor, setAnchor] = useState<Anchor | null>(null);
+  const [catalog, setCatalog] = useState(false);
   const [modal, setModal] = useState("");
   const [token, setToken] = useState(
     sessionStorage.getItem("orbit-key") ?? defaultKey,
@@ -265,6 +267,14 @@ function App() {
         >
           <History />
           <span>Historiques</span>
+        </button>
+        <button
+          className="historyOpen"
+          aria-label="Catalogue"
+          onClick={() => setCatalog(true)}
+        >
+          <Database />
+          <span>Catalogue</span>
         </button>
         <span className="status">
           <i className={error ? "bad" : ""} />
@@ -582,6 +592,7 @@ function App() {
           </div>
         </aside>
       </main>
+      {catalog && <Catalog token={token} close={() => setCatalog(false)} />}
       {anchor && (
         <ObjectHistory
           plan={basemap !== "none"}
