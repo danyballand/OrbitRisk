@@ -11,10 +11,8 @@ from orbitrisk.schemas.releases import ReleaseManifest
 ROOT = Path("data/raw/cadastre")
 
 
-def main() -> None:
-    manifest = ReleaseManifest.model_validate_json(
-        Path("examples/cadastre_pilot.json").read_bytes()
-    )
+def fetch(path_manifest: Path) -> None:
+    manifest = ReleaseManifest.model_validate_json(path_manifest.read_bytes())
     ROOT.mkdir(parents=True, exist_ok=True)
     for release in manifest.releases:
         path = archive_path(ROOT, release)
@@ -34,4 +32,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    for name in ("cadastre_pilot", "cadastre_boundaries"):
+        fetch(Path(f"examples/{name}.json"))

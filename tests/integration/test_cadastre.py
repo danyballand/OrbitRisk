@@ -103,3 +103,78 @@ def test_coverage_counts_unique_area(database, tmp_path):
         "SELECT round(ST_Area(geom)::numeric,2) FROM orbitrisk.feature_version LIMIT 1"
     ).fetchone()[0]
     assert row[-3:] == (2, 2, area)
+
+
+def add_map(db, year, layer, boxes):
+    release_id = db.execute(
+        """INSERT INTO orbitrisk.source_release
+           (source,license,commune,layer,edition,source_url,sha256,feature_count)
+           VALUES ('test','fixture','33423',%s,%s,'https://example.org','fixture',%s)
+           RETURNING id""",
+        (layer, f"{year}-01-01", len(boxes)),
+    ).fetchone()[0]
+    for i, (x0, y0, x1, y1) in enumerate(boxes, 1):
+        db.execute(
+            """INSERT INTO orbitrisk.feature_version(release_id,ordinal,raw_feature,quality,geom)
+            VALUES (%s,%s,'{}','valid',ST_Multi(ST_MakeEnvelope(%s,%s,%s,%s,2154)))""",
+            (release_id, i, 400000 + x0, 6400000 + y0, 400000 + x1, 6400000 + y1),
+        )
+
+
+def comparison_request(**extra):
+    from orbitrisk.cadastre.comparison import ComparisonRequest
+
+    return ComparisonRequest(commune="33423", before="2020-01-01", after="2022-01-01", **extra)
+
+
+def test_partial_coverage_overlap_and_filtered_geometry(database):
+    from orbitrisk.cadastre.comparison import compare
+
+    add_map(database, 2020, "communes", [(0, 0, 20, 10)])
+    add_map(database, 2022, "communes", [(0, 0, 15, 10)])
+    add_map(database, 2020, "batiments", [(0, 0, 10, 10), (0, 0, 10, 10), (17, 0, 20, 10)])
+    add_map(database, 2022, "batiments", [(5, 0, 15, 10)])
+    result = compare(database, comparison_request())
+    meta = result["metadata"]
+    assert meta["before_m2"] == meta["after_m2"] == 100
+    assert meta["gain_m2"] == meta["loss_m2"] == meta["excluded_m2"] == 50
+    assert meta["net_m2"] == 0 and meta["compared_m2"] == 150
+    assert len(result["features"]) == 3
+    filtered = compare(database, comparison_request(min_area_m2=51))
+    assert filtered["metadata"]["gain_m2"] == 50
+    assert filtered["metadata"]["hidden_parts"] == 2
+    assert [f["properties"]["kind"] for f in filtered["features"]] == ["excluded"]
+
+
+def test_known_empty_vs_missing_and_disjoint(database):
+    from orbitrisk.cadastre.comparison import CoverageError, compare
+
+    for year in (2020, 2022):
+        add_map(database, year, "batiments", [(30, 0, 40, 10)])
+    with pytest.raises(CoverageError, match="Missing"):
+        compare(database, comparison_request())
+    for year in (2020, 2022):
+        add_map(database, year, "communes", [(0, 0, 20, 10)])
+    result = compare(database, comparison_request())
+    assert result["features"] == [] and result["metadata"]["before_m2"] == 0
+    with pytest.raises(CoverageError, match="No common"):
+        compare(database, comparison_request(area={"type": "Feature", "geometry": TRIANGLE}))
+
+
+def test_boundary_jitter_and_revisions(database):
+    from orbitrisk.cadastre.comparison import CoverageError, compare
+
+    for year in (2020, 2022):
+        add_map(database, year, "communes", [(0, 0, 20, 10)])
+    add_map(database, 2020, "batiments", [(0, 0, 10, 10)])
+    add_map(database, 2022, "batiments", [(0.01, 0, 10.01, 10)])
+    result = compare(database, comparison_request(min_area_m2=1))
+    assert result["metadata"]["gain_m2"] == pytest.approx(0.1)
+    assert result["metadata"]["loss_m2"] == pytest.approx(0.1)
+    assert result["features"] == []
+    database.execute(
+        "UPDATE orbitrisk.source_release SET sha256='alternate' WHERE layer='batiments'"
+    )
+    add_map(database, 2022, "batiments", [(0, 0, 10, 10)])
+    with pytest.raises(CoverageError, match="Multiple"):
+        compare(database, comparison_request())

@@ -15,6 +15,8 @@ def migrate(conn: Connection[Any], direction: Literal["up", "down"] = "up") -> N
     script = Path(__file__).with_name(f"001_{direction}.sql")
     with conn.transaction():
         conn.execute(script.read_text(encoding="utf-8"))
+        if direction == "up":
+            conn.execute(script.with_name("002_up.sql").read_text(encoding="utf-8"))
 
 
 def archive_path(root: Path, release: VectorRelease) -> Path:
@@ -70,10 +72,11 @@ def _copy_features(
         raise ValueError("Unexpected feature count")
     conn.execute("CREATE TEMP TABLE incoming (ordinal int, raw jsonb) ON COMMIT DROP")
     with conn.cursor().copy("COPY pg_temp.incoming FROM STDIN") as copy:
+        code_field = "id" if release.layer == "communes" else "commune"
         for i, feature in enumerate(features, 1):
             if (
                 feature.get("type") != "Feature"
-                or feature["properties"]["commune"] != release.commune
+                or feature["properties"][code_field] != release.commune
             ):
                 raise ValueError(f"Unexpected feature or commune at row {i}")
             copy.write_row((i, Jsonb(feature)))

@@ -328,3 +328,7 @@ An episode is a threshold crossing, not an insurance decision.
 
 Cache entries include the target, full request parameters, provider, item budget
 and the V2 method identifier. Disable cache to refresh a changing source catalog.
+
+## POST `/v2/cadastre/compare`
+
+See [fixed-area coverage changes](CADASTRE_CHANGES.md#api) for inputs, formats and coverage rules.

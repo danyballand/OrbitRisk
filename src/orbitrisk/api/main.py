@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from orbitrisk.api.cadastre import router as cadastre_router
 from orbitrisk.api.routes import router, v2_router
 
 app = FastAPI(
@@ -10,6 +11,7 @@ app = FastAPI(
 
 app.include_router(router)
 app.include_router(v2_router)
+app.include_router(cadastre_router)
 
 
 @app.get("/health")

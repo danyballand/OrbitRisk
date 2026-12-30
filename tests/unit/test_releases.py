@@ -29,3 +29,15 @@ def test_reject_duplicate_release_and_unexpected_file(tmp_path):
     file.write_bytes(b"unexpected content")
     with pytest.raises(ValueError, match="digest"):
         first.verify_file(file)
+
+
+def test_dated_boundary_pins_for_each_pilot_edition():
+    masks = ReleaseManifest.model_validate_json(
+        PILOT.with_name("cadastre_boundaries.json").read_text()
+    )
+    pilot = ReleaseManifest.model_validate_json(PILOT.read_text())
+    assert {(r.commune, r.edition) for r in masks.releases} == {
+        (r.commune, r.edition) for r in pilot.releases
+    }
+    assert all(r.layer == "communes" and r.feature_count == 1 for r in masks.releases)
+    assert masks.source == pilot.source

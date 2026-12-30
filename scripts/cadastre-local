@@ -12,4 +12,7 @@ fi
 if ! pg_ctl -D "$PGDATA" status >/dev/null; then
     pg_ctl -D "$PGDATA" -l "$home/postgres.log" start >&2
 fi
+if [ "${1:-}" = "serve" ]; then
+    exec .venv/bin/uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
+fi
 exec .venv/bin/python -m orbitrisk.cadastre "$@"

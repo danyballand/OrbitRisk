@@ -6,6 +6,7 @@ from pathlib import Path
 
 import psycopg
 
+from orbitrisk.cadastre.comparison import ComparisonRequest, compare, summary_csv
 from orbitrisk.cadastre.loader import load_release, migrate
 from orbitrisk.geo.aoi import geometry_from_feature
 from orbitrisk.schemas.releases import ReleaseManifest
@@ -19,16 +20,45 @@ def main() -> None:
     coverage = commands.add_parser("coverage")
     coverage.add_argument("--commune", required=True)
     coverage.add_argument("area", type=Path, help="WGS84 GeoJSON polygon feature")
+    diff = commands.add_parser("compare")
+    diff.add_argument("--commune", required=True)
+    diff.add_argument("--layer", choices=["batiments", "parcelles"], default="batiments")
+    diff.add_argument("--before", required=True)
+    diff.add_argument("--after", required=True)
+    diff.add_argument("--area", type=Path)
+    diff.add_argument("--min-area-m2", type=float, default=0)
+    diff.add_argument("--output", type=Path, required=True, help="File prefix for GeoJSON and CSV")
     load = commands.add_parser("load")
     load.add_argument("--manifest", type=Path, default=Path("examples/cadastre_pilot.json"))
     load.add_argument("--root", type=Path, default=Path("data/raw/cadastre"))
     load.add_argument("--commune")
-    load.add_argument("--layer", choices=["batiments", "parcelles"])
+    load.add_argument("--layer", choices=["batiments", "parcelles", "communes"])
     load.add_argument("--edition", action="append")
     args = parser.parse_args()
     with psycopg.connect("", autocommit=True) as conn:
         if args.command == "init":
             migrate(conn)
+        elif args.command == "compare":
+            try:
+                request = ComparisonRequest(
+                    commune=args.commune,
+                    layer=args.layer,
+                    before=args.before,
+                    after=args.after,
+                    min_area_m2=args.min_area_m2,
+                    area=json.loads(args.area.read_bytes()) if args.area else None,
+                )
+                with conn.transaction():
+                    conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+                    collection = compare(conn, request)
+            except (ValueError, OSError) as exc:
+                parser.error(str(exc))
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            Path(f"{args.output}.geojson").write_text(json.dumps(collection), encoding="utf-8")
+            Path(f"{args.output}.csv").write_text(summary_csv(collection), encoding="utf-8")
+            for key, value in collection["metadata"].items():
+                if key.endswith("_m2"):
+                    print(f"{key} {value:.2f}")
         elif args.command == "coverage":
             feature = json.loads(args.area.read_bytes())
             geometry_from_feature(feature)

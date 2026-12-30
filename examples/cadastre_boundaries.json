@@ -1,0 +1,70 @@
+{
+  "source": "Cadastre Etalab / DGFiP",
+  "license": "LO-2.0",
+  "releases": [
+    {
+      "commune": "33423",
+      "edition": "2020-01-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2020-01-01/geojson/communes/33/33423/cadastre-33423-communes.json.gz",
+      "sha256": "617de8890496e97135ba122d9afceb3af97d71ed13e443989945430489acd867",
+      "feature_count": 1
+    },
+    {
+      "commune": "33281",
+      "edition": "2020-01-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2020-01-01/geojson/communes/33/33281/cadastre-33281-communes.json.gz",
+      "sha256": "bb39516f9c833b59e82079c98292cc5e28265d69957e73e78bc4742c6bcbb400",
+      "feature_count": 1
+    },
+    {
+      "commune": "33423",
+      "edition": "2022-01-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2022-01-01/geojson/communes/33/33423/cadastre-33423-communes.json.gz",
+      "sha256": "617de8890496e97135ba122d9afceb3af97d71ed13e443989945430489acd867",
+      "feature_count": 1
+    },
+    {
+      "commune": "33281",
+      "edition": "2022-01-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2022-01-01/geojson/communes/33/33281/cadastre-33281-communes.json.gz",
+      "sha256": "80b7dad1372556b081e2a1870422ec0e27189b4c5472c5ac17597f43403cb9af",
+      "feature_count": 1
+    },
+    {
+      "commune": "33423",
+      "edition": "2024-01-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2024-01-01/geojson/communes/33/33423/cadastre-33423-communes.json.gz",
+      "sha256": "617de8890496e97135ba122d9afceb3af97d71ed13e443989945430489acd867",
+      "feature_count": 1
+    },
+    {
+      "commune": "33281",
+      "edition": "2024-01-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2024-01-01/geojson/communes/33/33281/cadastre-33281-communes.json.gz",
+      "sha256": "f100151e8551dc28d06b466174a9b5cf12eccd4c21e60095b0d173c1cbe5d711",
+      "feature_count": 1
+    },
+    {
+      "commune": "33423",
+      "edition": "2025-12-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2025-12-01/geojson/communes/33/33423/cadastre-33423-communes.json.gz",
+      "sha256": "a7058c1e60d51f3a089f4c6586494130efcce3381bbd7bba19d24248b89fe446",
+      "feature_count": 1
+    },
+    {
+      "commune": "33281",
+      "edition": "2025-12-01",
+      "layer": "communes",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2025-12-01/geojson/communes/33/33281/cadastre-33281-communes.json.gz",
+      "sha256": "1cd731dd705e411d72e2d407405df4d397c3511361122ae67a2e71def6d32d03",
+      "feature_count": 1
+    }
+  ]
+}

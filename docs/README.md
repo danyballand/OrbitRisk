@@ -32,3 +32,4 @@
 - [Versioned spatial observations](adr/0006-versioned-geospatial-observations.md)
 
 - [Phase 2 PostGIS pilot and spatial queries](CADASTRE.md)
+- [Phase 3 coverage changes, API and exports](CADASTRE_CHANGES.md)
