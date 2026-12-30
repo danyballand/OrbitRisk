@@ -414,3 +414,19 @@ changes. A null correlation indicates insufficient or constant pairs.
 Invalid periods or incompatible datasets return 422, unknown indicator
 keys 404 and more than 100,000 observations per source in the selected
 years 413. See [spatial methods](SPATIAL_STATISTICS.md).
+
+## Dated detection scenes
+
+The authenticated catalog routes below use the dataset key returned by
+the catalog. Missing runs and unknown blocks return HTTP 404.
+
+- `GET /v2/catalog/{key}/scenes` returns a GeoJSON FeatureCollection with
+  all candidate boxes, including low scores, and a `scenes` array with
+  block footprints, dimensions, edition, image and training fingerprints,
+  model version, threshold and evaluation counts. Empty detections retain
+  their scenes. Each feature's `box` gives left, top, width and height in
+  pixels from the top left. Geometry uses WGS84 longitude and latitude.
+- `GET /v2/catalog/{key}/scenes/{block}` returns the matching PNG image
+  with private caching for one hour.
+
+[Review notes](DETECTION.md) exist only in the browser and its exports.

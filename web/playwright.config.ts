@@ -7,7 +7,7 @@ export default defineConfig({
   use: {
     channel: "chrome",
     screenshot: "only-on-failure",
-    baseURL: "http://127.0.0.1:8000",
+    baseURL: process.env.ORBITRISK_TEST_URL ?? "http://127.0.0.1:8000",
     viewport: { width: 1360, height: 840 },
     launchOptions: { args: ["--enable-unsafe-swiftshader"] },
   },

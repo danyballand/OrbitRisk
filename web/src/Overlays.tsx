@@ -182,6 +182,9 @@ function Layer({
                   date +
                   " · " +
                   d.title +
+                  (orig?.class === "pool"
+                    ? " · score " + number(orig.score, 2) + " · à vérifier"
+                    : "") +
                   (p.value == null
                     ? ""
                     : " · " + number(p.value, 2) + " " + d.unit),

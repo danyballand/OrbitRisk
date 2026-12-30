@@ -1,0 +1,191 @@
+.openVision,
+.vision button,
+.vision select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #2948a8;
+  background: #edf2ff;
+  font-size: 13px;
+  border: 0;
+}
+.openVision {
+  margin-left: auto;
+}
+.openVision + .openSpatial {
+  margin-left: 0;
+}
+.vision {
+  width: min(1190px, 96vw);
+  max-width: 96vw;
+  height: min(890px, 94dvh);
+  max-height: 94dvh;
+  border: 0;
+  border-radius: 17px;
+  padding: 0;
+  color: inherit;
+}
+.vision::backdrop {
+  background: #0d183678;
+}
+.vision[open] {
+  display: flex;
+  flex-direction: column;
+}
+.visionHead,
+.photoTools,
+.reviewTotal,
+.verdict div,
+.candidateList button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.visionHead {
+  padding: 16px;
+  flex-wrap: wrap;
+}
+.visionHead h2 {
+  flex: 1;
+  margin: 0 10px;
+  font-size: 20px;
+}
+.vision select {
+  background: white;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.visionBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 356px;
+}
+.photoView {
+  background: #101929;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px;
+}
+.vision .photo {
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  cursor: zoom-in;
+}
+.photo rect {
+  cursor: pointer;
+}
+.photoView small {
+  color: #d7deee;
+}
+.photoTools button {
+  background: #26334a;
+  color: white;
+  padding: 7px 12px;
+}
+.vision button[aria-pressed="true"],
+.vision .visionSave {
+  color: white;
+  background: #315ce8;
+}
+.reviewPanel {
+  padding: 18px;
+  overflow: auto;
+  line-height: 1.55;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.reviewTotal {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.reviewTotal b {
+  font-size: 16px;
+}
+.reviewPanel input {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.reviewPanel small {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+}
+.candidateList {
+  max-height: 230px;
+  overflow: auto;
+  border-block: 1px solid var(--line);
+  margin: 14px 0;
+}
+.candidateList button {
+  background: white;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 8px;
+}
+.candidateList button:hover {
+  background: #d6e5ff;
+  color: #203a8a;
+}
+.verdict {
+  margin-top: 14px;
+  padding: 10px;
+  background: #f4f7fc;
+  border-radius: 9px;
+}
+.verdict div {
+  margin: 8px 0;
+}
+.verdict button {
+  font-size: 12px;
+  flex: 1;
+  padding: 8px 4px;
+}
+.visionSave {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.reviewPanel summary {
+  color: var(--blue);
+  cursor: pointer;
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .visionBody {
+    grid-template-columns: 100%;
+    grid-template-rows: 51% 49%;
+  }
+  .visionHead {
+    padding: 10px;
+  }
+  .visionHead h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .visionHead select {
+    padding: 6px;
+    max-width: 59%;
+  }
+  .photoView {
+    padding: 6px;
+    gap: 5px;
+  }
+  .photoTools button {
+    padding: 6px 9px;
+  }
+  .reviewPanel {
+    padding: 10px 14px;
+  }
+  .reviewTotal {
+    margin-bottom: 6px;
+  }
+  .openVision {
+    order: 4;
+    margin: 0;
+  }
+}

@@ -1,3 +1,4 @@
+import { Detections } from "./Detections";
 import { Spatial } from "./Spatial";
 import { Series } from "./Series";
 import type { Area } from "./data";
@@ -56,6 +57,7 @@ export function Catalog({
   token: string;
   close: () => void;
 }) {
+  const [vision, setVision] = useState(false);
   const [compare, setCompare] = useState(false);
   const [analysis, setAnalysis] = useState<Dataset>();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -103,6 +105,8 @@ export function Catalog({
       setBusy("");
     }
   }
+  const runs =
+    items?.filter((d) => d.topic === "pool_candidates").reverse() ?? [];
   const filtered = items?.filter(
     (d) =>
       (!topic || d.topic === topic) &&
@@ -119,6 +123,9 @@ export function Catalog({
       }}
       aria-label="Catalogue des données"
     >
+      {vision && runs.length > 0 && (
+        <Detections runs={runs} token={token} close={() => setVision(false)} />
+      )}
       {compare && items && (
         <Spatial
           items={items}
@@ -138,6 +145,11 @@ export function Catalog({
       )}
       <div className="catalogHead">
         <h2>Catalogue des données</h2>
+        {runs.length > 0 && (
+          <button className="openVision" onClick={() => setVision(true)}>
+            Détections IA
+          </button>
+        )}
         <button
           className="openSpatial"
           disabled={
@@ -215,7 +227,9 @@ export function Catalog({
                   ? "mesures (" + d.unit + ")"
                   : d.kind === "raster"
                     ? "cellules datées"
-                    : "objets"}{" "}
+                    : d.topic === "pool_candidates"
+                      ? "candidats avant filtrage"
+                      : "objets"}{" "}
                 ·{" "}
                 <a href={d.source_url} target="_blank" rel="noreferrer">
                   {d.source}

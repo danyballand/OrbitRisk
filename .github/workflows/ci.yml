@@ -26,7 +26,7 @@ jobs:
       - name: Install GDAL runtime
         run: sudo apt-get update && sudo apt-get install -y gdal-bin libgdal-dev
       - name: Install package
-        run: pip install -e ".[dev,spatial]"
+        run: pip install -e ".[dev,spatial,vision]"
       - name: Lint
         run: ruff check .
       - name: Test

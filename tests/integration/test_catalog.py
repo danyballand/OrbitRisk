@@ -237,3 +237,28 @@ def test_spatial_api(db, monkeypatch):
     assert client.post(path.replace("split=2020", "split=2021")).status_code == 422
     assert client.post(path + "&boundaries=" + key).status_code == 422
     assert client.post(path.replace(key, "dataset-9999")).status_code == 404
+
+
+def test_detection_publication_and_review_api(db, monkeypatch):
+    pytest.importorskip("sklearn")
+    from orbitrisk.detection.pipeline import Scene, publish
+
+    meta = {"block": "sample", "year": 2024}
+    geom = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+    preview = b"test image"
+    scene = Scene(meta, preview, [(None, None, dict(score=0.85, block="sample"), geom)])
+    key = publish(db, 2024, [scene])
+    assert publish(db, 2024, [scene]) == key
+    empty = publish(db, 2021, [Scene({**meta, "year": 2021}, preview, [])])
+    db.row_factory = psycopg.rows.dict_row
+    monkeypatch.setattr(catalog, "connection", lambda: nullcontext(db))
+    client = TestClient(app)
+    url = f"/v2/catalog/{key}/scenes"
+    assert client.get(url).status_code == 401
+    assert client.get(url + "/sample").status_code == 401
+    client.headers["X-API-Key"] = "dev-orbitrisk-key"
+    assert client.get(url).json()["features"][0]["properties"]["score"] == 0.85
+    assert client.get(url + "/sample").content == preview
+    assert client.get(url + "/absent").status_code == 404
+    assert client.get(url.replace(key, empty)).json()["features"] == []
+    assert len(client.get("/v2/catalog?topic=pool_candidates").json()["datasets"]) == 2

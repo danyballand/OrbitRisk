@@ -13,7 +13,7 @@ BEGIN
     END IF;
 END $$;
 DROP VIEW IF EXISTS orbitrisk.catalog;
-DROP TABLE IF EXISTS orbitrisk.raster_frame, orbitrisk.observation, orbitrisk.dataset;
+DROP TABLE IF EXISTS orbitrisk.detection_scene, orbitrisk.raster_frame, orbitrisk.observation, orbitrisk.dataset;
 DROP TABLE IF EXISTS orbitrisk.lineage_node, orbitrisk.lineage_event, orbitrisk.lineage_run;
 DROP VIEW orbitrisk.release_inventory;
 DROP FUNCTION orbitrisk.normalize_polygon(jsonb);

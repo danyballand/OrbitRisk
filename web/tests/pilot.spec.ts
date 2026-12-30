@@ -252,3 +252,50 @@ test("territories, matched pairs and missing coverage", async ({ page }) => {
   await expect(dialog).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("pool review on dated photos", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  await page.getByText("Détections IA").click();
+  const v = page.getByRole("dialog", { name: "Détection de piscines" });
+  const total = v.locator(".reviewTotal");
+  await expect(total).toContainText("35 sur les 4 secteurs");
+  await expect(v.locator(".photo image")).toHaveAttribute("href", /^blob:/);
+  await expect(v.locator(".photo rect")).toHaveCount(16);
+  await v.getByLabel("Masquer les détections").click();
+  await expect(v.locator(".photo rect")).toHaveCount(0);
+  await v.getByLabel("Afficher les détections").click();
+  const first = v.locator(".candidateList button").first();
+  await first.click();
+  const probable = v.getByRole("button", { name: "Probable", exact: true });
+  await probable.click();
+  const year = v.getByLabel("Millésime de la photo");
+  await year.selectOption({ label: "Mérignac · 2021" });
+  await expect(total).toContainText("27 sur les 4 secteurs");
+  await year.selectOption({ label: "Mérignac · 2024" });
+  await expect(total).toContainText("35 sur les 4 secteurs");
+  await first.click();
+  await expect(probable).toHaveAttribute("aria-pressed", "true");
+  const download = page.waitForEvent("download");
+  await v.locator(".visionSave").click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("candidats-2024.geojson");
+  const stream = await file.createReadStream();
+  let content = "";
+  stream.setEncoding("utf8");
+  for await (const chunk of stream) content += chunk;
+  const exported = JSON.parse(content);
+  expect(exported.features).toHaveLength(35);
+  expect(exported.features).toContainEqual(
+    expect.objectContaining({
+      properties: expect.objectContaining({ review: "accepted" }),
+    }),
+  );
+  await v.getByLabel("Score minimal").press("End");
+  await expect(total).toContainText("0 sur les 4 secteurs");
+  await page.keyboard.press("Escape");
+  await expect(v).toBeHidden();
+  expect(errors).toEqual([]);
+});

@@ -33,6 +33,7 @@ orbitrisk = "orbitrisk.cli:main"
 
 [project.optional-dependencies]
 spatial = ["psycopg[binary]>=3.2,<4"]
+vision = ["scikit-learn>=1.5,<1.9"]
 dev = [
   "pytest>=8.2",
   "pytest-cov>=5.0",
@@ -69,6 +70,7 @@ module = [
   "planetary_computer",
   "rasterio.*",
   "shapely.*",
+  "sklearn.*",
 ]
 ignore_missing_imports = true
 

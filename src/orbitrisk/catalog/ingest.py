@@ -115,8 +115,15 @@ def ingest(db: psycopg.Connection[Any], path: Path) -> str:
     return save(db, spec, rows, digest.hexdigest())
 
 
-def save(db: psycopg.Connection[Any], spec: Manifest, rows: list[Row], checksum: str) -> str:
-    if not rows:
+def save(
+    db: psycopg.Connection[Any],
+    spec: Manifest,
+    rows: list[Row],
+    checksum: str,
+    *,
+    allow_empty: bool = False,
+) -> str:
+    if not rows and not allow_empty:
         raise ValueError("Empty dataset")
     meta = spec.model_dump(mode="json", exclude={"files"})
     with db.transaction():

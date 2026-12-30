@@ -60,5 +60,13 @@ FROM orbitrisk.source_release
 UNION ALL
 SELECT 'dataset-' || d.id, topic, title, source, source_url, license, territory, kind,
     unit, start_date, end_date, sha256, count(o.ordinal)
-FROM orbitrisk.dataset d JOIN orbitrisk.observation o ON d.id=o.dataset_id
+FROM orbitrisk.dataset d LEFT JOIN orbitrisk.observation o ON d.id=o.dataset_id
 GROUP BY d.id;
+
+CREATE TABLE IF NOT EXISTS orbitrisk.detection_scene (
+    dataset_id bigint REFERENCES orbitrisk.dataset(id),
+    block text,
+    metadata jsonb NOT NULL,
+    preview bytea NOT NULL,
+    PRIMARY KEY (dataset_id,block)
+);

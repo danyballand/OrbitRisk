@@ -383,3 +383,51 @@ def spatial(
                 raise HTTPException(422, "Expected uniquely coded municipal polygons")
     result = compare(panels[0], split - start + 1, zones, polygon, panels[1] if secondary else None)
     return {**result, "sources": sources, "start": start, "split": split, "end": end}
+
+
+@router.get("/{key}/scenes")
+def scenes(key: str) -> dict[str, Any]:
+    """Dated imagery metadata and the associated candidate boxes."""
+    with connection() as db:
+        records = db.execute(
+            """SELECT dataset_id,metadata FROM orbitrisk.detection_scene
+            WHERE 'dataset-'||dataset_id=%s ORDER BY block""",
+            (key,),
+        ).fetchall()
+        if not records:
+            raise HTTPException(404, "Unknown detection run")
+        rows = db.execute(
+            """SELECT ordinal,properties,ST_AsGeoJSON(geom,15,0)::json AS geometry
+             FROM orbitrisk.observation WHERE dataset_id=%s ORDER BY ordinal""",
+            (records[0]["dataset_id"],),
+        ).fetchall()
+    return {
+        "type": "FeatureCollection",
+        "scenes": [r["metadata"] for r in records],
+        "features": [
+            {
+                "type": "Feature",
+                "id": r["ordinal"],
+                "properties": r["properties"],
+                "geometry": r["geometry"],
+            }
+            for r in rows
+        ],
+    }
+
+
+@router.get("/{key}/scenes/{block}")
+def scene_image(key: str, block: str) -> Response:
+    with connection() as db:
+        row = db.execute(
+            """SELECT preview FROM orbitrisk.detection_scene
+            WHERE 'dataset-'||dataset_id=%s AND block=%s""",
+            (key, block),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404, "Unknown detection scene")
+        return Response(
+            bytes(row["preview"]),
+            media_type="image/png",
+            headers={"Cache-Control": "private, max-age=3600"},
+        )
