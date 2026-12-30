@@ -23,3 +23,7 @@
 ## History
 
 - [archive/](archive/): the original POC plan, status log and roadmap (April-May 2026), kept for context
+
+## Geospatial platform preview
+
+- [Phase 1 seasonal continuity audit](TEMPORAL_AUDIT.md)

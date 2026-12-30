@@ -105,3 +105,19 @@ def _month_end(value: date) -> date:
     if value.month == 12:
         return date(value.year, 12, 31)
     return date(value.year, value.month + 1, 1) - timedelta(days=1)
+
+
+def expected_periods(
+    *, start: date, end: date, temporal: str, anchor: date
+) -> list[tuple[date, date]]:
+    """Include empty buckets, preserving the original grid at the target window edges."""
+    if not anchor <= start <= end:
+        raise ValueError("Expected anchor <= start <= end")
+    periods = []
+    cursor = start
+    while True:
+        bounds = _period_bounds(cursor, temporal, anchor, end)
+        periods.append(bounds)
+        if bounds[1] == end:
+            return periods
+        cursor = bounds[1] + timedelta(days=1)

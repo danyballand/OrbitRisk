@@ -21,6 +21,7 @@ from orbitrisk.demo.replay import (
     render_replay_table,
     summarize_rows,
 )
+from orbitrisk.demo.temporal_audit import audit_2022
 from orbitrisk.engine import prepare_raster_job
 from orbitrisk.geo.aoi import prepare_aoi
 from orbitrisk.processing.datacube import summarize_datacube
@@ -44,6 +45,9 @@ from orbitrisk.validation.drought import (
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="orbitrisk")
     subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser(
+        "audit-time-2022", help="Compare archived triggers with season-only NDMI triggers"
+    )
     replay = subparsers.add_parser(
         "replay-2022",
         help="Show the tracked 2022 drought results offline (no network needed)",
@@ -183,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     args = parser.parse_args(argv)
+    if args.command == "audit-time-2022":
+        print(json.dumps(audit_2022(), indent=2))
+        return 0
     if args.command == "replay-2022":
         rows = load_replay_rows(args.report or list(DEFAULT_REPORTS))
         if args.json:
