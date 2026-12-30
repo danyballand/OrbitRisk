@@ -216,3 +216,39 @@ test("time series, gaps, raster and exports", async ({ page }) => {
   expect((await frame).suggestedFilename()).toBe("2022-01-01.tif");
   expect(errors).toEqual([]);
 });
+
+test("territories, matched pairs and missing coverage", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  await page.getByText("Comparer les territoires").click();
+  const dialog = page.getByRole("dialog", { name: "Comparaison territoriale" });
+  const rank = dialog.locator(".rankList button");
+  await expect(dialog.locator(".statSummary")).toContainText("13 / 38");
+  await expect(rank).toHaveCount(13);
+  await expect(rank.first()).toContainText("CAP-FERRET");
+  await dialog.getByTitle("Inverser le classement").click();
+  await expect(rank.first()).toContainText("SAUTERNES");
+  await rank.first().click();
+  await expect(dialog.locator(".statDetail")).toContainText("130,9");
+  await dialog.getByText("Corrélation · 10 paires").click();
+  await expect(dialog.locator(".scatter")).toContainText("0,169");
+  await dialog.getByLabel("Découpage").selectOption("town");
+  await expect(rank.first()).toContainText("Lège-Cap-Ferret");
+  const state = dialog.getByLabel("État des territoires");
+  await state.selectOption("unusual");
+  await expect(rank).toHaveCount(1);
+  await state.selectOption("empty");
+  await expect(rank).toHaveCount(498);
+  const save = page.waitForEvent("download");
+  await dialog.getByText("GeoJSON", { exact: true }).click();
+  expect((await save).suggestedFilename()).toContain(
+    "comparaison-precipitation",
+  );
+  await dialog.getByLabel("Année charnière").selectOption("2019");
+  await expect(dialog.locator(".statSummary")).toContainText("2016 – 2019");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

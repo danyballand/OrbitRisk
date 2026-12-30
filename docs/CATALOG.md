@@ -30,13 +30,13 @@ before redistribution.
 ## Synchronize the pilot
 
 After initialization run the following command using the same database.
-It fetches and validates both sources before committing any changes.
+It fetches and validates the selected sources before committing any changes.
 
 ```sh
 python -m orbitrisk.catalog.sync --department 33 --start 2016 --end 2025
 ```
 
-These are also the defaults. Use `--source climate` or `--source towns`
+These are also the defaults. Use `--source climate`, `--source boundaries` or `--source towns`
 for a single connector. Synchronization is explicit. No scheduled job
 or network access on opening the catalog is required. The climate connector
 targets two-digit numeric departments with matching archives, from 1950
@@ -55,7 +55,7 @@ through completed calendar years. Only Gironde was verified online.
   continuous record at each station. These measurements alone do not
   diagnose drought.
 - The [administrative API](https://geo.api.gouv.fr/decoupage-administratif/communes)
-  supplies municipal centers. The edition is the UTC retrieval date.
+  supplies municipal centers and [fixed comparison boundaries](SPATIAL_STATISTICS.md). The edition is the UTC retrieval date.
   It is a current snapshot, with no reconstruction of past boundaries.
 
 Connectors hash normalized metadata and sorted observations. Repeating

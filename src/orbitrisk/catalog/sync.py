@@ -116,13 +116,17 @@ def climate(dept: str, start: int, end: int) -> list[tuple[Manifest, list[Row]]]
     return batches
 
 
-def towns(dept: str) -> tuple[Manifest, list[Row]]:
-    url = f"https://geo.api.gouv.fr/departements/{dept}/communes?fields=nom,code&format=geojson&geometry=centre"
+def towns(dept: str, *, boundaries: bool = False) -> tuple[Manifest, list[Row]]:
+    geometry = "contour" if boundaries else "centre"
+    url = (
+        f"https://geo.api.gouv.fr/departements/{dept}/communes"
+        f"?fields=nom,code&format=geojson&geometry={geometry}"
+    )
     raw = download(url)
     today = datetime.now(UTC).date()
     spec = Manifest(
-        topic="centres_communaux",
-        title="Centres des communes",
+        topic="contours_communaux" if boundaries else "centres_communaux",
+        title="Contours des communes" if boundaries else "Centres des communes",
         source="API Découpage administratif",
         source_url=HttpUrl(url),
         license="Voir les conditions de l’API Découpage administratif",
@@ -133,7 +137,10 @@ def towns(dept: str) -> tuple[Manifest, list[Row]]:
         files=[url],
     )
     rows = parse(raw, spec)
-    if any(r[3]["type"] != "Point" or not r[2]["code"].startswith(dept) for r in rows):
+    types = {"MultiPolygon", "Polygon"} if boundaries else {"Point"}
+    if len({r[2]["code"] for r in rows}) != len(rows) or any(
+        r[3]["type"] not in types or not r[2]["code"].startswith(dept) for r in rows
+    ):
         raise ValueError("Unexpected municipal feature")
     return spec, sorted(rows, key=lambda r: r[2]["code"])
 
@@ -155,7 +162,9 @@ def main() -> None:
     parser.add_argument("--department", default="33")
     parser.add_argument("--start", type=int, default=2016)
     parser.add_argument("--end", type=int, default=2025)
-    parser.add_argument("--source", choices=["climate", "towns", "all"], default="all")
+    parser.add_argument(
+        "--source", choices=["climate", "towns", "boundaries", "all"], default="all"
+    )
     args = parser.parse_args()
     if (
         not re.fullmatch(r"[0-9]{2}", args.department)
@@ -163,9 +172,15 @@ def main() -> None:
     ):
         parser.error("Use a two-digit department and complete calendar years from 1950")
     try:
-        batches = climate(args.department, args.start, args.end) if args.source != "towns" else []
-        if args.source != "climate":
+        batches = (
+            climate(args.department, args.start, args.end)
+            if args.source in ("all", "climate")
+            else []
+        )
+        if args.source in ("all", "towns"):
             batches.append(towns(args.department))
+        if args.source in ("all", "boundaries"):
+            batches.append(towns(args.department, boundaries=True))
         with psycopg.connect("") as db:
             keys = publish(db, batches)
         for key, (spec, rows) in zip(keys, batches, strict=True):

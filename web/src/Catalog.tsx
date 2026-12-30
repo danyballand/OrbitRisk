@@ -1,3 +1,4 @@
+import { Spatial } from "./Spatial";
 import { Series } from "./Series";
 import type { Area } from "./data";
 import { useEffect, useRef, useState } from "react";
@@ -41,18 +42,21 @@ export async function read(path: string, token: string, signal: AbortSignal) {
 }
 
 export function Catalog({
+  plan,
   area,
   layers,
   toggle,
   token,
   close,
 }: {
+  plan: boolean;
   area?: Area;
   layers: Dataset[];
   toggle: (d: Dataset) => void;
   token: string;
   close: () => void;
 }) {
+  const [compare, setCompare] = useState(false);
   const [analysis, setAnalysis] = useState<Dataset>();
   const dialog = useRef<HTMLDialogElement>(null);
   const [items, setItems] = useState<Dataset[]>();
@@ -115,6 +119,15 @@ export function Catalog({
       }}
       aria-label="Catalogue des données"
     >
+      {compare && items && (
+        <Spatial
+          items={items}
+          plan={plan}
+          token={token}
+          area={area}
+          close={() => setCompare(false)}
+        />
+      )}
       {analysis && (
         <Series
           dataset={analysis}
@@ -125,6 +138,19 @@ export function Catalog({
       )}
       <div className="catalogHead">
         <h2>Catalogue des données</h2>
+        <button
+          className="openSpatial"
+          disabled={
+            !items?.some(
+              (d) =>
+                d.kind !== "vector" &&
+                d.start_date.slice(0, 4) !== d.end_date.slice(0, 4),
+            )
+          }
+          onClick={() => setCompare(true)}
+        >
+          Comparer les territoires
+        </button>
         <button aria-label="Fermer le catalogue" onClick={close}>
           <X />
         </button>

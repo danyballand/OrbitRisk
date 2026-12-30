@@ -274,3 +274,112 @@ def series(
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
     return {"dataset": item, "sites": sites, "site": site, "series": result}
+
+
+@router.post("/{key}/spatial")
+def spatial(
+    key: str,
+    start: int,
+    split: int,
+    end: int,
+    area: GeoJSONFeature | None = None,
+    boundaries: str | None = None,
+    secondary: str | None = None,
+) -> dict[str, Any]:
+    """Compare inclusive start..split and split+1..end on fixed sites."""
+    from orbitrisk.timeseries.spatial import compare, histories
+
+    if not (1 <= start <= split < end <= 9999 and end - start < 100):
+        raise HTTPException(422, "Expected two adjacent periods within 100 years")
+    if secondary == key:
+        raise HTTPException(422, "Choose distinct indicators")
+    try:
+        polygon = geometry_from_feature(area.model_dump()) if area else None
+    except (TypeError, IndexError, ValueError) as exc:
+        raise HTTPException(422, "Invalid analysis polygon") from exc
+    years = range(start, end + 1)
+    panels = []
+    sources: list[dict[str, Any]] = []
+    zones = None
+    with connection() as db:
+        for dataset in [key] + ([secondary] if secondary else []):
+            item = db.execute("SELECT * FROM orbitrisk.catalog WHERE key=%s", (dataset,)).fetchone()
+            if not item:
+                raise HTTPException(404, "Unknown dataset")
+            if (
+                item["kind"] == "vector"
+                or start < item["start_date"].year
+                or end > item["end_date"].year
+            ):
+                raise HTTPException(422, "Period outside measurement or raster dataset")
+            if sources and (item["territory"], item["kind"]) != (
+                sources[0]["territory"],
+                sources[0]["kind"],
+            ):
+                raise HTTPException(422, "Incompatible sources")
+            if sources and sources[0]["topic"] == item["topic"]:
+                raise HTTPException(422, "Choose different indicators")
+            sources.append(item)
+            identifier = int(dataset.split("-")[1])
+            if item["kind"] == "raster":
+                dates = [
+                    r["observed_on"]
+                    for r in db.execute(
+                        """SELECT observed_on
+                    FROM orbitrisk.raster_frame WHERE dataset_id=%s
+                    AND observed_on BETWEEN %s AND %s""",
+                        (identifier, date(start, 1, 1), date(end, 12, 31)),
+                    )
+                ]
+                if (
+                    len({d.year for d in dates}) != len(dates)
+                    or len({(d.month, d.day) for d in dates}) > 1
+                ):
+                    raise HTTPException(422, "Expected annual grids on the same calendar date")
+            rows = db.execute(
+                """SELECT observed_on,value,properties,ST_AsGeoJSON(geom,15,0)::json
+                  AS geometry,coalesce(properties->>'station',properties->>'name',
+                  ST_AsText(geom,17)) AS code FROM orbitrisk.observation
+                  WHERE dataset_id=%s AND observed_on BETWEEN %s AND %s
+                  ORDER BY ordinal LIMIT 100001""",
+                (identifier, date(start, 1, 1), date(end, 12, 31)),
+            ).fetchall()
+            if len(rows) > 100000:
+                raise HTTPException(413, "Too many observations")
+            try:
+                panels.append(
+                    histories(
+                        rows,
+                        years,
+                        item["kind"] == "raster",
+                    )
+                )
+            except ValueError as exc:
+                raise HTTPException(422, str(exc)) from exc
+        if boundaries:
+            layer = db.execute(
+                "SELECT * FROM orbitrisk.catalog WHERE key=%s", (boundaries,)
+            ).fetchone()
+            if (
+                not layer
+                or layer["topic"] != "contours_communaux"
+                or layer["kind"] != "vector"
+                or layer["territory"] != sources[0]["territory"]
+            ):
+                raise HTTPException(422, "Incompatible boundaries")
+            sources.append(layer)
+            zones = db.execute(
+                """SELECT properties->>'code' AS code, properties->>'nom' AS name,
+                ST_AsGeoJSON(geom,15,0)::json AS geometry FROM orbitrisk.observation
+                WHERE dataset_id=%s ORDER BY ordinal""",
+                (int(boundaries.split("-")[1]),),
+            ).fetchall()
+            if len({z["code"] for z in zones}) != len(zones) or any(
+                not z["code"]
+                or not z["name"]
+                or z["geometry"]["type"] not in ("Polygon", "MultiPolygon")
+                for z in zones
+            ):
+                raise HTTPException(422, "Expected uniquely coded municipal polygons")
+    result = compare(panels[0], split - start + 1, zones, polygon, panels[1] if secondary else None)
+    return {**result, "sources": sources, "start": start, "split": split, "end": end}

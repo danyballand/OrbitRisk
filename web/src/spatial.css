@@ -1,0 +1,250 @@
+.openSpatial,
+.spatial button {
+  padding: 8px 12px;
+  color: #2948a8;
+  background: #edf2ff;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.openSpatial {
+  margin-left: auto;
+  background: var(--blue);
+  color: white;
+}
+.openSpatial:hover {
+  color: white;
+  background: #2344b9;
+}
+.spatial {
+  width: min(1240px, 96vw);
+  max-width: 96vw;
+  height: min(850px, 94dvh);
+  max-height: 94dvh;
+  border: 0;
+  border-radius: 18px;
+  padding: 20px;
+  color: inherit;
+  font-size: 13px;
+}
+.spatial[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.spatial::backdrop {
+  background: #0d183678;
+}
+.statTitle,
+.statControls,
+.statSummary,
+.statTabs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.statTitle h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.statControls {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.statControls label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: #53657f;
+}
+.statControls label:first-child,
+.statControls label:nth-child(6) {
+  flex: 1;
+  min-width: 145px;
+}
+.statControls select,
+.rankings input {
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 0;
+  font: inherit;
+  color: #223352;
+  background: white;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.statControls label:has(input) {
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+.statSummary {
+  padding: 12px 18px;
+  background: #f3f6fb;
+  border-radius: 12px;
+  justify-content: space-between;
+}
+.spatial small {
+  font-size: 12px;
+  color: #5a6c85;
+}
+.statSummary b {
+  display: block;
+  font-size: 19px;
+  margin-top: 3px;
+}
+.statBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 345px;
+  gap: 18px;
+  flex: 1;
+  min-height: 325px;
+}
+.statVisual,
+.rankings {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 9px;
+  min-width: 0;
+}
+.statTabs button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.heatBox {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.heatMap {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.heatLegend {
+  position: absolute;
+  bottom: 15px;
+  left: 12px;
+  padding: 9px;
+  background: #fffffff5;
+  border-radius: 9px;
+  pointer-events: none;
+  max-width: 92%;
+  box-shadow: 0 2px 6px #0c19311c;
+}
+.heatLegend div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 3px;
+}
+.heatLegend i {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #c44320, #fff4d4, #1354cd);
+  width: 130px;
+}
+.heatLegend small {
+  font-size: 11px;
+}
+.rankings .statControls select {
+  flex: 1;
+}
+.statDetail {
+  padding: 11px;
+  border-radius: 8px;
+  background: #f1f5ff;
+  line-height: 1.55;
+}
+.rankList {
+  min-height: 0;
+  overflow: auto;
+}
+.rankList button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px 1fr auto;
+  text-align: left;
+  background: white;
+  color: #1c3052;
+  border-radius: 0;
+  border-bottom: 1px solid #e8ecf3;
+  padding: 11px 6px;
+}
+.rankList button:hover,
+.rankList button[aria-pressed="true"] {
+  background: #edf2ff;
+}
+.scatter {
+  padding: 15px;
+  overflow: auto;
+  background: #f6f8fc;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+.scatter svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  fill: #566986;
+}
+.scatter b {
+  font-size: 16px;
+}
+.statNotes {
+  color: #53657f;
+  line-height: 1.45;
+}
+.statNotes summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+@media (max-width: 850px) {
+  .spatial {
+    padding: 12px;
+  }
+  .spatial[open] {
+    gap: 10px;
+  }
+  .statTitle h2 {
+    font-size: 16px;
+  }
+  .statSummary {
+    flex-wrap: wrap;
+    padding: 9px;
+  }
+  .statSummary b {
+    font-size: 15px;
+  }
+  .statControls {
+    gap: 6px;
+  }
+  .statBody {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    flex: none;
+  }
+  .statVisual {
+    height: 365px;
+  }
+  .rankings {
+    max-height: 380px;
+  }
+  .statTabs button {
+    font-size: 12px;
+  }
+  .statControls label:first-child,
+  .statControls label:nth-child(6) {
+    flex-basis: 50%;
+  }
+  .catalogHead {
+    flex-wrap: wrap;
+  }
+  .catalogHead .openSpatial {
+    order: 3;
+    margin: 0;
+  }
+}

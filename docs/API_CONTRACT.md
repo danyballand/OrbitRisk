@@ -396,3 +396,21 @@ For raster datasets the coverage route also returns minimum and maximum
 across the whole stack. Its dates include all-masked frames. The raster
 route returns the original image/tiff by ISO date or 404. See the
 [method and limits](TIME_SERIES.md).
+
+## POST `/v2/catalog/{key}/spatial`
+
+Requires X-API-Key. For example, append
+`?start=2016&split=2020&end=2025` to a measurement or annual grid endpoint.
+Optional secondary and boundaries query parameters take catalog keys.
+Use distinct indicator topics of the same kind and territory, and a
+contours_communaux vector release from the same territory. An optional
+WGS84 polygonal GeoJSON Feature in the request body restricts the analysis.
+
+The response is a GeoJSON FeatureCollection with source metadata, a site
+summary, optional association pairs, outlier limits and counts of outside
+and ambiguous assignments. Properties include status, used, total, before,
+after, delta, rank and unusual. Empty and incomplete records have null
+changes. A null correlation indicates insufficient or constant pairs.
+Invalid periods or incompatible datasets return 422, unknown indicator
+keys 404 and more than 100,000 observations per source in the selected
+years 413. See [spatial methods](SPATIAL_STATISTICS.md).

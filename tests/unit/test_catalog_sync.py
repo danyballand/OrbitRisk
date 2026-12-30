@@ -53,3 +53,22 @@ def test_town_snapshot(monkeypatch):
     assert spec.kind == "vector" and len(rows) == 1
     with pytest.raises(ValueError, match="municipal"):
         sync.towns("75")
+
+
+def test_municipal_boundaries(monkeypatch):
+    feature = {
+        "type": "Feature",
+        "properties": {"nom": "A", "code": "33281"},
+        "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+    }
+
+    def fetch(url):
+        assert "geometry=contour" in url
+        return json.dumps(feature).encode()
+
+    monkeypatch.setattr(sync, "download", fetch)
+    spec, rows = sync.towns("33", boundaries=True)
+    assert spec.topic == "contours_communaux" and len(rows) == 1
+    feature["geometry"] = {"type": "Point", "coordinates": [0, 0]}
+    with pytest.raises(ValueError, match="municipal"):
+        sync.towns("33", boundaries=True)

@@ -189,3 +189,51 @@ def test_raster_series(db, tmp_path, monkeypatch):
         image.transform = from_origin(2, 45, 1, 1)
     with pytest.raises(ValueError, match="grid changed"):
         ingest(db, spec)
+
+
+def test_spatial_api(db, monkeypatch):
+    from datetime import date
+
+    from orbitrisk.catalog import sync
+    from orbitrisk.catalog.ingest import Manifest
+
+    meta = dict(
+        territory="33",
+        start_date="2020-01-01",
+        end_date="2021-12-31",
+        license="test",
+        source_url="https://example.org",
+        source="fixture",
+        files=["fixture"],
+    )
+    source = Manifest(**meta, kind="measurement", title="Rain", topic="precipitation", unit="mm")
+    areas = Manifest(**meta, kind="vector", title="Boundaries", topic="contours_communaux")
+    rows = [
+        (
+            date(y, m, 1),
+            float(y - 2020),
+            dict(station="33001", name="A", field="RR"),
+            dict(type="Point", coordinates=[1, 44]),
+        )
+        for y in (2020, 2021)
+        for m in range(1, 13)
+    ]
+    polygon = dict(type="Polygon", coordinates=[[[0, 43], [2, 43], [2, 45], [0, 45], [0, 43]]])
+    key, boundaries = sync.publish(
+        db, [(source, rows), (areas, [(None, None, dict(code="33001", nom="A"), polygon)])]
+    )
+    db.row_factory = psycopg.rows.dict_row
+    monkeypatch.setattr(catalog, "connection", lambda: nullcontext(db))
+    client = TestClient(app)
+    path = f"/v2/catalog/{key}/spatial?start=2020&split=2020&end=2021"
+    assert client.post(path).status_code == 401
+    client.headers["X-API-Key"] = "dev-orbitrisk-key"
+    r = client.post(
+        path + "&boundaries=" + boundaries, json={"type": "Feature", "geometry": polygon}
+    )
+    assert r.status_code == 200
+    assert r.json()["features"][0]["properties"]["delta"] == 12
+    assert client.post(path + "&secondary=" + key).status_code == 422
+    assert client.post(path.replace("split=2020", "split=2021")).status_code == 422
+    assert client.post(path + "&boundaries=" + key).status_code == 422
+    assert client.post(path.replace(key, "dataset-9999")).status_code == 404

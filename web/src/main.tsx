@@ -604,6 +604,7 @@ function App() {
       </main>
       {catalog && (
         <Catalog
+          plan={basemap !== "none"}
           area={selection?.area}
           layers={overlays}
           toggle={toggle}
