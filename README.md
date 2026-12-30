@@ -1,5 +1,7 @@
 # OrbitRisk
 
+**Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
+
 A technical prototype that turns satellite images into an auditable drought-stress record for a vineyard parcel, built for parametric crop insurance pilots.
 
 [![CI](https://github.com/danyballand/OrbitRisk/actions/workflows/ci.yml/badge.svg)](https://github.com/danyballand/OrbitRisk/actions/workflows/ci.yml)

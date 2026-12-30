@@ -33,3 +33,4 @@
 
 - [Phase 2 PostGIS pilot and spatial queries](CADASTRE.md)
 - [Phase 3 coverage changes, API and exports](CADASTRE_CHANGES.md)
+- [Phase 4 interactive map and browser tests](MAP.md)

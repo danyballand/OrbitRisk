@@ -39,7 +39,7 @@ def test_comparison_formats_and_coverage_error(monkeypatch):
 
     monkeypatch.setattr(psycopg, "connect", lambda *a, **kw: nullcontext(Session()))
 
-    def fake(conn, request):
+    def fake(conn, request, **kwargs):
         if request.commune == "00000":
             raise cadastre.CoverageError("Missing edition")
         return {
@@ -57,3 +57,21 @@ def test_comparison_formats_and_coverage_error(monkeypatch):
     assert summary.headers["content-type"].startswith("text/csv")
     assert next(csv.DictReader(io.StringIO(summary.text)))["net_m2"] == "3"
     assert client.post(URL, headers=HEADERS, json=REQUEST | {"commune": "00000"}).status_code == 409
+
+
+def test_viewport_requires_auth_and_rejects_large_requests():
+    client = TestClient(app)
+    url = "/v2/cadastre/features"
+    params = dict(
+        commune="33281",
+        edition="2025-12-01",
+        layer="batiments",
+        west=-1,
+        east=0,
+        north=45,
+        south=44,
+    )
+    assert client.get(url, params=params).status_code == 401
+    assert client.get(url, params=params, headers=HEADERS).status_code == 422
+    params.update(east=-1.05)
+    assert client.get(url, params=params, headers=HEADERS).status_code == 422

@@ -16,3 +16,6 @@ data/interim/
 data/processed/
 data/cache/
 reports/
+node_modules/
+web/test-results/
+web/playwright-report/

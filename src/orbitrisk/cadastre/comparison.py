@@ -1,8 +1,10 @@
 """Fixed-area cadastral comparisons shared by the API and command line."""
 
 import csv
+import hashlib
 import io
 import json
+import tempfile
 from datetime import date
 from math import isclose
 from pathlib import Path
@@ -56,7 +58,9 @@ class CoverageError(ValueError):
     """No defensible comparison is possible for the requested releases."""
 
 
-def compare(conn: "Connection[Any]", request: ComparisonRequest) -> dict[str, Any]:
+def compare(
+    conn: "Connection[Any]", request: ComparisonRequest, *, cache_dir: Path | None = None
+) -> dict[str, Any]:
     from psycopg.rows import dict_row
 
     ids = {}
@@ -87,6 +91,17 @@ def compare(conn: "Connection[Any]", request: ComparisonRequest) -> dict[str, An
             raise CoverageError("Missing edition, layer or dated municipal boundary")
         if len({s["source"] for s in sources}) != 1:
             raise CoverageError("Incompatible sources")
+        cache_file = None
+        if cache_dir and request.area is None and not request.min_area_m2:
+            # Cache only the bounded set of full-municipality comparisons.
+            fingerprint = json.dumps(
+                [METHOD, request.model_dump(mode="json"), sources], sort_keys=True
+            ).encode()
+            cache_file = cache_dir / (hashlib.sha256(fingerprint).hexdigest() + ".json")
+            if cache_file.exists():
+                with cache_file.open() as stream:
+                    cached: dict[str, Any] = json.load(stream)
+                return cached
         area = mapping(geometry_from_feature(request.area.model_dump())) if request.area else None
         cursor.execute(
             Path(__file__).with_name("changes.sql").read_text(),
@@ -105,7 +120,7 @@ def compare(conn: "Connection[Any]", request: ComparisonRequest) -> dict[str, An
         props = feature["properties"]
         if props["kind"] == "excluded" or props["area_m2"] >= request.min_area_m2:
             visible.append(feature)
-    return {
+    collection = {
         "type": "FeatureCollection",
         "features": visible,
         "metadata": {
@@ -123,6 +138,13 @@ def compare(conn: "Connection[Any]", request: ComparisonRequest) -> dict[str, An
             **result,
         },
     }
+
+    if cache_file:
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=cache_file.parent, delete=False, mode="w") as tmp:
+            json.dump(collection, tmp)
+        Path(tmp.name).replace(cache_file)
+    return collection
 
 
 def summary_csv(collection: dict[str, Any]) -> str:

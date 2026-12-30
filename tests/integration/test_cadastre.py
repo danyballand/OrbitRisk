@@ -178,3 +178,22 @@ def test_boundary_jitter_and_revisions(database):
     add_map(database, 2022, "batiments", [(0, 0, 10, 10)])
     with pytest.raises(CoverageError, match="Multiple"):
         compare(database, comparison_request())
+
+
+def test_full_area_cache_isolated_from_custom_areas(database, tmp_path):
+    from orbitrisk.cadastre.comparison import CoverageError, compare
+
+    for year in (2020, 2022):
+        add_map(database, year, "communes", [(0, 0, 20, 10)])
+        add_map(database, year, "batiments", [(0, 0, 10, 10)])
+    first = compare(database, comparison_request(), cache_dir=tmp_path)
+    assert compare(database, comparison_request(), cache_dir=tmp_path) == first
+    with pytest.raises(CoverageError):
+        compare(
+            database,
+            comparison_request(area={"type": "Feature", "geometry": TRIANGLE}),
+            cache_dir=tmp_path,
+        )
+    database.execute("UPDATE orbitrisk.source_release SET sha256='newrevision'")
+    compare(database, comparison_request(), cache_dir=tmp_path)
+    assert len(list(tmp_path.glob("*.json"))) == 2

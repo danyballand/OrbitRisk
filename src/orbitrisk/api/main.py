@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from orbitrisk.api.cadastre import router as cadastre_router
 from orbitrisk.api.routes import router, v2_router
@@ -17,3 +21,13 @@ app.include_router(cadastre_router)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# The API remains usable from installations without a frontend build.
+web_root = Path(__file__).resolve().parents[3] / "web" / "dist"
+if (web_root / "index.html").is_file():
+    app.mount("/map", StaticFiles(directory=web_root, html=True), name="map")
+
+    @app.get("/", include_in_schema=False)
+    def explorer() -> RedirectResponse:
+        return RedirectResponse("/map/")
