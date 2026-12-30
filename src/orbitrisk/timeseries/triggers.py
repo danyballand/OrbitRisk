@@ -38,12 +38,12 @@ def detect_water_stress_trigger(
         periods.append(_period_for_run(run_start, len(values) - 1, dates))
 
     triggered = bool(periods)
-    reason = (
-        f"ndmi_ema_below_{_format_threshold(threshold)}_for_{min_consecutive}_periods"
-        if triggered
-        else None
-    )
+    reason = trigger_reason(threshold, min_consecutive) if triggered else None
     return TriggerResult(triggered=triggered, reason=reason, periods=periods)
+
+
+def trigger_reason(threshold: float, min_consecutive: int) -> str:
+    return f"ndmi_ema_below_{_format_threshold(threshold)}_for_{min_consecutive}_periods"
 
 
 def _format_threshold(threshold: float) -> str:

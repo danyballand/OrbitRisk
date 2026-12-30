@@ -288,3 +288,43 @@ Defined error codes:
 - Accept public AOI and crop-mask CRS as explicit `EPSG:*` identifiers; reproject internally
   to the best local UTM CRS.
 - Avoid comparing time points unless the raster grid, transform, and resolution are fixed.
+
+## POST `/v2/risk/quote/live`
+
+Use the same API key, rate limits and spatial input as V1. This synchronous
+endpoint analyzes a single NDMI season. Supply a required `target` inside
+`date_range` with the same end date. Choose one calendar year for the target
+and up to ten prior years. The source season's starting month/day must be no
+later than the target's. Indices default to NDMI alone. Use P1M or P1D–P366D.
+The first day of date_range anchors the buckets. Changing it can shift periods.
+
+Start the server with `uvicorn orbitrisk.api.main:app`. With the configured
+API key in ORBITRISK_API_KEY, run this from the checkout root to query Béziers.
+
+```bash
+python - <<'PY' | curl -fsS -H "X-API-Key: $ORBITRISK_API_KEY" \
+  -H 'Content-Type: application/json' --data-binary @- \
+  'http://127.0.0.1:8000/v2/risk/quote/live?max_items=40&use_cache=false'
+import json
+from pathlib import Path
+p = json.loads(Path("demo/mga_pilot_2022/requests/worst_failure_request.json").read_text())
+p.update(indices=["ndmi"], target={"start": "2022-07-01", "end": "2022-08-31"})
+print(json.dumps(p))
+PY
+```
+
+The response wraps a target-only `quote`. It includes `expected_period_count`,
+`missing_periods` (no selected scene), `unusable_periods` (selected but rejected
+or lacking NDMI), and `episodes`. Empty buckets reduce confidence. No target
+observations yields HTTP 404. Cloud-only and insufficient-pixel errors use 422.
+Treat a failed quote as unavailable.
+
+Each episode reports the count of target observations with historical support,
+their minimum percentile and whether it is at most 0.25. Null indicates insufficient
+history. The baseline uses at least three eligible earlier observations within
+20 calendar days of the seasonal date, bounded by the requested history length.
+Confidence is a coverage-weighted quality score, not a probability of loss.
+An episode is a threshold crossing, not an insurance decision.
+
+Cache entries include the target, full request parameters, provider, item budget
+and the V2 method identifier. Disable cache to refresh a changing source catalog.

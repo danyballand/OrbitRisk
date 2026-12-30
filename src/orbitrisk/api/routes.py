@@ -12,7 +12,7 @@ from orbitrisk.provenance import attach_cache_key, response_provenance
 from orbitrisk.providers.planetary_computer_client import PlanetaryComputerProvider
 from orbitrisk.risk_engine import RiskEngine
 from orbitrisk.schemas.jobs import QuoteJobStatusResponse, QuoteJobSubmitResponse
-from orbitrisk.schemas.request import RiskRequest
+from orbitrisk.schemas.request import RiskRequest, SeasonalRequest
 from orbitrisk.schemas.response import (
     AoiMetrics,
     IndexStats,
@@ -23,10 +23,12 @@ from orbitrisk.schemas.response import (
     SourceMetadata,
 )
 from orbitrisk.storage.cache import LocalRiskResponseCache, risk_response_cache_key
+from orbitrisk.timeseries.seasonal import SeasonalResult, seasonal_result
 from orbitrisk.timeseries.smoothing import ema
 from orbitrisk.timeseries.triggers import detect_water_stress_trigger
 
 router = APIRouter(prefix="/v1")
+v2_router = APIRouter(prefix="/v2")
 quote_job_store = InMemoryQuoteJobStore()
 
 RISK_REQUEST_OPENAPI_EXAMPLES: dict[str, dict[str, Any]] = {
@@ -226,6 +228,17 @@ def quote_risk(
         ),
         provenance=response_provenance(payload, source=source),
     )
+
+
+@v2_router.post("/risk/quote/live")
+def quote_season(
+    payload: SeasonalRequest,
+    max_items: int = Query(default=80, ge=1, le=500),
+    use_cache: bool = Query(default=True),
+    _api_key: str = Depends(require_api_key),
+) -> SeasonalResult:
+    quote = _quote_live(payload, max_items=max_items, use_cache=use_cache)
+    return seasonal_result(payload, quote)
 
 
 @router.post("/risk/quote/live", response_model=RiskResponse)

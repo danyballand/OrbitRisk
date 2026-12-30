@@ -114,3 +114,10 @@ def test_year_stratified_search_spreads_budget_across_seasons() -> None:
     assert [item.datetime.year for item in items].count(2021) == 3
     assert [item.datetime.year for item in items].count(2022) == 3
     assert items == sorted(items, key=lambda item: item.datetime)
+
+
+def test_seasonal_slices_handle_leap_day_endpoint() -> None:
+    assert _seasonal_year_slices(date(2023, 2, 1), date(2024, 2, 29)) == [
+        (date(2023, 2, 1), date(2023, 2, 28)),
+        (date(2024, 2, 1), date(2024, 2, 29)),
+    ]

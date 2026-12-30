@@ -1,3 +1,4 @@
+from calendar import monthrange
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
@@ -122,8 +123,11 @@ def _should_use_year_stratified_search(query: ObservationQuery) -> bool:
 def _seasonal_year_slices(date_start: date, date_end: date) -> list[tuple[date, date]]:
     slices: list[tuple[date, date]] = []
     for year in range(date_start.year, date_end.year + 1):
-        start = date(year, date_start.month, date_start.day)
-        end = date(year, date_end.month, date_end.day)
+        # A leap-day endpoint has no exact counterpart in shorter years.
+        start = date(
+            year, date_start.month, min(date_start.day, monthrange(year, date_start.month)[1])
+        )
+        end = date(year, date_end.month, min(date_end.day, monthrange(year, date_end.month)[1]))
         slices.append((max(start, date_start), min(end, date_end)))
     return [(start, end) for start, end in slices if start <= end]
 

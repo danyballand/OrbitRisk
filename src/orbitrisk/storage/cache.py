@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from orbitrisk.schemas.request import RiskRequest
+from orbitrisk.provenance import SEASONAL_VERSION
+from orbitrisk.schemas.request import RiskRequest, SeasonalRequest
 from orbitrisk.schemas.response import RiskResponse
 
 CACHE_VERSION = "risk-response-v1"
@@ -41,7 +42,7 @@ def risk_response_cache_key(
     extra: dict[str, Any] | None = None,
 ) -> str:
     content: dict[str, Any] = {
-        "version": CACHE_VERSION,
+        "version": SEASONAL_VERSION if isinstance(payload, SeasonalRequest) else CACHE_VERSION,
         "provider": provider_name,
         "collection": collection,
         "max_items": max_items,

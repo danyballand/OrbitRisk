@@ -27,3 +27,6 @@
 ## Geospatial platform preview
 
 - [Phase 1 seasonal continuity audit](TEMPORAL_AUDIT.md)
+- [V2 seasonal endpoint](API_CONTRACT.md#post-v2riskquotelive)
+- [Data sources and release inventory](SOURCE_INVENTORY.md)
+- [Versioned spatial observations](adr/0006-versioned-geospatial-observations.md)

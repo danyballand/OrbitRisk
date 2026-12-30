@@ -2,10 +2,11 @@ import hashlib
 import json
 from typing import Any, Literal
 
-from orbitrisk.schemas.request import RiskRequest
+from orbitrisk.schemas.request import RiskRequest, SeasonalRequest
 from orbitrisk.schemas.response import ProvenanceMetadata, RiskResponse, SourceMetadata
 
 ALGORITHM_VERSION = "orbitrisk.ndmi_ema_threshold.v0"
+SEASONAL_VERSION = "orbitrisk.windowed_ndmi.v2"
 PROCESSING_VERSION = "orbitrisk.sentinel2_l2a_p10d.v0"
 
 
@@ -19,8 +20,14 @@ def response_provenance(
     max_items: int | None = None,
 ) -> ProvenanceMetadata:
     return ProvenanceMetadata(
-        algorithm_version=ALGORITHM_VERSION,
-        processing_version=PROCESSING_VERSION,
+        algorithm_version=SEASONAL_VERSION
+        if isinstance(payload, SeasonalRequest)
+        else ALGORITHM_VERSION,
+        processing_version=(
+            f"orbitrisk.sentinel2_l2a_{payload.aggregation.temporal.lower()}.v2"
+            if isinstance(payload, SeasonalRequest)
+            else PROCESSING_VERSION
+        ),
         provider=source.provider,
         collection=source.collection,
         processing_crs=source.processing_crs,

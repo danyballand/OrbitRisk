@@ -115,3 +115,32 @@ class RiskRequest(BaseModel):
         if not value.upper().startswith("EPSG:"):
             raise ValueError("Only EPSG CRS identifiers are supported in the public API")
         return value.upper()
+
+
+def seasonal_indices() -> list[IndexName]:
+    return ["ndmi"]
+
+
+class SeasonalRequest(RiskRequest):
+    """NDMI analysis over one season, with optional prior years for comparison."""
+
+    target: DateRange
+    indices: list[IndexName] = Field(default_factory=seasonal_indices)
+
+    @model_validator(mode="after")
+    def validate_season(self) -> "SeasonalRequest":
+        first, last = self.date_range.start, self.date_range.end
+        if not (first <= self.target.start <= self.target.end == last):
+            raise ValueError("Target must be inside date_range and end on its last day")
+        if self.target.start.year != last.year:
+            raise ValueError("Choose one target calendar year")
+        if (first.month, first.day) > (self.target.start.month, self.target.start.day):
+            raise ValueError("Historical seasons must start no later than the target month/day")
+        if last.year - first.year > 10:
+            raise ValueError("At most ten years of history are supported")
+        if self.indices != ["ndmi"]:
+            raise ValueError("Seasonal analysis requires indices=['ndmi']")
+        step = self.aggregation.temporal
+        if step != "P1M" and not 1 <= int(step[1:-1]) <= 366:
+            raise ValueError("Use P1M or a day interval from 1 to 366")
+        return self

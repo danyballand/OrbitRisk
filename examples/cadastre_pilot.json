@@ -1,0 +1,134 @@
+{
+  "source": "Cadastre Etalab / DGFiP",
+  "license": "LO-2.0",
+  "releases": [
+    {
+      "commune": "33423",
+      "edition": "2020-01-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2020-01-01/geojson/communes/33/33423/cadastre-33423-batiments.json.gz",
+      "sha256": "f15ebf5bf634c3340eef564a3ba471b1e021d358a8cf1e56a1bc2645725b401c",
+      "feature_count": 1302
+    },
+    {
+      "commune": "33423",
+      "edition": "2020-01-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2020-01-01/geojson/communes/33/33423/cadastre-33423-parcelles.json.gz",
+      "sha256": "db32970d2e17b7d591d6fb5d31589660fd2e11d6fea02a784ce1aa7df9f754fe",
+      "feature_count": 2839
+    },
+    {
+      "commune": "33281",
+      "edition": "2020-01-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2020-01-01/geojson/communes/33/33281/cadastre-33281-batiments.json.gz",
+      "sha256": "16f5a00713613fa9d97a57cf35601f7ea71b1a3f67ed1ad1259ba6ebe8a91aee",
+      "feature_count": 35982
+    },
+    {
+      "commune": "33281",
+      "edition": "2020-01-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2020-01-01/geojson/communes/33/33281/cadastre-33281-parcelles.json.gz",
+      "sha256": "544fa3a0aa5eed62c4df19ed085e1c1821a9c062cd4c7c6d4b19a8b74480d12e",
+      "feature_count": 23673
+    },
+    {
+      "commune": "33423",
+      "edition": "2022-01-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2022-01-01/geojson/communes/33/33423/cadastre-33423-batiments.json.gz",
+      "sha256": "8a212c406bdeef7482ce5f5c27c78f19f968d9b290cdd300f21d4365e9567836",
+      "feature_count": 1298
+    },
+    {
+      "commune": "33423",
+      "edition": "2022-01-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2022-01-01/geojson/communes/33/33423/cadastre-33423-parcelles.json.gz",
+      "sha256": "c7169f3323e40a678ca6f75a476aaf381f43f301da201770c4f79ecca374491b",
+      "feature_count": 2842
+    },
+    {
+      "commune": "33281",
+      "edition": "2022-01-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2022-01-01/geojson/communes/33/33281/cadastre-33281-batiments.json.gz",
+      "sha256": "73c2699d0764c4db323117c7e8d26cae317d8a4292663dddb78053d579d6555c",
+      "feature_count": 36423
+    },
+    {
+      "commune": "33281",
+      "edition": "2022-01-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2022-01-01/geojson/communes/33/33281/cadastre-33281-parcelles.json.gz",
+      "sha256": "9b8430685c7a0588f1db08665865e7702b4572c9b9989587bfe7f783a2a62a88",
+      "feature_count": 24472
+    },
+    {
+      "commune": "33423",
+      "edition": "2024-01-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2024-01-01/geojson/communes/33/33423/cadastre-33423-batiments.json.gz",
+      "sha256": "acf0d1bbf988573630b1bee1f43d27521b3d06ad56031447959f2859e57a23c4",
+      "feature_count": 1298
+    },
+    {
+      "commune": "33423",
+      "edition": "2024-01-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2024-01-01/geojson/communes/33/33423/cadastre-33423-parcelles.json.gz",
+      "sha256": "770f0618e976cfb95efa35ba971a7e69e912438ed84b6ee0b7c79c2cdfc8494e",
+      "feature_count": 2848
+    },
+    {
+      "commune": "33281",
+      "edition": "2024-01-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2024-01-01/geojson/communes/33/33281/cadastre-33281-batiments.json.gz",
+      "sha256": "cc22bd66c87d280ecd4953a0a7399574e00f8ee91e1ee6647636b72ff155a75e",
+      "feature_count": 36410
+    },
+    {
+      "commune": "33281",
+      "edition": "2024-01-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2024-01-01/geojson/communes/33/33281/cadastre-33281-parcelles.json.gz",
+      "sha256": "de51263ec956a89a5fb062109b492e6dd4363a633f815c422e02b0d4a492d1cd",
+      "feature_count": 25144
+    },
+    {
+      "commune": "33423",
+      "edition": "2025-12-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2025-12-01/geojson/communes/33/33423/cadastre-33423-batiments.json.gz",
+      "sha256": "eff1f53c12966df3bbc32e0d1b4ce655ca0787ca346f11d254e59c8ddc43030c",
+      "feature_count": 1298
+    },
+    {
+      "commune": "33423",
+      "edition": "2025-12-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2025-12-01/geojson/communes/33/33423/cadastre-33423-parcelles.json.gz",
+      "sha256": "6fcb2ce7d2e3c655077040a2e99d1bdb2a44ed49fdabe1a0c1d17d59bb945d93",
+      "feature_count": 2855
+    },
+    {
+      "commune": "33281",
+      "edition": "2025-12-01",
+      "layer": "batiments",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2025-12-01/geojson/communes/33/33281/cadastre-33281-batiments.json.gz",
+      "sha256": "37300df8a00ad2e2dfd7db9114859bce2d32b632dc220f9039a68d935b9ca775",
+      "feature_count": 36177
+    },
+    {
+      "commune": "33281",
+      "edition": "2025-12-01",
+      "layer": "parcelles",
+      "url": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2025-12-01/geojson/communes/33/33281/cadastre-33281-parcelles.json.gz",
+      "sha256": "aa734856210a678731995cc072434acc8302488f3bc7482d52643fd458e9d01d",
+      "feature_count": 25487
+    }
+  ]
+}

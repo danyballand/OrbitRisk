@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from orbitrisk.api.routes import router
+from orbitrisk.api.routes import router, v2_router
 
 app = FastAPI(
     title="OrbitRisk API",
@@ -9,6 +9,7 @@ app = FastAPI(
 )
 
 app.include_router(router)
+app.include_router(v2_router)
 
 
 @app.get("/health")

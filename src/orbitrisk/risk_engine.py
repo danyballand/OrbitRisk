@@ -7,7 +7,7 @@ from orbitrisk.masking.vector_mask import VectorCropMask, crop_mask_from_geojson
 from orbitrisk.processing.datacube import summarize_datacube
 from orbitrisk.processing.observation import ObservationStats
 from orbitrisk.provenance import response_provenance
-from orbitrisk.schemas.request import RiskRequest
+from orbitrisk.schemas.request import RiskRequest, SeasonalRequest
 from orbitrisk.schemas.response import (
     AoiMetrics,
     IndexStats,
@@ -21,8 +21,9 @@ from orbitrisk.schemas.response import (
 from orbitrisk.timeseries.anomalies import z_scores
 from orbitrisk.timeseries.baseline import seasonal_baseline
 from orbitrisk.timeseries.compositing import CompositeObservation, composite_observations
+from orbitrisk.timeseries.seasonal import analyze_season
 from orbitrisk.timeseries.smoothing import ema
-from orbitrisk.timeseries.triggers import detect_water_stress_trigger
+from orbitrisk.timeseries.triggers import TriggerResult, detect_water_stress_trigger, trigger_reason
 
 
 class RasterProvider(Protocol):
@@ -94,29 +95,72 @@ class RiskEngine:
             min_clear_fraction=payload.masking.min_clear_fraction,
             exclude_scl_classes=set(payload.masking.exclude_scl_classes),
         )
-        composites = composite_observations(
-            observations,
-            temporal=payload.aggregation.temporal,
-            start=payload.date_range.start,
-            end=payload.date_range.end,
-        )
+        # Select each season separately so a bucket straddling New Year
+        # cannot replace a target observation with a historical one.
+        groups = [observations]
+        if isinstance(payload, SeasonalRequest):
+            groups = [
+                [o for o in observations if o.observed_at.year == year]
+                for year in range(payload.date_range.start.year, payload.target.start.year)
+            ]
+            groups.append(
+                [
+                    o
+                    for o in observations
+                    if payload.target.start <= o.observed_at <= payload.target.end
+                ]
+            )
+        composites = [
+            composite
+            for group in groups
+            for composite in composite_observations(
+                group,
+                temporal=payload.aggregation.temporal,
+                start=payload.date_range.start,
+                end=payload.date_range.end,
+            )
+        ]
         series = _build_observation_series(
             composites,
             indices=list(payload.indices),
             smoothing_alpha=payload.time_series.smoothing.alpha,
+            enrich=not isinstance(payload, SeasonalRequest),
         )
-        ndmi_values = [
-            observation.indices["ndmi"].ema or observation.indices["ndmi"].mean
-            for observation in series
-            if "ndmi" in observation.indices
-        ]
-        ndmi_dates = [observation.date for observation in series if "ndmi" in observation.indices]
-        trigger = detect_water_stress_trigger(
-            ndmi_values,
-            threshold=payload.trigger.ndmi_ema_threshold,
-            min_consecutive=payload.trigger.min_consecutive_periods,
-            dates=ndmi_dates,
-        )
+        if isinstance(payload, SeasonalRequest):
+            status: Literal["completed", "partial", "failed"]
+            window = analyze_season(series, payload)
+            series = [o for o in series if o.date >= payload.target.start]
+            usable = [
+                o for o in series if "ndmi" in o.indices and o.indices["ndmi"].ema is not None
+            ]
+            count = len(window.period_starts)
+            confidence = _confidence(usable) * len(usable) / count
+            status = "failed" if not usable else "partial" if len(usable) < count else "completed"
+            reason = trigger_reason(
+                payload.trigger.ndmi_ema_threshold, payload.trigger.min_consecutive_periods
+            )
+            trigger = TriggerResult(
+                bool(window.critical_periods),
+                reason if window.critical_periods else None,
+                window.critical_periods,
+            )
+        else:
+            status = _response_status(series)
+            confidence = _confidence(series)
+            ndmi_values = [
+                observation.indices["ndmi"].ema or observation.indices["ndmi"].mean
+                for observation in series
+                if "ndmi" in observation.indices
+            ]
+            ndmi_dates = [
+                observation.date for observation in series if "ndmi" in observation.indices
+            ]
+            trigger = detect_water_stress_trigger(
+                ndmi_values,
+                threshold=payload.trigger.ndmi_ema_threshold,
+                min_consecutive=payload.trigger.min_consecutive_periods,
+                dates=ndmi_dates,
+            )
 
         source = SourceMetadata(
             provider=self.provider_name,
@@ -126,7 +170,7 @@ class RiskEngine:
         )
         return RiskResponse(
             request_id=payload.request_id,
-            status=_response_status(series),
+            status=status,
             source=source,
             aoi_metrics=AoiMetrics(
                 area_ha=prepared_aoi.area_ha,
@@ -149,7 +193,7 @@ class RiskEngine:
                 water_stress_score=_water_stress_score(series),
                 trigger_candidate=trigger.triggered,
                 trigger_reason=trigger.reason,
-                confidence=_confidence(series),
+                confidence=confidence,
                 critical_periods=trigger.periods,
             ),
             provenance=response_provenance(
@@ -190,8 +234,13 @@ def _build_observation_series(
     *,
     indices: list[str],
     smoothing_alpha: float,
+    enrich: bool = True,
 ) -> list[Observation]:
-    enrichment = _index_enrichment(composites, indices=indices, smoothing_alpha=smoothing_alpha)
+    enrichment = (
+        _index_enrichment(composites, indices=indices, smoothing_alpha=smoothing_alpha)
+        if enrich
+        else {}
+    )
     return [
         Observation(
             date=composite.selected.observed_at,
@@ -286,9 +335,7 @@ def _response_status(series: list[Observation]) -> Literal["completed", "partial
 
 def _water_stress_score(series: list[Observation]) -> int:
     ndmi_values = [
-        observation.indices["ndmi"].ema
-        for observation in series
-        if "ndmi" in observation.indices
+        observation.indices["ndmi"].ema for observation in series if "ndmi" in observation.indices
     ]
     finite = [value for value in ndmi_values if value is not None]
     if not finite:
@@ -308,8 +355,7 @@ def _confidence(series: list[Observation]) -> float:
         "rejected": 0.0,
     }
     scores = [
-        quality_score.get(observation.quality, 0.0)
-        * min(1.0, observation.valid_pixel_count / 500)
+        quality_score.get(observation.quality, 0.0) * min(1.0, observation.valid_pixel_count / 500)
         for observation in series
     ]
     return sum(scores) / len(scores)
