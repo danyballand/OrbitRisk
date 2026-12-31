@@ -1,0 +1,555 @@
+.ssBody {
+  --ssDry: #a44f13;
+  --ssNeg: var(--ssDry);
+  --ssColor: #006f63;
+  --ssPrior: #7181ad;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+.ssBody[data-field="ndmi"] {
+  --ssColor: #2256a9;
+}
+.ssBody[data-field="deficit_mm"] {
+  --ssColor: var(--ssDry);
+  --ssNeg: #2256a9;
+}
+.ssLeft,
+.ssRight {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.ssRight {
+  border-left: 1px solid var(--divider);
+}
+.ssBody section {
+  padding: 13px 17px;
+}
+.ssBody section + section {
+  border-top: 1px solid var(--divider);
+}
+.ssBody .atLine {
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--faint);
+  font-size: 12px;
+}
+.ssBody h3 {
+  font-size: 15px;
+  color: var(--ink);
+}
+.ssBody a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--sea);
+  font-size: 12px;
+  font-weight: 600;
+  gap: 2px;
+}
+.ssBody a:hover {
+  text-decoration: underline;
+}
+.ssBody a svg {
+  height: 13px;
+  width: 13px;
+}
+.phDialog .atWorkspace .ssBody .atSwitch button {
+  font-size: 11.5px;
+  padding: 6px 11px;
+}
+.ssKey,
+.ssScale,
+.ssValues span,
+.ssWarning {
+  display: flex;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--faint);
+  gap: 7px;
+}
+.ssKey {
+  margin: 9px 0 14px;
+  gap: 17px;
+}
+.ssKey span::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px solid var(--ssColor);
+}
+.ssKey span + span::before {
+  border-top: 2px dashed var(--ssPrior);
+}
+.ssGraph {
+  display: flex;
+  gap: 7px;
+  padding: 4px 0 48px;
+}
+.ssAxis {
+  min-width: 31px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  font-size: 10px;
+  line-height: 0;
+  color: var(--faint);
+}
+.ssPlot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100px;
+  border-block: 1px solid var(--divider);
+}
+.ssPlot::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  border-top: 1px dashed var(--divider);
+}
+.ssPlot svg {
+  z-index: 1;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ssPlot path {
+  stroke: var(--ssColor);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+.ssPlot path.ssPrior {
+  stroke: var(--ssPrior);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 4;
+}
+.phDialog .atWorkspace .ssPlot button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--faint);
+  background: none;
+  padding: 0;
+  border-radius: 5px;
+}
+.phDialog
+  .atWorkspace
+  .ssPlot
+  button:is([aria-pressed="true"], :hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ssColor) 7%, transparent);
+}
+.ssDot {
+  z-index: 2;
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--ssColor);
+  border-radius: 50%;
+  border: 1px solid white;
+  transform: translate(-50%, -50%);
+  left: 50%;
+}
+.ssDot.ssPrior {
+  background: white;
+  border: 2px solid var(--ssPrior);
+  width: 8px;
+  height: 8px;
+}
+.ssBar {
+  position: absolute;
+  bottom: 0;
+  width: 55%;
+  max-width: 32px;
+  background: var(--ssColor);
+  border-radius: 4px 4px 0 0;
+}
+.ssPlot button span {
+  width: 90%;
+  position: absolute;
+  top: calc(100% + 6px);
+  border-radius: 6px;
+  padding-block: 4px;
+  line-height: 15px;
+}
+.ssPlot button b {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.ssPlot button[aria-pressed="true"] span {
+  color: white;
+  background: var(--ssColor);
+}
+.ssPlot button[aria-pressed="true"] b {
+  color: inherit;
+}
+.ssCells {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0;
+  font-size: 11px;
+  color: var(--faint);
+}
+.ssCells > div {
+  display: grid;
+  grid-template-columns: 38px repeat(6, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+.ssCells > :first-child {
+  padding-bottom: 2px;
+}
+.ssCells b {
+  font-weight: 550;
+  text-align: left;
+}
+.ssCells [data-current="true"] b {
+  color: var(--ssColor);
+  font-weight: 750;
+}
+.phDialog .atWorkspace .ssCells button {
+  font-size: 11px;
+  background: repeating-linear-gradient(
+    130deg,
+    #f6f8fc,
+    #f6f8fc 4px,
+    #ebeff6 4px,
+    #ebeff6 6px
+  );
+  color: #65778d;
+  height: 26px;
+  border-radius: 5px;
+  padding: 0;
+}
+.ssCells button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 3px white;
+}
+.ssCells button:focus-visible {
+  z-index: 1;
+}
+.ssCells button:hover {
+  outline: 1px solid var(--ink);
+}
+.ssScale {
+  font-size: 11px;
+}
+.ssScale i {
+  flex: 1;
+  max-width: 155px;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f5f7fb, var(--ssColor));
+}
+.ssScale i[data-split="true"] {
+  background: linear-gradient(90deg, var(--ssNeg), #f5f7fb, var(--ssColor));
+}
+.ssScale span:last-child {
+  margin-left: auto;
+}
+.ssSource {
+  background: #f7f9fd;
+}
+.ssSource small {
+  display: block;
+  margin-top: 9px;
+  font-size: 11px;
+}
+.ssValues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.ssValues > div {
+  background: #e9f6f1;
+  color: var(--sea);
+  padding: 9px 11px;
+  border-radius: 10px;
+}
+.ssValues > div:nth-child(2) {
+  color: #2655b6;
+  background: #edf3ff;
+}
+.ssValues > div:last-child {
+  color: #924e17;
+  background: #fff3e5;
+}
+.ssValues span {
+  gap: 5px;
+  color: inherit;
+  font-weight: 600;
+}
+.ssValues svg {
+  width: 15px;
+  height: 15px;
+}
+.ssValues b {
+  display: block;
+  margin-block: 3px;
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+}
+.ssValues small {
+  font-size: 11px;
+}
+.ssShotHead {
+  margin: 12px 0 7px;
+}
+.ssShotHead b {
+  color: var(--ink);
+}
+.ssBody table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 12px;
+  text-align: right;
+}
+.ssBody :is(td, th) {
+  padding: 6px 7px;
+  border-bottom: 1px solid #e6ecf4;
+}
+.ssBody th {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--faint);
+  background: #f5f8fc;
+}
+.ssBody :is(td, th):first-child {
+  text-align: left;
+}
+.ssShots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ssShots > div {
+  padding: 7px;
+  background: #f3f6fb;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ssPicture {
+  flex: none;
+  width: min(128px, 51%);
+  aspect-ratio: 1;
+  background: white;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  text-align: center;
+}
+.ssPicture img {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.ssShot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--faint);
+  font-size: 11px;
+}
+.ssShot strong {
+  color: #894311;
+  font-weight: 600;
+}
+.ssShots [data-status="ok"] strong {
+  color: var(--sea);
+}
+.ssReading .csLegend {
+  margin-top: 7px;
+}
+.ssReading .csInvalid::before {
+  background: #a5b1bd;
+}
+.ssScores {
+  margin-top: 8px;
+}
+.ssScores tr[data-current="true"] {
+  background: #e8f5f1;
+  box-shadow: inset 3px 0 var(--sea);
+}
+.ssScores tbody tr {
+  cursor: pointer;
+}
+.ssScores tbody tr:hover {
+  background: #edf4fd;
+}
+.ssScores [data-best="true"] {
+  color: var(--sea);
+  font-weight: 700;
+}
+.phDialog .atWorkspace .ssScores button {
+  padding: 0;
+  color: #2948a8;
+  font-size: 12px;
+  font-weight: 620;
+  background: none;
+}
+.ssScores tfoot :is(td, th) {
+  color: #24438e;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f2f6ff;
+}
+.ssWorkspace .ssOutcome {
+  color: var(--ink);
+}
+.ssWarning {
+  padding: 9px 11px;
+  background: #fff3e2;
+  color: #80420a;
+  border-radius: 9px;
+  margin-top: 10px;
+  line-height: 1.45;
+  align-items: start;
+}
+.ssRisk details {
+  font-size: 12px;
+  margin: 12px 0;
+}
+.ssRisk summary {
+  cursor: pointer;
+  font-weight: 620;
+}
+@media (max-width: 1080px) {
+  .ssBody section {
+    padding: 10px 12px;
+  }
+  .ssBody :is(td, th) {
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 930px), (max-height: 700px) {
+  .ssBody {
+    display: flex;
+    flex-direction: column;
+  }
+  .ssLeft,
+  .ssRight {
+    display: contents;
+  }
+  .ssMatrix {
+    order: 1;
+  }
+  .ssRisk {
+    order: 2;
+  }
+  .ssSource {
+    order: 3;
+  }
+  .ssBody .ssReading {
+    border-top: 1px solid var(--divider);
+  }
+}
+@media (max-width: 560px) {
+  .ssShots > div {
+    flex-direction: column;
+    gap: 7px;
+    align-items: stretch;
+  }
+  .ssPicture {
+    width: min(128px, 100%);
+    align-self: center;
+  }
+  .ssShot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 2px;
+  }
+  .ssShot > :nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .ssBody h3 {
+    font-size: 14px;
+  }
+  .ssBody .atLine {
+    font-size: 11px;
+  }
+  .phDialog .atWorkspace .ssBody .atSwitch button {
+    font-size: 11px;
+    padding: 7px 6px;
+  }
+  .ssKey {
+    gap: 10px;
+    font-size: 10.5px;
+    flex-wrap: wrap;
+  }
+  .ssValues > div {
+    padding: 8px 7px;
+  }
+  .ssValues b {
+    font-size: 17px;
+  }
+  .ssValues small {
+    font-size: 10px;
+  }
+  .ssBody table,
+  .phDialog .atWorkspace .ssScores button,
+  .ssShot {
+    font-size: 10.5px;
+  }
+  .ssBody :is(td, th) {
+    padding: 6px 3px;
+  }
+  .ssBody th {
+    font-size: 10px;
+  }
+  .ssBody td:not(:last-child) {
+    white-space: nowrap;
+  }
+  .ssCells > div {
+    grid-template-columns: 31px repeat(6, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .ssCells,
+  .phDialog .atWorkspace .ssCells button {
+    font-size: 10px;
+  }
+  .ssCells {
+    gap: 2px;
+  }
+  .ssScale {
+    font-size: 10px;
+  }
+  .ssPlot button b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .ssBody section {
+    padding-inline: 8px;
+  }
+  .ssBody :is(td, th) {
+    padding: 6px 2px;
+  }
+  .ssValues b {
+    font-size: 15px;
+  }
+  .ssBody .atLine {
+    font-size: 10.5px;
+  }
+}

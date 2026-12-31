@@ -74,15 +74,12 @@ export function scenes(token: string, crop: Crop, signal: AbortSignal) {
   return api<Data>(token, "parcel-scenes?crop=" + crop, signal, {}, "atlas");
 }
 
-export async function parcelImage(
+export async function pilotImage(
   token: string,
-  crop: Crop,
-  department: string,
-  year: number,
+  path: string,
   signal: AbortSignal,
 ) {
-  const query = new URLSearchParams({ crop, department, year: String(year) });
-  const response = await fetch("/v2/atlas/parcel-image?" + query, {
+  const response = await fetch("/v2/" + path, {
     headers: { "X-API-Key": token },
     signal,
   });
@@ -94,19 +91,24 @@ export async function parcelImage(
   return response.blob();
 }
 
-export async function archive(token: string, data: Data) {
-  const response = await fetch(
-    "/v2/atlas/parcel-scenes.zip?crop=" + data.crop,
-    {
-      headers: { "X-API-Key": token },
-    },
-  );
+export async function archive(
+  token: string,
+  data: Pick<Data, "crop" | "version">,
+  view: "parcelles" | "saison" = "parcelles",
+) {
+  const url =
+    view === "saison"
+      ? "/v2/season/" + data.crop + "/export"
+      : "/v2/atlas/parcel-scenes.zip?crop=" + data.crop;
+  const response = await fetch(url, { headers: { "X-API-Key": token } });
   if (!response.ok)
     throw Error("Téléchargement impossible. Réessaie dans un instant.");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(await response.blob());
   a.download =
-    "orbitrisk-parcelles-" +
+    "orbitrisk-" +
+    view +
+    "-" +
     data.crop +
     "-" +
     data.version.slice(0, 10) +

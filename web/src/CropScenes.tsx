@@ -1,84 +1,28 @@
 import { useEffect, useId, useState } from "react";
-import { ArrowUpRight, Download, Info, Satellite } from "lucide-react";
-import { type Crop, crops, number, place } from "./harvestData";
-import type { Selection } from "./trainingData";
+import { ArrowUpRight, Info, Satellite } from "lucide-react";
+import { number, place } from "./harvestData";
+import {
+  PilotImage,
+  PilotControls,
+  PilotLegend,
+  type PilotProps,
+} from "./PilotControls";
 import { dateLabel } from "./worldData";
 import {
-  archive,
   methods,
-  parcelImage,
   scenes,
   type Comparison,
   type Data,
   type Scene,
   type Site,
 } from "./cropSceneData";
-import "./cropScenes.css";
 
-const parcelCrops: Record<Crop, string> = {
-  ...crops,
-  wine: "Vigne",
-  maize: "Maïs (grain et ensilage)",
-  potato: "Pomme de terre",
-};
 const fixed = new Intl.NumberFormat("fr-FR", {
   minimumFractionDigits: 3,
   maximumFractionDigits: 3,
 }).format;
 const ndvi = (v: number | null) => (v == null ? "—" : fixed(v));
 const stamp = (s: Scene) => (s.date ? dateLabel(s.date) : "Mai " + s.year);
-
-function Raster({
-  token,
-  crop,
-  site,
-  scene,
-}: {
-  token: string;
-  crop: Crop;
-  site: Site;
-  scene: Scene;
-}) {
-  const [url, setUrl] = useState("");
-  const [error, fail] = useState(false);
-  const [attempt, retry] = useState(0);
-  useEffect(() => {
-    if (!scene.date) return;
-    const controller = new AbortController();
-    let src = "";
-    setUrl("");
-    fail(false);
-    parcelImage(token, crop, site.department, scene.year, controller.signal)
-      .then((blob) => {
-        if (controller.signal.aborted) return;
-        src = URL.createObjectURL(blob);
-        setUrl(src);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) fail(true);
-      });
-    return () => {
-      controller.abort();
-      if (src) URL.revokeObjectURL(src);
-    };
-  }, [token, crop, site.department, scene, attempt]);
-  if (!scene.date) return <span>Aucune image en mai {scene.year}.</span>;
-  if (error)
-    return (
-      <div role="alert">
-        Image indisponible.{" "}
-        <button onClick={() => retry(attempt + 1)}>Réessayer</button>
-      </div>
-    );
-  if (!url) return <span role="status">Chargement de l’image…</span>;
-  return (
-    <img
-      alt={"NDVI Sentinel-2 · " + site.name + " · " + stamp(scene)}
-      src={url}
-      onError={() => fail(true)}
-    />
-  );
-}
 
 function Viewer({
   token,
@@ -101,16 +45,6 @@ function Viewer({
   );
   const [id, inspect] = useState(parcels[0]?.id);
   const active = parcels.find((p) => p.id === id);
-  const colors = data.legend;
-  const low = colors[0]?.value;
-  const high = colors.at(-1)?.value;
-  const stops = colors.map(
-    (s) =>
-      s.color +
-      " " +
-      (100 * (s.value - low)) / ((high ?? low) - low || 1) +
-      "%",
-  );
   return (
     <section className="csViewer">
       <div className="atLine">
@@ -136,7 +70,22 @@ function Viewer({
       </div>
       <div className="csStage">
         <div className="csImage">
-          <Raster token={token} crop={data.crop} site={site} scene={scene} />
+          {scene.date ? (
+            <PilotImage
+              token={token}
+              path={
+                "atlas/parcel-image?" +
+                new URLSearchParams({
+                  crop: data.crop,
+                  department: site.department,
+                  year: String(scene.year),
+                })
+              }
+              alt={"NDVI Sentinel-2 · " + site.name + " · " + stamp(scene)}
+            />
+          ) : (
+            <span>Aucune image en mai {scene.year}.</span>
+          )}
           {scene.date && (
             <svg viewBox="0 0 256 256" aria-hidden="true" className="csOverlay">
               {masked && parcels.length > 0 && (
@@ -194,21 +143,7 @@ function Viewer({
           )}
         </div>
       </div>
-      <div className="csLegend">
-        <b>NDVI</b>
-        {colors.length > 1 && (
-          <>
-            <span>{number(low)}</span>
-            <i
-              style={{
-                background: "linear-gradient(90deg, " + stops.join(",") + ")",
-              }}
-            />
-            <span>{number(high ?? null)}</span>
-          </>
-        )}
-        <span className="csInvalid">Invalide</span>
-      </div>
+      <PilotLegend index="ndvi" colors={data.legend} />
       {active ? (
         <div className="csInspect">
           <label>
@@ -543,12 +478,6 @@ function Analysis({
   );
 }
 
-type Props = Selection & {
-  token: string;
-  crop: Crop;
-  changeCrop: (crop: Crop) => void;
-};
-
 function Study({
   data,
   token,
@@ -557,10 +486,8 @@ function Study({
   select,
   picked,
   choose,
-}: Props & { data: Data }) {
+}: PilotProps & { data: Data }) {
   const [masked, mask] = useState(true);
-  const [busy, downloading] = useState(false);
-  const [error, warn] = useState("");
   const site =
     data.sites.find((s) => s.department === code) ??
     data.sites.find((s) =>
@@ -571,84 +498,22 @@ function Study({
     site?.scenes.find((s) => s.year === picked) ?? site?.scenes.at(-1);
   if (!site || !scene)
     return <p role="status">Aucune scène disponible pour cette culture.</p>;
-  async function save() {
-    warn("");
-    downloading(true);
-    try {
-      await archive(token, data);
-    } catch (e) {
-      warn((e as Error).message);
-    } finally {
-      downloading(false);
-    }
-  }
   return (
     <>
-      <div className="csControls">
-        <label>
-          Culture
-          <select
-            aria-label="Culture"
-            value={data.crop}
-            onChange={(e) => changeCrop(e.target.value as Crop)}
-          >
-            {data.crops.map((c) => (
-              <option key={c} value={c}>
-                {parcelCrops[c]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Département · zone pilote
-          <select
-            aria-label="Département étudié"
-            value={site.department}
-            onChange={(e) => select(e.target.value)}
-          >
-            {data.sites.map((s) => (
-              <option key={s.department} value={s.department}>
-                {s.department} · {place(s.department)}
-                {s.name !== place(s.department) && " · " + s.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Campagne
-          <select
-            aria-label="Campagne étudiée"
-            value={scene.year}
-            onChange={(e) => choose(Number(e.target.value))}
-          >
-            {site.scenes.map((s) => (
-              <option key={s.year} value={s.year}>
-                {s.year}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          className="atPrimary"
-          onClick={save}
-          disabled={busy}
-          title="Toutes les zones de cette culture · GeoTIFF, CSV et sources"
-        >
-          <Download />
-          {busy ? "Préparation…" : "Télécharger ZIP"}
-        </button>
-      </div>
-      {site.department !== code && (
-        <p className="csNotice">
-          Aucun site pilote pour cette culture dans le département {code}. La
-          zone affichée est {site.name} ({site.department}).
-        </p>
-      )}
-      {error && (
-        <p className="csNotice" role="alert">
-          {error}
-        </p>
-      )}
+      <PilotControls
+        view="parcelles"
+        token={token}
+        data={data}
+        changeCrop={changeCrop}
+        select={select}
+        choose={choose}
+        choices={data.crops}
+        code={code}
+        sites={data.sites}
+        site={site}
+        years={site.scenes.map((s) => s.year)}
+        year={scene.year}
+      />
       <div className="csBody">
         <Viewer
           key={site.department + "-" + scene.year}
@@ -665,7 +530,7 @@ function Study({
   );
 }
 
-export function CropScenes(props: Props) {
+export function CropScenes(props: PilotProps) {
   const { token, crop } = props;
   const [loaded, store] = useState<Data>();
   const [error, warn] = useState("");

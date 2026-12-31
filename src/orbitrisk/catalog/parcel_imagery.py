@@ -1,4 +1,4 @@
-"""May Sentinel-2 L2A windows for parcel studies, via Earth Search and AWS.
+"""Sentinel-2 L2A windows for parcel studies, via Earth Search and AWS.
 
 All campaigns use sentinel-2-l2a. Reprocessed COGs can already include the
 baseline 04.00 correction even when raster:bands still advertises an offset.
@@ -53,18 +53,22 @@ def _grid(item: Row, lon: float, lat: float) -> Affine:
     return transform
 
 
-def _check(item: Row) -> date:
+def _bands(season: bool) -> tuple[str, ...]:
+    return ("red", "nir", "scl", "swir16") if season else ("red", "nir", "scl")
+
+
+def _check(item: Row, *, season: bool = False) -> date:
     props = item["properties"]
     when = date.fromisoformat(props["datetime"][:10])
     if (
         item["collection"] != COLLECTION
         or not re.fullmatch(r"[A-Za-z0-9_]+", item["id"])
-        or not (when.month == 5 and 2018 <= when.year <= 2025)
+        or not ((3 <= when.month <= 8 if season else when.month == 5) and 2018 <= when.year <= 2025)
         or not 0 <= props["eo:cloud_cover"] <= 100
         or not math.isfinite(float(props["s2:processing_baseline"]))
     ):
         raise ValueError("Scène Sentinel-2 incompatible.")
-    for key in ("red", "nir", "scl"):
+    for key in _bands(season):
         if not item["assets"][key]["href"].startswith(sentinel.HOSTS[COLLECTION]):
             raise ValueError("Source Sentinel-2 inattendue.")
         if key != "scl":
@@ -74,18 +78,18 @@ def _check(item: Row) -> date:
     return when
 
 
-def candidates(lon: float, lat: float, year: int) -> list[dict[str, Any]]:
-    """Rank individual STAC items. Multiple revisions can share an acquisition date."""
-    if not (-180 <= lon <= 180 and -80 <= lat <= 84 and type(year) is int and 2018 <= year <= 2025):
-        raise ValueError("Point ou année Sentinel-2 hors limites.")
+def _page(
+    lon: float, lat: float, year: int, first: str, last: str, *, wide: bool = False
+) -> list[Row]:
     url = (
-        f"{sentinel.STAC}/search?collections={COLLECTION}&limit=200"
+        f"{sentinel.STAC}/search?collections={COLLECTION}&limit={500 if wide else 200}"
         f"&bbox={max(-180, lon - 1e-6)},{lat - 1e-6},{min(180, lon + 1e-6)},{lat + 1e-6}"
-        f"&datetime={year}-05-01T00:00:00Z/{year}-05-31T23:59:59.999Z"
+        f"&datetime={year}-{first}T00:00:00Z/{year}-{last}T23:59:59.999Z"
     )
     with urlopen(url, timeout=25) as response:
-        raw = response.read(8_000_001)
-    if len(raw) > 8_000_000:
+        limit = 16_000_000 if wide else 8_000_000
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
         raise OSError("Réponse Earth Search trop volumineuse.")
     try:
         page = json.loads(raw)
@@ -96,10 +100,31 @@ def candidates(lon: float, lat: float, year: int) -> list[dict[str, Any]]:
     except (ValueError, KeyError, TypeError) as exc:
         raise OSError("Réponse Earth Search illisible.") from exc
 
+    return items
+
+
+def candidates(lon: float, lat: float, year: int, *, season: bool = False) -> list[dict[str, Any]]:
+    """Rank individual STAC items. Multiple revisions can share an acquisition date."""
+    if not (-180 <= lon <= 180 and -80 <= lat <= 84 and type(year) is int and 2018 <= year <= 2025):
+        raise ValueError("Point ou année Sentinel-2 hors limites.")
+    if season:
+        try:
+            items = _page(lon, lat, year, "03-01", "08-31", wide=True)
+        except OSError as exc:
+            # A large STAC response can exceed an upstream gateway limit.
+            # Retry smaller date ranges, never a partial page or a quota failure.
+            if isinstance(exc, HTTPError) and exc.code not in (413, 502, 503, 504):
+                raise
+            items = []
+            for first, last in (("03-01", "04-30"), ("05-01", "06-30"), ("07-01", "08-31")):
+                items.extend(_page(lon, lat, year, first, last))
+    else:
+        items = _page(lon, lat, year, "05-01", "05-31")
+
     ranked = []
     for item in items:
         try:
-            when = _check(item)
+            when = _check(item, season=season)
             if when.year != year:
                 continue
             _grid(item, lon, lat)
@@ -132,13 +157,13 @@ def _band(url: str, epsg: int, transform: Affine, resolution: int) -> NDArray[An
         return values
 
 
-def read(item: dict[str, Any], lon: float, lat: float) -> dict[str, Any]:
-    """Fetch three aligned COG windows. Leave cloud and coverage policy to the caller."""
-    when = _check(item)
+def read(item: dict[str, Any], lon: float, lat: float, *, season: bool = False) -> dict[str, Any]:
+    """Fetch aligned COG windows. Leave cloud and coverage policy to the caller."""
+    when = _check(item, season=season)
     transform = _grid(item, lon, lat)
     props = item["properties"]
     epsg = props["proj:epsg"]
-    urls = {key: item["assets"][key]["href"] for key in ("red", "nir", "scl")}
+    urls = {key: item["assets"][key]["href"] for key in _bands(season)}
     url = f"{sentinel.STAC}/collections/{COLLECTION}/items/{item['id']}"
     bands: dict[str, NDArray[Any]] = {}
     calibration = {}
@@ -151,7 +176,7 @@ def read(item: dict[str, Any], lon: float, lat: float) -> dict[str, Any]:
             CPL_VSIL_CURL_USE_HEAD="NO",
         ):
             for key, href in urls.items():
-                raw = _band(href, epsg, transform, 20 if key == "scl" else 10)
+                raw = _band(href, epsg, transform, 20 if key in ("scl", "swir16") else 10)
                 if key == "scl":
                     bands[key] = raw.astype(np.uint8, copy=False)
                 else:

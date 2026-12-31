@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Follow the growing season](docs/SEASON.md) on 23 French pilot sites from 2018 to 2025. Compare Sentinel-2 vegetation and moisture with the local climate record, inspect each acquisition and replay departmental yield alerts in June, July and August.
+
 [Explore crop parcels in Sentinel-2 imagery](docs/PARCEL_SCENES.md) across 30 French pilot areas in 2018–2025. Inspect vegetation inside annual field boundaries, download GeoTIFFs and compare wheat and vineyard forecasts on matched samples.
 
 [Backtest crop forecasts](docs/BACKTEST.md) across the 2019–2025 harvests. Compare five forecast dates on the same observations, hold out a French region and check how often alerts miss a yield decline. Install with `pip install -e ".[forecast]"`.

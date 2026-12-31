@@ -22,6 +22,15 @@ import "./training.css";
 import { Forecast, type Report } from "./Forecast";
 import { Backtests } from "./Backtests";
 import { CropScenes } from "./CropScenes";
+import { Season } from "./Season";
+
+const modes = [
+  ["entrainement", "Données", "Jeu de données"],
+  ["modeles", "Modèles", "Prévisions rétrospectives"],
+  ["backtests", "Backtests", "Évaluation année par année"],
+  ["parcelles", "Parcelles", "Sentinel-2 et parcelles agricoles"],
+  ["saison", "Saison", "Suivi de la végétation de mars à août"],
+] as const;
 
 function Choice<T extends string>({
   label,
@@ -485,13 +494,17 @@ function Explorer({
 
 export function Training({ token }: { token: string }) {
   const params = new URLSearchParams(location.search);
-  const [mode, changeMode] = useState(params.get("view") ?? "entrainement");
+  const [active, changeMode] = useState(
+    () => modes.find(([id]) => id === params.get("view")) ?? modes[0],
+  );
+  const [mode, , description] = active;
   const modeling = mode === "modeles",
     replay = mode === "backtests",
-    parcels = mode === "parcelles";
+    pilot = mode === "parcelles" || mode === "saison";
+  const PilotView = mode === "saison" ? Season : CropScenes;
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
-    if (replay || parcels) {
+    if (replay || pilot) {
       if (!params.has("crop")) initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
     }
@@ -501,7 +514,7 @@ export function Training({ token }: { token: string }) {
   const [selected, select] = useState(
     () => departments.find((d) => d.code === params.get("zone"))?.code,
   );
-  const code = selected ?? (parcels && options.crop !== "wine" ? "28" : "33");
+  const code = selected ?? (pilot && options.crop !== "wine" ? "28" : "33");
   const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
@@ -510,7 +523,7 @@ export function Training({ token }: { token: string }) {
     Object.entries(options).map(([k, v]) => [k, String(v)]),
   ).toString();
   useEffect(() => {
-    if (replay || parcels) return;
+    if (replay || pilot) return;
     const ctrl = new AbortController();
     warn("");
     api<Dataset | Report>(
@@ -527,7 +540,7 @@ export function Training({ token }: { token: string }) {
         if (!ctrl.signal.aborted) warn(e.message);
       });
     return () => ctrl.abort();
-  }, [token, query, retry, modeling, replay, parcels]);
+  }, [token, query, retry, modeling, replay, pilot]);
   const ready =
     result &&
     "scores" in result === modeling &&
@@ -554,38 +567,20 @@ export function Training({ token }: { token: string }) {
           role="group"
           aria-label="Entraînement agricole"
         >
-          <button
-            aria-pressed={!modeling && !replay && !parcels}
-            onClick={() => changeMode("entrainement")}
-          >
-            Données
-          </button>
-          <button aria-pressed={modeling} onClick={() => changeMode("modeles")}>
-            Modèles
-          </button>
-          <button aria-pressed={replay} onClick={() => changeMode("backtests")}>
-            Backtests
-          </button>
-          <button
-            aria-pressed={parcels}
-            onClick={() => changeMode("parcelles")}
-          >
-            Parcelles
-          </button>
+          {modes.map((tab) => (
+            <button
+              key={tab[0]}
+              aria-pressed={mode === tab[0]}
+              onClick={() => changeMode(tab)}
+            >
+              {tab[1]}
+            </button>
+          ))}
         </div>
-        <span>
-          {parcels
-            ? "Sentinel-2 et parcelles agricoles"
-            : replay
-              ? "Évaluation année par année"
-              : modeling
-                ? "Prévisions rétrospectives"
-                : "Jeu de données"}{" "}
-          · France métropolitaine
-        </span>
+        <span>{description} · France métropolitaine</span>
       </div>
-      {parcels ? (
-        <CropScenes
+      {pilot ? (
+        <PilotView
           token={token}
           crop={options.crop}
           changeCrop={(crop) => set({ ...options, crop })}
