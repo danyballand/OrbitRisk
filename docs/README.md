@@ -2,6 +2,8 @@
 
 ## Results
 
+- [Yield alerts on unseen regions](RELIABILITY.md) compares two false alarm limits and explains individual predictions across five crops.
+- [Early yield alerts](ALERTS.md) replays the national comparison at four dates.
 - [2022 drought validation report](2022_DROUGHT_VALIDATION_REPORT.md): readout across all 10 parcels
 - [Bordeaux batch](BORDEAUX_2022_BATCH_VALIDATION.md) and [Languedoc batch](LANGUEDOC_2022_BATCH_VALIDATION.md): per-region detail
 - [First real crop-mask benchmark](FIRST_REAL_MASK_BENCHMARK.md): RPG outline vs raw parcel average

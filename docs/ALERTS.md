@@ -9,6 +9,9 @@ de 22 %. Il n'y a pas d'alerte et le rendement augmente de 1,3 %.
 
 Ces deux exemples sont des **simulations historiques**. Les données ne
 permettent pas de garantir une alerte fiable pour la prochaine campagne.
+Dans [Fiabilité](RELIABILITY.md), on peut retirer la région entière de
+l’apprentissage et du réglage, comparer deux plafonds de fausses alertes
+et examiner la contribution de chaque mesure au score brut.
 
 ## Résultats sur le blé tendre
 

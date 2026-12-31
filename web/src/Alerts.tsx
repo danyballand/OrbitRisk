@@ -1,14 +1,17 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Download, Info, TriangleAlert } from "lucide-react";
-import { HarvestMap } from "./HarvestMap";
-import { type Crop, crops, number, percent } from "./harvestData";
+import { useState } from "react";
+import { ArrowUpRight, TriangleAlert } from "lucide-react";
+import { number, percent } from "./harvestData";
 import departments from "./harvestDepartments.json";
 import { months } from "./trainingData";
-import { api, dateLabel } from "./worldData";
-import { archive } from "./cropSceneData";
+import { dateLabel } from "./worldData";
 import type { PilotProps } from "./PilotControls";
 import {
-  categories,
+  AlertWorkspace,
+  AlertMap,
+  date,
+  type AlertProps,
+} from "./AlertWorkspace";
+import {
   methods,
   pct,
   reading,
@@ -18,14 +21,8 @@ import {
   type Report,
   type Summary,
 } from "./alertData";
-import "./alerts.css";
-
-const layers = { outcome: "Alertes", risk: "Risque", event: "Observation" };
-type Layer = keyof typeof layers;
 type RuleProps = { method: Method; change: (m: Method) => void };
 type PeriodProps = { period: Period; method: Method };
-const date = (month: number) => "1er " + months[month - 1];
-
 function MapPanel({
   period,
   summary,
@@ -36,23 +33,7 @@ function MapPanel({
 }: PeriodProps &
   RuleProps &
   Pick<PilotProps, "code" | "select"> & { summary: Summary }) {
-  const [layer, show] = useState<Layer>("outcome");
-  const { year, month, rows, calibration } = period;
-  const counts = categories.map(() => 0);
-  const values: Record<string, number | null> = {};
-  for (const row of rows) {
-    const result = reading(row, method);
-    const category = categories.indexOf(result.category);
-    counts[category]++;
-    values[row.department] =
-      layer === "risk"
-        ? result.value == null
-          ? null
-          : result.value * 100
-        : layer === "event"
-          ? row.actual
-          : category;
-  }
+  const { year, rows, calibration } = period;
   const decisionMissing =
     (method === "alert" && calibration.status !== "ok") ||
     (method === "calibrated" && calibration.status === "insufficient");
@@ -60,27 +41,20 @@ function MapPanel({
     { label: String(year), value: period.scores.alert.fpr },
     { label: "cas communs", value: summary.scores.alert.fpr },
   ].filter((r) => r.value != null && r.value > 0.2);
+
   return (
-    <section className="alMapPanel">
-      <div className="alMapHeader">
-        <div>
-          <h3>Baisse du rendement ≥ 10 %</h3>
-          <small>
-            {date(month)} {year} · {rows.length} départements
-          </small>
-        </div>
-        <div
-          role="group"
-          aria-label="Affichage de la carte"
-          className="atSwitch"
-        >
-          {(Object.keys(layers) as Layer[]).map((k) => (
-            <button key={k} aria-pressed={layer === k} onClick={() => show(k)}>
-              {layers[k]}
-            </button>
-          ))}
-        </div>
-      </div>
+    <AlertMap
+      period={period}
+      code={code}
+      select={select}
+      decisionMissing={decisionMissing}
+      read={(row) => reading(row, method)}
+      riskLabel={
+        method === "raw" || method === "balanced"
+          ? "Score brut"
+          : "Risque calibré"
+      }
+    >
       {(decisionMissing || period.error) && (
         <div className="alMissing" role="status">
           <span>
@@ -110,54 +84,7 @@ function MapPanel({
           </span>
         </div>
       )}
-      <div className="alMap">
-        <HarvestMap
-          values={values}
-          selected={code}
-          select={select}
-          unit="%"
-          year={year}
-          delta={false}
-          categories={layer === "outcome" ? categories : undefined}
-          mode={layer === "outcome" ? undefined : layer}
-          riskLabel={
-            method === "raw" || method === "balanced"
-              ? "Score brut"
-              : "Risque calibré"
-          }
-          ariaLabel={
-            layers[layer] + " par département · " + date(month) + " " + year
-          }
-        />
-      </div>
-      {layer === "outcome" && (
-        <div className="alLegend">
-          {categories.map((c, i) =>
-            !counts[i] && (i === 4 || decisionMissing) ? null : (
-              <span key={c.label}>
-                <b>
-                  <i style={{ background: c.color }} />
-                  {counts[i]}
-                </b>
-                {c.legend}
-              </span>
-            ),
-          )}
-          <span>
-            <b>
-              <i />
-              {departments.length - rows.length}
-            </b>
-            Sans données
-          </span>
-        </div>
-      )}
-      <div className="alNote">
-        <Info />
-        Simulation historique sur données révisées. La date simulée peut suivre
-        la récolte.
-      </div>
-    </section>
+    </AlertMap>
   );
 }
 
@@ -301,6 +228,23 @@ function Local({
           );
         })}
       </div>
+      <a
+        className="alTransfer"
+        href={
+          "?" +
+          new URLSearchParams({
+            view: "fiabilite",
+            crop: data.crop,
+            zone: code,
+            year: String(period.year),
+            month: String(period.month),
+          })
+        }
+        target="_blank"
+        rel="noreferrer"
+      >
+        Tester sans la région et voir les facteurs <ArrowUpRight />
+      </a>
       {row && (
         <p>
           {row.paired
@@ -559,168 +503,61 @@ function Audit({ period, pilot }: { period: Period; pilot: Report["pilot"] }) {
 
 function Results({
   data,
-  token,
-  changeCrop,
   code,
-  picked,
-  choose,
   select,
-}: PilotProps & { data: Report }) {
-  const [method, change] = useState<Method>("alert");
-  const [month, pick] = useState(() => {
-    const requested = Number(new URLSearchParams(location.search).get("month"));
-    return data.months.includes(requested) ? requested : 7;
-  });
-  const [busy, downloading] = useState(false);
-  const [error, warn] = useState("");
-  const year = data.years.includes(picked) ? picked : data.years.at(-1);
+  year,
+  month,
+  pick,
+  method,
+  change,
+}: AlertProps<Report, Method>) {
   const period = data.periods.find((p) => p.year === year && p.month === month);
   const summary = data.summary.find((s) => s.month === month);
   if (!period || !summary)
     return (
       <p role="status">Aucune simulation disponible pour cette campagne.</p>
     );
-  async function save() {
-    downloading(true);
-    warn("");
-    try {
-      await archive(token, data, "alertes");
-    } catch (e) {
-      warn((e as Error).message);
-    } finally {
-      downloading(false);
-    }
-  }
+
   return (
-    <>
-      <div className="alControls">
-        <label>
-          Culture
-          <select
-            aria-label="Culture"
-            value={data.crop}
-            onChange={(e) => changeCrop(e.target.value as Crop)}
-          >
-            {Object.entries(crops).map(([k, label]) => (
-              <option key={k} value={k}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Campagne
-          <select
-            aria-label="Campagne étudiée"
-            value={year}
-            onChange={(e) => choose(Number(e.target.value))}
-          >
-            {data.years.map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Date simulée
-          <select
-            aria-label="Date simulée"
-            value={month}
-            onChange={(e) => pick(Number(e.target.value))}
-          >
-            {data.months.map((m) => (
-              <option key={m} value={m}>
-                {date(m)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Règle d’alerte
-          <select
-            aria-label="Règle d’alerte"
-            value={method}
-            onChange={(e) => change(e.target.value as Method)}
-          >
-            {rules.map((k) => (
-              <option key={k} value={k}>
-                {methods[k]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          className="atPrimary"
-          onClick={save}
-          disabled={busy}
-          aria-label={busy ? "Préparation…" : "Télécharger ZIP"}
-        >
-          <Download />
-          <span>{busy ? "Préparation…" : "Télécharger ZIP"}</span>
-          <span>{busy ? "…" : "ZIP"}</span>
-        </button>
-      </div>
-      {error && <p role="alert">{error}</p>}
-      <div className="alBody">
-        <MapPanel
+    <div className="alBody">
+      <MapPanel
+        period={period}
+        summary={summary}
+        method={method}
+        change={change}
+        code={code}
+        select={select}
+      />
+      <div className="alDetail">
+        <Local
+          data={data}
+          period={period}
+          method={method}
+          code={code}
+          select={select}
+          pick={pick}
+        />
+        <Comparison
           period={period}
           summary={summary}
           method={method}
           change={change}
-          code={code}
-          select={select}
         />
-        <div className="alDetail">
-          <Local
-            data={data}
-            period={period}
-            method={method}
-            code={code}
-            select={select}
-            pick={pick}
-          />
-          <Comparison
-            period={period}
-            summary={summary}
-            method={method}
-            change={change}
-          />
-          <Audit period={period} pilot={data.pilot} />
-        </div>
+        <Audit period={period} pilot={data.pilot} />
       </div>
-    </>
+    </div>
   );
 }
 
 export function Alerts(props: PilotProps) {
-  const { token, crop } = props;
-  const [loaded, store] = useState<Report>();
-  const [error, warn] = useState("");
-  const [attempt, retry] = useState(0);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    warn("");
-    api<Report>(token, crop, ctrl.signal, {}, "alerts")
-      .then((data) => {
-        if (!ctrl.signal.aborted) store(data);
-      })
-      .catch((e) => {
-        if (!ctrl.signal.aborted) warn(e.message);
-      });
-    return () => ctrl.abort();
-  }, [token, crop, attempt]);
   return (
-    <div className="alWorkspace">
-      {error ? (
-        <div className="trLoading" role="alert">
-          {error} <button onClick={() => retry(attempt + 1)}>Réessayer</button>
-        </div>
-      ) : loaded?.crop === crop ? (
-        <Results key={loaded.version} {...props} data={loaded} />
-      ) : (
-        <div className="trLoading" role="status">
-          Chargement des alertes départementales…
-        </div>
-      )}
-    </div>
+    <AlertWorkspace<Report, Method>
+      {...props}
+      view="alertes"
+      methods={methods}
+      initial="alert"
+      defaultMonth={7}
+      Results={Results}
+    />
   );
 }

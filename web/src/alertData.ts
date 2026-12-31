@@ -9,7 +9,7 @@ export const methods = {
 export type Method = keyof typeof methods;
 export const rules = Object.keys(methods) as Method[];
 
-type Counts = {
+export type Counts = {
   n: number;
   positives: number;
   tp: number;
@@ -121,17 +121,20 @@ export function reading(row: Row, method: Method) {
   // Retain the server's decision even at a boundary rounded for display.
   const alert =
     method === "alert" ? row.alert : value == null ? null : value >= 0.5;
+  return { value, threshold, ...outcome(row.actual, alert) };
+}
+export function outcome(actual: 0 | 1, alert: boolean | null) {
   const kind =
     alert == null
       ? "abstain"
-      : row.actual
+      : actual
         ? alert
           ? "tp"
           : "fn"
         : alert
           ? "fp"
           : "tn";
-  return { value, threshold, kind, category: outcomes[kind] };
+  return { kind, category: outcomes[kind] };
 }
 export function pct(v: number | null, digits = 1) {
   return v == null ? "—" : number(v * 100, digits) + " %";

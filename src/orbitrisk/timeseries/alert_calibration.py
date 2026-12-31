@@ -91,7 +91,7 @@ def apply(calibration: Data, probability: float) -> float:
     return (1.0 if z >= 0 else exp) / (1.0 + exp)
 
 
-def _threshold(points: list[Data]) -> float | None:
+def _threshold(points: list[Data], max_fpr_pct: int = 20) -> float | None:
     """Scan all 99 thresholds in descending order, adding ties as one group."""
     ordered = sorted(points, key=lambda r: r["calibrated"], reverse=True)
     positives = sum(r["actual"] for r in ordered)
@@ -104,7 +104,7 @@ def _threshold(points: list[Data]) -> float | None:
             y = ordered[tp + fp]["actual"]
             tp += y
             fp += 1 - y
-        if tp == 0 or 5 * fp > negatives:
+        if tp == 0 or 100 * fp > max_fpr_pct * negatives:
             continue
         rank = (_f2(tp, fp, positives) or 0.0, -fp, threshold)
         if best is None or rank > best:
@@ -118,8 +118,10 @@ def _date(year: object, month: object) -> str:
     return date(year, month, 1).isoformat()
 
 
-def calibrate(rows: list[Data], year: int, month: int) -> Data:
+def calibrate(rows: list[Data], year: int, month: int, *, max_fpr_pct: int = 20) -> Data:
     """Fit an unweighted sigmoid on same-horizon scores through the N−2 campaign."""
+    if type(max_fpr_pct) is not int or not 0 <= max_fpr_pct <= 100:
+        raise ValueError("Le plafond doit être un pourcentage entier entre 0 et 100.")
     cutoff = _date(year, month)
     seen = set()
     eligible = []
@@ -186,7 +188,7 @@ def calibrate(rows: list[Data], year: int, month: int) -> Data:
     )
     result.update(
         status="abstain",
-        reason="Aucun seuil ne détecte une baisse avec au plus 20 % de fausses alertes "
+        reason=f"Aucun seuil ne détecte une baisse avec au plus {max_fpr_pct} % de fausses alertes "
         "parmi les non-baisses.",
         coefficient=float(model.coef_[0, 0]),
         intercept=float(model.intercept_[0]),
@@ -202,7 +204,7 @@ def calibrate(rows: list[Data], year: int, month: int) -> Data:
         return result
     for row in eligible:
         row["calibrated"] = apply(result, row["balanced"])
-    threshold = _threshold(eligible)
+    threshold = _threshold(eligible, max_fpr_pct)
     if threshold is not None:
         result.update(
             status="ok",

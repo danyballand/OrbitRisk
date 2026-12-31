@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Test crop alerts on unseen regions](docs/RELIABILITY.md) across five crops and 94 French departments. Compare false alarms and missed declines under two thresholds, isolate individual campaigns, and inspect how weather and satellite observations contribute to each score.
+
 [Replay early crop yield alerts](docs/ALERTS.md) for five crops across 94 French departments. Explore missed declines and false alarms from May to August, inspect historical thresholds and compare results on the Sentinel-2 pilot.
 
 [Follow the growing season](docs/SEASON.md) on 23 French pilot sites from 2018 to 2025. Compare Sentinel-2 vegetation and moisture with the local climate record, inspect each acquisition and replay departmental yield alerts in June, July and August.

@@ -16,6 +16,30 @@
 .trHarvest {
   margin: 12px 0 4px;
 }
+@media (min-width: 681px) and (max-width: 900px) {
+  .trWorkspace .fcNav > span {
+    display: none;
+  }
+  .trWorkspace .fcNav .atSwitch {
+    width: 100%;
+  }
+  .phDialog .trWorkspace .fcNav .atSwitch button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 510px) {
+  .trWorkspace .fcNav .atSwitch {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .trWorkspace .fcNav .atSwitch button {
+    grid-column: span 4;
+  }
+  .trWorkspace .fcNav .atSwitch button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
 .trWorkspace {
   font-variant-numeric: tabular-nums;
   --train: #168675;

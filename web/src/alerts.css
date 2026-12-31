@@ -568,8 +568,8 @@
   .alControls .atPrimary span:last-child {
     display: inline;
   }
-  .trWorkspace .fcNav .atSwitch {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+}
+.alLocal .alTransfer {
+  margin-top: 10px;
+  width: fit-content;
 }

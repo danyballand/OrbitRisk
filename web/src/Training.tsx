@@ -24,6 +24,7 @@ import { Backtests } from "./Backtests";
 import { CropScenes } from "./CropScenes";
 import { Season } from "./Season";
 import { Alerts } from "./Alerts";
+import { Reliability } from "./Reliability";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -32,6 +33,7 @@ const modes = [
   ["parcelles", "Parcelles", "Sentinel-2 et parcelles agricoles"],
   ["saison", "Saison", "Suivi de la végétation de mars à août"],
   ["alertes", "Alertes", "Alertes rétrospectives de baisse du rendement"],
+  ["fiabilite", "Fiabilité", "Test sur des régions exclues de l’apprentissage"],
 ] as const;
 
 function Choice<T extends string>({
@@ -503,9 +505,18 @@ export function Training({ token }: { token: string }) {
   const modeling = mode === "modeles",
     replay = mode === "backtests",
     specialized =
-      mode === "parcelles" || mode === "saison" || mode === "alertes";
+      mode === "parcelles" ||
+      mode === "saison" ||
+      mode === "alertes" ||
+      mode === "fiabilite";
   const Analysis =
-    mode === "alertes" ? Alerts : mode === "saison" ? Season : CropScenes;
+    mode === "fiabilite"
+      ? Reliability
+      : mode === "alertes"
+        ? Alerts
+        : mode === "saison"
+          ? Season
+          : CropScenes;
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
     if (replay || specialized) {
