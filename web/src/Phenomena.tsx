@@ -1,3 +1,4 @@
+import { Climate } from "./Climate";
 import { useEffect, useRef, useState } from "react";
 import {
   Map as GLMap,
@@ -23,6 +24,7 @@ const topics = {
     "Végétation",
     "Arbres, cultures, végétation inondée et milieux herbacés. Une variation de classe peut aussi venir des conditions de prise de vue.",
   ],
+  climate: ["Climat et sécheresse", ""],
   trees: [
     "Couvert arboré",
     "Surface classée en arbres. Les changements de classe ne prouvent pas un déboisement.",
@@ -51,6 +53,8 @@ const topics = {
 type Topic = keyof typeof topics;
 type Pair = { start: number; end: number };
 type Options = {
+  climate: string[];
+  climateYears: number[];
   towns: { code: string; name: string }[];
   years: number[];
   buildings: { code: string; dates: string[] }[];
@@ -101,12 +105,15 @@ function pairs(available: Options, topic: Topic, code: string) {
     return available.surveys
       .filter((s) => s.topic === topic && s.code === code)
       .flatMap((s) => s.pairs);
+  if (topic === "climate" && !available.climate.includes(code)) return [];
   const years =
-    topic === "buildings"
-      ? (available.buildings
-          .find((b) => b.code === code)
-          ?.dates.map((d) => +d.slice(0, 4)) ?? [])
-      : available.years;
+    topic === "climate"
+      ? available.climateYears
+      : topic === "buildings"
+        ? (available.buildings
+            .find((b) => b.code === code)
+            ?.dates.map((d) => +d.slice(0, 4)) ?? [])
+        : available.years;
   return years.flatMap((start) =>
     years.filter((end) => start < end).map((end) => ({ start, end })),
   );
@@ -470,7 +477,9 @@ export function Phenomena({
   const [error, setError] = useState("");
   const eligible =
     options?.towns.filter((t) => pairs(options, topic, t.code).length) ?? [];
-  const code = eligible.find((t) => t.code === town)?.code ?? eligible[0]?.code;
+  const code =
+    eligible.find((t) => t.code === town)?.code ??
+    (topic === "climate" ? undefined : eligible[0]?.code);
   const valid = options && code ? pairs(options, topic, code) : [];
   const starts = years(valid.map((p) => p.start));
   const start = starts.includes(period[0]) ? period[0] : starts[0];
@@ -496,7 +505,7 @@ export function Phenomena({
     return () => c.abort();
   }, [token]);
   useEffect(() => {
-    if (!options) return;
+    if (!options || topic === "climate") return;
     setReport(undefined);
     setError("");
     if (!code || !end) return;
@@ -550,7 +559,16 @@ export function Phenomena({
           Phénomène
           <select
             value={topic}
-            onChange={(e) => setTopic(e.target.value as Topic)}
+            onChange={(e) => {
+              const t = e.target.value as Topic;
+              if (t === "climate" || topic === "climate") {
+                setPeriod(t === "climate" ? [2016, 2025] : [2017, 2023]);
+                setReport(undefined);
+                setError("");
+                setCustom(false);
+              }
+              setTopic(t);
+            }}
           >
             {(Object.keys(topics) as Topic[]).map((t) => (
               <option key={t} value={t}>
@@ -568,6 +586,11 @@ export function Phenomena({
               setCustom(false);
             }}
           >
+            {!code && (
+              <option value="" disabled>
+                Choisir une commune
+              </option>
+            )}
             {eligible.map((t) => (
               <option value={t.code} key={t.code}>
                 {t.name}
@@ -597,13 +620,21 @@ export function Phenomena({
             ))}
           </select>
         </label>
-        {area && code === initial && !objects(topic) && (
+        {topic !== "climate" && area && code === initial && !objects(topic) && (
           <button aria-pressed={custom} onClick={() => setCustom(!custom)}>
             Zone sélectionnée
           </button>
         )}
       </div>
-      {report ? (
+      {topic === "climate" && code && end ? (
+        <Climate
+          key={[code, start, end].join("-")}
+          code={code}
+          start={start}
+          end={end}
+          token={token}
+        />
+      ) : report ? (
         <View
           key={[topic, code, start, end, !!selected].join("-")}
           data={report}
@@ -614,7 +645,9 @@ export function Phenomena({
         <p role="status">
           {error ||
             (!code && options
-              ? "Aucune édition disponible pour ce phénomène."
+              ? topic === "climate"
+                ? "Maille indisponible pour cette commune. Choisissez une commune couverte."
+                : "Aucune édition disponible pour ce phénomène."
               : "Calcul des évolutions…")}
         </p>
       )}

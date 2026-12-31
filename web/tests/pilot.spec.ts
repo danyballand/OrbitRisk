@@ -496,3 +496,33 @@ test("phenomena, common areas, solar evidence and time series", async ({
   await expect(v.locator(".phPanel h3")).toHaveText("Piscines");
   expect(errors).toEqual([]);
 });
+
+test("climate compares calendar months and exports the selected years", async ({
+  page,
+}) => {
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Évolutions", exact: true }).click();
+  const v = page.getByRole("dialog", { name: "Évolutions du territoire" });
+  await v.getByLabel("Phénomène").selectOption("climate");
+  await expect(v.locator(".clRow button")).toHaveCount(120);
+  await expect(v.locator(".phNet")).toContainText("19 mois secs");
+  await v.getByRole("button", { name: /Avril 2022/ }).click();
+  await expect(v.locator(".phPanel h3").first()).toHaveText("Avril 2022");
+  await v.getByLabel("Début").selectOption("1991");
+  await expect(v.locator(".clRow button")).toHaveCount(420);
+  await v.getByLabel("Début").selectOption("2022");
+  await expect(v.locator(".clRow button")).toHaveCount(48);
+  const csv = page.waitForEvent("download");
+  await v.getByText("CSV mensuel").click();
+  expect((await csv).suggestedFilename()).toBe(
+    "climat-33281-2022-2025-mois.csv",
+  );
+  await page.setViewportSize({ width: 390, height: 840 });
+  expect(
+    await v
+      .locator(".climate")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+  await v.getByLabel("Phénomène").selectOption("water");
+  await expect(v.locator(".phChart b")).toHaveCount(7);
+});

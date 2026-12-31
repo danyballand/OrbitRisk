@@ -22,13 +22,12 @@ def editions() -> list[int]:
     return [y for y in YEARS if (ROOT / f"{y}.tif").is_file() and (ROOT / f"{y}.json").is_file()]
 
 
-def measure(zone: BaseGeometry, topic: str, start: int, end: int) -> dict[str, Any]:
-    years = list(range(start, end + 1))
-    if start >= end or not set(years) <= set(editions()):
+def stack(zone: BaseGeometry, years: list[int]) -> dict[str, Any]:
+    if not years or not set(years) <= set(editions()):
         raise ValueError("Missing or inverted editions")
     projected = mapping(transform(PROJECT, zone))
     sources = []
-    layers: list[np.typing.NDArray[np.bool_]] = []
+    layers: list[np.typing.NDArray[np.uint8]] = []
     for year in years:
         path = ROOT / f"{year}.tif"
         with rasterio.open(path) as src:
@@ -48,10 +47,22 @@ def measure(zone: BaseGeometry, topic: str, start: int, end: int) -> dict[str, A
                 common = inside.copy()
             tile = src.read(1, window=window, boundless=True, fill_value=0)
         common &= np.isin(tile, VALID)
-        layers.append(np.isin(tile, CLASSES[topic]))
+        layers.append(tile)
         sources.append(verified_source(path, year))
     if not common.any():
         raise ValueError("No comparable pixels")
+    return dict(
+        years=years, layers=layers, common=common, inside=inside, sources=sources, affine=affine
+    )
+
+
+def measure(zone: BaseGeometry, topic: str, start: int, end: int) -> dict[str, Any]:
+    if start >= end:
+        raise ValueError("Missing or inverted editions")
+    data = stack(zone, list(range(start, end + 1)))
+    years, common, inside = data["years"], data["common"], data["inside"]
+    sources, affine = data["sources"], data["affine"]
+    layers = [np.isin(tile, CLASSES[topic]) for tile in data["layers"]]
     series = [
         dict(year=y, value=int(np.count_nonzero(layer & common)) * 100)
         for y, layer in zip(years, layers, strict=True)

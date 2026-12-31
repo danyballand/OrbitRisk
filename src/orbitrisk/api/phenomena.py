@@ -3,9 +3,10 @@
 import json
 from collections import Counter
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi import Query as FastQuery
 from pydantic import BaseModel, ConfigDict, Field
 from shapely.geometry import mapping, shape
 
@@ -16,6 +17,7 @@ from orbitrisk.config import get_settings
 from orbitrisk.detection.cover_change import CLASSES, editions, measure
 from orbitrisk.geo.aoi import geometry_from_feature
 from orbitrisk.schemas.request import GeoJSONFeature
+from orbitrisk.timeseries import climate
 
 router = APIRouter(prefix="/v2/phenomena", dependencies=[Depends(require_api_key)])
 Topic = Literal["water", "trees", "vegetation", "built", "buildings", "solar_panel", "pool"]
@@ -31,7 +33,8 @@ class Query(BaseModel):
 
 
 def available(db: Any) -> dict[str, Any]:
-    towns = db.execute("""SELECT properties->>'code' AS code, properties->>'nom' AS name
+    towns = db.execute("""SELECT properties->>'code' AS code, properties->>'nom' AS name,
+       ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lon
        FROM orbitrisk.observation WHERE dataset_id=(SELECT max(id) FROM orbitrisk.dataset
        WHERE topic='contours_communaux' AND territory='33') ORDER BY name""").fetchall()
     buildings = db.execute("""SELECT commune AS code,array_agg(edition ORDER BY edition) AS dates
@@ -39,7 +42,39 @@ def available(db: Any) -> dict[str, Any]:
     surveys = db.execute("""SELECT id,code,COALESCE(result->>'target','pool') AS topic,
         summary->'comparisons' AS pairs FROM orbitrisk.municipal_survey
           ORDER BY id DESC""").fetchall()
-    return dict(towns=towns, buildings=buildings, surveys=surveys, years=editions())
+    codes = [t["code"] for t in towns if climate.cell(t.pop("lat"), t.pop("lon")).is_file()]
+    return dict(
+        towns=towns,
+        buildings=buildings,
+        surveys=surveys,
+        years=editions(),
+        climate=codes,
+        climateYears=climate.YEARS,
+    )
+
+
+@router.get("/climate")
+def weather(
+    code: Annotated[str, FastQuery(pattern="^33[0-9]{3}$")], start: int = 2016, end: int = 2025
+) -> dict[str, Any]:
+    with connection() as db:
+        town = db.execute(
+            """SELECT properties->>'nom' AS name,ST_AsGeoJSON(geom,12)::json AS geom,
+            ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lon,
+            d.sha256 FROM orbitrisk.observation JOIN orbitrisk.dataset d ON dataset_id=d.id
+            WHERE topic='contours_communaux' AND d.territory='33' AND properties->>'code'=%s
+            ORDER BY d.id DESC LIMIT 1""",
+            (code,),
+        ).fetchone()
+    if not town:
+        raise HTTPException(404, "Unknown municipality")
+    try:
+        result = climate.report(
+            shape(town["geom"]), climate.cell(town["lat"], town["lon"]), start, end
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return dict(**result, code=code, name=town["name"], boundary_sha256=town["sha256"])
 
 
 @router.get("")
