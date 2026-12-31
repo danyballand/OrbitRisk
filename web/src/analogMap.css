@@ -1,0 +1,133 @@
+.analogMap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  color: #233650;
+  background: #fff;
+  overflow: hidden;
+}
+.analogMap .amCanvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #dceaf5, #eaf3fa);
+}
+.analogMap .amCanvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.analogMap .amCanvas path {
+  fill: #f7f8f4;
+  stroke: #b6c8d3;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.analogMap .amCanvas line {
+  stroke: #657b93;
+  stroke-width: 1;
+}
+.analogMap [data-tone="ref"] {
+  --am-tone: #3654cc;
+}
+.analogMap [data-tone="good"] {
+  --am-tone: #008676;
+}
+.analogMap [data-tone="fair"] {
+  --am-tone: #c68010;
+}
+.analogMap [data-tone="off"] {
+  --am-tone: #8996a9;
+}
+.analogMap .amCanvas button.amDot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border-radius: 50%;
+}
+.analogMap .amKey span::before,
+.analogMap .amDot::before {
+  display: block;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--am-tone);
+}
+.analogMap .amDot::before {
+  width: 10px;
+  height: 10px;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px #16234935;
+}
+.analogMap [data-tone="ref"]::before {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.analogMap .amDot[aria-pressed="true"]::before {
+  box-shadow:
+    0 0 0 2px #203856,
+    0 0 0 5px #20385620;
+}
+.analogMap .amDot:is(:hover, :focus-visible)::before {
+  outline: 2px solid #203856;
+}
+.analogMap .amDot:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  z-index: 1;
+}
+.analogMap .amBubble {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 7px;
+  padding: 5px 8px;
+  line-height: 15px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  gap: 7px;
+  width: max-content;
+  white-space: nowrap;
+  color: white;
+  background: #203856;
+  box-shadow: 0 2px 6px #15233a24;
+  z-index: 2;
+  pointer-events: none;
+}
+.analogMap .amBubble span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.analogMap .amBubble b {
+  color: #d3e6fb;
+}
+.analogMap .amCredit {
+  position: absolute;
+  bottom: 1px;
+  right: 4px;
+  font-size: 10px;
+  color: #52657b;
+  pointer-events: none;
+}
+.analogMap .amKey,
+.analogMap .amKey span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.analogMap .amKey {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  font-size: 11px;
+  font-weight: 550;
+  padding: 7px 4px;
+  line-height: 15px;
+}

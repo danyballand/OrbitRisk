@@ -1,3 +1,4 @@
+import { Analogues } from "./Analogues";
 import { France } from "./France";
 import { Playback } from "./Playback";
 import { Territories } from "./Territories";
@@ -458,12 +459,14 @@ function View({
 }
 
 export function Phenomena({
+  initialView,
   token,
   close,
   area,
   plan,
   initial,
 }: {
+  initialView: "local" | "analogues";
   token: string;
   close: () => void;
   area?: Area;
@@ -471,9 +474,9 @@ export function Phenomena({
   initial: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [view, setView] = useState<"local" | "compare" | "play" | "france">(
-    "local",
-  );
+  const [view, setView] = useState<
+    "local" | "compare" | "play" | "france" | "analogues"
+  >(initialView);
   const [options, setOptions] = useState<Options>();
   const [topic, setTopic] = useState<Topic>("vegetation");
   const [town, setTown] = useState(initial);
@@ -584,9 +587,17 @@ export function Phenomena({
           >
             France
           </button>
+          <button
+            aria-pressed={view === "analogues"}
+            onClick={() => setView("analogues")}
+          >
+            Analogues
+          </button>
         </nav>
       </div>
-      {view === "france" ? (
+      {view === "analogues" ? (
+        <Analogues token={token} />
+      ) : view === "france" ? (
         <France token={token} initial={area} />
       ) : view === "play" ? (
         <Playback token={token} initial={town} />

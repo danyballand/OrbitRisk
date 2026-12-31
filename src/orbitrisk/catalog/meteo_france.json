@@ -1,0 +1,7600 @@
+{
+ "source": "Météo-France · Données climatologiques de base quotidiennes · Licence Ouverte 2.0",
+ "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes",
+ "archives": [
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_21_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "e7037927714f5231fe620032c8fbc58259870a3c7ecca38f76a96f00b087224d"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_29_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "e87afba2f147773e076f2dfe001561b7491c4852e596f05454ac51a23ecdfffd"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_33_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "5fa3ea12119671f23e111ecc55f5e944c4f77c7447d5159b6ae92bf0d4d279a0"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_34_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "a192571e3b8c48b0a24422c2685b28ae3df498147ab9a7497f9622132f41b812"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_35_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "4ff5359eac4400f290832a0b82df4602b550e8be060e1522a86d63c18410a790"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_37_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "86473acb4db98e6e5d767a147e377018b36991654a3fd405bf59d82b5b80dd9c"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_51_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "3e89b5339ed6ab4cdb430b77cc3cd14af9c03ad22eb705b8f8b1d58e0a364cc0"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_63_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "a329602c0174296a68238d97964a6d4660035c0a340e18c9df6863d79cd096df"
+  },
+  {
+   "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/Q_68_previous-1950-2024_RR-T-Vent.csv.gz",
+   "sha256": "a8b69e041db11d5ea0ccc42743001a39b083c0aa2f1b2b4e286e86744aa5d64b"
+  }
+ ],
+ "sites": [
+  {
+   "id": "35228001",
+   "name": "Dinard",
+   "lat": 48.584833,
+   "lon": -2.076333,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 998.55,
+     "hot": 4,
+     "frost": 0,
+     "rain": 313.9
+    },
+    {
+     "year": 1962,
+     "winkler": 785.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 292.9
+    },
+    {
+     "year": 1963,
+     "winkler": 801.9,
+     "hot": 0,
+     "frost": 1,
+     "rain": 353.3
+    },
+    {
+     "year": 1964,
+     "winkler": 958.45,
+     "hot": 1,
+     "frost": 0,
+     "rain": 363.0
+    },
+    {
+     "year": 1965,
+     "winkler": 750.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 372.7
+    },
+    {
+     "year": 1966,
+     "winkler": 919.5,
+     "hot": 0,
+     "frost": 0,
+     "rain": 482.2
+    },
+    {
+     "year": 1967,
+     "winkler": 879.3,
+     "hot": 0,
+     "frost": 1,
+     "rain": 382.1
+    },
+    {
+     "year": 1968,
+     "winkler": 920.2,
+     "hot": 2,
+     "frost": 1,
+     "rain": 364.4
+    },
+    {
+     "year": 1969,
+     "winkler": 1010.35,
+     "hot": 1,
+     "frost": 1,
+     "rain": 243.5
+    },
+    {
+     "year": 1970,
+     "winkler": 935.45,
+     "hot": 1,
+     "frost": 0,
+     "rain": 247.8
+    },
+    {
+     "year": 1971,
+     "winkler": 940.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 381.0
+    },
+    {
+     "year": 1972,
+     "winkler": 657.8,
+     "hot": 0,
+     "frost": 0,
+     "rain": 315.1
+    },
+    {
+     "year": 1973,
+     "winkler": 918.5,
+     "hot": 1,
+     "frost": 1,
+     "rain": 453.3
+    },
+    {
+     "year": 1974,
+     "winkler": 738.25,
+     "hot": 0,
+     "frost": 1,
+     "rain": 497.9
+    },
+    {
+     "year": 1975,
+     "winkler": 951.25,
+     "hot": 2,
+     "frost": 2,
+     "rain": 349.9
+    },
+    {
+     "year": 1976,
+     "winkler": 1095.45,
+     "hot": 5,
+     "frost": 3,
+     "rain": 329.1
+    },
+    {
+     "year": 1977,
+     "winkler": 822.1,
+     "hot": 0,
+     "frost": 4,
+     "rain": 399.7
+    },
+    {
+     "year": 1978,
+     "winkler": 820.9,
+     "hot": 0,
+     "frost": 3,
+     "rain": 313.1
+    },
+    {
+     "year": 1979,
+     "winkler": 847.35,
+     "hot": 0,
+     "frost": 3,
+     "rain": 330.0
+    },
+    {
+     "year": 1980,
+     "winkler": 877.45,
+     "hot": 1,
+     "frost": 0,
+     "rain": 399.1
+    },
+    {
+     "year": 1981,
+     "winkler": 873.95,
+     "hot": 0,
+     "frost": 0,
+     "rain": 643.3
+    },
+    {
+     "year": 1982,
+     "winkler": 1040.35,
+     "hot": 1,
+     "frost": 2,
+     "rain": 594.2
+    },
+    {
+     "year": 1983,
+     "winkler": 1065.0,
+     "hot": 3,
+     "frost": 0,
+     "rain": 423.2
+    },
+    {
+     "year": 1984,
+     "winkler": 922.35,
+     "hot": 3,
+     "frost": 3,
+     "rain": 315.4
+    },
+    {
+     "year": 1985,
+     "winkler": 988.1,
+     "hot": 2,
+     "frost": 1,
+     "rain": 253.8
+    },
+    {
+     "year": 1986,
+     "winkler": 810.0,
+     "hot": 1,
+     "frost": 4,
+     "rain": 552.3
+    },
+    {
+     "year": 1987,
+     "winkler": 980.8,
+     "hot": 2,
+     "frost": 0,
+     "rain": 444.2
+    },
+    {
+     "year": 1988,
+     "winkler": 965.1,
+     "hot": 0,
+     "frost": 0,
+     "rain": 306.8
+    },
+    {
+     "year": 1989,
+     "winkler": 1169.15,
+     "hot": 2,
+     "frost": 1,
+     "rain": 184.7
+    },
+    {
+     "year": 1990,
+     "winkler": 1108.05,
+     "hot": 6,
+     "frost": 0,
+     "rain": 322.0
+    },
+    {
+     "year": 1991,
+     "winkler": 971.55,
+     "hot": 1,
+     "frost": 0,
+     "rain": 340.0
+    },
+    {
+     "year": 1992,
+     "winkler": 976.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 529.1
+    },
+    {
+     "year": 1993,
+     "winkler": 867.45,
+     "hot": 0,
+     "frost": 0,
+     "rain": 524.8
+    },
+    {
+     "year": 1994,
+     "winkler": 1002.25,
+     "hot": 1,
+     "frost": 0,
+     "rain": 464.9
+    },
+    {
+     "year": 1995,
+     "winkler": 1147.5,
+     "hot": 3,
+     "frost": 0,
+     "rain": 368.3
+    },
+    {
+     "year": 1996,
+     "winkler": 954.2,
+     "hot": 5,
+     "frost": 3,
+     "rain": 317.2
+    },
+    {
+     "year": 1997,
+     "winkler": 1138.0,
+     "hot": 0,
+     "frost": 2,
+     "rain": 348.0
+    },
+    {
+     "year": 1998,
+     "winkler": 1009.3,
+     "hot": 2,
+     "frost": 1,
+     "rain": 501.2
+    },
+    {
+     "year": 1999,
+     "winkler": 1157.85,
+     "hot": 2,
+     "frost": 0,
+     "rain": 439.8
+    },
+    {
+     "year": 2000,
+     "winkler": 1044.85,
+     "hot": 2,
+     "frost": 1,
+     "rain": 491.2
+    },
+    {
+     "year": 2001,
+     "winkler": 1126.25,
+     "hot": 4,
+     "frost": 1,
+     "rain": 361.4
+    },
+    {
+     "year": 2002,
+     "winkler": 1020.8,
+     "hot": 0,
+     "frost": 0,
+     "rain": 429.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1262.05,
+     "hot": 10,
+     "frost": 3,
+     "rain": 255.2
+    },
+    {
+     "year": 2004,
+     "winkler": 1081.45,
+     "hot": 1,
+     "frost": 0,
+     "rain": 592.8
+    },
+    {
+     "year": 2005,
+     "winkler": 1221.25,
+     "hot": 3,
+     "frost": 0,
+     "rain": 410.8
+    },
+    {
+     "year": 2006,
+     "winkler": 1354.8,
+     "hot": 5,
+     "frost": 2,
+     "rain": 309.8
+    },
+    {
+     "year": 2007,
+     "winkler": 1066.65,
+     "hot": 1,
+     "frost": 0,
+     "rain": 442.0
+    },
+    {
+     "year": 2008,
+     "winkler": 1022.55,
+     "hot": 0,
+     "frost": 2,
+     "rain": 440.0
+    },
+    {
+     "year": 2009,
+     "winkler": 1098.1,
+     "hot": 1,
+     "frost": 0,
+     "rain": 402.8
+    },
+    {
+     "year": 2010,
+     "winkler": 1017.95,
+     "hot": 0,
+     "frost": 0,
+     "rain": 403.6
+    },
+    {
+     "year": 2011,
+     "winkler": 1142.3,
+     "hot": 2,
+     "frost": 0,
+     "rain": 324.7
+    },
+    {
+     "year": 2012,
+     "winkler": 992.1,
+     "hot": 1,
+     "frost": 1,
+     "rain": 461.4
+    },
+    {
+     "year": 2013,
+     "winkler": 1104.7,
+     "hot": 2,
+     "frost": 3,
+     "rain": 285.7
+    },
+    {
+     "year": 2014,
+     "winkler": 1181.75,
+     "hot": 1,
+     "frost": 0,
+     "rain": 421.2
+    },
+    {
+     "year": 2015,
+     "winkler": 1045.35,
+     "hot": 2,
+     "frost": 0,
+     "rain": 446.5
+    },
+    {
+     "year": 2016,
+     "winkler": 1120.05,
+     "hot": 4,
+     "frost": 0,
+     "rain": 325.9
+    },
+    {
+     "year": 2017,
+     "winkler": 1170.45,
+     "hot": 4,
+     "frost": 1,
+     "rain": 433.6
+    },
+    {
+     "year": 2018,
+     "winkler": 1210.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 328.1
+    },
+    {
+     "year": 2019,
+     "winkler": 1135.65,
+     "hot": 6,
+     "frost": 0,
+     "rain": 421.0
+    },
+    {
+     "year": 2020,
+     "winkler": 1191.4,
+     "hot": 4,
+     "frost": 0,
+     "rain": 476.1
+    },
+    {
+     "year": 2021,
+     "winkler": 1074.0,
+     "hot": 1,
+     "frost": 0,
+     "rain": 426.9
+    },
+    {
+     "year": 2022,
+     "winkler": 1374.25,
+     "hot": 8,
+     "frost": 1,
+     "rain": 308.1
+    },
+    {
+     "year": 2023,
+     "winkler": 1319.9,
+     "hot": 5,
+     "frost": 0,
+     "rain": 404.5
+    },
+    {
+     "year": 2024,
+     "winkler": 1125.2,
+     "hot": 1,
+     "frost": 0,
+     "rain": 397.4
+    }
+   ]
+  },
+  {
+   "id": "35281001",
+   "name": "Rennes-Saint-Jacques",
+   "lat": 48.068833,
+   "lon": -1.734,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1183.6,
+     "hot": 9,
+     "frost": 0,
+     "rain": 302.5
+    },
+    {
+     "year": 1962,
+     "winkler": 949.85,
+     "hot": 1,
+     "frost": 1,
+     "rain": 265.5
+    },
+    {
+     "year": 1963,
+     "winkler": 932.3,
+     "hot": 1,
+     "frost": 2,
+     "rain": 332.8
+    },
+    {
+     "year": 1964,
+     "winkler": 1115.85,
+     "hot": 5,
+     "frost": 0,
+     "rain": 291.7
+    },
+    {
+     "year": 1965,
+     "winkler": 854.2,
+     "hot": 0,
+     "frost": 1,
+     "rain": 259.1
+    },
+    {
+     "year": 1966,
+     "winkler": 1042.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 495.8
+    },
+    {
+     "year": 1967,
+     "winkler": 1025.3,
+     "hot": 1,
+     "frost": 2,
+     "rain": 333.0
+    },
+    {
+     "year": 1968,
+     "winkler": 1048.8,
+     "hot": 4,
+     "frost": 3,
+     "rain": 384.7
+    },
+    {
+     "year": 1969,
+     "winkler": 1181.7,
+     "hot": 5,
+     "frost": 0,
+     "rain": 226.0
+    },
+    {
+     "year": 1970,
+     "winkler": 1108.3,
+     "hot": 2,
+     "frost": 4,
+     "rain": 338.1
+    },
+    {
+     "year": 1971,
+     "winkler": 1116.75,
+     "hot": 6,
+     "frost": 0,
+     "rain": 339.5
+    },
+    {
+     "year": 1972,
+     "winkler": 802.8,
+     "hot": 1,
+     "frost": 0,
+     "rain": 262.5
+    },
+    {
+     "year": 1973,
+     "winkler": 1168.05,
+     "hot": 6,
+     "frost": 4,
+     "rain": 416.4
+    },
+    {
+     "year": 1974,
+     "winkler": 928.35,
+     "hot": 1,
+     "frost": 1,
+     "rain": 335.6
+    },
+    {
+     "year": 1975,
+     "winkler": 1136.3,
+     "hot": 9,
+     "frost": 4,
+     "rain": 321.7
+    },
+    {
+     "year": 1976,
+     "winkler": 1345.2,
+     "hot": 22,
+     "frost": 3,
+     "rain": 293.9
+    },
+    {
+     "year": 1977,
+     "winkler": 979.75,
+     "hot": 1,
+     "frost": 3,
+     "rain": 278.8
+    },
+    {
+     "year": 1978,
+     "winkler": 972.7,
+     "hot": 0,
+     "frost": 4,
+     "rain": 297.6
+    },
+    {
+     "year": 1979,
+     "winkler": 1045.4,
+     "hot": 2,
+     "frost": 7,
+     "rain": 294.8
+    },
+    {
+     "year": 1980,
+     "winkler": 965.1,
+     "hot": 2,
+     "frost": 2,
+     "rain": 317.4
+    },
+    {
+     "year": 1981,
+     "winkler": 1056.55,
+     "hot": 3,
+     "frost": 0,
+     "rain": 573.6
+    },
+    {
+     "year": 1982,
+     "winkler": 1225.0,
+     "hot": 7,
+     "frost": 3,
+     "rain": 425.5
+    },
+    {
+     "year": 1983,
+     "winkler": 1232.8,
+     "hot": 10,
+     "frost": 1,
+     "rain": 521.1
+    },
+    {
+     "year": 1984,
+     "winkler": 1111.75,
+     "hot": 6,
+     "frost": 3,
+     "rain": 428.5
+    },
+    {
+     "year": 1985,
+     "winkler": 1117.2,
+     "hot": 2,
+     "frost": 0,
+     "rain": 284.7
+    },
+    {
+     "year": 1986,
+     "winkler": 927.25,
+     "hot": 4,
+     "frost": 6,
+     "rain": 400.3
+    },
+    {
+     "year": 1987,
+     "winkler": 1199.7,
+     "hot": 4,
+     "frost": 0,
+     "rain": 479.3
+    },
+    {
+     "year": 1988,
+     "winkler": 1167.05,
+     "hot": 1,
+     "frost": 0,
+     "rain": 317.7
+    },
+    {
+     "year": 1989,
+     "winkler": 1424.2,
+     "hot": 13,
+     "frost": 0,
+     "rain": 191.7
+    },
+    {
+     "year": 1990,
+     "winkler": 1408.2,
+     "hot": 21,
+     "frost": 0,
+     "rain": 311.1
+    },
+    {
+     "year": 1991,
+     "winkler": 1210.2,
+     "hot": 9,
+     "frost": 1,
+     "rain": 371.0
+    },
+    {
+     "year": 1992,
+     "winkler": 1211.45,
+     "hot": 8,
+     "frost": 1,
+     "rain": 284.2
+    },
+    {
+     "year": 1993,
+     "winkler": 1086.4,
+     "hot": 2,
+     "frost": 0,
+     "rain": 539.8
+    },
+    {
+     "year": 1994,
+     "winkler": 1269.35,
+     "hot": 7,
+     "frost": 0,
+     "rain": 428.6
+    },
+    {
+     "year": 1995,
+     "winkler": 1403.85,
+     "hot": 23,
+     "frost": 1,
+     "rain": 283.8
+    },
+    {
+     "year": 1996,
+     "winkler": 1171.55,
+     "hot": 8,
+     "frost": 2,
+     "rain": 221.8
+    },
+    {
+     "year": 1997,
+     "winkler": 1382.55,
+     "hot": 10,
+     "frost": 1,
+     "rain": 421.6
+    },
+    {
+     "year": 1998,
+     "winkler": 1196.15,
+     "hot": 5,
+     "frost": 0,
+     "rain": 553.4
+    },
+    {
+     "year": 1999,
+     "winkler": 1420.35,
+     "hot": 10,
+     "frost": 0,
+     "rain": 449.8
+    },
+    {
+     "year": 2000,
+     "winkler": 1291.8,
+     "hot": 5,
+     "frost": 1,
+     "rain": 474.4
+    },
+    {
+     "year": 2001,
+     "winkler": 1353.2,
+     "hot": 11,
+     "frost": 0,
+     "rain": 398.2
+    },
+    {
+     "year": 2002,
+     "winkler": 1213.6,
+     "hot": 2,
+     "frost": 0,
+     "rain": 417.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1556.15,
+     "hot": 23,
+     "frost": 1,
+     "rain": 303.4
+    },
+    {
+     "year": 2004,
+     "winkler": 1263.35,
+     "hot": 11,
+     "frost": 1,
+     "rain": 342.8
+    },
+    {
+     "year": 2005,
+     "winkler": 1390.3,
+     "hot": 15,
+     "frost": 0,
+     "rain": 341.0
+    },
+    {
+     "year": 2006,
+     "winkler": 1533.7,
+     "hot": 17,
+     "frost": 2,
+     "rain": 323.6
+    },
+    {
+     "year": 2007,
+     "winkler": 1159.6,
+     "hot": 1,
+     "frost": 0,
+     "rain": 444.2
+    },
+    {
+     "year": 2008,
+     "winkler": 1117.55,
+     "hot": 1,
+     "frost": 2,
+     "rain": 408.4
+    },
+    {
+     "year": 2009,
+     "winkler": 1215.95,
+     "hot": 7,
+     "frost": 0,
+     "rain": 352.8
+    },
+    {
+     "year": 2010,
+     "winkler": 1201.5,
+     "hot": 6,
+     "frost": 0,
+     "rain": 274.3
+    },
+    {
+     "year": 2011,
+     "winkler": 1296.65,
+     "hot": 4,
+     "frost": 0,
+     "rain": 281.3
+    },
+    {
+     "year": 2012,
+     "winkler": 1122.1,
+     "hot": 4,
+     "frost": 0,
+     "rain": 525.6
+    },
+    {
+     "year": 2013,
+     "winkler": 1272.75,
+     "hot": 10,
+     "frost": 6,
+     "rain": 366.0
+    },
+    {
+     "year": 2014,
+     "winkler": 1282.05,
+     "hot": 1,
+     "frost": 0,
+     "rain": 389.2
+    },
+    {
+     "year": 2015,
+     "winkler": 1203.05,
+     "hot": 8,
+     "frost": 0,
+     "rain": 339.2
+    },
+    {
+     "year": 2016,
+     "winkler": 1263.2,
+     "hot": 10,
+     "frost": 3,
+     "rain": 286.4
+    },
+    {
+     "year": 2017,
+     "winkler": 1333.85,
+     "hot": 13,
+     "frost": 2,
+     "rain": 356.5
+    },
+    {
+     "year": 2018,
+     "winkler": 1460.15,
+     "hot": 11,
+     "frost": 0,
+     "rain": 340.7
+    },
+    {
+     "year": 2019,
+     "winkler": 1360.7,
+     "hot": 13,
+     "frost": 3,
+     "rain": 383.1
+    },
+    {
+     "year": 2020,
+     "winkler": 1413.75,
+     "hot": 12,
+     "frost": 0,
+     "rain": 417.9
+    },
+    {
+     "year": 2021,
+     "winkler": 1223.45,
+     "hot": 9,
+     "frost": 8,
+     "rain": 462.7
+    },
+    {
+     "year": 2022,
+     "winkler": 1617.4,
+     "hot": 24,
+     "frost": 3,
+     "rain": 326.6
+    },
+    {
+     "year": 2023,
+     "winkler": 1564.25,
+     "hot": 17,
+     "frost": 0,
+     "rain": 414.0
+    },
+    {
+     "year": 2024,
+     "winkler": 1272.35,
+     "hot": 7,
+     "frost": 0,
+     "rain": 423.9
+    }
+   ]
+  },
+  {
+   "id": "29075001",
+   "name": "Brest-Guipavas",
+   "lat": 48.453833,
+   "lon": -4.391167,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 835.7,
+     "hot": 2,
+     "frost": 0,
+     "rain": 577.5
+    },
+    {
+     "year": 1962,
+     "winkler": 687.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 565.5
+    },
+    {
+     "year": 1963,
+     "winkler": 657.6,
+     "hot": 0,
+     "frost": 0,
+     "rain": 542.4
+    },
+    {
+     "year": 1964,
+     "winkler": 829.1,
+     "hot": 0,
+     "frost": 0,
+     "rain": 398.4
+    },
+    {
+     "year": 1965,
+     "winkler": 673.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 451.8
+    },
+    {
+     "year": 1966,
+     "winkler": 813.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 724.2
+    },
+    {
+     "year": 1967,
+     "winkler": 741.6,
+     "hot": 0,
+     "frost": 0,
+     "rain": 639.2
+    },
+    {
+     "year": 1968,
+     "winkler": 816.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 600.3
+    },
+    {
+     "year": 1969,
+     "winkler": 894.1,
+     "hot": 0,
+     "frost": 1,
+     "rain": 383.9
+    },
+    {
+     "year": 1970,
+     "winkler": 855.55,
+     "hot": 0,
+     "frost": 1,
+     "rain": 401.9
+    },
+    {
+     "year": 1971,
+     "winkler": 903.85,
+     "hot": 1,
+     "frost": 0,
+     "rain": 385.6
+    },
+    {
+     "year": 1972,
+     "winkler": 552.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 506.6
+    },
+    {
+     "year": 1973,
+     "winkler": 841.7,
+     "hot": 2,
+     "frost": 0,
+     "rain": 444.7
+    },
+    {
+     "year": 1974,
+     "winkler": 597.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 560.7
+    },
+    {
+     "year": 1975,
+     "winkler": 854.65,
+     "hot": 2,
+     "frost": 2,
+     "rain": 376.8
+    },
+    {
+     "year": 1976,
+     "winkler": 963.35,
+     "hot": 6,
+     "frost": 0,
+     "rain": 376.2
+    },
+    {
+     "year": 1977,
+     "winkler": 742.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 442.7
+    },
+    {
+     "year": 1978,
+     "winkler": 748.25,
+     "hot": 0,
+     "frost": 1,
+     "rain": 290.6
+    },
+    {
+     "year": 1979,
+     "winkler": 800.7,
+     "hot": 0,
+     "frost": 0,
+     "rain": 448.4
+    },
+    {
+     "year": 1980,
+     "winkler": 746.35,
+     "hot": 0,
+     "frost": 0,
+     "rain": 549.1
+    },
+    {
+     "year": 1981,
+     "winkler": 837.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 630.8
+    },
+    {
+     "year": 1982,
+     "winkler": 880.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 659.7
+    },
+    {
+     "year": 1983,
+     "winkler": 985.55,
+     "hot": 5,
+     "frost": 0,
+     "rain": 540.7
+    },
+    {
+     "year": 1984,
+     "winkler": 899.3,
+     "hot": 1,
+     "frost": 0,
+     "rain": 413.1
+    },
+    {
+     "year": 1985,
+     "winkler": 857.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 390.7
+    },
+    {
+     "year": 1986,
+     "winkler": 657.95,
+     "hot": 1,
+     "frost": 1,
+     "rain": 652.6
+    },
+    {
+     "year": 1987,
+     "winkler": 834.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 628.2
+    },
+    {
+     "year": 1988,
+     "winkler": 844.35,
+     "hot": 0,
+     "frost": 0,
+     "rain": 594.8
+    },
+    {
+     "year": 1989,
+     "winkler": 1177.65,
+     "hot": 3,
+     "frost": 0,
+     "rain": 331.5
+    },
+    {
+     "year": 1990,
+     "winkler": 1108.85,
+     "hot": 5,
+     "frost": 1,
+     "rain": 442.2
+    },
+    {
+     "year": 1991,
+     "winkler": 843.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 580.2
+    },
+    {
+     "year": 1992,
+     "winkler": 868.15,
+     "hot": 0,
+     "frost": 0,
+     "rain": 516.8
+    },
+    {
+     "year": 1993,
+     "winkler": 771.85,
+     "hot": 0,
+     "frost": 0,
+     "rain": 587.8
+    },
+    {
+     "year": 1994,
+     "winkler": 884.15,
+     "hot": 0,
+     "frost": 0,
+     "rain": 611.4
+    },
+    {
+     "year": 1995,
+     "winkler": 1074.4,
+     "hot": 2,
+     "frost": 0,
+     "rain": 516.2
+    },
+    {
+     "year": 1996,
+     "winkler": 876.3,
+     "hot": 0,
+     "frost": 1,
+     "rain": 423.0
+    },
+    {
+     "year": 1997,
+     "winkler": 1087.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 507.2
+    },
+    {
+     "year": 1998,
+     "winkler": 909.15,
+     "hot": 1,
+     "frost": 1,
+     "rain": 817.3
+    },
+    {
+     "year": 1999,
+     "winkler": 1038.35,
+     "hot": 0,
+     "frost": 0,
+     "rain": 809.6
+    },
+    {
+     "year": 2000,
+     "winkler": 918.2,
+     "hot": 0,
+     "frost": 1,
+     "rain": 849.6
+    },
+    {
+     "year": 2001,
+     "winkler": 982.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 542.6
+    },
+    {
+     "year": 2002,
+     "winkler": 860.55,
+     "hot": 0,
+     "frost": 1,
+     "rain": 566.2
+    },
+    {
+     "year": 2003,
+     "winkler": 1092.3,
+     "hot": 4,
+     "frost": 0,
+     "rain": 416.4
+    },
+    {
+     "year": 2004,
+     "winkler": 954.05,
+     "hot": 1,
+     "frost": 0,
+     "rain": 667.0
+    },
+    {
+     "year": 2005,
+     "winkler": 1058.05,
+     "hot": 2,
+     "frost": 0,
+     "rain": 555.6
+    },
+    {
+     "year": 2006,
+     "winkler": 1173.9,
+     "hot": 3,
+     "frost": 4,
+     "rain": 517.2
+    },
+    {
+     "year": 2007,
+     "winkler": 927.45,
+     "hot": 0,
+     "frost": 0,
+     "rain": 681.4
+    },
+    {
+     "year": 2008,
+     "winkler": 902.0,
+     "hot": 0,
+     "frost": 4,
+     "rain": 737.0
+    },
+    {
+     "year": 2009,
+     "winkler": 975.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 533.8
+    },
+    {
+     "year": 2010,
+     "winkler": 941.5,
+     "hot": 0,
+     "frost": 0,
+     "rain": 585.4
+    },
+    {
+     "year": 2011,
+     "winkler": 1026.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 492.4
+    },
+    {
+     "year": 2012,
+     "winkler": 907.05,
+     "hot": 0,
+     "frost": 0,
+     "rain": 818.2
+    },
+    {
+     "year": 2013,
+     "winkler": 988.1,
+     "hot": 0,
+     "frost": 1,
+     "rain": 524.1
+    },
+    {
+     "year": 2014,
+     "winkler": 1118.0,
+     "hot": 0,
+     "frost": 0,
+     "rain": 520.9
+    },
+    {
+     "year": 2015,
+     "winkler": 918.1,
+     "hot": 1,
+     "frost": 0,
+     "rain": 583.2
+    },
+    {
+     "year": 2016,
+     "winkler": 1033.75,
+     "hot": 3,
+     "frost": 1,
+     "rain": 411.4
+    },
+    {
+     "year": 2017,
+     "winkler": 997.55,
+     "hot": 2,
+     "frost": 0,
+     "rain": 514.5
+    },
+    {
+     "year": 2018,
+     "winkler": 1076.65,
+     "hot": 1,
+     "frost": 0,
+     "rain": 422.9
+    },
+    {
+     "year": 2019,
+     "winkler": 990.25,
+     "hot": 3,
+     "frost": 3,
+     "rain": 705.5
+    },
+    {
+     "year": 2020,
+     "winkler": 1051.6,
+     "hot": 2,
+     "frost": 0,
+     "rain": 532.3
+    },
+    {
+     "year": 2021,
+     "winkler": 1008.0,
+     "hot": 5,
+     "frost": 5,
+     "rain": 511.0
+    },
+    {
+     "year": 2022,
+     "winkler": 1246.8,
+     "hot": 7,
+     "frost": 2,
+     "rain": 371.7
+    },
+    {
+     "year": 2023,
+     "winkler": 1189.2,
+     "hot": 1,
+     "frost": 0,
+     "rain": 576.1
+    },
+    {
+     "year": 2024,
+     "winkler": 967.2,
+     "hot": 1,
+     "frost": 0,
+     "rain": 690.1
+    }
+   ]
+  },
+  {
+   "id": "29082001",
+   "name": "Île de Batz",
+   "lat": 48.746333,
+   "lon": -4.011833,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 977.1,
+     "hot": 1,
+     "frost": 0,
+     "rain": 338.1
+    },
+    {
+     "year": 1962,
+     "winkler": 775.0,
+     "hot": 0,
+     "frost": 0,
+     "rain": 355.1
+    },
+    {
+     "year": 1963,
+     "winkler": 726.4,
+     "hot": 0,
+     "frost": 0,
+     "rain": 413.8
+    },
+    {
+     "year": 1964,
+     "winkler": 887.0,
+     "hot": 0,
+     "frost": 0,
+     "rain": 318.9
+    },
+    {
+     "year": 1965,
+     "winkler": 770.1,
+     "hot": 0,
+     "frost": 0,
+     "rain": 305.5
+    },
+    {
+     "year": 1966,
+     "winkler": 910.4,
+     "hot": 0,
+     "frost": 0,
+     "rain": 507.7
+    },
+    {
+     "year": 1967,
+     "winkler": 844.2,
+     "hot": 0,
+     "frost": 0,
+     "rain": 504.0
+    },
+    {
+     "year": 1968,
+     "winkler": 849.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 460.5
+    },
+    {
+     "year": 1969,
+     "winkler": 924.4,
+     "hot": 0,
+     "frost": 0,
+     "rain": 286.6
+    },
+    {
+     "year": 1970,
+     "winkler": 838.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 283.8
+    },
+    {
+     "year": 1971,
+     "winkler": 896.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 219.7
+    },
+    {
+     "year": 1972,
+     "winkler": 641.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 351.6
+    },
+    {
+     "year": 1973,
+     "winkler": 827.5,
+     "hot": 0,
+     "frost": 0,
+     "rain": 358.3
+    },
+    {
+     "year": 1974,
+     "winkler": 709.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 511.8
+    },
+    {
+     "year": 1975,
+     "winkler": 852.4,
+     "hot": 0,
+     "frost": 0,
+     "rain": 321.2
+    },
+    {
+     "year": 1976,
+     "winkler": 896.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 255.8
+    },
+    {
+     "year": 1977,
+     "winkler": 754.6,
+     "hot": 0,
+     "frost": 0,
+     "rain": 426.8
+    },
+    {
+     "year": 1978,
+     "winkler": 773.45,
+     "hot": 0,
+     "frost": 0,
+     "rain": 189.2
+    },
+    {
+     "year": 1979,
+     "winkler": 800.15,
+     "hot": 0,
+     "frost": 0,
+     "rain": 338.3
+    },
+    {
+     "year": 1980,
+     "winkler": 816.6,
+     "hot": 0,
+     "frost": 0,
+     "rain": 332.0
+    },
+    {
+     "year": 1981,
+     "winkler": 813.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 535.4
+    },
+    {
+     "year": 1982,
+     "winkler": 884.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 503.0
+    },
+    {
+     "year": 1983,
+     "winkler": 836.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 448.5
+    },
+    {
+     "year": 1984,
+     "winkler": 832.4,
+     "hot": 1,
+     "frost": 0,
+     "rain": 308.2
+    },
+    {
+     "year": 1985,
+     "winkler": 844.5,
+     "hot": 0,
+     "frost": 0,
+     "rain": 353.5
+    },
+    {
+     "year": 1986,
+     "winkler": 723.95,
+     "hot": 0,
+     "frost": 0,
+     "rain": 497.8
+    },
+    {
+     "year": 1987,
+     "winkler": 798.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 471.2
+    },
+    {
+     "year": 1988,
+     "winkler": 798.0,
+     "hot": 0,
+     "frost": 0,
+     "rain": 368.2
+    },
+    {
+     "year": 1989,
+     "winkler": 990.35,
+     "hot": 0,
+     "frost": 0,
+     "rain": 264.4
+    },
+    {
+     "year": 1990,
+     "winkler": 1007.9,
+     "hot": 1,
+     "frost": 0,
+     "rain": 373.5
+    },
+    {
+     "year": 1991,
+     "winkler": 810.8,
+     "hot": 0,
+     "frost": 0,
+     "rain": 423.5
+    },
+    {
+     "year": 1992,
+     "winkler": 800.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 490.3
+    },
+    {
+     "year": 1993,
+     "winkler": 835.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 521.0
+    },
+    {
+     "year": 1994,
+     "winkler": 850.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 530.4
+    },
+    {
+     "year": 1995,
+     "winkler": 1019.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 401.9
+    },
+    {
+     "year": 1996,
+     "winkler": 900.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 341.8
+    },
+    {
+     "year": 1997,
+     "winkler": 1060.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 374.1
+    },
+    {
+     "year": 1998,
+     "winkler": 993.6,
+     "hot": 1,
+     "frost": 0,
+     "rain": 618.0
+    },
+    {
+     "year": 1999,
+     "winkler": 1045.05,
+     "hot": 0,
+     "frost": 0,
+     "rain": 513.5
+    },
+    {
+     "year": 2000,
+     "winkler": 934.1,
+     "hot": 1,
+     "frost": 0,
+     "rain": 499.7
+    },
+    {
+     "year": 2001,
+     "winkler": 1018.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 292.0
+    },
+    {
+     "year": 2002,
+     "winkler": 963.9,
+     "hot": 0,
+     "frost": 0,
+     "rain": 373.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1111.5,
+     "hot": 0,
+     "frost": 0,
+     "rain": 306.0
+    },
+    {
+     "year": 2004,
+     "winkler": 1015.7,
+     "hot": 0,
+     "frost": 0,
+     "rain": 521.4
+    },
+    {
+     "year": 2005,
+     "winkler": 1106.0,
+     "hot": 0,
+     "frost": 0,
+     "rain": 387.8
+    },
+    {
+     "year": 2006,
+     "winkler": 1182.1,
+     "hot": 0,
+     "frost": 0,
+     "rain": 310.7
+    },
+    {
+     "year": 2007,
+     "winkler": 1047.55,
+     "hot": 0,
+     "frost": 0,
+     "rain": 405.6
+    },
+    {
+     "year": 2008,
+     "winkler": 1010.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 437.9
+    },
+    {
+     "year": 2009,
+     "winkler": 1074.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 372.5
+    },
+    {
+     "year": 2010,
+     "winkler": 1042.8,
+     "hot": 0,
+     "frost": 0,
+     "rain": 373.0
+    },
+    {
+     "year": 2011,
+     "winkler": 1178.25,
+     "hot": 4,
+     "frost": 0,
+     "rain": 291.3
+    },
+    {
+     "year": 2012,
+     "winkler": 1020.15,
+     "hot": 0,
+     "frost": 0,
+     "rain": 566.9
+    },
+    {
+     "year": 2013,
+     "winkler": 936.75,
+     "hot": 0,
+     "frost": 0,
+     "rain": 323.3
+    },
+    {
+     "year": 2014,
+     "winkler": 1082.3,
+     "hot": 0,
+     "frost": 0,
+     "rain": 377.9
+    },
+    {
+     "year": 2015,
+     "winkler": 956.35,
+     "hot": 0,
+     "frost": 0,
+     "rain": 405.2
+    },
+    {
+     "year": 2016,
+     "winkler": 1013.6,
+     "hot": 1,
+     "frost": 0,
+     "rain": 291.9
+    },
+    {
+     "year": 2017,
+     "winkler": 1115.6,
+     "hot": 0,
+     "frost": 0,
+     "rain": 404.2
+    },
+    {
+     "year": 2018,
+     "winkler": 1134.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 333.0
+    },
+    {
+     "year": 2019,
+     "winkler": 1066.2,
+     "hot": 0,
+     "frost": 0,
+     "rain": 544.1
+    },
+    {
+     "year": 2020,
+     "winkler": 1090.35,
+     "hot": 0,
+     "frost": 0,
+     "rain": 474.4
+    },
+    {
+     "year": 2021,
+     "winkler": 1035.65,
+     "hot": 0,
+     "frost": 0,
+     "rain": 372.5
+    },
+    {
+     "year": 2022,
+     "winkler": 1249.9,
+     "hot": 1,
+     "frost": 0,
+     "rain": 295.0
+    },
+    {
+     "year": 2023,
+     "winkler": 1256.95,
+     "hot": 0,
+     "frost": 0,
+     "rain": 390.5
+    },
+    {
+     "year": 2024,
+     "winkler": 1140.05,
+     "hot": 0,
+     "frost": 0,
+     "rain": 384.8
+    }
+   ]
+  },
+  {
+   "id": "33281001",
+   "name": "Bordeaux-Mérignac",
+   "lat": 44.830667,
+   "lon": -0.691333,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1520.0,
+     "hot": 22,
+     "frost": 0,
+     "rain": 374.5
+    },
+    {
+     "year": 1962,
+     "winkler": 1350.0,
+     "hot": 14,
+     "frost": 1,
+     "rain": 352.2
+    },
+    {
+     "year": 1963,
+     "winkler": 1217.35,
+     "hot": 5,
+     "frost": 1,
+     "rain": 458.4
+    },
+    {
+     "year": 1964,
+     "winkler": 1463.05,
+     "hot": 19,
+     "frost": 0,
+     "rain": 495.3
+    },
+    {
+     "year": 1965,
+     "winkler": 1204.4,
+     "hot": 8,
+     "frost": 0,
+     "rain": 482.5
+    },
+    {
+     "year": 1966,
+     "winkler": 1387.15,
+     "hot": 8,
+     "frost": 0,
+     "rain": 514.8
+    },
+    {
+     "year": 1967,
+     "winkler": 1384.6,
+     "hot": 12,
+     "frost": 1,
+     "rain": 397.9
+    },
+    {
+     "year": 1968,
+     "winkler": 1375.5,
+     "hot": 9,
+     "frost": 5,
+     "rain": 605.7
+    },
+    {
+     "year": 1969,
+     "winkler": 1381.05,
+     "hot": 12,
+     "frost": 0,
+     "rain": 595.8
+    },
+    {
+     "year": 1970,
+     "winkler": 1411.45,
+     "hot": 13,
+     "frost": 4,
+     "rain": 314.6
+    },
+    {
+     "year": 1971,
+     "winkler": 1464.65,
+     "hot": 13,
+     "frost": 0,
+     "rain": 504.7
+    },
+    {
+     "year": 1972,
+     "winkler": 1093.65,
+     "hot": 5,
+     "frost": 0,
+     "rain": 396.6
+    },
+    {
+     "year": 1973,
+     "winkler": 1464.15,
+     "hot": 18,
+     "frost": 3,
+     "rain": 464.3
+    },
+    {
+     "year": 1974,
+     "winkler": 1206.7,
+     "hot": 14,
+     "frost": 1,
+     "rain": 495.9
+    },
+    {
+     "year": 1975,
+     "winkler": 1473.3,
+     "hot": 14,
+     "frost": 5,
+     "rain": 366.3
+    },
+    {
+     "year": 1976,
+     "winkler": 1563.95,
+     "hot": 27,
+     "frost": 1,
+     "rain": 602.2
+    },
+    {
+     "year": 1977,
+     "winkler": 1269.85,
+     "hot": 1,
+     "frost": 2,
+     "rain": 493.8
+    },
+    {
+     "year": 1978,
+     "winkler": 1270.0,
+     "hot": 11,
+     "frost": 1,
+     "rain": 342.8
+    },
+    {
+     "year": 1979,
+     "winkler": 1380.65,
+     "hot": 11,
+     "frost": 0,
+     "rain": 485.8
+    },
+    {
+     "year": 1980,
+     "winkler": 1286.35,
+     "hot": 8,
+     "frost": 1,
+     "rain": 554.3
+    },
+    {
+     "year": 1981,
+     "winkler": 1484.05,
+     "hot": 14,
+     "frost": 0,
+     "rain": 443.6
+    },
+    {
+     "year": 1982,
+     "winkler": 1518.15,
+     "hot": 18,
+     "frost": 0,
+     "rain": 620.6
+    },
+    {
+     "year": 1983,
+     "winkler": 1603.75,
+     "hot": 22,
+     "frost": 0,
+     "rain": 505.0
+    },
+    {
+     "year": 1984,
+     "winkler": 1357.1,
+     "hot": 14,
+     "frost": 1,
+     "rain": 572.0
+    },
+    {
+     "year": 1985,
+     "winkler": 1489.65,
+     "hot": 18,
+     "frost": 0,
+     "rain": 381.6
+    },
+    {
+     "year": 1986,
+     "winkler": 1450.4,
+     "hot": 19,
+     "frost": 3,
+     "rain": 460.7
+    },
+    {
+     "year": 1987,
+     "winkler": 1592.5,
+     "hot": 24,
+     "frost": 0,
+     "rain": 495.1
+    },
+    {
+     "year": 1988,
+     "winkler": 1570.45,
+     "hot": 12,
+     "frost": 0,
+     "rain": 413.9
+    },
+    {
+     "year": 1989,
+     "winkler": 1765.25,
+     "hot": 24,
+     "frost": 0,
+     "rain": 391.3
+    },
+    {
+     "year": 1990,
+     "winkler": 1798.4,
+     "hot": 32,
+     "frost": 0,
+     "rain": 469.6
+    },
+    {
+     "year": 1991,
+     "winkler": 1610.8,
+     "hot": 23,
+     "frost": 1,
+     "rain": 617.5
+    },
+    {
+     "year": 1992,
+     "winkler": 1546.7,
+     "hot": 21,
+     "frost": 0,
+     "rain": 842.0
+    },
+    {
+     "year": 1993,
+     "winkler": 1484.8,
+     "hot": 15,
+     "frost": 0,
+     "rain": 781.1
+    },
+    {
+     "year": 1994,
+     "winkler": 1692.75,
+     "hot": 27,
+     "frost": 0,
+     "rain": 672.6
+    },
+    {
+     "year": 1995,
+     "winkler": 1788.0,
+     "hot": 30,
+     "frost": 0,
+     "rain": 404.0
+    },
+    {
+     "year": 1996,
+     "winkler": 1575.9,
+     "hot": 24,
+     "frost": 1,
+     "rain": 574.4
+    },
+    {
+     "year": 1997,
+     "winkler": 1866.05,
+     "hot": 24,
+     "frost": 0,
+     "rain": 507.0
+    },
+    {
+     "year": 1998,
+     "winkler": 1663.15,
+     "hot": 22,
+     "frost": 0,
+     "rain": 651.8
+    },
+    {
+     "year": 1999,
+     "winkler": 1825.05,
+     "hot": 19,
+     "frost": 0,
+     "rain": 663.2
+    },
+    {
+     "year": 2000,
+     "winkler": 1745.25,
+     "hot": 21,
+     "frost": 0,
+     "rain": 594.8
+    },
+    {
+     "year": 2001,
+     "winkler": 1711.65,
+     "hot": 28,
+     "frost": 0,
+     "rain": 392.2
+    },
+    {
+     "year": 2002,
+     "winkler": 1574.2,
+     "hot": 15,
+     "frost": 0,
+     "rain": 410.6
+    },
+    {
+     "year": 2003,
+     "winkler": 1999.9,
+     "hot": 50,
+     "frost": 0,
+     "rain": 418.2
+    },
+    {
+     "year": 2004,
+     "winkler": 1733.05,
+     "hot": 23,
+     "frost": 0,
+     "rain": 421.4
+    },
+    {
+     "year": 2005,
+     "winkler": 1885.6,
+     "hot": 33,
+     "frost": 0,
+     "rain": 284.6
+    },
+    {
+     "year": 2006,
+     "winkler": 1989.7,
+     "hot": 35,
+     "frost": 0,
+     "rain": 369.9
+    },
+    {
+     "year": 2007,
+     "winkler": 1643.15,
+     "hot": 10,
+     "frost": 0,
+     "rain": 457.0
+    },
+    {
+     "year": 2008,
+     "winkler": 1547.7,
+     "hot": 10,
+     "frost": 1,
+     "rain": 566.0
+    },
+    {
+     "year": 2009,
+     "winkler": 1803.95,
+     "hot": 22,
+     "frost": 0,
+     "rain": 421.8
+    },
+    {
+     "year": 2010,
+     "winkler": 1667.9,
+     "hot": 24,
+     "frost": 0,
+     "rain": 318.0
+    },
+    {
+     "year": 2011,
+     "winkler": 1886.85,
+     "hot": 20,
+     "frost": 0,
+     "rain": 252.9
+    },
+    {
+     "year": 2012,
+     "winkler": 1709.1,
+     "hot": 25,
+     "frost": 0,
+     "rain": 512.3
+    },
+    {
+     "year": 2013,
+     "winkler": 1682.8,
+     "hot": 32,
+     "frost": 0,
+     "rain": 579.2
+    },
+    {
+     "year": 2014,
+     "winkler": 1816.25,
+     "hot": 10,
+     "frost": 0,
+     "rain": 414.6
+    },
+    {
+     "year": 2015,
+     "winkler": 1795.55,
+     "hot": 31,
+     "frost": 0,
+     "rain": 316.4
+    },
+    {
+     "year": 2016,
+     "winkler": 1726.45,
+     "hot": 26,
+     "frost": 0,
+     "rain": 328.0
+    },
+    {
+     "year": 2017,
+     "winkler": 1856.55,
+     "hot": 29,
+     "frost": 0,
+     "rain": 365.5
+    },
+    {
+     "year": 2018,
+     "winkler": 1991.85,
+     "hot": 39,
+     "frost": 0,
+     "rain": 330.6
+    },
+    {
+     "year": 2019,
+     "winkler": 1867.25,
+     "hot": 40,
+     "frost": 0,
+     "rain": 469.1
+    },
+    {
+     "year": 2020,
+     "winkler": 1909.35,
+     "hot": 37,
+     "frost": 0,
+     "rain": 668.9
+    },
+    {
+     "year": 2021,
+     "winkler": 1694.7,
+     "hot": 19,
+     "frost": 1,
+     "rain": 462.3
+    },
+    {
+     "year": 2022,
+     "winkler": 2260.2,
+     "hot": 54,
+     "frost": 3,
+     "rain": 309.7
+    },
+    {
+     "year": 2023,
+     "winkler": 2129.35,
+     "hot": 42,
+     "frost": 0,
+     "rain": 551.2
+    },
+    {
+     "year": 2024,
+     "winkler": 1797.0,
+     "hot": 20,
+     "frost": 0,
+     "rain": 539.9
+    }
+   ]
+  },
+  {
+   "id": "33504001",
+   "name": "Sauternes",
+   "lat": 44.544333,
+   "lon": -0.326833,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1718.0,
+     "hot": 37,
+     "frost": 0,
+     "rain": 372.1
+    },
+    {
+     "year": 1962,
+     "winkler": 1556.65,
+     "hot": 25,
+     "frost": 1,
+     "rain": 324.9
+    },
+    {
+     "year": 1963,
+     "winkler": 1410.15,
+     "hot": 8,
+     "frost": 0,
+     "rain": 506.2
+    },
+    {
+     "year": 1964,
+     "winkler": 1650.95,
+     "hot": 34,
+     "frost": 0,
+     "rain": 521.5
+    },
+    {
+     "year": 1965,
+     "winkler": 1370.05,
+     "hot": 12,
+     "frost": 0,
+     "rain": 489.2
+    },
+    {
+     "year": 1966,
+     "winkler": 1555.35,
+     "hot": 12,
+     "frost": 0,
+     "rain": 455.6
+    },
+    {
+     "year": 1967,
+     "winkler": 1554.05,
+     "hot": 23,
+     "frost": 0,
+     "rain": 442.3
+    },
+    {
+     "year": 1968,
+     "winkler": 1495.05,
+     "hot": 13,
+     "frost": 0,
+     "rain": 474.6
+    },
+    {
+     "year": 1969,
+     "winkler": 1498.95,
+     "hot": 18,
+     "frost": 1,
+     "rain": 492.2
+    },
+    {
+     "year": 1970,
+     "winkler": 1499.6,
+     "hot": 16,
+     "frost": 2,
+     "rain": 384.2
+    },
+    {
+     "year": 1971,
+     "winkler": 1573.95,
+     "hot": 15,
+     "frost": 0,
+     "rain": 574.1
+    },
+    {
+     "year": 1972,
+     "winkler": 1176.55,
+     "hot": 9,
+     "frost": 0,
+     "rain": 364.9
+    },
+    {
+     "year": 1973,
+     "winkler": 1537.25,
+     "hot": 23,
+     "frost": 0,
+     "rain": 510.8
+    },
+    {
+     "year": 1974,
+     "winkler": 1245.1,
+     "hot": 13,
+     "frost": 0,
+     "rain": 503.5
+    },
+    {
+     "year": 1975,
+     "winkler": 1406.65,
+     "hot": 12,
+     "frost": 4,
+     "rain": 402.1
+    },
+    {
+     "year": 1976,
+     "winkler": 1507.2,
+     "hot": 25,
+     "frost": 0,
+     "rain": 398.2
+    },
+    {
+     "year": 1977,
+     "winkler": 1196.25,
+     "hot": 0,
+     "frost": 1,
+     "rain": 437.0
+    },
+    {
+     "year": 1978,
+     "winkler": 1196.2,
+     "hot": 5,
+     "frost": 0,
+     "rain": 365.3
+    },
+    {
+     "year": 1979,
+     "winkler": 1320.9,
+     "hot": 4,
+     "frost": 0,
+     "rain": 444.8
+    },
+    {
+     "year": 1980,
+     "winkler": 1177.15,
+     "hot": 3,
+     "frost": 0,
+     "rain": 442.8
+    },
+    {
+     "year": 1981,
+     "winkler": 1397.9,
+     "hot": 13,
+     "frost": 0,
+     "rain": 437.1
+    },
+    {
+     "year": 1982,
+     "winkler": 1454.5,
+     "hot": 12,
+     "frost": 0,
+     "rain": 500.5
+    },
+    {
+     "year": 1983,
+     "winkler": 1536.85,
+     "hot": 16,
+     "frost": 0,
+     "rain": 404.3
+    },
+    {
+     "year": 1984,
+     "winkler": 1204.65,
+     "hot": 11,
+     "frost": 1,
+     "rain": 578.5
+    },
+    {
+     "year": 1985,
+     "winkler": 1472.2,
+     "hot": 16,
+     "frost": 0,
+     "rain": 331.4
+    },
+    {
+     "year": 1986,
+     "winkler": 1427.95,
+     "hot": 13,
+     "frost": 3,
+     "rain": 476.0
+    },
+    {
+     "year": 1987,
+     "winkler": 1524.7,
+     "hot": 26,
+     "frost": 0,
+     "rain": 467.1
+    },
+    {
+     "year": 1988,
+     "winkler": 1529.4,
+     "hot": 14,
+     "frost": 0,
+     "rain": 373.2
+    },
+    {
+     "year": 1989,
+     "winkler": 1657.55,
+     "hot": 22,
+     "frost": 0,
+     "rain": 339.7
+    },
+    {
+     "year": 1990,
+     "winkler": 1665.0,
+     "hot": 26,
+     "frost": 1,
+     "rain": 544.7
+    },
+    {
+     "year": 1991,
+     "winkler": 1575.0,
+     "hot": 27,
+     "frost": 2,
+     "rain": 412.2
+    },
+    {
+     "year": 1992,
+     "winkler": 1500.6,
+     "hot": 21,
+     "frost": 0,
+     "rain": 652.0
+    },
+    {
+     "year": 1993,
+     "winkler": 1438.75,
+     "hot": 12,
+     "frost": 0,
+     "rain": 712.0
+    },
+    {
+     "year": 1994,
+     "winkler": 1626.25,
+     "hot": 24,
+     "frost": 1,
+     "rain": 590.0
+    },
+    {
+     "year": 1995,
+     "winkler": 1700.9,
+     "hot": 29,
+     "frost": 1,
+     "rain": 421.0
+    },
+    {
+     "year": 1996,
+     "winkler": 1521.35,
+     "hot": 23,
+     "frost": 1,
+     "rain": 459.5
+    },
+    {
+     "year": 1997,
+     "winkler": 1758.7,
+     "hot": 18,
+     "frost": 0,
+     "rain": 516.5
+    },
+    {
+     "year": 1998,
+     "winkler": 1613.3,
+     "hot": 22,
+     "frost": 0,
+     "rain": 444.0
+    },
+    {
+     "year": 1999,
+     "winkler": 1757.6,
+     "hot": 17,
+     "frost": 0,
+     "rain": 428.5
+    },
+    {
+     "year": 2000,
+     "winkler": 1675.0,
+     "hot": 25,
+     "frost": 0,
+     "rain": 524.0
+    },
+    {
+     "year": 2001,
+     "winkler": 1674.3,
+     "hot": 26,
+     "frost": 0,
+     "rain": 461.0
+    },
+    {
+     "year": 2002,
+     "winkler": 1549.05,
+     "hot": 19,
+     "frost": 1,
+     "rain": 366.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1974.6,
+     "hot": 55,
+     "frost": 0,
+     "rain": 437.5
+    },
+    {
+     "year": 2004,
+     "winkler": 1730.6,
+     "hot": 27,
+     "frost": 0,
+     "rain": 449.2
+    },
+    {
+     "year": 2005,
+     "winkler": 1854.05,
+     "hot": 36,
+     "frost": 0,
+     "rain": 303.5
+    },
+    {
+     "year": 2006,
+     "winkler": 1936.7,
+     "hot": 36,
+     "frost": 1,
+     "rain": 481.5
+    },
+    {
+     "year": 2007,
+     "winkler": 1620.2,
+     "hot": 12,
+     "frost": 1,
+     "rain": 503.0
+    },
+    {
+     "year": 2008,
+     "winkler": 1508.35,
+     "hot": 9,
+     "frost": 1,
+     "rain": 500.0
+    },
+    {
+     "year": 2009,
+     "winkler": 1762.8,
+     "hot": 25,
+     "frost": 0,
+     "rain": 407.0
+    },
+    {
+     "year": 2010,
+     "winkler": 1613.15,
+     "hot": 22,
+     "frost": 0,
+     "rain": 419.5
+    },
+    {
+     "year": 2011,
+     "winkler": 1854.45,
+     "hot": 21,
+     "frost": 0,
+     "rain": 372.5
+    },
+    {
+     "year": 2012,
+     "winkler": 1706.3,
+     "hot": 32,
+     "frost": 0,
+     "rain": 523.0
+    },
+    {
+     "year": 2013,
+     "winkler": 1666.8,
+     "hot": 31,
+     "frost": 0,
+     "rain": 514.2
+    },
+    {
+     "year": 2014,
+     "winkler": 1769.5,
+     "hot": 13,
+     "frost": 0,
+     "rain": 420.5
+    },
+    {
+     "year": 2015,
+     "winkler": 1755.15,
+     "hot": 36,
+     "frost": 0,
+     "rain": 360.0
+    },
+    {
+     "year": 2016,
+     "winkler": 1694.25,
+     "hot": 31,
+     "frost": 0,
+     "rain": 330.5
+    },
+    {
+     "year": 2017,
+     "winkler": 1832.0,
+     "hot": 33,
+     "frost": 0,
+     "rain": 382.5
+    },
+    {
+     "year": 2018,
+     "winkler": 1954.75,
+     "hot": 39,
+     "frost": 0,
+     "rain": 558.0
+    },
+    {
+     "year": 2019,
+     "winkler": 1834.45,
+     "hot": 48,
+     "frost": 0,
+     "rain": 596.0
+    },
+    {
+     "year": 2020,
+     "winkler": 1887.1,
+     "hot": 42,
+     "frost": 0,
+     "rain": 706.0
+    },
+    {
+     "year": 2021,
+     "winkler": 1660.6,
+     "hot": 21,
+     "frost": 2,
+     "rain": 492.5
+    },
+    {
+     "year": 2022,
+     "winkler": 2291.6,
+     "hot": 73,
+     "frost": 3,
+     "rain": 220.2
+    },
+    {
+     "year": 2023,
+     "winkler": 2144.25,
+     "hot": 51,
+     "frost": 0,
+     "rain": 531.1
+    },
+    {
+     "year": 2024,
+     "winkler": 1818.95,
+     "hot": 29,
+     "frost": 0,
+     "rain": 533.2
+    }
+   ]
+  },
+  {
+   "id": "33314005",
+   "name": "Pauillac",
+   "lat": 45.214333,
+   "lon": -0.782833,
+   "annual": [
+    {
+     "year": 1962,
+     "winkler": 1517.75,
+     "hot": 22,
+     "frost": 0,
+     "rain": 279.2
+    },
+    {
+     "year": 1963,
+     "winkler": 1504.25,
+     "hot": 16,
+     "frost": 0,
+     "rain": 447.1
+    },
+    {
+     "year": 1964,
+     "winkler": 1657.25,
+     "hot": 44,
+     "frost": 0,
+     "rain": 570.0
+    },
+    {
+     "year": 1965,
+     "winkler": 1362.7,
+     "hot": 12,
+     "frost": 0,
+     "rain": 454.0
+    },
+    {
+     "year": 1966,
+     "winkler": 1482.25,
+     "hot": 18,
+     "frost": 0,
+     "rain": 471.2
+    },
+    {
+     "year": 1967,
+     "winkler": 1565.0,
+     "hot": 32,
+     "frost": 1,
+     "rain": 469.5
+    },
+    {
+     "year": 1968,
+     "winkler": 1474.0,
+     "hot": 13,
+     "frost": 1,
+     "rain": 592.3
+    },
+    {
+     "year": 1969,
+     "winkler": 1503.5,
+     "hot": 21,
+     "frost": 0,
+     "rain": 525.2
+    },
+    {
+     "year": 1970,
+     "winkler": 1480.5,
+     "hot": 27,
+     "frost": 1,
+     "rain": 329.2
+    },
+    {
+     "year": 1971,
+     "winkler": 1574.75,
+     "hot": 22,
+     "frost": 0,
+     "rain": 535.1
+    },
+    {
+     "year": 1972,
+     "winkler": 1169.75,
+     "hot": 8,
+     "frost": 0,
+     "rain": 549.6
+    },
+    {
+     "year": 1973,
+     "winkler": 1581.25,
+     "hot": 27,
+     "frost": 1,
+     "rain": 495.0
+    },
+    {
+     "year": 1974,
+     "winkler": 1335.0,
+     "hot": 19,
+     "frost": 0,
+     "rain": 550.0
+    },
+    {
+     "year": 1975,
+     "winkler": 1564.25,
+     "hot": 26,
+     "frost": 4,
+     "rain": 431.0
+    },
+    {
+     "year": 1976,
+     "winkler": 1666.25,
+     "hot": 40,
+     "frost": 0,
+     "rain": 393.9
+    },
+    {
+     "year": 1977,
+     "winkler": 1402.75,
+     "hot": 6,
+     "frost": 0,
+     "rain": 622.5
+    },
+    {
+     "year": 1978,
+     "winkler": 1388.35,
+     "hot": 19,
+     "frost": 1,
+     "rain": 339.5
+    },
+    {
+     "year": 1979,
+     "winkler": 1203.75,
+     "hot": 11,
+     "frost": 0,
+     "rain": 297.5
+    },
+    {
+     "year": 1980,
+     "winkler": 1196.0,
+     "hot": 11,
+     "frost": 1,
+     "rain": 432.6
+    },
+    {
+     "year": 1981,
+     "winkler": 1588.0,
+     "hot": 24,
+     "frost": 0,
+     "rain": 306.9
+    },
+    {
+     "year": 1982,
+     "winkler": 1666.25,
+     "hot": 28,
+     "frost": 0,
+     "rain": 414.3
+    },
+    {
+     "year": 1983,
+     "winkler": 1665.0,
+     "hot": 23,
+     "frost": 0,
+     "rain": 543.5
+    },
+    {
+     "year": 1984,
+     "winkler": 1425.6,
+     "hot": 20,
+     "frost": 0,
+     "rain": 467.5
+    },
+    {
+     "year": 1985,
+     "winkler": 1582.25,
+     "hot": 25,
+     "frost": 0,
+     "rain": 339.6
+    },
+    {
+     "year": 1986,
+     "winkler": 1516.2,
+     "hot": 18,
+     "frost": 0,
+     "rain": 434.0
+    },
+    {
+     "year": 1987,
+     "winkler": 1571.3,
+     "hot": 25,
+     "frost": 0,
+     "rain": 547.0
+    },
+    {
+     "year": 1988,
+     "winkler": 1548.95,
+     "hot": 12,
+     "frost": 0,
+     "rain": 525.1
+    },
+    {
+     "year": 1989,
+     "winkler": 1767.95,
+     "hot": 31,
+     "frost": 0,
+     "rain": 383.1
+    },
+    {
+     "year": 1990,
+     "winkler": 1732.95,
+     "hot": 32,
+     "frost": 1,
+     "rain": 503.0
+    },
+    {
+     "year": 1991,
+     "winkler": 1588.35,
+     "hot": 29,
+     "frost": 1,
+     "rain": 493.0
+    },
+    {
+     "year": 1992,
+     "winkler": 1492.8,
+     "hot": 23,
+     "frost": 2,
+     "rain": 671.7
+    },
+    {
+     "year": 1993,
+     "winkler": 1382.0,
+     "hot": 16,
+     "frost": 0,
+     "rain": 753.6
+    },
+    {
+     "year": 1994,
+     "winkler": 1682.15,
+     "hot": 26,
+     "frost": 0,
+     "rain": 614.0
+    },
+    {
+     "year": 1995,
+     "winkler": 1800.5,
+     "hot": 30,
+     "frost": 0,
+     "rain": 221.5
+    },
+    {
+     "year": 1996,
+     "winkler": 1587.35,
+     "hot": 22,
+     "frost": 0,
+     "rain": 364.5
+    },
+    {
+     "year": 1997,
+     "winkler": 1838.85,
+     "hot": 24,
+     "frost": 0,
+     "rain": 369.5
+    },
+    {
+     "year": 1998,
+     "winkler": 1613.95,
+     "hot": 21,
+     "frost": 0,
+     "rain": 583.6
+    },
+    {
+     "year": 1999,
+     "winkler": 1799.0,
+     "hot": 19,
+     "frost": 0,
+     "rain": 676.0
+    },
+    {
+     "year": 2000,
+     "winkler": 1689.7,
+     "hot": 20,
+     "frost": 0,
+     "rain": 621.0
+    },
+    {
+     "year": 2001,
+     "winkler": 1699.55,
+     "hot": 27,
+     "frost": 0,
+     "rain": 420.5
+    },
+    {
+     "year": 2002,
+     "winkler": 1560.9,
+     "hot": 12,
+     "frost": 0,
+     "rain": 337.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1996.55,
+     "hot": 46,
+     "frost": 0,
+     "rain": 397.5
+    },
+    {
+     "year": 2004,
+     "winkler": 1720.1,
+     "hot": 25,
+     "frost": 0,
+     "rain": 318.7
+    },
+    {
+     "year": 2005,
+     "winkler": 1795.2,
+     "hot": 26,
+     "frost": 0,
+     "rain": 264.8
+    },
+    {
+     "year": 2006,
+     "winkler": 1912.15,
+     "hot": 30,
+     "frost": 0,
+     "rain": 355.1
+    },
+    {
+     "year": 2007,
+     "winkler": 1577.25,
+     "hot": 9,
+     "frost": 0,
+     "rain": 390.5
+    },
+    {
+     "year": 2008,
+     "winkler": 1454.15,
+     "hot": 9,
+     "frost": 0,
+     "rain": 549.4
+    },
+    {
+     "year": 2009,
+     "winkler": 1722.0,
+     "hot": 19,
+     "frost": 0,
+     "rain": 327.0
+    },
+    {
+     "year": 2010,
+     "winkler": 1569.2,
+     "hot": 15,
+     "frost": 0,
+     "rain": 315.3
+    },
+    {
+     "year": 2011,
+     "winkler": 1787.05,
+     "hot": 11,
+     "frost": 0,
+     "rain": 332.4
+    },
+    {
+     "year": 2012,
+     "winkler": 1589.65,
+     "hot": 20,
+     "frost": 0,
+     "rain": 507.8
+    },
+    {
+     "year": 2013,
+     "winkler": 1592.05,
+     "hot": 23,
+     "frost": 0,
+     "rain": 408.4
+    },
+    {
+     "year": 2014,
+     "winkler": 1717.4,
+     "hot": 8,
+     "frost": 0,
+     "rain": 428.0
+    },
+    {
+     "year": 2015,
+     "winkler": 1651.75,
+     "hot": 18,
+     "frost": 0,
+     "rain": 426.5
+    },
+    {
+     "year": 2016,
+     "winkler": 1597.1,
+     "hot": 20,
+     "frost": 0,
+     "rain": 288.9
+    },
+    {
+     "year": 2017,
+     "winkler": 1764.35,
+     "hot": 28,
+     "frost": 0,
+     "rain": 352.4
+    },
+    {
+     "year": 2018,
+     "winkler": 1906.8,
+     "hot": 33,
+     "frost": 0,
+     "rain": 321.1
+    },
+    {
+     "year": 2019,
+     "winkler": 1771.1,
+     "hot": 30,
+     "frost": 0,
+     "rain": 486.3
+    },
+    {
+     "year": 2020,
+     "winkler": 1817.25,
+     "hot": 32,
+     "frost": 0,
+     "rain": 643.8
+    },
+    {
+     "year": 2021,
+     "winkler": 1621.6,
+     "hot": 17,
+     "frost": 0,
+     "rain": 468.6
+    },
+    {
+     "year": 2022,
+     "winkler": 2133.85,
+     "hot": 45,
+     "frost": 2,
+     "rain": 313.0
+    },
+    {
+     "year": 2023,
+     "winkler": 2026.25,
+     "hot": 32,
+     "frost": 0,
+     "rain": 472.1
+    },
+    {
+     "year": 2024,
+     "winkler": 1711.8,
+     "hot": 14,
+     "frost": 0,
+     "rain": 469.3
+    }
+   ]
+  },
+  {
+   "id": "33236002",
+   "name": "Cap-Ferret",
+   "lat": 44.6305,
+   "lon": -1.251667,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1717.95,
+     "hot": 17,
+     "frost": 0,
+     "rain": 411.5
+    },
+    {
+     "year": 1962,
+     "winkler": 1525.9,
+     "hot": 7,
+     "frost": 0,
+     "rain": 323.2
+    },
+    {
+     "year": 1963,
+     "winkler": 1474.1,
+     "hot": 3,
+     "frost": 0,
+     "rain": 409.6
+    },
+    {
+     "year": 1964,
+     "winkler": 1677.5,
+     "hot": 13,
+     "frost": 0,
+     "rain": 448.0
+    },
+    {
+     "year": 1965,
+     "winkler": 1432.6,
+     "hot": 3,
+     "frost": 0,
+     "rain": 483.6
+    },
+    {
+     "year": 1966,
+     "winkler": 1613.4,
+     "hot": 5,
+     "frost": 0,
+     "rain": 552.4
+    },
+    {
+     "year": 1967,
+     "winkler": 1533.5,
+     "hot": 4,
+     "frost": 0,
+     "rain": 445.4
+    },
+    {
+     "year": 1968,
+     "winkler": 1616.6,
+     "hot": 7,
+     "frost": 0,
+     "rain": 573.0
+    },
+    {
+     "year": 1969,
+     "winkler": 1560.7,
+     "hot": 5,
+     "frost": 0,
+     "rain": 439.7
+    },
+    {
+     "year": 1970,
+     "winkler": 1592.05,
+     "hot": 10,
+     "frost": 0,
+     "rain": 287.5
+    },
+    {
+     "year": 1971,
+     "winkler": 1667.0,
+     "hot": 14,
+     "frost": 0,
+     "rain": 426.4
+    },
+    {
+     "year": 1972,
+     "winkler": 1245.05,
+     "hot": 4,
+     "frost": 0,
+     "rain": 320.0
+    },
+    {
+     "year": 1973,
+     "winkler": 1620.6,
+     "hot": 11,
+     "frost": 0,
+     "rain": 528.0
+    },
+    {
+     "year": 1974,
+     "winkler": 1360.5,
+     "hot": 8,
+     "frost": 0,
+     "rain": 529.2
+    },
+    {
+     "year": 1975,
+     "winkler": 1565.35,
+     "hot": 9,
+     "frost": 1,
+     "rain": 449.5
+    },
+    {
+     "year": 1976,
+     "winkler": 1636.85,
+     "hot": 7,
+     "frost": 0,
+     "rain": 345.5
+    },
+    {
+     "year": 1977,
+     "winkler": 1408.3,
+     "hot": 1,
+     "frost": 0,
+     "rain": 451.1
+    },
+    {
+     "year": 1978,
+     "winkler": 1363.2,
+     "hot": 3,
+     "frost": 0,
+     "rain": 267.4
+    },
+    {
+     "year": 1979,
+     "winkler": 1479.45,
+     "hot": 4,
+     "frost": 0,
+     "rain": 332.8
+    },
+    {
+     "year": 1980,
+     "winkler": 1422.9,
+     "hot": 5,
+     "frost": 0,
+     "rain": 539.0
+    },
+    {
+     "year": 1981,
+     "winkler": 1567.25,
+     "hot": 4,
+     "frost": 0,
+     "rain": 407.1
+    },
+    {
+     "year": 1982,
+     "winkler": 1680.5,
+     "hot": 15,
+     "frost": 0,
+     "rain": 418.0
+    },
+    {
+     "year": 1983,
+     "winkler": 1603.15,
+     "hot": 11,
+     "frost": 0,
+     "rain": 426.9
+    },
+    {
+     "year": 1984,
+     "winkler": 1466.9,
+     "hot": 11,
+     "frost": 0,
+     "rain": 473.5
+    },
+    {
+     "year": 1985,
+     "winkler": 1555.75,
+     "hot": 7,
+     "frost": 0,
+     "rain": 307.6
+    },
+    {
+     "year": 1986,
+     "winkler": 1474.65,
+     "hot": 7,
+     "frost": 0,
+     "rain": 395.7
+    },
+    {
+     "year": 1987,
+     "winkler": 1619.1,
+     "hot": 11,
+     "frost": 0,
+     "rain": 470.9
+    },
+    {
+     "year": 1988,
+     "winkler": 1605.6,
+     "hot": 4,
+     "frost": 0,
+     "rain": 444.4
+    },
+    {
+     "year": 1989,
+     "winkler": 1727.35,
+     "hot": 9,
+     "frost": 0,
+     "rain": 380.5
+    },
+    {
+     "year": 1990,
+     "winkler": 1727.3,
+     "hot": 12,
+     "frost": 0,
+     "rain": 484.4
+    },
+    {
+     "year": 1991,
+     "winkler": 1587.0,
+     "hot": 10,
+     "frost": 0,
+     "rain": 346.5
+    },
+    {
+     "year": 1992,
+     "winkler": 1571.0,
+     "hot": 10,
+     "frost": 0,
+     "rain": 634.0
+    },
+    {
+     "year": 1993,
+     "winkler": 1518.85,
+     "hot": 7,
+     "frost": 0,
+     "rain": 628.6
+    },
+    {
+     "year": 1994,
+     "winkler": 1654.9,
+     "hot": 6,
+     "frost": 0,
+     "rain": 587.0
+    },
+    {
+     "year": 1995,
+     "winkler": 1741.0,
+     "hot": 10,
+     "frost": 0,
+     "rain": 338.7
+    },
+    {
+     "year": 1996,
+     "winkler": 1604.1,
+     "hot": 9,
+     "frost": 0,
+     "rain": 376.4
+    },
+    {
+     "year": 1997,
+     "winkler": 1843.75,
+     "hot": 5,
+     "frost": 0,
+     "rain": 370.0
+    },
+    {
+     "year": 1998,
+     "winkler": 1670.6,
+     "hot": 8,
+     "frost": 0,
+     "rain": 554.0
+    },
+    {
+     "year": 1999,
+     "winkler": 1848.35,
+     "hot": 8,
+     "frost": 0,
+     "rain": 398.8
+    },
+    {
+     "year": 2000,
+     "winkler": 1760.95,
+     "hot": 15,
+     "frost": 0,
+     "rain": 426.2
+    },
+    {
+     "year": 2001,
+     "winkler": 1729.35,
+     "hot": 8,
+     "frost": 0,
+     "rain": 390.0
+    },
+    {
+     "year": 2002,
+     "winkler": 1593.35,
+     "hot": 4,
+     "frost": 0,
+     "rain": 388.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1943.2,
+     "hot": 18,
+     "frost": 0,
+     "rain": 418.8
+    },
+    {
+     "year": 2004,
+     "winkler": 1765.7,
+     "hot": 15,
+     "frost": 0,
+     "rain": 413.0
+    },
+    {
+     "year": 2005,
+     "winkler": 1861.65,
+     "hot": 14,
+     "frost": 0,
+     "rain": 250.8
+    },
+    {
+     "year": 2006,
+     "winkler": 1994.7,
+     "hot": 18,
+     "frost": 0,
+     "rain": 248.8
+    },
+    {
+     "year": 2007,
+     "winkler": 1647.4,
+     "hot": 9,
+     "frost": 0,
+     "rain": 429.0
+    },
+    {
+     "year": 2008,
+     "winkler": 1653.7,
+     "hot": 6,
+     "frost": 0,
+     "rain": 548.6
+    },
+    {
+     "year": 2009,
+     "winkler": 1807.05,
+     "hot": 10,
+     "frost": 0,
+     "rain": 385.4
+    },
+    {
+     "year": 2010,
+     "winkler": 1716.35,
+     "hot": 6,
+     "frost": 0,
+     "rain": 276.9
+    },
+    {
+     "year": 2011,
+     "winkler": 1932.95,
+     "hot": 14,
+     "frost": 0,
+     "rain": 203.9
+    },
+    {
+     "year": 2012,
+     "winkler": 1796.7,
+     "hot": 14,
+     "frost": 0,
+     "rain": 461.8
+    },
+    {
+     "year": 2013,
+     "winkler": 1754.65,
+     "hot": 12,
+     "frost": 0,
+     "rain": 533.8
+    },
+    {
+     "year": 2014,
+     "winkler": 1948.85,
+     "hot": 6,
+     "frost": 0,
+     "rain": 291.3
+    },
+    {
+     "year": 2015,
+     "winkler": 1835.25,
+     "hot": 13,
+     "frost": 0,
+     "rain": 203.0
+    },
+    {
+     "year": 2016,
+     "winkler": 1832.05,
+     "hot": 15,
+     "frost": 0,
+     "rain": 202.6
+    },
+    {
+     "year": 2017,
+     "winkler": 1935.85,
+     "hot": 21,
+     "frost": 0,
+     "rain": 322.4
+    },
+    {
+     "year": 2018,
+     "winkler": 1959.7,
+     "hot": 12,
+     "frost": 0,
+     "rain": 363.9
+    },
+    {
+     "year": 2019,
+     "winkler": 1885.8,
+     "hot": 13,
+     "frost": 0,
+     "rain": 355.9
+    },
+    {
+     "year": 2020,
+     "winkler": 2010.5,
+     "hot": 21,
+     "frost": 0,
+     "rain": 448.9
+    },
+    {
+     "year": 2021,
+     "winkler": 1798.6,
+     "hot": 7,
+     "frost": 0,
+     "rain": 294.6
+    },
+    {
+     "year": 2022,
+     "winkler": 2231.05,
+     "hot": 30,
+     "frost": 0,
+     "rain": 226.3
+    },
+    {
+     "year": 2023,
+     "winkler": 2212.2,
+     "hot": 20,
+     "frost": 0,
+     "rain": 514.5
+    },
+    {
+     "year": 2024,
+     "winkler": 1901.55,
+     "hot": 10,
+     "frost": 0,
+     "rain": 552.3
+    }
+   ]
+  },
+  {
+   "id": "51230002",
+   "name": "Épernay",
+   "lat": 49.033333,
+   "lon": 4.0,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1209.5,
+     "hot": 15,
+     "frost": 0,
+     "rain": 392.2
+    },
+    {
+     "year": 1962,
+     "winkler": 965.2,
+     "hot": 4,
+     "frost": 0,
+     "rain": 212.3
+    },
+    {
+     "year": 1963,
+     "winkler": 984.85,
+     "hot": 3,
+     "frost": 2,
+     "rain": 382.5
+    },
+    {
+     "year": 1964,
+     "winkler": 1193.75,
+     "hot": 15,
+     "frost": 0,
+     "rain": 307.8
+    },
+    {
+     "year": 1965,
+     "winkler": 867.05,
+     "hot": 2,
+     "frost": 0,
+     "rain": 429.9
+    },
+    {
+     "year": 1966,
+     "winkler": 1109.8,
+     "hot": 4,
+     "frost": 0,
+     "rain": 432.6
+    },
+    {
+     "year": 1967,
+     "winkler": 1095.3,
+     "hot": 7,
+     "frost": 3,
+     "rain": 431.4
+    },
+    {
+     "year": 1968,
+     "winkler": 972.8,
+     "hot": 3,
+     "frost": 8,
+     "rain": 378.5
+    },
+    {
+     "year": 1969,
+     "winkler": 1109.15,
+     "hot": 7,
+     "frost": 3,
+     "rain": 421.1
+    },
+    {
+     "year": 1970,
+     "winkler": 1111.55,
+     "hot": 1,
+     "frost": 6,
+     "rain": 395.8
+    },
+    {
+     "year": 1971,
+     "winkler": 1133.15,
+     "hot": 6,
+     "frost": 2,
+     "rain": 379.5
+    },
+    {
+     "year": 1972,
+     "winkler": 832.95,
+     "hot": 2,
+     "frost": 0,
+     "rain": 394.7
+    },
+    {
+     "year": 1973,
+     "winkler": 1188.75,
+     "hot": 15,
+     "frost": 3,
+     "rain": 422.1
+    },
+    {
+     "year": 1974,
+     "winkler": 938.85,
+     "hot": 3,
+     "frost": 0,
+     "rain": 490.2
+    },
+    {
+     "year": 1975,
+     "winkler": 1143.6,
+     "hot": 13,
+     "frost": 6,
+     "rain": 424.0
+    },
+    {
+     "year": 1976,
+     "winkler": 1317.45,
+     "hot": 24,
+     "frost": 2,
+     "rain": 224.4
+    },
+    {
+     "year": 1977,
+     "winkler": 948.15,
+     "hot": 6,
+     "frost": 5,
+     "rain": 353.3
+    },
+    {
+     "year": 1978,
+     "winkler": 874.65,
+     "hot": 3,
+     "frost": 3,
+     "rain": 379.1
+    },
+    {
+     "year": 1979,
+     "winkler": 1022.3,
+     "hot": 3,
+     "frost": 2,
+     "rain": 395.7
+    },
+    {
+     "year": 1980,
+     "winkler": 924.0,
+     "hot": 2,
+     "frost": 0,
+     "rain": 387.9
+    },
+    {
+     "year": 1981,
+     "winkler": 1059.15,
+     "hot": 5,
+     "frost": 1,
+     "rain": 529.0
+    },
+    {
+     "year": 1982,
+     "winkler": 1261.7,
+     "hot": 12,
+     "frost": 1,
+     "rain": 353.0
+    },
+    {
+     "year": 1983,
+     "winkler": 1239.7,
+     "hot": 13,
+     "frost": 1,
+     "rain": 400.2
+    },
+    {
+     "year": 1984,
+     "winkler": 977.65,
+     "hot": 5,
+     "frost": 1,
+     "rain": 418.2
+    },
+    {
+     "year": 1985,
+     "winkler": 1105.6,
+     "hot": 1,
+     "frost": 1,
+     "rain": 287.7
+    },
+    {
+     "year": 1986,
+     "winkler": 1026.4,
+     "hot": 8,
+     "frost": 3,
+     "rain": 400.7
+    },
+    {
+     "year": 1987,
+     "winkler": 1056.3,
+     "hot": 5,
+     "frost": 1,
+     "rain": 590.0
+    },
+    {
+     "year": 1988,
+     "winkler": 1095.05,
+     "hot": 4,
+     "frost": 2,
+     "rain": 430.1
+    },
+    {
+     "year": 1989,
+     "winkler": 1218.3,
+     "hot": 7,
+     "frost": 1,
+     "rain": 402.3
+    },
+    {
+     "year": 1990,
+     "winkler": 1198.95,
+     "hot": 17,
+     "frost": 0,
+     "rain": 380.0
+    },
+    {
+     "year": 1991,
+     "winkler": 1141.9,
+     "hot": 10,
+     "frost": 2,
+     "rain": 292.1
+    },
+    {
+     "year": 1992,
+     "winkler": 1261.25,
+     "hot": 14,
+     "frost": 0,
+     "rain": 424.3
+    },
+    {
+     "year": 1993,
+     "winkler": 1215.6,
+     "hot": 3,
+     "frost": 0,
+     "rain": 392.3
+    },
+    {
+     "year": 1994,
+     "winkler": 1305.8,
+     "hot": 23,
+     "frost": 2,
+     "rain": 431.6
+    },
+    {
+     "year": 1995,
+     "winkler": 1318.85,
+     "hot": 23,
+     "frost": 0,
+     "rain": 346.4
+    },
+    {
+     "year": 1996,
+     "winkler": 1071.0,
+     "hot": 5,
+     "frost": 5,
+     "rain": 288.6
+    },
+    {
+     "year": 1997,
+     "winkler": 1331.5,
+     "hot": 14,
+     "frost": 1,
+     "rain": 402.4
+    },
+    {
+     "year": 1998,
+     "winkler": 1224.9,
+     "hot": 12,
+     "frost": 2,
+     "rain": 496.8
+    },
+    {
+     "year": 1999,
+     "winkler": 1408.35,
+     "hot": 14,
+     "frost": 0,
+     "rain": 405.8
+    },
+    {
+     "year": 2000,
+     "winkler": 1297.55,
+     "hot": 6,
+     "frost": 0,
+     "rain": 501.8
+    },
+    {
+     "year": 2001,
+     "winkler": 1299.15,
+     "hot": 13,
+     "frost": 1,
+     "rain": 566.0
+    },
+    {
+     "year": 2002,
+     "winkler": 1231.25,
+     "hot": 12,
+     "frost": 1,
+     "rain": 327.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1521.5,
+     "hot": 23,
+     "frost": 4,
+     "rain": 349.2
+    }
+   ]
+  },
+  {
+   "id": "51545001",
+   "name": "Sommesous",
+   "lat": 48.734167,
+   "lon": 4.2075,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1328.95,
+     "hot": 20,
+     "frost": 0,
+     "rain": 428.7
+    },
+    {
+     "year": 1962,
+     "winkler": 1162.75,
+     "hot": 15,
+     "frost": 0,
+     "rain": 251.2
+    },
+    {
+     "year": 1963,
+     "winkler": 1142.25,
+     "hot": 7,
+     "frost": 1,
+     "rain": 470.7
+    },
+    {
+     "year": 1964,
+     "winkler": 1328.4,
+     "hot": 28,
+     "frost": 0,
+     "rain": 325.6
+    },
+    {
+     "year": 1965,
+     "winkler": 1005.9,
+     "hot": 8,
+     "frost": 1,
+     "rain": 460.5
+    },
+    {
+     "year": 1966,
+     "winkler": 1303.9,
+     "hot": 12,
+     "frost": 1,
+     "rain": 465.6
+    },
+    {
+     "year": 1967,
+     "winkler": 1296.4,
+     "hot": 23,
+     "frost": 5,
+     "rain": 477.7
+    },
+    {
+     "year": 1968,
+     "winkler": 1132.0,
+     "hot": 6,
+     "frost": 5,
+     "rain": 499.3
+    },
+    {
+     "year": 1969,
+     "winkler": 1234.65,
+     "hot": 20,
+     "frost": 1,
+     "rain": 387.1
+    },
+    {
+     "year": 1970,
+     "winkler": 1178.8,
+     "hot": 10,
+     "frost": 1,
+     "rain": 406.2
+    },
+    {
+     "year": 1971,
+     "winkler": 1077.25,
+     "hot": 6,
+     "frost": 3,
+     "rain": 391.8
+    },
+    {
+     "year": 1972,
+     "winkler": 765.25,
+     "hot": 2,
+     "frost": 1,
+     "rain": 397.9
+    },
+    {
+     "year": 1973,
+     "winkler": 1065.4,
+     "hot": 24,
+     "frost": 10,
+     "rain": 388.0
+    },
+    {
+     "year": 1974,
+     "winkler": 834.95,
+     "hot": 5,
+     "frost": 8,
+     "rain": 442.8
+    },
+    {
+     "year": 1975,
+     "winkler": 1031.15,
+     "hot": 14,
+     "frost": 7,
+     "rain": 404.9
+    },
+    {
+     "year": 1976,
+     "winkler": 1165.25,
+     "hot": 28,
+     "frost": 12,
+     "rain": 300.4
+    },
+    {
+     "year": 1977,
+     "winkler": 873.15,
+     "hot": 1,
+     "frost": 8,
+     "rain": 406.7
+    },
+    {
+     "year": 1978,
+     "winkler": 737.35,
+     "hot": 3,
+     "frost": 11,
+     "rain": 373.5
+    },
+    {
+     "year": 1979,
+     "winkler": 941.8,
+     "hot": 4,
+     "frost": 7,
+     "rain": 424.3
+    },
+    {
+     "year": 1980,
+     "winkler": 879.8,
+     "hot": 3,
+     "frost": 5,
+     "rain": 516.6
+    },
+    {
+     "year": 1981,
+     "winkler": 970.25,
+     "hot": 7,
+     "frost": 6,
+     "rain": 562.3
+    },
+    {
+     "year": 1982,
+     "winkler": 1139.65,
+     "hot": 13,
+     "frost": 8,
+     "rain": 373.7
+    },
+    {
+     "year": 1983,
+     "winkler": 1177.8,
+     "hot": 17,
+     "frost": 1,
+     "rain": 422.2
+    },
+    {
+     "year": 1984,
+     "winkler": 838.15,
+     "hot": 8,
+     "frost": 12,
+     "rain": 416.4
+    },
+    {
+     "year": 1985,
+     "winkler": 982.55,
+     "hot": 3,
+     "frost": 5,
+     "rain": 433.6
+    },
+    {
+     "year": 1986,
+     "winkler": 941.3,
+     "hot": 8,
+     "frost": 4,
+     "rain": 526.9
+    },
+    {
+     "year": 1987,
+     "winkler": 986.75,
+     "hot": 6,
+     "frost": 1,
+     "rain": 554.3
+    },
+    {
+     "year": 1988,
+     "winkler": 1007.4,
+     "hot": 6,
+     "frost": 7,
+     "rain": 461.0
+    },
+    {
+     "year": 1989,
+     "winkler": 1099.1,
+     "hot": 11,
+     "frost": 4,
+     "rain": 357.5
+    },
+    {
+     "year": 1990,
+     "winkler": 1041.9,
+     "hot": 17,
+     "frost": 7,
+     "rain": 433.6
+    },
+    {
+     "year": 1991,
+     "winkler": 1018.45,
+     "hot": 12,
+     "frost": 7,
+     "rain": 304.3
+    },
+    {
+     "year": 1992,
+     "winkler": 995.25,
+     "hot": 14,
+     "frost": 7,
+     "rain": 477.2
+    },
+    {
+     "year": 1993,
+     "winkler": 875.0,
+     "hot": 5,
+     "frost": 4,
+     "rain": 489.3
+    },
+    {
+     "year": 1994,
+     "winkler": 995.15,
+     "hot": 24,
+     "frost": 11,
+     "rain": 465.1
+    },
+    {
+     "year": 1995,
+     "winkler": 1030.5,
+     "hot": 22,
+     "frost": 8,
+     "rain": 501.5
+    },
+    {
+     "year": 1996,
+     "winkler": 779.1,
+     "hot": 10,
+     "frost": 15,
+     "rain": 372.7
+    },
+    {
+     "year": 1997,
+     "winkler": 1121.5,
+     "hot": 16,
+     "frost": 14,
+     "rain": 522.3
+    },
+    {
+     "year": 1998,
+     "winkler": 1069.05,
+     "hot": 17,
+     "frost": 2,
+     "rain": 562.4
+    },
+    {
+     "year": 1999,
+     "winkler": 1253.6,
+     "hot": 19,
+     "frost": 2,
+     "rain": 504.4
+    },
+    {
+     "year": 2000,
+     "winkler": 1185.15,
+     "hot": 10,
+     "frost": 2,
+     "rain": 581.5
+    },
+    {
+     "year": 2001,
+     "winkler": 1173.0,
+     "hot": 21,
+     "frost": 4,
+     "rain": 698.6
+    },
+    {
+     "year": 2002,
+     "winkler": 1146.25,
+     "hot": 17,
+     "frost": 6,
+     "rain": 329.8
+    },
+    {
+     "year": 2003,
+     "winkler": 1462.0,
+     "hot": 34,
+     "frost": 11,
+     "rain": 350.8
+    },
+    {
+     "year": 2004,
+     "winkler": 1058.2,
+     "hot": 20,
+     "frost": 3,
+     "rain": 418.3
+    },
+    {
+     "year": 2005,
+     "winkler": 1177.6,
+     "hot": 28,
+     "frost": 3,
+     "rain": 450.9
+    },
+    {
+     "year": 2006,
+     "winkler": 1384.5,
+     "hot": 33,
+     "frost": 5,
+     "rain": 486.8
+    },
+    {
+     "year": 2007,
+     "winkler": 1156.25,
+     "hot": 6,
+     "frost": 3,
+     "rain": 481.6
+    },
+    {
+     "year": 2008,
+     "winkler": 1150.55,
+     "hot": 14,
+     "frost": 5,
+     "rain": 503.3
+    },
+    {
+     "year": 2009,
+     "winkler": 1330.25,
+     "hot": 26,
+     "frost": 0,
+     "rain": 404.5
+    },
+    {
+     "year": 2010,
+     "winkler": 1160.75,
+     "hot": 25,
+     "frost": 0,
+     "rain": 515.7
+    },
+    {
+     "year": 2011,
+     "winkler": 1311.25,
+     "hot": 18,
+     "frost": 5,
+     "rain": 396.5
+    },
+    {
+     "year": 2012,
+     "winkler": 1203.5,
+     "hot": 16,
+     "frost": 7,
+     "rain": 533.0
+    },
+    {
+     "year": 2013,
+     "winkler": 1212.25,
+     "hot": 21,
+     "frost": 5,
+     "rain": 594.8
+    },
+    {
+     "year": 2014,
+     "winkler": 1267.5,
+     "hot": 13,
+     "frost": 3,
+     "rain": 536.5
+    },
+    {
+     "year": 2015,
+     "winkler": 1277.25,
+     "hot": 37,
+     "frost": 5,
+     "rain": 367.0
+    },
+    {
+     "year": 2016,
+     "winkler": 1299.75,
+     "hot": 28,
+     "frost": 4,
+     "rain": 504.0
+    },
+    {
+     "year": 2017,
+     "winkler": 1377.75,
+     "hot": 29,
+     "frost": 7,
+     "rain": 473.4
+    },
+    {
+     "year": 2018,
+     "winkler": 1632.15,
+     "hot": 47,
+     "frost": 0,
+     "rain": 308.5
+    },
+    {
+     "year": 2019,
+     "winkler": 1354.75,
+     "hot": 26,
+     "frost": 6,
+     "rain": 352.0
+    },
+    {
+     "year": 2020,
+     "winkler": 1434.4,
+     "hot": 28,
+     "frost": 5,
+     "rain": 311.1
+    },
+    {
+     "year": 2021,
+     "winkler": 1197.1,
+     "hot": 12,
+     "frost": 9,
+     "rain": 393.9
+    },
+    {
+     "year": 2022,
+     "winkler": 1538.55,
+     "hot": 31,
+     "frost": 3,
+     "rain": 445.9
+    },
+    {
+     "year": 2023,
+     "winkler": 1503.0,
+     "hot": 26,
+     "frost": 3,
+     "rain": 589.8
+    },
+    {
+     "year": 2024,
+     "winkler": 1387.15,
+     "hot": 18,
+     "frost": 3,
+     "rain": 578.4
+    }
+   ]
+  },
+  {
+   "id": "21473001",
+   "name": "Dijon-Longvic",
+   "lat": 47.267833,
+   "lon": 5.088333,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1317.35,
+     "hot": 17,
+     "frost": 0,
+     "rain": 344.4
+    },
+    {
+     "year": 1962,
+     "winkler": 1183.35,
+     "hot": 10,
+     "frost": 1,
+     "rain": 303.5
+    },
+    {
+     "year": 1963,
+     "winkler": 1154.3,
+     "hot": 5,
+     "frost": 0,
+     "rain": 467.5
+    },
+    {
+     "year": 1964,
+     "winkler": 1385.4,
+     "hot": 20,
+     "frost": 0,
+     "rain": 253.3
+    },
+    {
+     "year": 1965,
+     "winkler": 981.15,
+     "hot": 2,
+     "frost": 0,
+     "rain": 643.0
+    },
+    {
+     "year": 1966,
+     "winkler": 1256.6,
+     "hot": 3,
+     "frost": 1,
+     "rain": 494.3
+    },
+    {
+     "year": 1967,
+     "winkler": 1250.8,
+     "hot": 8,
+     "frost": 2,
+     "rain": 417.7
+    },
+    {
+     "year": 1968,
+     "winkler": 1132.1,
+     "hot": 4,
+     "frost": 2,
+     "rain": 576.0
+    },
+    {
+     "year": 1969,
+     "winkler": 1226.4,
+     "hot": 14,
+     "frost": 2,
+     "rain": 340.1
+    },
+    {
+     "year": 1970,
+     "winkler": 1236.3,
+     "hot": 7,
+     "frost": 7,
+     "rain": 446.7
+    },
+    {
+     "year": 1971,
+     "winkler": 1315.8,
+     "hot": 17,
+     "frost": 0,
+     "rain": 294.7
+    },
+    {
+     "year": 1972,
+     "winkler": 1022.3,
+     "hot": 6,
+     "frost": 2,
+     "rain": 281.6
+    },
+    {
+     "year": 1973,
+     "winkler": 1404.0,
+     "hot": 20,
+     "frost": 4,
+     "rain": 356.5
+    },
+    {
+     "year": 1974,
+     "winkler": 1117.1,
+     "hot": 10,
+     "frost": 2,
+     "rain": 437.6
+    },
+    {
+     "year": 1975,
+     "winkler": 1252.65,
+     "hot": 11,
+     "frost": 5,
+     "rain": 498.5
+    },
+    {
+     "year": 1976,
+     "winkler": 1464.35,
+     "hot": 26,
+     "frost": 0,
+     "rain": 321.8
+    },
+    {
+     "year": 1977,
+     "winkler": 1112.95,
+     "hot": 0,
+     "frost": 4,
+     "rain": 648.1
+    },
+    {
+     "year": 1978,
+     "winkler": 1063.65,
+     "hot": 3,
+     "frost": 3,
+     "rain": 285.6
+    },
+    {
+     "year": 1979,
+     "winkler": 1230.1,
+     "hot": 5,
+     "frost": 3,
+     "rain": 490.6
+    },
+    {
+     "year": 1980,
+     "winkler": 1075.05,
+     "hot": 3,
+     "frost": 0,
+     "rain": 351.9
+    },
+    {
+     "year": 1981,
+     "winkler": 1180.05,
+     "hot": 4,
+     "frost": 1,
+     "rain": 609.2
+    },
+    {
+     "year": 1982,
+     "winkler": 1304.65,
+     "hot": 7,
+     "frost": 1,
+     "rain": 483.8
+    },
+    {
+     "year": 1983,
+     "winkler": 1327.15,
+     "hot": 23,
+     "frost": 1,
+     "rain": 580.5
+    },
+    {
+     "year": 1984,
+     "winkler": 1008.5,
+     "hot": 9,
+     "frost": 3,
+     "rain": 418.8
+    },
+    {
+     "year": 1985,
+     "winkler": 1154.3,
+     "hot": 7,
+     "frost": 0,
+     "rain": 296.3
+    },
+    {
+     "year": 1986,
+     "winkler": 1184.15,
+     "hot": 9,
+     "frost": 4,
+     "rain": 564.9
+    },
+    {
+     "year": 1987,
+     "winkler": 1160.35,
+     "hot": 9,
+     "frost": 2,
+     "rain": 618.8
+    },
+    {
+     "year": 1988,
+     "winkler": 1194.2,
+     "hot": 5,
+     "frost": 1,
+     "rain": 515.7
+    },
+    {
+     "year": 1989,
+     "winkler": 1267.4,
+     "hot": 9,
+     "frost": 1,
+     "rain": 472.6
+    },
+    {
+     "year": 1990,
+     "winkler": 1307.15,
+     "hot": 17,
+     "frost": 3,
+     "rain": 416.6
+    },
+    {
+     "year": 1991,
+     "winkler": 1284.1,
+     "hot": 14,
+     "frost": 3,
+     "rain": 403.5
+    },
+    {
+     "year": 1992,
+     "winkler": 1303.35,
+     "hot": 21,
+     "frost": 4,
+     "rain": 502.0
+    },
+    {
+     "year": 1993,
+     "winkler": 1193.3,
+     "hot": 10,
+     "frost": 1,
+     "rain": 662.7
+    },
+    {
+     "year": 1994,
+     "winkler": 1366.95,
+     "hot": 26,
+     "frost": 2,
+     "rain": 445.2
+    },
+    {
+     "year": 1995,
+     "winkler": 1264.7,
+     "hot": 15,
+     "frost": 1,
+     "rain": 529.4
+    },
+    {
+     "year": 1996,
+     "winkler": 1098.05,
+     "hot": 5,
+     "frost": 5,
+     "rain": 356.7
+    },
+    {
+     "year": 1997,
+     "winkler": 1349.7,
+     "hot": 10,
+     "frost": 3,
+     "rain": 412.2
+    },
+    {
+     "year": 1998,
+     "winkler": 1255.8,
+     "hot": 13,
+     "frost": 2,
+     "rain": 469.6
+    },
+    {
+     "year": 1999,
+     "winkler": 1391.35,
+     "hot": 9,
+     "frost": 2,
+     "rain": 551.4
+    },
+    {
+     "year": 2000,
+     "winkler": 1332.7,
+     "hot": 15,
+     "frost": 2,
+     "rain": 403.4
+    },
+    {
+     "year": 2001,
+     "winkler": 1297.7,
+     "hot": 16,
+     "frost": 3,
+     "rain": 480.6
+    },
+    {
+     "year": 2002,
+     "winkler": 1272.1,
+     "hot": 14,
+     "frost": 1,
+     "rain": 377.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1727.85,
+     "hot": 49,
+     "frost": 4,
+     "rain": 316.6
+    },
+    {
+     "year": 2004,
+     "winkler": 1316.25,
+     "hot": 13,
+     "frost": 0,
+     "rain": 499.0
+    },
+    {
+     "year": 2005,
+     "winkler": 1459.9,
+     "hot": 21,
+     "frost": 0,
+     "rain": 373.2
+    },
+    {
+     "year": 2006,
+     "winkler": 1558.35,
+     "hot": 24,
+     "frost": 5,
+     "rain": 427.2
+    },
+    {
+     "year": 2007,
+     "winkler": 1344.2,
+     "hot": 7,
+     "frost": 0,
+     "rain": 494.0
+    },
+    {
+     "year": 2008,
+     "winkler": 1210.25,
+     "hot": 7,
+     "frost": 5,
+     "rain": 589.0
+    },
+    {
+     "year": 2009,
+     "winkler": 1454.8,
+     "hot": 16,
+     "frost": 0,
+     "rain": 456.6
+    },
+    {
+     "year": 2010,
+     "winkler": 1237.2,
+     "hot": 14,
+     "frost": 2,
+     "rain": 508.3
+    },
+    {
+     "year": 2011,
+     "winkler": 1425.85,
+     "hot": 9,
+     "frost": 0,
+     "rain": 406.4
+    },
+    {
+     "year": 2012,
+     "winkler": 1346.75,
+     "hot": 12,
+     "frost": 1,
+     "rain": 537.1
+    },
+    {
+     "year": 2013,
+     "winkler": 1316.85,
+     "hot": 14,
+     "frost": 2,
+     "rain": 673.8
+    },
+    {
+     "year": 2014,
+     "winkler": 1405.65,
+     "hot": 12,
+     "frost": 1,
+     "rain": 412.2
+    },
+    {
+     "year": 2015,
+     "winkler": 1484.05,
+     "hot": 35,
+     "frost": 0,
+     "rain": 399.8
+    },
+    {
+     "year": 2016,
+     "winkler": 1375.6,
+     "hot": 25,
+     "frost": 2,
+     "rain": 534.6
+    },
+    {
+     "year": 2017,
+     "winkler": 1455.9,
+     "hot": 23,
+     "frost": 3,
+     "rain": 360.0
+    },
+    {
+     "year": 2018,
+     "winkler": 1741.9,
+     "hot": 35,
+     "frost": 1,
+     "rain": 340.5
+    },
+    {
+     "year": 2019,
+     "winkler": 1543.6,
+     "hot": 37,
+     "frost": 2,
+     "rain": 366.5
+    },
+    {
+     "year": 2020,
+     "winkler": 1623.55,
+     "hot": 32,
+     "frost": 3,
+     "rain": 404.2
+    },
+    {
+     "year": 2021,
+     "winkler": 1271.65,
+     "hot": 11,
+     "frost": 5,
+     "rain": 456.3
+    },
+    {
+     "year": 2022,
+     "winkler": 1780.25,
+     "hot": 41,
+     "frost": 3,
+     "rain": 388.3
+    },
+    {
+     "year": 2023,
+     "winkler": 1752.55,
+     "hot": 31,
+     "frost": 3,
+     "rain": 491.1
+    },
+    {
+     "year": 2024,
+     "winkler": 1515.45,
+     "hot": 23,
+     "frost": 1,
+     "rain": 579.4
+    }
+   ]
+  },
+  {
+   "id": "21527001",
+   "name": "La Rochepot",
+   "lat": 46.9525,
+   "lon": 4.674,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1195.55,
+     "hot": 20,
+     "frost": 0,
+     "rain": 443.3
+    },
+    {
+     "year": 1962,
+     "winkler": 1030.0,
+     "hot": 13,
+     "frost": 6,
+     "rain": 399.4
+    },
+    {
+     "year": 1963,
+     "winkler": 1002.0,
+     "hot": 6,
+     "frost": 3,
+     "rain": 472.1
+    },
+    {
+     "year": 1964,
+     "winkler": 1226.0,
+     "hot": 22,
+     "frost": 0,
+     "rain": 341.2
+    },
+    {
+     "year": 1965,
+     "winkler": 859.65,
+     "hot": 4,
+     "frost": 3,
+     "rain": 761.5
+    },
+    {
+     "year": 1966,
+     "winkler": 1102.5,
+     "hot": 7,
+     "frost": 2,
+     "rain": 440.1
+    },
+    {
+     "year": 1967,
+     "winkler": 1075.6,
+     "hot": 13,
+     "frost": 5,
+     "rain": 469.3
+    },
+    {
+     "year": 1968,
+     "winkler": 973.5,
+     "hot": 6,
+     "frost": 5,
+     "rain": 623.8
+    },
+    {
+     "year": 1969,
+     "winkler": 1023.0,
+     "hot": 12,
+     "frost": 5,
+     "rain": 456.8
+    },
+    {
+     "year": 1970,
+     "winkler": 982.85,
+     "hot": 2,
+     "frost": 10,
+     "rain": 414.3
+    },
+    {
+     "year": 1971,
+     "winkler": 1021.0,
+     "hot": 10,
+     "frost": 1,
+     "rain": 338.4
+    },
+    {
+     "year": 1972,
+     "winkler": 693.0,
+     "hot": 0,
+     "frost": 2,
+     "rain": 462.1
+    },
+    {
+     "year": 1973,
+     "winkler": 1050.1,
+     "hot": 6,
+     "frost": 9,
+     "rain": 428.2
+    },
+    {
+     "year": 1974,
+     "winkler": 868.35,
+     "hot": 5,
+     "frost": 3,
+     "rain": 404.9
+    },
+    {
+     "year": 1975,
+     "winkler": 968.0,
+     "hot": 8,
+     "frost": 8,
+     "rain": 579.3
+    },
+    {
+     "year": 1976,
+     "winkler": 1131.9,
+     "hot": 20,
+     "frost": 4,
+     "rain": 326.2
+    },
+    {
+     "year": 1977,
+     "winkler": 806.1,
+     "hot": 0,
+     "frost": 8,
+     "rain": 682.0
+    },
+    {
+     "year": 1978,
+     "winkler": 784.5,
+     "hot": 2,
+     "frost": 5,
+     "rain": 313.0
+    },
+    {
+     "year": 1979,
+     "winkler": 929.25,
+     "hot": 4,
+     "frost": 8,
+     "rain": 492.3
+    },
+    {
+     "year": 1980,
+     "winkler": 812.0,
+     "hot": 1,
+     "frost": 5,
+     "rain": 403.4
+    },
+    {
+     "year": 1981,
+     "winkler": 926.45,
+     "hot": 2,
+     "frost": 4,
+     "rain": 654.2
+    },
+    {
+     "year": 1982,
+     "winkler": 1068.75,
+     "hot": 5,
+     "frost": 2,
+     "rain": 408.2
+    },
+    {
+     "year": 1983,
+     "winkler": 1106.2,
+     "hot": 15,
+     "frost": 2,
+     "rain": 609.2
+    },
+    {
+     "year": 1984,
+     "winkler": 815.35,
+     "hot": 4,
+     "frost": 3,
+     "rain": 491.7
+    },
+    {
+     "year": 1985,
+     "winkler": 991.65,
+     "hot": 3,
+     "frost": 1,
+     "rain": 338.8
+    },
+    {
+     "year": 1986,
+     "winkler": 1084.25,
+     "hot": 12,
+     "frost": 5,
+     "rain": 572.4
+    },
+    {
+     "year": 1987,
+     "winkler": 1010.5,
+     "hot": 3,
+     "frost": 3,
+     "rain": 697.0
+    },
+    {
+     "year": 1988,
+     "winkler": 1011.2,
+     "hot": 2,
+     "frost": 1,
+     "rain": 556.0
+    },
+    {
+     "year": 1989,
+     "winkler": 1104.4,
+     "hot": 7,
+     "frost": 2,
+     "rain": 457.8
+    },
+    {
+     "year": 1990,
+     "winkler": 1115.0,
+     "hot": 13,
+     "frost": 3,
+     "rain": 516.1
+    },
+    {
+     "year": 1991,
+     "winkler": 1100.0,
+     "hot": 9,
+     "frost": 4,
+     "rain": 357.6
+    },
+    {
+     "year": 1992,
+     "winkler": 1113.15,
+     "hot": 15,
+     "frost": 2,
+     "rain": 507.9
+    },
+    {
+     "year": 1993,
+     "winkler": 1005.75,
+     "hot": 3,
+     "frost": 1,
+     "rain": 583.2
+    },
+    {
+     "year": 1994,
+     "winkler": 1184.0,
+     "hot": 19,
+     "frost": 5,
+     "rain": 489.8
+    },
+    {
+     "year": 1995,
+     "winkler": 1130.0,
+     "hot": 16,
+     "frost": 2,
+     "rain": 394.9
+    },
+    {
+     "year": 1996,
+     "winkler": 919.05,
+     "hot": 5,
+     "frost": 7,
+     "rain": 413.7
+    },
+    {
+     "year": 1997,
+     "winkler": 1216.25,
+     "hot": 13,
+     "frost": 4,
+     "rain": 397.7
+    },
+    {
+     "year": 1998,
+     "winkler": 1084.0,
+     "hot": 14,
+     "frost": 2,
+     "rain": 551.6
+    },
+    {
+     "year": 1999,
+     "winkler": 1241.25,
+     "hot": 10,
+     "frost": 2,
+     "rain": 497.1
+    },
+    {
+     "year": 2000,
+     "winkler": 1147.75,
+     "hot": 11,
+     "frost": 2,
+     "rain": 536.8
+    },
+    {
+     "year": 2001,
+     "winkler": 1134.25,
+     "hot": 15,
+     "frost": 4,
+     "rain": 567.0
+    },
+    {
+     "year": 2002,
+     "winkler": 1105.25,
+     "hot": 13,
+     "frost": 3,
+     "rain": 386.6
+    },
+    {
+     "year": 2003,
+     "winkler": 1567.25,
+     "hot": 46,
+     "frost": 5,
+     "rain": 352.6
+    },
+    {
+     "year": 2004,
+     "winkler": 1147.25,
+     "hot": 12,
+     "frost": 1,
+     "rain": 515.1
+    },
+    {
+     "year": 2005,
+     "winkler": 1256.5,
+     "hot": 23,
+     "frost": 1,
+     "rain": 371.7
+    },
+    {
+     "year": 2006,
+     "winkler": 1368.75,
+     "hot": 20,
+     "frost": 6,
+     "rain": 550.0
+    },
+    {
+     "year": 2007,
+     "winkler": 1153.0,
+     "hot": 5,
+     "frost": 1,
+     "rain": 553.3
+    },
+    {
+     "year": 2008,
+     "winkler": 1070.25,
+     "hot": 6,
+     "frost": 4,
+     "rain": 653.4
+    },
+    {
+     "year": 2009,
+     "winkler": 1289.0,
+     "hot": 15,
+     "frost": 0,
+     "rain": 467.5
+    },
+    {
+     "year": 2010,
+     "winkler": 1112.0,
+     "hot": 17,
+     "frost": 5,
+     "rain": 607.8
+    },
+    {
+     "year": 2011,
+     "winkler": 1298.0,
+     "hot": 12,
+     "frost": 2,
+     "rain": 443.9
+    },
+    {
+     "year": 2012,
+     "winkler": 1217.25,
+     "hot": 11,
+     "frost": 3,
+     "rain": 675.4
+    },
+    {
+     "year": 2013,
+     "winkler": 1180.45,
+     "hot": 15,
+     "frost": 4,
+     "rain": 733.5
+    },
+    {
+     "year": 2016,
+     "winkler": 1185.3,
+     "hot": 17,
+     "frost": 4,
+     "rain": 575.8
+    },
+    {
+     "year": 2017,
+     "winkler": 1235.15,
+     "hot": 20,
+     "frost": 7,
+     "rain": 391.9
+    },
+    {
+     "year": 2018,
+     "winkler": 1483.35,
+     "hot": 20,
+     "frost": 1,
+     "rain": 386.6
+    },
+    {
+     "year": 2019,
+     "winkler": 1271.65,
+     "hot": 20,
+     "frost": 5,
+     "rain": 441.9
+    },
+    {
+     "year": 2020,
+     "winkler": 1347.3,
+     "hot": 23,
+     "frost": 3,
+     "rain": 517.9
+    },
+    {
+     "year": 2021,
+     "winkler": 1048.55,
+     "hot": 6,
+     "frost": 9,
+     "rain": 597.5
+    },
+    {
+     "year": 2022,
+     "winkler": 1508.5,
+     "hot": 29,
+     "frost": 6,
+     "rain": 457.3
+    },
+    {
+     "year": 2023,
+     "winkler": 1487.05,
+     "hot": 22,
+     "frost": 4,
+     "rain": 482.1
+    },
+    {
+     "year": 2024,
+     "winkler": 1235.25,
+     "hot": 13,
+     "frost": 2,
+     "rain": 738.0
+    }
+   ]
+  },
+  {
+   "id": "68205001",
+   "name": "Colmar-Meyenheim",
+   "lat": 47.928667,
+   "lon": 7.407667,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1272.1,
+     "hot": 15,
+     "frost": 0,
+     "rain": 396.9
+    },
+    {
+     "year": 1962,
+     "winkler": 1116.05,
+     "hot": 13,
+     "frost": 2,
+     "rain": 215.0
+    },
+    {
+     "year": 1963,
+     "winkler": 1133.5,
+     "hot": 8,
+     "frost": 2,
+     "rain": 444.1
+    },
+    {
+     "year": 1964,
+     "winkler": 1277.65,
+     "hot": 19,
+     "frost": 1,
+     "rain": 334.2
+    },
+    {
+     "year": 1965,
+     "winkler": 978.4,
+     "hot": 6,
+     "frost": 3,
+     "rain": 453.3
+    },
+    {
+     "year": 1966,
+     "winkler": 1227.4,
+     "hot": 8,
+     "frost": 2,
+     "rain": 414.2
+    },
+    {
+     "year": 1967,
+     "winkler": 1252.55,
+     "hot": 18,
+     "frost": 8,
+     "rain": 423.1
+    },
+    {
+     "year": 1968,
+     "winkler": 1107.1,
+     "hot": 6,
+     "frost": 7,
+     "rain": 550.2
+    },
+    {
+     "year": 1969,
+     "winkler": 1158.4,
+     "hot": 10,
+     "frost": 6,
+     "rain": 387.4
+    },
+    {
+     "year": 1970,
+     "winkler": 1163.45,
+     "hot": 8,
+     "frost": 3,
+     "rain": 365.7
+    },
+    {
+     "year": 1971,
+     "winkler": 1257.75,
+     "hot": 17,
+     "frost": 3,
+     "rain": 313.0
+    },
+    {
+     "year": 1972,
+     "winkler": 906.7,
+     "hot": 4,
+     "frost": 3,
+     "rain": 332.7
+    },
+    {
+     "year": 1973,
+     "winkler": 1242.2,
+     "hot": 19,
+     "frost": 10,
+     "rain": 383.1
+    },
+    {
+     "year": 1974,
+     "winkler": 1065.15,
+     "hot": 10,
+     "frost": 6,
+     "rain": 323.7
+    },
+    {
+     "year": 1975,
+     "winkler": 1179.7,
+     "hot": 14,
+     "frost": 6,
+     "rain": 422.1
+    },
+    {
+     "year": 1976,
+     "winkler": 1296.25,
+     "hot": 30,
+     "frost": 6,
+     "rain": 346.3
+    },
+    {
+     "year": 1977,
+     "winkler": 1050.95,
+     "hot": 2,
+     "frost": 7,
+     "rain": 381.7
+    },
+    {
+     "year": 1978,
+     "winkler": 1002.05,
+     "hot": 5,
+     "frost": 5,
+     "rain": 375.2
+    },
+    {
+     "year": 1979,
+     "winkler": 1174.0,
+     "hot": 8,
+     "frost": 8,
+     "rain": 399.1
+    },
+    {
+     "year": 1980,
+     "winkler": 1048.3,
+     "hot": 7,
+     "frost": 5,
+     "rain": 370.9
+    },
+    {
+     "year": 1981,
+     "winkler": 1171.45,
+     "hot": 8,
+     "frost": 4,
+     "rain": 374.7
+    },
+    {
+     "year": 1982,
+     "winkler": 1290.8,
+     "hot": 10,
+     "frost": 7,
+     "rain": 453.1
+    },
+    {
+     "year": 1983,
+     "winkler": 1440.75,
+     "hot": 23,
+     "frost": 0,
+     "rain": 513.0
+    },
+    {
+     "year": 1984,
+     "winkler": 1113.25,
+     "hot": 10,
+     "frost": 2,
+     "rain": 323.6
+    },
+    {
+     "year": 1985,
+     "winkler": 1274.85,
+     "hot": 8,
+     "frost": 3,
+     "rain": 323.1
+    },
+    {
+     "year": 1986,
+     "winkler": 1181.15,
+     "hot": 15,
+     "frost": 5,
+     "rain": 453.7
+    },
+    {
+     "year": 1987,
+     "winkler": 1175.45,
+     "hot": 10,
+     "frost": 6,
+     "rain": 498.7
+    },
+    {
+     "year": 1988,
+     "winkler": 1188.5,
+     "hot": 10,
+     "frost": 3,
+     "rain": 357.1
+    },
+    {
+     "year": 1989,
+     "winkler": 1206.7,
+     "hot": 9,
+     "frost": 2,
+     "rain": 424.2
+    },
+    {
+     "year": 1990,
+     "winkler": 1313.6,
+     "hot": 16,
+     "frost": 1,
+     "rain": 318.4
+    },
+    {
+     "year": 1991,
+     "winkler": 1272.85,
+     "hot": 20,
+     "frost": 6,
+     "rain": 269.7
+    },
+    {
+     "year": 1992,
+     "winkler": 1412.9,
+     "hot": 27,
+     "frost": 4,
+     "rain": 311.2
+    },
+    {
+     "year": 1993,
+     "winkler": 1281.65,
+     "hot": 17,
+     "frost": 0,
+     "rain": 390.4
+    },
+    {
+     "year": 1994,
+     "winkler": 1408.1,
+     "hot": 26,
+     "frost": 0,
+     "rain": 415.6
+    },
+    {
+     "year": 1995,
+     "winkler": 1309.55,
+     "hot": 16,
+     "frost": 2,
+     "rain": 462.2
+    },
+    {
+     "year": 1996,
+     "winkler": 1102.25,
+     "hot": 10,
+     "frost": 5,
+     "rain": 432.4
+    },
+    {
+     "year": 1997,
+     "winkler": 1303.2,
+     "hot": 10,
+     "frost": 14,
+     "rain": 431.8
+    },
+    {
+     "year": 1998,
+     "winkler": 1311.45,
+     "hot": 20,
+     "frost": 2,
+     "rain": 438.8
+    },
+    {
+     "year": 1999,
+     "winkler": 1384.5,
+     "hot": 12,
+     "frost": 1,
+     "rain": 533.8
+    },
+    {
+     "year": 2000,
+     "winkler": 1348.0,
+     "hot": 18,
+     "frost": 3,
+     "rain": 447.0
+    },
+    {
+     "year": 2001,
+     "winkler": 1348.15,
+     "hot": 17,
+     "frost": 3,
+     "rain": 405.0
+    },
+    {
+     "year": 2002,
+     "winkler": 1228.25,
+     "hot": 13,
+     "frost": 2,
+     "rain": 559.0
+    },
+    {
+     "year": 2003,
+     "winkler": 1652.8,
+     "hot": 55,
+     "frost": 8,
+     "rain": 314.0
+    },
+    {
+     "year": 2004,
+     "winkler": 1311.25,
+     "hot": 17,
+     "frost": 1,
+     "rain": 499.2
+    },
+    {
+     "year": 2005,
+     "winkler": 1389.3,
+     "hot": 26,
+     "frost": 3,
+     "rain": 384.8
+    },
+    {
+     "year": 2006,
+     "winkler": 1538.55,
+     "hot": 26,
+     "frost": 4,
+     "rain": 545.8
+    },
+    {
+     "year": 2007,
+     "winkler": 1357.9,
+     "hot": 8,
+     "frost": 0,
+     "rain": 477.8
+    },
+    {
+     "year": 2008,
+     "winkler": 1281.5,
+     "hot": 8,
+     "frost": 3,
+     "rain": 575.8
+    },
+    {
+     "year": 2009,
+     "winkler": 1500.2,
+     "hot": 21,
+     "frost": 0,
+     "rain": 351.8
+    },
+    {
+     "year": 2010,
+     "winkler": 1251.35,
+     "hot": 21,
+     "frost": 2,
+     "rain": 365.6
+    },
+    {
+     "year": 2011,
+     "winkler": 1463.7,
+     "hot": 13,
+     "frost": 1,
+     "rain": 301.2
+    },
+    {
+     "year": 2012,
+     "winkler": 1410.1,
+     "hot": 16,
+     "frost": 3,
+     "rain": 459.5
+    },
+    {
+     "year": 2013,
+     "winkler": 1428.1,
+     "hot": 22,
+     "frost": 4,
+     "rain": 423.6
+    },
+    {
+     "year": 2014,
+     "winkler": 1434.55,
+     "hot": 9,
+     "frost": 0,
+     "rain": 461.0
+    },
+    {
+     "year": 2015,
+     "winkler": 1512.35,
+     "hot": 35,
+     "frost": 4,
+     "rain": 351.4
+    },
+    {
+     "year": 2016,
+     "winkler": 1410.25,
+     "hot": 20,
+     "frost": 4,
+     "rain": 394.6
+    },
+    {
+     "year": 2017,
+     "winkler": 1559.2,
+     "hot": 38,
+     "frost": 6,
+     "rain": 295.0
+    },
+    {
+     "year": 2018,
+     "winkler": 1738.7,
+     "hot": 37,
+     "frost": 3,
+     "rain": 300.5
+    },
+    {
+     "year": 2019,
+     "winkler": 1521.75,
+     "hot": 36,
+     "frost": 3,
+     "rain": 431.7
+    },
+    {
+     "year": 2020,
+     "winkler": 1558.9,
+     "hot": 26,
+     "frost": 5,
+     "rain": 285.6
+    },
+    {
+     "year": 2021,
+     "winkler": 1295.25,
+     "hot": 10,
+     "frost": 6,
+     "rain": 443.7
+    },
+    {
+     "year": 2022,
+     "winkler": 1767.35,
+     "hot": 49,
+     "frost": 2,
+     "rain": 315.3
+    },
+    {
+     "year": 2023,
+     "winkler": 1755.8,
+     "hot": 44,
+     "frost": 6,
+     "rain": 332.9
+    },
+    {
+     "year": 2024,
+     "winkler": 1595.2,
+     "hot": 24,
+     "frost": 1,
+     "rain": 533.2
+    }
+   ]
+  },
+  {
+   "id": "37179001",
+   "name": "Tours",
+   "lat": 47.4445,
+   "lon": 0.727333,
+   "annual": [
+    {
+     "year": 1965,
+     "winkler": 887.15,
+     "hot": 0,
+     "frost": 1,
+     "rain": 510.4
+    },
+    {
+     "year": 1966,
+     "winkler": 1115.5,
+     "hot": 1,
+     "frost": 0,
+     "rain": 484.9
+    },
+    {
+     "year": 1967,
+     "winkler": 1099.45,
+     "hot": 5,
+     "frost": 3,
+     "rain": 397.9
+    },
+    {
+     "year": 1968,
+     "winkler": 1090.65,
+     "hot": 2,
+     "frost": 4,
+     "rain": 428.1
+    },
+    {
+     "year": 1969,
+     "winkler": 1208.4,
+     "hot": 13,
+     "frost": 2,
+     "rain": 272.8
+    },
+    {
+     "year": 1970,
+     "winkler": 1153.5,
+     "hot": 3,
+     "frost": 3,
+     "rain": 344.6
+    },
+    {
+     "year": 1971,
+     "winkler": 1142.6,
+     "hot": 6,
+     "frost": 0,
+     "rain": 387.7
+    },
+    {
+     "year": 1972,
+     "winkler": 863.4,
+     "hot": 4,
+     "frost": 0,
+     "rain": 210.1
+    },
+    {
+     "year": 1973,
+     "winkler": 1205.45,
+     "hot": 16,
+     "frost": 7,
+     "rain": 334.4
+    },
+    {
+     "year": 1974,
+     "winkler": 962.0,
+     "hot": 7,
+     "frost": 1,
+     "rain": 332.5
+    },
+    {
+     "year": 1975,
+     "winkler": 1164.65,
+     "hot": 14,
+     "frost": 6,
+     "rain": 364.2
+    },
+    {
+     "year": 1976,
+     "winkler": 1433.45,
+     "hot": 33,
+     "frost": 2,
+     "rain": 275.3
+    },
+    {
+     "year": 1977,
+     "winkler": 1010.3,
+     "hot": 0,
+     "frost": 2,
+     "rain": 401.4
+    },
+    {
+     "year": 1978,
+     "winkler": 991.1,
+     "hot": 2,
+     "frost": 5,
+     "rain": 298.8
+    },
+    {
+     "year": 1979,
+     "winkler": 1144.4,
+     "hot": 1,
+     "frost": 1,
+     "rain": 401.4
+    },
+    {
+     "year": 1980,
+     "winkler": 1102.25,
+     "hot": 3,
+     "frost": 0,
+     "rain": 382.7
+    },
+    {
+     "year": 1981,
+     "winkler": 1298.05,
+     "hot": 7,
+     "frost": 0,
+     "rain": 372.5
+    },
+    {
+     "year": 1982,
+     "winkler": 1264.25,
+     "hot": 9,
+     "frost": 1,
+     "rain": 430.5
+    },
+    {
+     "year": 1983,
+     "winkler": 1278.35,
+     "hot": 13,
+     "frost": 2,
+     "rain": 562.9
+    },
+    {
+     "year": 1984,
+     "winkler": 1037.7,
+     "hot": 5,
+     "frost": 2,
+     "rain": 474.9
+    },
+    {
+     "year": 1985,
+     "winkler": 1137.85,
+     "hot": 3,
+     "frost": 1,
+     "rain": 353.3
+    },
+    {
+     "year": 1986,
+     "winkler": 1091.7,
+     "hot": 7,
+     "frost": 4,
+     "rain": 342.7
+    },
+    {
+     "year": 1987,
+     "winkler": 1206.1,
+     "hot": 9,
+     "frost": 0,
+     "rain": 463.3
+    },
+    {
+     "year": 1988,
+     "winkler": 1159.9,
+     "hot": 2,
+     "frost": 0,
+     "rain": 378.4
+    },
+    {
+     "year": 1989,
+     "winkler": 1394.7,
+     "hot": 12,
+     "frost": 0,
+     "rain": 307.1
+    },
+    {
+     "year": 1990,
+     "winkler": 1386.55,
+     "hot": 21,
+     "frost": 1,
+     "rain": 251.4
+    },
+    {
+     "year": 1991,
+     "winkler": 1222.65,
+     "hot": 19,
+     "frost": 4,
+     "rain": 275.3
+    },
+    {
+     "year": 1992,
+     "winkler": 1238.85,
+     "hot": 11,
+     "frost": 2,
+     "rain": 360.3
+    },
+    {
+     "year": 1993,
+     "winkler": 1112.75,
+     "hot": 3,
+     "frost": 0,
+     "rain": 474.7
+    },
+    {
+     "year": 1994,
+     "winkler": 1307.75,
+     "hot": 15,
+     "frost": 3,
+     "rain": 434.4
+    },
+    {
+     "year": 1995,
+     "winkler": 1363.35,
+     "hot": 20,
+     "frost": 0,
+     "rain": 254.5
+    },
+    {
+     "year": 1996,
+     "winkler": 1141.05,
+     "hot": 9,
+     "frost": 4,
+     "rain": 212.2
+    },
+    {
+     "year": 1997,
+     "winkler": 1347.2,
+     "hot": 9,
+     "frost": 0,
+     "rain": 448.0
+    },
+    {
+     "year": 1998,
+     "winkler": 1253.8,
+     "hot": 11,
+     "frost": 0,
+     "rain": 532.6
+    },
+    {
+     "year": 1999,
+     "winkler": 1394.8,
+     "hot": 12,
+     "frost": 1,
+     "rain": 572.0
+    },
+    {
+     "year": 2000,
+     "winkler": 1283.75,
+     "hot": 8,
+     "frost": 1,
+     "rain": 474.2
+    },
+    {
+     "year": 2001,
+     "winkler": 1340.25,
+     "hot": 13,
+     "frost": 1,
+     "rain": 499.8
+    },
+    {
+     "year": 2002,
+     "winkler": 1198.25,
+     "hot": 9,
+     "frost": 0,
+     "rain": 378.4
+    },
+    {
+     "year": 2003,
+     "winkler": 1604.45,
+     "hot": 27,
+     "frost": 4,
+     "rain": 338.0
+    },
+    {
+     "year": 2004,
+     "winkler": 1339.95,
+     "hot": 13,
+     "frost": 0,
+     "rain": 366.2
+    },
+    {
+     "year": 2005,
+     "winkler": 1522.9,
+     "hot": 24,
+     "frost": 1,
+     "rain": 224.2
+    },
+    {
+     "year": 2006,
+     "winkler": 1601.6,
+     "hot": 25,
+     "frost": 1,
+     "rain": 355.2
+    },
+    {
+     "year": 2007,
+     "winkler": 1286.05,
+     "hot": 2,
+     "frost": 0,
+     "rain": 403.6
+    },
+    {
+     "year": 2008,
+     "winkler": 1240.15,
+     "hot": 6,
+     "frost": 1,
+     "rain": 373.0
+    },
+    {
+     "year": 2009,
+     "winkler": 1409.95,
+     "hot": 15,
+     "frost": 0,
+     "rain": 307.1
+    },
+    {
+     "year": 2010,
+     "winkler": 1330.1,
+     "hot": 13,
+     "frost": 0,
+     "rain": 299.8
+    },
+    {
+     "year": 2011,
+     "winkler": 1493.15,
+     "hot": 7,
+     "frost": 0,
+     "rain": 304.0
+    },
+    {
+     "year": 2012,
+     "winkler": 1307.6,
+     "hot": 11,
+     "frost": 1,
+     "rain": 582.0
+    },
+    {
+     "year": 2013,
+     "winkler": 1373.6,
+     "hot": 7,
+     "frost": 2,
+     "rain": 441.7
+    },
+    {
+     "year": 2014,
+     "winkler": 1412.35,
+     "hot": 3,
+     "frost": 0,
+     "rain": 386.5
+    },
+    {
+     "year": 2015,
+     "winkler": 1417.4,
+     "hot": 25,
+     "frost": 0,
+     "rain": 363.7
+    },
+    {
+     "year": 2016,
+     "winkler": 1382.95,
+     "hot": 19,
+     "frost": 2,
+     "rain": 237.8
+    },
+    {
+     "year": 2017,
+     "winkler": 1531.4,
+     "hot": 19,
+     "frost": 2,
+     "rain": 309.1
+    },
+    {
+     "year": 2018,
+     "winkler": 1709.45,
+     "hot": 25,
+     "frost": 0,
+     "rain": 307.0
+    },
+    {
+     "year": 2019,
+     "winkler": 1541.35,
+     "hot": 29,
+     "frost": 2,
+     "rain": 308.9
+    },
+    {
+     "year": 2020,
+     "winkler": 1588.95,
+     "hot": 20,
+     "frost": 0,
+     "rain": 338.6
+    },
+    {
+     "year": 2021,
+     "winkler": 1358.25,
+     "hot": 12,
+     "frost": 4,
+     "rain": 429.4
+    },
+    {
+     "year": 2022,
+     "winkler": 1840.95,
+     "hot": 34,
+     "frost": 3,
+     "rain": 275.1
+    },
+    {
+     "year": 2023,
+     "winkler": 1728.8,
+     "hot": 29,
+     "frost": 1,
+     "rain": 373.1
+    },
+    {
+     "year": 2024,
+     "winkler": 1462.2,
+     "hot": 13,
+     "frost": 0,
+     "rain": 498.1
+    }
+   ]
+  },
+  {
+   "id": "63113001",
+   "name": "Clermont-Ferrand",
+   "lat": 45.786833,
+   "lon": 3.149333,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1408.8,
+     "hot": 24,
+     "frost": 0,
+     "rain": 355.0
+    },
+    {
+     "year": 1962,
+     "winkler": 1125.2,
+     "hot": 18,
+     "frost": 3,
+     "rain": 332.0
+    },
+    {
+     "year": 1963,
+     "winkler": 1087.7,
+     "hot": 8,
+     "frost": 3,
+     "rain": 408.2
+    },
+    {
+     "year": 1964,
+     "winkler": 1346.3,
+     "hot": 24,
+     "frost": 3,
+     "rain": 381.8
+    },
+    {
+     "year": 1965,
+     "winkler": 1068.15,
+     "hot": 11,
+     "frost": 1,
+     "rain": 498.3
+    },
+    {
+     "year": 1966,
+     "winkler": 1243.4,
+     "hot": 12,
+     "frost": 1,
+     "rain": 405.9
+    },
+    {
+     "year": 1967,
+     "winkler": 1255.55,
+     "hot": 16,
+     "frost": 2,
+     "rain": 362.8
+    },
+    {
+     "year": 1968,
+     "winkler": 1170.05,
+     "hot": 11,
+     "frost": 6,
+     "rain": 468.4
+    },
+    {
+     "year": 1969,
+     "winkler": 1212.9,
+     "hot": 17,
+     "frost": 5,
+     "rain": 510.0
+    },
+    {
+     "year": 1970,
+     "winkler": 1297.95,
+     "hot": 13,
+     "frost": 5,
+     "rain": 395.2
+    },
+    {
+     "year": 1971,
+     "winkler": 1269.5,
+     "hot": 14,
+     "frost": 1,
+     "rain": 552.8
+    },
+    {
+     "year": 1972,
+     "winkler": 943.8,
+     "hot": 4,
+     "frost": 0,
+     "rain": 429.8
+    },
+    {
+     "year": 1973,
+     "winkler": 1332.25,
+     "hot": 24,
+     "frost": 8,
+     "rain": 368.7
+    },
+    {
+     "year": 1974,
+     "winkler": 1010.9,
+     "hot": 11,
+     "frost": 6,
+     "rain": 500.4
+    },
+    {
+     "year": 1975,
+     "winkler": 1134.25,
+     "hot": 13,
+     "frost": 10,
+     "rain": 384.8
+    },
+    {
+     "year": 1976,
+     "winkler": 1235.1,
+     "hot": 25,
+     "frost": 8,
+     "rain": 523.2
+    },
+    {
+     "year": 1977,
+     "winkler": 954.15,
+     "hot": 0,
+     "frost": 8,
+     "rain": 610.5
+    },
+    {
+     "year": 1978,
+     "winkler": 942.5,
+     "hot": 5,
+     "frost": 7,
+     "rain": 277.4
+    },
+    {
+     "year": 1979,
+     "winkler": 1148.15,
+     "hot": 8,
+     "frost": 4,
+     "rain": 590.6
+    },
+    {
+     "year": 1980,
+     "winkler": 1018.25,
+     "hot": 8,
+     "frost": 4,
+     "rain": 371.5
+    },
+    {
+     "year": 1981,
+     "winkler": 1115.3,
+     "hot": 7,
+     "frost": 6,
+     "rain": 534.0
+    },
+    {
+     "year": 1982,
+     "winkler": 1319.3,
+     "hot": 15,
+     "frost": 14,
+     "rain": 331.3
+    },
+    {
+     "year": 1983,
+     "winkler": 1333.75,
+     "hot": 25,
+     "frost": 3,
+     "rain": 594.4
+    },
+    {
+     "year": 1984,
+     "winkler": 1005.05,
+     "hot": 12,
+     "frost": 10,
+     "rain": 359.2
+    },
+    {
+     "year": 1985,
+     "winkler": 1257.45,
+     "hot": 23,
+     "frost": 3,
+     "rain": 322.5
+    },
+    {
+     "year": 1986,
+     "winkler": 1271.0,
+     "hot": 15,
+     "frost": 4,
+     "rain": 486.5
+    },
+    {
+     "year": 1987,
+     "winkler": 1338.3,
+     "hot": 22,
+     "frost": 4,
+     "rain": 427.1
+    },
+    {
+     "year": 1988,
+     "winkler": 1238.45,
+     "hot": 12,
+     "frost": 1,
+     "rain": 466.9
+    },
+    {
+     "year": 1989,
+     "winkler": 1284.35,
+     "hot": 13,
+     "frost": 5,
+     "rain": 345.0
+    },
+    {
+     "year": 1990,
+     "winkler": 1356.4,
+     "hot": 22,
+     "frost": 3,
+     "rain": 470.4
+    },
+    {
+     "year": 1991,
+     "winkler": 1359.65,
+     "hot": 28,
+     "frost": 8,
+     "rain": 257.2
+    },
+    {
+     "year": 1992,
+     "winkler": 1321.3,
+     "hot": 23,
+     "frost": 3,
+     "rain": 705.8
+    },
+    {
+     "year": 1993,
+     "winkler": 1223.0,
+     "hot": 14,
+     "frost": 1,
+     "rain": 511.2
+    },
+    {
+     "year": 1994,
+     "winkler": 1421.85,
+     "hot": 27,
+     "frost": 1,
+     "rain": 545.6
+    },
+    {
+     "year": 1995,
+     "winkler": 1365.2,
+     "hot": 19,
+     "frost": 6,
+     "rain": 335.9
+    },
+    {
+     "year": 1996,
+     "winkler": 1124.0,
+     "hot": 8,
+     "frost": 3,
+     "rain": 353.6
+    },
+    {
+     "year": 1997,
+     "winkler": 1493.95,
+     "hot": 19,
+     "frost": 10,
+     "rain": 249.0
+    },
+    {
+     "year": 1998,
+     "winkler": 1333.7,
+     "hot": 16,
+     "frost": 2,
+     "rain": 388.2
+    },
+    {
+     "year": 1999,
+     "winkler": 1459.25,
+     "hot": 16,
+     "frost": 3,
+     "rain": 366.0
+    },
+    {
+     "year": 2000,
+     "winkler": 1389.8,
+     "hot": 21,
+     "frost": 1,
+     "rain": 484.2
+    },
+    {
+     "year": 2001,
+     "winkler": 1386.1,
+     "hot": 23,
+     "frost": 3,
+     "rain": 419.2
+    },
+    {
+     "year": 2002,
+     "winkler": 1264.15,
+     "hot": 15,
+     "frost": 4,
+     "rain": 426.6
+    },
+    {
+     "year": 2003,
+     "winkler": 1762.2,
+     "hot": 47,
+     "frost": 3,
+     "rain": 284.2
+    },
+    {
+     "year": 2004,
+     "winkler": 1366.15,
+     "hot": 15,
+     "frost": 2,
+     "rain": 494.4
+    },
+    {
+     "year": 2005,
+     "winkler": 1505.95,
+     "hot": 26,
+     "frost": 0,
+     "rain": 367.6
+    },
+    {
+     "year": 2006,
+     "winkler": 1609.5,
+     "hot": 25,
+     "frost": 2,
+     "rain": 571.6
+    },
+    {
+     "year": 2007,
+     "winkler": 1360.75,
+     "hot": 10,
+     "frost": 1,
+     "rain": 440.6
+    },
+    {
+     "year": 2008,
+     "winkler": 1252.55,
+     "hot": 11,
+     "frost": 4,
+     "rain": 551.2
+    },
+    {
+     "year": 2009,
+     "winkler": 1499.25,
+     "hot": 19,
+     "frost": 0,
+     "rain": 404.6
+    },
+    {
+     "year": 2010,
+     "winkler": 1266.0,
+     "hot": 11,
+     "frost": 1,
+     "rain": 539.6
+    },
+    {
+     "year": 2011,
+     "winkler": 1536.1,
+     "hot": 14,
+     "frost": 1,
+     "rain": 352.9
+    },
+    {
+     "year": 2012,
+     "winkler": 1500.15,
+     "hot": 24,
+     "frost": 3,
+     "rain": 418.8
+    },
+    {
+     "year": 2013,
+     "winkler": 1383.6,
+     "hot": 18,
+     "frost": 2,
+     "rain": 450.8
+    },
+    {
+     "year": 2014,
+     "winkler": 1424.15,
+     "hot": 9,
+     "frost": 1,
+     "rain": 434.0
+    },
+    {
+     "year": 2015,
+     "winkler": 1563.5,
+     "hot": 40,
+     "frost": 2,
+     "rain": 274.9
+    },
+    {
+     "year": 2016,
+     "winkler": 1421.15,
+     "hot": 29,
+     "frost": 3,
+     "rain": 411.1
+    },
+    {
+     "year": 2017,
+     "winkler": 1589.2,
+     "hot": 33,
+     "frost": 4,
+     "rain": 362.7
+    },
+    {
+     "year": 2018,
+     "winkler": 1700.75,
+     "hot": 31,
+     "frost": 0,
+     "rain": 350.9
+    },
+    {
+     "year": 2019,
+     "winkler": 1650.1,
+     "hot": 46,
+     "frost": 6,
+     "rain": 347.5
+    },
+    {
+     "year": 2020,
+     "winkler": 1622.85,
+     "hot": 33,
+     "frost": 4,
+     "rain": 399.1
+    },
+    {
+     "year": 2021,
+     "winkler": 1387.2,
+     "hot": 16,
+     "frost": 8,
+     "rain": 509.5
+    },
+    {
+     "year": 2022,
+     "winkler": 1850.8,
+     "hot": 44,
+     "frost": 4,
+     "rain": 371.8
+    },
+    {
+     "year": 2023,
+     "winkler": 1865.0,
+     "hot": 45,
+     "frost": 2,
+     "rain": 367.7
+    },
+    {
+     "year": 2024,
+     "winkler": 1577.55,
+     "hot": 26,
+     "frost": 4,
+     "rain": 522.7
+    }
+   ]
+  },
+  {
+   "id": "34154001",
+   "name": "Montpellier-Aéroport",
+   "lat": 43.576167,
+   "lon": 3.964667,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 1860.6,
+     "hot": 15,
+     "frost": 0,
+     "rain": 430.7
+    },
+    {
+     "year": 1962,
+     "winkler": 1712.35,
+     "hot": 22,
+     "frost": 0,
+     "rain": 333.7
+    },
+    {
+     "year": 1963,
+     "winkler": 1674.65,
+     "hot": 12,
+     "frost": 0,
+     "rain": 518.0
+    },
+    {
+     "year": 1964,
+     "winkler": 1840.25,
+     "hot": 23,
+     "frost": 0,
+     "rain": 329.2
+    },
+    {
+     "year": 1965,
+     "winkler": 1694.85,
+     "hot": 10,
+     "frost": 0,
+     "rain": 342.8
+    },
+    {
+     "year": 1966,
+     "winkler": 1798.5,
+     "hot": 12,
+     "frost": 0,
+     "rain": 426.7
+    },
+    {
+     "year": 1967,
+     "winkler": 1810.65,
+     "hot": 16,
+     "frost": 0,
+     "rain": 153.4
+    },
+    {
+     "year": 1968,
+     "winkler": 1684.8,
+     "hot": 3,
+     "frost": 0,
+     "rain": 702.1
+    },
+    {
+     "year": 1969,
+     "winkler": 1703.85,
+     "hot": 15,
+     "frost": 0,
+     "rain": 732.5
+    },
+    {
+     "year": 1970,
+     "winkler": 1784.25,
+     "hot": 20,
+     "frost": 1,
+     "rain": 299.1
+    },
+    {
+     "year": 1971,
+     "winkler": 1855.65,
+     "hot": 20,
+     "frost": 0,
+     "rain": 480.4
+    },
+    {
+     "year": 1972,
+     "winkler": 1510.4,
+     "hot": 8,
+     "frost": 0,
+     "rain": 438.3
+    },
+    {
+     "year": 1973,
+     "winkler": 1796.1,
+     "hot": 31,
+     "frost": 0,
+     "rain": 216.2
+    },
+    {
+     "year": 1974,
+     "winkler": 1570.3,
+     "hot": 24,
+     "frost": 0,
+     "rain": 425.8
+    },
+    {
+     "year": 1975,
+     "winkler": 1724.05,
+     "hot": 16,
+     "frost": 1,
+     "rain": 333.9
+    },
+    {
+     "year": 1976,
+     "winkler": 1763.35,
+     "hot": 25,
+     "frost": 0,
+     "rain": 659.4
+    },
+    {
+     "year": 1977,
+     "winkler": 1657.4,
+     "hot": 3,
+     "frost": 0,
+     "rain": 424.9
+    },
+    {
+     "year": 1978,
+     "winkler": 1653.4,
+     "hot": 13,
+     "frost": 0,
+     "rain": 265.2
+    },
+    {
+     "year": 1979,
+     "winkler": 1857.05,
+     "hot": 29,
+     "frost": 0,
+     "rain": 495.3
+    },
+    {
+     "year": 1980,
+     "winkler": 1717.35,
+     "hot": 14,
+     "frost": 0,
+     "rain": 291.0
+    },
+    {
+     "year": 1981,
+     "winkler": 1799.3,
+     "hot": 20,
+     "frost": 0,
+     "rain": 277.3
+    },
+    {
+     "year": 1982,
+     "winkler": 1963.15,
+     "hot": 26,
+     "frost": 0,
+     "rain": 263.9
+    },
+    {
+     "year": 1983,
+     "winkler": 1907.55,
+     "hot": 26,
+     "frost": 0,
+     "rain": 213.0
+    },
+    {
+     "year": 1984,
+     "winkler": 1687.4,
+     "hot": 12,
+     "frost": 1,
+     "rain": 221.3
+    },
+    {
+     "year": 1985,
+     "winkler": 1903.05,
+     "hot": 21,
+     "frost": 0,
+     "rain": 187.1
+    },
+    {
+     "year": 1986,
+     "winkler": 1954.7,
+     "hot": 16,
+     "frost": 0,
+     "rain": 335.3
+    },
+    {
+     "year": 1987,
+     "winkler": 1994.5,
+     "hot": 30,
+     "frost": 0,
+     "rain": 363.3
+    },
+    {
+     "year": 1988,
+     "winkler": 1940.2,
+     "hot": 23,
+     "frost": 0,
+     "rain": 316.3
+    },
+    {
+     "year": 1989,
+     "winkler": 2062.8,
+     "hot": 39,
+     "frost": 0,
+     "rain": 338.6
+    },
+    {
+     "year": 1990,
+     "winkler": 2106.0,
+     "hot": 37,
+     "frost": 0,
+     "rain": 388.9
+    },
+    {
+     "year": 1991,
+     "winkler": 2005.05,
+     "hot": 42,
+     "frost": 0,
+     "rain": 377.5
+    },
+    {
+     "year": 1992,
+     "winkler": 1939.7,
+     "hot": 22,
+     "frost": 0,
+     "rain": 381.3
+    },
+    {
+     "year": 1993,
+     "winkler": 1933.55,
+     "hot": 24,
+     "frost": 0,
+     "rain": 444.9
+    },
+    {
+     "year": 1994,
+     "winkler": 2077.75,
+     "hot": 51,
+     "frost": 0,
+     "rain": 613.7
+    },
+    {
+     "year": 1995,
+     "winkler": 2115.45,
+     "hot": 42,
+     "frost": 0,
+     "rain": 246.7
+    },
+    {
+     "year": 1996,
+     "winkler": 1961.05,
+     "hot": 28,
+     "frost": 0,
+     "rain": 320.8
+    },
+    {
+     "year": 1997,
+     "winkler": 2048.9,
+     "hot": 25,
+     "frost": 0,
+     "rain": 301.6
+    },
+    {
+     "year": 1998,
+     "winkler": 2025.1,
+     "hot": 37,
+     "frost": 0,
+     "rain": 305.4
+    },
+    {
+     "year": 1999,
+     "winkler": 2099.9,
+     "hot": 20,
+     "frost": 0,
+     "rain": 449.0
+    },
+    {
+     "year": 2000,
+     "winkler": 2005.05,
+     "hot": 20,
+     "frost": 0,
+     "rain": 382.7
+    },
+    {
+     "year": 2001,
+     "winkler": 2116.3,
+     "hot": 30,
+     "frost": 0,
+     "rain": 470.2
+    },
+    {
+     "year": 2002,
+     "winkler": 1990.95,
+     "hot": 18,
+     "frost": 0,
+     "rain": 550.6
+    },
+    {
+     "year": 2003,
+     "winkler": 2256.55,
+     "hot": 55,
+     "frost": 0,
+     "rain": 538.7
+    },
+    {
+     "year": 2004,
+     "winkler": 2043.5,
+     "hot": 21,
+     "frost": 0,
+     "rain": 373.8
+    },
+    {
+     "year": 2005,
+     "winkler": 2140.6,
+     "hot": 35,
+     "frost": 0,
+     "rain": 366.0
+    },
+    {
+     "year": 2006,
+     "winkler": 2278.15,
+     "hot": 51,
+     "frost": 0,
+     "rain": 260.2
+    },
+    {
+     "year": 2007,
+     "winkler": 2037.95,
+     "hot": 14,
+     "frost": 0,
+     "rain": 319.8
+    },
+    {
+     "year": 2008,
+     "winkler": 1970.1,
+     "hot": 22,
+     "frost": 0,
+     "rain": 302.0
+    },
+    {
+     "year": 2009,
+     "winkler": 2247.4,
+     "hot": 40,
+     "frost": 0,
+     "rain": 345.6
+    },
+    {
+     "year": 2010,
+     "winkler": 2045.9,
+     "hot": 34,
+     "frost": 0,
+     "rain": 357.8
+    },
+    {
+     "year": 2011,
+     "winkler": 2200.5,
+     "hot": 27,
+     "frost": 0,
+     "rain": 193.8
+    },
+    {
+     "year": 2012,
+     "winkler": 2143.9,
+     "hot": 36,
+     "frost": 0,
+     "rain": 373.1
+    },
+    {
+     "year": 2013,
+     "winkler": 2070.55,
+     "hot": 33,
+     "frost": 0,
+     "rain": 228.8
+    },
+    {
+     "year": 2014,
+     "winkler": 2224.8,
+     "hot": 26,
+     "frost": 0,
+     "rain": 517.9
+    },
+    {
+     "year": 2015,
+     "winkler": 2178.8,
+     "hot": 45,
+     "frost": 0,
+     "rain": 508.7
+    },
+    {
+     "year": 2016,
+     "winkler": 2142.25,
+     "hot": 43,
+     "frost": 0,
+     "rain": 460.8
+    },
+    {
+     "year": 2017,
+     "winkler": 2214.85,
+     "hot": 36,
+     "frost": 0,
+     "rain": 138.9
+    },
+    {
+     "year": 2018,
+     "winkler": 2286.45,
+     "hot": 52,
+     "frost": 0,
+     "rain": 387.2
+    },
+    {
+     "year": 2019,
+     "winkler": 2213.05,
+     "hot": 54,
+     "frost": 1,
+     "rain": 269.2
+    },
+    {
+     "year": 2020,
+     "winkler": 2178.95,
+     "hot": 45,
+     "frost": 0,
+     "rain": 227.0
+    },
+    {
+     "year": 2021,
+     "winkler": 2051.65,
+     "hot": 29,
+     "frost": 0,
+     "rain": 423.7
+    },
+    {
+     "year": 2022,
+     "winkler": 2494.85,
+     "hot": 62,
+     "frost": 1,
+     "rain": 307.8
+    },
+    {
+     "year": 2023,
+     "winkler": 2393.9,
+     "hot": 49,
+     "frost": 0,
+     "rain": 173.0
+    },
+    {
+     "year": 2024,
+     "winkler": 2213.8,
+     "hot": 44,
+     "frost": 0,
+     "rain": 271.9
+    }
+   ]
+  },
+  {
+   "id": "34301002",
+   "name": "Sète",
+   "lat": 43.397333,
+   "lon": 3.692167,
+   "annual": [
+    {
+     "year": 1961,
+     "winkler": 2028.4,
+     "hot": 4,
+     "frost": 0,
+     "rain": 300.3
+    },
+    {
+     "year": 1962,
+     "winkler": 1888.5,
+     "hot": 18,
+     "frost": 0,
+     "rain": 464.0
+    },
+    {
+     "year": 1963,
+     "winkler": 1754.6,
+     "hot": 4,
+     "frost": 0,
+     "rain": 447.9
+    },
+    {
+     "year": 1964,
+     "winkler": 1921.4,
+     "hot": 9,
+     "frost": 0,
+     "rain": 333.7
+    },
+    {
+     "year": 1965,
+     "winkler": 1736.9,
+     "hot": 4,
+     "frost": 0,
+     "rain": 497.1
+    },
+    {
+     "year": 1966,
+     "winkler": 1869.8,
+     "hot": 3,
+     "frost": 0,
+     "rain": 566.4
+    },
+    {
+     "year": 1967,
+     "winkler": 1895.55,
+     "hot": 11,
+     "frost": 0,
+     "rain": 73.4
+    },
+    {
+     "year": 1968,
+     "winkler": 1751.8,
+     "hot": 2,
+     "frost": 0,
+     "rain": 288.6
+    },
+    {
+     "year": 1969,
+     "winkler": 1769.1,
+     "hot": 3,
+     "frost": 0,
+     "rain": 545.8
+    },
+    {
+     "year": 1970,
+     "winkler": 1847.35,
+     "hot": 9,
+     "frost": 0,
+     "rain": 194.7
+    },
+    {
+     "year": 1971,
+     "winkler": 2019.7,
+     "hot": 11,
+     "frost": 0,
+     "rain": 305.3
+    },
+    {
+     "year": 1972,
+     "winkler": 1661.5,
+     "hot": 4,
+     "frost": 0,
+     "rain": 393.3
+    },
+    {
+     "year": 1973,
+     "winkler": 1926.95,
+     "hot": 11,
+     "frost": 0,
+     "rain": 161.8
+    },
+    {
+     "year": 1974,
+     "winkler": 1650.15,
+     "hot": 7,
+     "frost": 0,
+     "rain": 278.5
+    },
+    {
+     "year": 1975,
+     "winkler": 1843.1,
+     "hot": 10,
+     "frost": 0,
+     "rain": 268.2
+    },
+    {
+     "year": 1976,
+     "winkler": 1876.95,
+     "hot": 13,
+     "frost": 0,
+     "rain": 541.5
+    },
+    {
+     "year": 1977,
+     "winkler": 1695.25,
+     "hot": 0,
+     "frost": 0,
+     "rain": 470.5
+    },
+    {
+     "year": 1978,
+     "winkler": 1690.2,
+     "hot": 8,
+     "frost": 0,
+     "rain": 149.1
+    },
+    {
+     "year": 1979,
+     "winkler": 1882.85,
+     "hot": 17,
+     "frost": 0,
+     "rain": 462.5
+    },
+    {
+     "year": 1980,
+     "winkler": 1705.8,
+     "hot": 7,
+     "frost": 0,
+     "rain": 249.7
+    },
+    {
+     "year": 1981,
+     "winkler": 1856.8,
+     "hot": 14,
+     "frost": 0,
+     "rain": 250.5
+    },
+    {
+     "year": 1982,
+     "winkler": 2015.2,
+     "hot": 15,
+     "frost": 0,
+     "rain": 192.3
+    },
+    {
+     "year": 1983,
+     "winkler": 1916.7,
+     "hot": 11,
+     "frost": 0,
+     "rain": 156.1
+    },
+    {
+     "year": 1984,
+     "winkler": 1689.15,
+     "hot": 6,
+     "frost": 0,
+     "rain": 201.8
+    },
+    {
+     "year": 1985,
+     "winkler": 1973.3,
+     "hot": 14,
+     "frost": 0,
+     "rain": 301.7
+    },
+    {
+     "year": 1986,
+     "winkler": 1981.95,
+     "hot": 8,
+     "frost": 0,
+     "rain": 301.6
+    },
+    {
+     "year": 1987,
+     "winkler": 1974.2,
+     "hot": 12,
+     "frost": 0,
+     "rain": 373.8
+    },
+    {
+     "year": 1988,
+     "winkler": 1959.65,
+     "hot": 15,
+     "frost": 0,
+     "rain": 271.1
+    },
+    {
+     "year": 1989,
+     "winkler": 2071.8,
+     "hot": 21,
+     "frost": 0,
+     "rain": 166.3
+    },
+    {
+     "year": 1990,
+     "winkler": 2062.65,
+     "hot": 19,
+     "frost": 0,
+     "rain": 425.6
+    },
+    {
+     "year": 1991,
+     "winkler": 1843.6,
+     "hot": 29,
+     "frost": 0,
+     "rain": 233.1
+    },
+    {
+     "year": 1992,
+     "winkler": 1902.35,
+     "hot": 10,
+     "frost": 0,
+     "rain": 521.2
+    },
+    {
+     "year": 1993,
+     "winkler": 1857.65,
+     "hot": 7,
+     "frost": 0,
+     "rain": 400.7
+    },
+    {
+     "year": 1994,
+     "winkler": 2002.1,
+     "hot": 15,
+     "frost": 0,
+     "rain": 430.1
+    },
+    {
+     "year": 1995,
+     "winkler": 2094.45,
+     "hot": 20,
+     "frost": 0,
+     "rain": 221.1
+    },
+    {
+     "year": 1996,
+     "winkler": 1933.95,
+     "hot": 7,
+     "frost": 0,
+     "rain": 314.9
+    },
+    {
+     "year": 1997,
+     "winkler": 2095.1,
+     "hot": 9,
+     "frost": 0,
+     "rain": 252.6
+    },
+    {
+     "year": 1998,
+     "winkler": 2031.95,
+     "hot": 17,
+     "frost": 0,
+     "rain": 199.4
+    },
+    {
+     "year": 1999,
+     "winkler": 2130.55,
+     "hot": 8,
+     "frost": 0,
+     "rain": 635.8
+    },
+    {
+     "year": 2000,
+     "winkler": 2011.5,
+     "hot": 5,
+     "frost": 0,
+     "rain": 258.4
+    },
+    {
+     "year": 2001,
+     "winkler": 2133.65,
+     "hot": 12,
+     "frost": 0,
+     "rain": 272.2
+    },
+    {
+     "year": 2002,
+     "winkler": 1972.15,
+     "hot": 7,
+     "frost": 0,
+     "rain": 508.4
+    },
+    {
+     "year": 2003,
+     "winkler": 2290.35,
+     "hot": 46,
+     "frost": 0,
+     "rain": 312.0
+    },
+    {
+     "year": 2004,
+     "winkler": 2064.25,
+     "hot": 14,
+     "frost": 0,
+     "rain": 358.0
+    },
+    {
+     "year": 2005,
+     "winkler": 2179.3,
+     "hot": 28,
+     "frost": 0,
+     "rain": 258.0
+    },
+    {
+     "year": 2006,
+     "winkler": 2334.5,
+     "hot": 40,
+     "frost": 0,
+     "rain": 266.2
+    },
+    {
+     "year": 2007,
+     "winkler": 2066.95,
+     "hot": 6,
+     "frost": 0,
+     "rain": 299.8
+    },
+    {
+     "year": 2008,
+     "winkler": 2026.55,
+     "hot": 17,
+     "frost": 0,
+     "rain": 176.2
+    },
+    {
+     "year": 2009,
+     "winkler": 2304.25,
+     "hot": 27,
+     "frost": 0,
+     "rain": 261.4
+    },
+    {
+     "year": 2010,
+     "winkler": 2077.4,
+     "hot": 19,
+     "frost": 0,
+     "rain": 218.7
+    },
+    {
+     "year": 2011,
+     "winkler": 2291.2,
+     "hot": 17,
+     "frost": 0,
+     "rain": 186.4
+    },
+    {
+     "year": 2012,
+     "winkler": 2162.6,
+     "hot": 17,
+     "frost": 0,
+     "rain": 315.6
+    },
+    {
+     "year": 2013,
+     "winkler": 2095.2,
+     "hot": 13,
+     "frost": 0,
+     "rain": 270.9
+    },
+    {
+     "year": 2014,
+     "winkler": 2258.35,
+     "hot": 14,
+     "frost": 0,
+     "rain": 285.6
+    },
+    {
+     "year": 2015,
+     "winkler": 2247.05,
+     "hot": 31,
+     "frost": 0,
+     "rain": 177.0
+    },
+    {
+     "year": 2016,
+     "winkler": 2186.8,
+     "hot": 25,
+     "frost": 0,
+     "rain": 346.1
+    },
+    {
+     "year": 2017,
+     "winkler": 2239.4,
+     "hot": 26,
+     "frost": 0,
+     "rain": 113.9
+    },
+    {
+     "year": 2018,
+     "winkler": 2432.95,
+     "hot": 39,
+     "frost": 0,
+     "rain": 393.6
+    },
+    {
+     "year": 2019,
+     "winkler": 2302.4,
+     "hot": 38,
+     "frost": 0,
+     "rain": 297.6
+    },
+    {
+     "year": 2020,
+     "winkler": 2262.15,
+     "hot": 31,
+     "frost": 0,
+     "rain": 258.5
+    },
+    {
+     "year": 2021,
+     "winkler": 2169.3,
+     "hot": 18,
+     "frost": 0,
+     "rain": 279.1
+    },
+    {
+     "year": 2022,
+     "winkler": 2606.35,
+     "hot": 54,
+     "frost": 0,
+     "rain": 203.2
+    },
+    {
+     "year": 2023,
+     "winkler": 2497.65,
+     "hot": 31,
+     "frost": 0,
+     "rain": 128.0
+    },
+    {
+     "year": 2024,
+     "winkler": 2270.35,
+     "hot": 34,
+     "frost": 0,
+     "rain": 311.7
+    }
+   ]
+  }
+ ]
+}

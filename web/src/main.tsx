@@ -137,7 +137,12 @@ function App() {
         : [...prev, d],
     );
   }
-  const [phenomena, setPhenomena] = useState(false);
+  const [phenomena, setPhenomena] = useState<"local" | "analogues" | null>(
+    () =>
+      new URLSearchParams(location.search).get("view") === "analogues"
+        ? "analogues"
+        : null,
+  );
   const [catalog, setCatalog] = useState(false);
   const [modal, setModal] = useState("");
   const [token, setToken] = useState(
@@ -274,7 +279,7 @@ function App() {
         <button
           className="historyOpen phOpen"
           aria-label="Évolutions"
-          onClick={() => setPhenomena(true)}
+          onClick={() => setPhenomena("local")}
         >
           <Layers />
           <span>Évolutions</span>
@@ -615,11 +620,12 @@ function App() {
       </main>
       {phenomena && (
         <Phenomena
+          initialView={phenomena}
           initial={city.code}
           plan={basemap !== "none"}
           token={token}
           area={selection?.area}
-          close={() => setPhenomena(false)}
+          close={() => setPhenomena(null)}
         />
       )}
       {catalog && (

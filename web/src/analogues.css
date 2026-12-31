@@ -1,0 +1,437 @@
+.anWorkspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  color: #182947;
+  font-size: 13px;
+  --ink: #2e4bb9;
+  --emerald: #007464;
+}
+.anBar,
+.anHeading,
+.anFocus,
+.anRuleHead,
+.anRule > div,
+.anSub,
+.anRange,
+.anListHead,
+.anWorkspace h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.anWorkspace h3 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  margin: 0;
+  word-break: break-word;
+}
+.anBar,
+.anFocus {
+  flex-wrap: wrap;
+}
+.anBar {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.anWorkspace .anBar select {
+  width: min(100%, 290px);
+  font-weight: 600;
+  margin-right: auto;
+}
+.anWorkspace small,
+.anRuleHead span,
+.anSub,
+.anRange,
+.anListHead {
+  color: #596b83;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.anError {
+  color: #a03d20;
+  background: #fff1e8;
+  padding: 9px 16px;
+}
+.anBody {
+  display: grid;
+  grid-template-columns: 291px minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.anSide,
+.anPanel {
+  min-height: 0;
+  overflow: auto;
+}
+.anPanel[aria-busy="true"] {
+  opacity: 0.48;
+}
+.anBody > p {
+  padding: 18px;
+}
+.anSide {
+  padding: 18px;
+  border-right: 1px solid var(--line);
+  background: #f7f9fd;
+}
+.anSettings > select {
+  margin: 10px 0 3px;
+}
+.anWorkspace select,
+.anWorkspace input[type="number"] {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  background: white;
+  color: #1e3558;
+  border: 1px solid #d5deed;
+  border-radius: 7px;
+  padding: 7px;
+}
+.anDates {
+  margin-top: 11px;
+}
+.anDates > span {
+  font-size: 12px;
+  font-weight: 550;
+}
+.anDates > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+.anRuleHead {
+  margin-top: 17px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  justify-content: space-between;
+}
+.anRule {
+  margin: 12px 0;
+}
+.anRule > div {
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.anRule label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 550;
+  min-width: 0;
+}
+.anRule b {
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.anWorkspace input[type="range"] {
+  accent-color: var(--blue);
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.anRule input[type="number"] {
+  padding: 4px;
+  max-width: 76px;
+}
+.anWorkspace details {
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.anWorkspace summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.anWorkspace a {
+  color: var(--ink);
+}
+.anResults {
+  padding: 15px 20px;
+}
+.anHeading,
+.anListHead,
+.anSub {
+  justify-content: space-between;
+}
+.anHeading small {
+  display: block;
+  margin-top: 4px;
+}
+.anExplore,
+.anExplain {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  margin-top: 12px;
+}
+.anExplore {
+  height: clamp(245px, 35dvh, 350px);
+}
+.anList,
+.anMapFrame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.anList {
+  overflow: auto;
+}
+.anListHead {
+  position: sticky;
+  background: #f5f8fc;
+  top: 0;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+.anList details {
+  padding: 8px 11px;
+  margin: 0;
+}
+.anWorkspace .anList button:not(.maplibregl-ctrl button),
+.anWorkspace .anTable button:not(.maplibregl-ctrl button) {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  background: white;
+  color: #293a55;
+  border-radius: 0;
+  font-size: 12px;
+  padding: 8px 11px;
+  gap: 7px;
+  border-bottom: 1px solid #edf1f7;
+  scroll-margin-top: 34px;
+}
+.anWorkspace .anList button:not(.maplibregl-ctrl button) {
+  grid-template-columns: 25px minmax(0, 1fr) 21% 47px;
+}
+.anWorkspace :is(.anList, .anTable) button:hover:not(.maplibregl-ctrl button) {
+  background: #f3f6fb;
+}
+.anWorkspace
+  :is(.anList, .anTable)
+  button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  color: #153da4;
+  background: #eff4ff;
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.anList button b {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.anList button strong {
+  text-align: right;
+  color: var(--emerald);
+}
+.anList button > span {
+  color: #697e98;
+}
+.anList i {
+  height: 6px;
+  border-radius: 4px;
+  background: #e6edf2;
+}
+.anList i i {
+  display: block;
+  background: #149a87;
+}
+.anFocus {
+  gap: 12px;
+  padding-top: 16px;
+}
+.anFocus b {
+  background: #e2f6f1;
+  color: var(--emerald);
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+.anExplain {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+.anWorkspace .anTable button:not(.maplibregl-ctrl button),
+.anTable > div {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 0.95fr 0.8fr 0.87fr;
+  gap: 5px;
+  padding: 6px 7px;
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.anTable > div {
+  color: #61718b;
+  background: #f5f8fc;
+}
+.anTable span:first-child {
+  text-align: left;
+}
+.anTable button small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+}
+.anTable > small {
+  display: block;
+  margin: 7px;
+}
+.anSeries {
+  align-self: start;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.anSub {
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+.anSub b {
+  color: var(--emerald);
+}
+.anSub span {
+  color: var(--ink);
+}
+.anSeries svg {
+  display: block;
+  width: 100%;
+  height: 99px;
+  margin: 8px 0;
+  background: linear-gradient(#fbfcff, #f6f9fc);
+}
+.anRange {
+  margin-bottom: 7px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.anRange input[type="range"] {
+  flex: 1;
+  width: auto;
+}
+@media (max-width: 1110px) {
+  .phDialog .phHead h2 {
+    display: none;
+  }
+  .anBody {
+    grid-template-columns: 258px minmax(0, 1fr);
+  }
+  .anSide,
+  .anResults {
+    padding: 12px;
+  }
+  .anExplain {
+    grid-template-columns: 1fr;
+  }
+  .anExplore {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+}
+@media (max-width: 920px) {
+  .anExplore {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+  .anMapFrame {
+    height: 255px;
+  }
+  .anList {
+    max-height: 210px;
+  }
+}
+@media (max-width: 730px) {
+  .anBody {
+    display: block;
+    overflow: auto;
+  }
+  .anSide,
+  .anPanel {
+    overflow: visible;
+  }
+  .anBar {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+  .anWorkspace .anBar select {
+    width: 100%;
+    font-size: 12px;
+  }
+  .anSettings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 12px;
+  }
+  .anSettings > :not(.anRule, .anDates) {
+    grid-column: span 2;
+  }
+  .anSettings > select,
+  .anRule,
+  .anDates {
+    margin: 0;
+  }
+  .anRuleHead {
+    margin: 4px 0 0;
+    padding-top: 8px;
+  }
+  .anRule input[type="number"] {
+    max-width: 57px;
+  }
+  .anDates select {
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  .anDates > div {
+    gap: 4px;
+  }
+  .anRule > div {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .anRule > div:nth-child(2) {
+    flex-wrap: nowrap;
+  }
+  .anRule label,
+  .anRule b {
+    font-size: 11px;
+  }
+  .anSettings h3,
+  .anWorkspace h3 {
+    font-size: 14px;
+  }
+  .anWorkspace .anTable button:not(.maplibregl-ctrl button),
+  .anTable > div {
+    font-size: 11px;
+    padding: 6px 3px;
+    gap: 2px;
+  }
+}
+@media (max-width: 520px) {
+  .phDialog .phHead {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px;
+  }
+  .phDialog .phHead h2 {
+    display: flex;
+    font-size: 13px;
+  }
+  .phDialog .phViews {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .phDialog .phHead .phViews button:not(.maplibregl-ctrl button) {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+}

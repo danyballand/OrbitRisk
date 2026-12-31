@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
+from orbitrisk.api.analogues import router as analogues_router
 from orbitrisk.api.cadastre import router as cadastre_router
 from orbitrisk.api.catalog import router as catalog_router
 from orbitrisk.api.france import router as france_router
@@ -19,6 +20,7 @@ app = FastAPI(
 
 app.include_router(router)
 app.include_router(v2_router)
+app.include_router(analogues_router)
 app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)

@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Find comparable sites](docs/ANALOGUES.md) across periods with weighted criteria, sensitivity checks, French weather stations, an international sample and custom annual CSV data. See the [comparison of existing tools](docs/CONCURRENCE.md).
+
 [Explore France](docs/FRANCE.md) with on-demand land cover and climate, municipal batches, drawn polygons and a local history.
 
 [Animate annual maps](docs/PLAYBACK.md) with synchronized overlays, a before/after slider, 2 km change grids and GIF export.
