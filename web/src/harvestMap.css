@@ -1,0 +1,132 @@
+.harvestMap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  color: #233952;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.harvestMap .hmFrame {
+  position: relative;
+  background: radial-gradient(ellipse at 42% 42%, #fcfdff 25%, #eef4fa 100%);
+  container-type: size;
+}
+.harvestMap svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.harvestMap path {
+  fill-rule: evenodd;
+  stroke: #fff;
+  stroke-linejoin: round;
+  stroke-width: 0.9px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+}
+.harvestMap text {
+  pointer-events: none;
+  font-weight: 650;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.harvestMap .hmOutline path {
+  fill: none;
+  pointer-events: none;
+  stroke-width: 4px;
+}
+.harvestMap .hmOutline path + path {
+  stroke: #203455;
+  stroke-width: 2px;
+}
+.harvestMap .hmTooltip {
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  display: grid;
+  text-align: center;
+  gap: 4px;
+  color: white;
+  background: #182f4b;
+  padding: 10px 12px;
+  width: max-content;
+  max-width: 210px;
+  font-size: 12px;
+  border-radius: 9px;
+  box-shadow: 0 3px 15px #101f3e26;
+  z-index: 1;
+}
+.harvestMap .hmSource {
+  position: absolute;
+  left: 10px;
+  bottom: 7px;
+  background: #f6f9fdc9;
+  color: #566982;
+  text-decoration: none;
+  font-size: 10px;
+}
+.harvestMap .hmSource:hover {
+  text-decoration: underline;
+}
+.harvestMap .hmLegend,
+.harvestMap .hmLegend > span,
+.harvestMap .hmColors {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.harvestMap .hmLegend {
+  background: white;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--line, #dce4ef);
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  color: #526780;
+  font-weight: 550;
+}
+.harvestMap .hmKey {
+  flex: 1;
+}
+.harvestMap .hmColors {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.harvestMap .hmLegend i {
+  height: 10px;
+  width: 10px;
+  border-radius: 2px;
+}
+.harvestMap .hmColors i {
+  border-radius: 0;
+  flex: 1;
+}
+.harvestMap .hmTicks {
+  position: relative;
+  height: 14px;
+  margin-top: 4px;
+}
+.harvestMap .hmTicks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+@container (max-width: 482px) {
+  .harvestMap .hmLegend {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .harvestMap .hmKey {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+@container (max-height: 360px) or (max-width: 390px) {
+  .harvestMap text {
+    display: none;
+  }
+}

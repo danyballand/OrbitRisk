@@ -6,6 +6,8 @@ fil des années ? Où le sol et le relief correspondent-ils aussi aux critères
 choisis ? Pour y répondre, il conserve une même grille et sépare les séries
 annuelles des cartes de référence.
 
+Voir aussi les [récoltes observées de la phase 22](HARVESTS.md) pour examiner les rendements, superficies et volumes publiés par territoire.
+
 ## Reproduire une comparaison
 
 1. Dans **Nouvelle étude**, choisis un exemple, dessine une zone ou importe

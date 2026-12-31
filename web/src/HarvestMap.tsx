@@ -1,0 +1,264 @@
+import { useState } from "react";
+import departments from "./harvestDepartments.json";
+import "./harvestMap.css";
+
+type Props = {
+  values: Record<string, number | null>;
+  selected: string;
+  select: (code: string) => void;
+  unit: string;
+  year: number;
+  delta: boolean;
+};
+type Department = (typeof departments)[number];
+const paris = departments.filter((d) =>
+  ["75", "92", "93", "94"].includes(d.code),
+);
+const sequential = ["#d9f3e7", "#99dcc6", "#4fb7ac", "#108980", "#005951"];
+const diverging = [
+  "#a63e2a",
+  "#dd7047",
+  "#f8b77c",
+  "#fcf1da",
+  "#9bd5c5",
+  "#258d80",
+  "#00665f",
+];
+const missing = "#c0cad8";
+const number = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+const short = new Intl.NumberFormat("fr-FR", {
+  maximumSignificantDigits: 3,
+  notation: "compact",
+});
+
+function scale(values: Props["values"], delta: boolean) {
+  if (delta)
+    return {
+      cuts: [-40, -20, -5, 5, 20, 40],
+      colors: diverging,
+      single: undefined,
+    };
+  // Quantiles keep smaller producing areas legible. Never split equal values.
+  const sorted = departments
+    .map((d) => values[d.code])
+    .filter((v): v is number => Number.isFinite(v))
+    .sort((a, b) => a - b);
+  const cuts = [
+    ...new Set(
+      [1, 2, 3, 4].map((i) => sorted[Math.floor((i * sorted.length) / 5)]),
+    ),
+  ].filter((v) => v > sorted[0]);
+  const colors = cuts.length
+    ? Array.from(
+        { length: cuts.length + 1 },
+        (_, i) => sequential[Math.round((i * 4) / cuts.length)],
+      )
+    : [sorted.length ? sequential[2] : missing];
+  return { cuts, colors, single: sorted[0] };
+}
+
+export function HarvestMap({
+  values,
+  selected,
+  select,
+  unit,
+  year,
+  delta,
+}: Props) {
+  const [hover, inspect] = useState<{
+    d: Department;
+    left: number;
+    top: number;
+  }>();
+  const { cuts, colors, single } = scale(values, delta);
+  const suffix = delta ? "%" : unit;
+  const active = departments.find((d) => d.code === selected);
+  const region = departments.find((d) => "r" + d.region === selected);
+  const entry = active ?? region ?? departments[0];
+  function value(d: Department) {
+    const n = values[d.code];
+    return n == null || !Number.isFinite(n)
+      ? "Sans données"
+      : (delta && n > 0 ? "+" : "") + number.format(n) + " " + suffix;
+  }
+  function preview(d: Department, node: SVGPathElement) {
+    const box = node.getBoundingClientRect();
+    const frame = node.ownerSVGElement!.getBoundingClientRect();
+    const x = box.left - frame.left + box.width / 2;
+    const y = box.top - frame.top;
+    inspect({
+      d,
+      left: Math.min(frame.width - 108, Math.max(108, x)),
+      top: y < 69 ? y + box.height + 5 : y - 65,
+    });
+  }
+  function area(d: Department, inset = false) {
+    const v = values[d.code];
+    const bin =
+      v == null || !Number.isFinite(v) ? -1 : cuts.filter((c) => v >= c).length;
+    const dark =
+      bin >= 0 &&
+      colors.length > 1 &&
+      (bin / (colors.length - 1) >= 0.75 || (delta && bin === 0));
+    const control = inset || !paris.includes(d);
+    return (
+      <g key={d.code}>
+        <path
+          d={d.path}
+          fill={colors[bin] ?? missing}
+          role={control ? "button" : undefined}
+          aria-hidden={!control}
+          data-code={control ? d.code : undefined}
+          aria-label={d.name + " (" + d.code + ") · " + year + " · " + value(d)}
+          aria-pressed={selected === d.code}
+          tabIndex={control ? (d === entry ? 0 : -1) : undefined}
+          onMouseEnter={(e) => preview(d, e.currentTarget)}
+          onMouseLeave={() => inspect(undefined)}
+          onFocus={(e) => preview(d, e.currentTarget)}
+          onBlur={() => inspect(undefined)}
+          onClick={() => select(d.code)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              inspect(undefined);
+            } else if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              select(d.code);
+            } else if (
+              ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"].includes(
+                e.key,
+              )
+            ) {
+              e.preventDefault();
+              const step =
+                e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
+              const next =
+                departments[
+                  (departments.indexOf(d) + step + departments.length) %
+                    departments.length
+                ];
+              e.currentTarget.ownerSVGElement
+                ?.querySelector<SVGPathElement>(
+                  '[data-code="' + next.code + '"]',
+                )
+                ?.focus();
+            }
+          }}
+        />
+        {(inset || d.radius > 25) && (
+          <text
+            x={d.x}
+            y={d.y}
+            fill={dark ? "#fff" : "#142f45"}
+            fontSize={inset ? 10 : 48}
+          >
+            {d.code}
+          </text>
+        )}
+      </g>
+    );
+  }
+  function outline(path?: string) {
+    return (
+      path && (
+        <g className="hmOutline">
+          <path d={path} />
+          <path d={path} />
+        </g>
+      )
+    );
+  }
+  return (
+    <div className="harvestMap">
+      <div className="hmFrame">
+        <svg
+          viewBox="0 0 2360 2200"
+          role="group"
+          aria-label={"Départements de France métropolitaine · " + year}
+        >
+          {departments.map((d) => area(d))}
+          {outline(active?.path ?? region?.regionPath)}
+          {outline(hover?.d.path)}
+          <rect
+            x="50"
+            y="12"
+            width="410"
+            height="434"
+            rx="38"
+            fill="#ffffffbb"
+            stroke={selected === "r11" ? "#203455" : "#bfcede"}
+            strokeWidth={selected === "r11" ? 9 : 4}
+          />
+          <text x="255" y="408" fill="#526780" fontSize="39">
+            Paris et environs
+          </text>
+          <g transform="translate(76 36) scale(4.5) translate(-1110 -500)">
+            {paris.map((d) => area(d, true))}
+            {active && paris.includes(active) && outline(active.path)}
+            {hover && paris.includes(hover.d) && outline(hover.d.path)}
+          </g>
+        </svg>
+        {hover && (
+          <div
+            className="hmTooltip"
+            role="tooltip"
+            style={{ left: hover.left, top: hover.top }}
+          >
+            <strong>
+              {hover.d.name} ({hover.d.code})
+            </strong>
+            <span>
+              {year} · {value(hover.d)}
+            </span>
+          </div>
+        )}
+        <a
+          className="hmSource"
+          href="https://www.data.gouv.fr/datasets/contours-administratifs"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Etalab 2025 · ODbL
+        </a>
+      </div>
+      <div className="hmLegend">
+        <span>
+          {year} · {suffix}
+        </span>
+        <div
+          className="hmKey"
+          title={
+            delta
+              ? "Variation en pourcentage"
+              : "Seuils par quintiles de l’année choisie"
+          }
+        >
+          <div className="hmColors">
+            {colors.map((color) => (
+              <i key={color} style={{ background: color }} />
+            ))}
+          </div>
+          <div className="hmTicks">
+            {cuts.map((c, i) => (
+              <span
+                key={c}
+                style={{ left: ((i + 1) * 100) / colors.length + "%" }}
+              >
+                {delta && c > 0 ? "+" : ""}
+                {short.format(c)}
+              </span>
+            ))}
+            {!cuts.length && (
+              <span style={{ left: "50%" }}>
+                {single == null ? "Aucune valeur" : number.format(single)}
+              </span>
+            )}
+          </div>
+        </div>
+        <span>
+          <i style={{ background: missing }} />
+          Sans données
+        </span>
+      </div>
+    </div>
+  );
+}

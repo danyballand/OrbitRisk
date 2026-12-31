@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
+from orbitrisk.catalog import harvest
 from orbitrisk.timeseries import atlas
 from orbitrisk.timeseries.world import Cancelled
 
@@ -96,3 +97,13 @@ def report(key: str) -> Response:
     if data is None:
         raise HTTPException(404, "Rapport régional introuvable.")
     return Response(data, media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+@router.get("/harvests")
+def harvests(crop: harvest.Crop, department: str | None = None) -> dict[str, Any]:
+    if department is not None and department not in harvest.DEPARTMENTS:
+        raise HTTPException(422, "Code départemental invalide.")
+    try:
+        return harvest.series(crop, department)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(500, "Archive des récoltes indisponible ou endommagée.") from exc

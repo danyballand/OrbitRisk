@@ -27,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { AtlasMap } from "./AtlasMap";
+import presets from "./atlasAreas.json";
 import { number as n } from "./data";
 import {
   annual,
@@ -250,6 +251,16 @@ function Sparkline({
 }
 
 export function AtlasResults({ report }: { report: Report }) {
+  // Only link preset boundaries. A study name is user-editable and a custom
+  // polygon must never be treated as an entire administrative unit.
+  const preset = useMemo(() => {
+    const geometry = JSON.stringify(report.query.zone.geometry.coordinates);
+    return presets.find(
+      (area) =>
+        area.geometry.type === report.query.zone.geometry.type &&
+        JSON.stringify(area.geometry.coordinates) === geometry,
+    );
+  }, [report]);
   const enriched = completeSite(report);
   const primary = enriched ? "combined" : "score";
   const [metric, change] = useState<Metric>(primary);
@@ -850,6 +861,27 @@ export function AtlasResults({ report }: { report: Report }) {
               period={b}
               choose={choose}
             />
+          )}
+          {preset && (
+            <a
+              className="atPhotoLink"
+              href={
+                "?view=recoltes&zone=" +
+                (preset.properties.code === "53"
+                  ? "r53"
+                  : preset.properties.code) +
+                "&crop=" +
+                (profile.eco === 1971
+                  ? "potato"
+                  : profile.eco === 871
+                    ? "carrot"
+                    : "wine") +
+                "&year=" +
+                (fixed ? report.query.end : years[to + span - 1])
+              }
+            >
+              Récoltes observées · {preset.properties.name}
+            </a>
           )}
           <div className="atDownload">
             <button onClick={() => exportData("csv")}>

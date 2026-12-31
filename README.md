@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Explore observed harvests in France](docs/HARVESTS.md) for five crops, compare annual yields, areas and production with the previous five years, and export departmental or regional series.
+
 [Assess crop profiles with soil, relief and seasonal sunlight](docs/ATLAS_SITE.md) on the regional grid. Inspect each factor and compare the results with climate alone.
 
 [Explore the regional agricultural atlas](docs/ATLAS.md) to compare periods across thousands of cells, adjust crop profiles, map climate and satellite land cover, and export annual series as CSV or GeoJSON.

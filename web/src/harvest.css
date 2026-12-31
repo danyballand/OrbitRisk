@@ -1,0 +1,398 @@
+.hvWorkspace {
+  font-variant-numeric: tabular-nums;
+}
+.hvTop,
+.hvMapTitle,
+.hvStats,
+.hvExports,
+.hvSource,
+.hvTop h3,
+.hvChange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hvTop {
+  display: grid;
+  grid-template-columns:
+    minmax(185px, 0.9fr) minmax(170px, 1.3fr) minmax(148px, 0.85fr)
+    auto;
+  align-items: end;
+  padding: 12px 19px;
+  gap: 14px;
+  background: #f7f9fd;
+  border-bottom: 1px solid var(--divider);
+}
+.hvTop > div:first-child {
+  align-self: center;
+}
+.hvTop h3 {
+  margin-bottom: 4px;
+}
+.hvTop h3 svg {
+  width: 20px;
+  height: 20px;
+  color: var(--sea);
+}
+.hvTop label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--faint);
+  font-size: 12px;
+}
+.hvBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(375px, 34vw, 436px);
+  min-height: 0;
+  flex: 1;
+}
+.hvLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hvMapTitle {
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 12px 22px;
+  gap: 10px;
+  border-bottom: 1px solid var(--divider);
+}
+.hvMapTitle b {
+  font-weight: 650;
+  font-size: 14px;
+}
+.hvMapTitle span {
+  color: var(--faint);
+  text-align: right;
+}
+.hvMap {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+}
+.hvPlayer {
+  border-top: 1px solid var(--divider);
+}
+.hvSide {
+  padding: 15px 20px;
+  border-left: 1px solid var(--divider);
+  overflow: auto;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+}
+.hvSide > .atLine:first-child {
+  color: var(--faint);
+  min-height: 22px;
+  font-size: 12px;
+}
+.phDialog .hvSide .hvRegion {
+  background: transparent;
+  color: var(--sea);
+  font-size: 12px;
+  padding: 3px 0;
+}
+.hvSide > select {
+  width: 100%;
+  margin: 5px 0 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+.hvCover {
+  display: block;
+  margin: 6px 0;
+}
+.hvSide > p {
+  margin: 8px 0;
+  padding: 7px 10px;
+  background: #fff2df;
+  border-radius: 8px;
+  color: #8f4323;
+}
+.hvOverview {
+  border: 1px solid #d6e8e4;
+  background: linear-gradient(112deg, #eef8f6, #f3f8fa);
+  padding: 11px 14px;
+  border-radius: 11px;
+  margin: 13px 0 9px;
+}
+.hvOverview strong {
+  display: block;
+  color: #005e55;
+  font-size: 27px;
+  font-weight: 660;
+  letter-spacing: -0.9px;
+  overflow-wrap: anywhere;
+  line-height: 1.26;
+  margin: 4px 0;
+}
+.hvChange {
+  font-size: 12px;
+  font-weight: 680;
+  gap: 2px;
+  color: var(--faint);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.hvChange svg,
+.hvMethod svg,
+.hvSource svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: text-bottom;
+}
+.hvChange[data-trend="gain"] {
+  color: #006352;
+}
+.hvChange[data-trend="loss"] {
+  color: #a63c21;
+}
+.hvOverview .hvChange {
+  background: #fff;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.hvStats {
+  align-items: stretch;
+}
+.phDialog .hvStats button:not(.maplibregl-ctrl button) {
+  flex: 1;
+  text-align: left;
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--divider);
+  color: var(--faint);
+  background: white;
+  min-width: 0;
+  font-size: 12px;
+  padding: 9px 12px;
+}
+.hvStats b {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.hvTrend {
+  padding: 13px 0 10px;
+  margin-top: 12px;
+  border-top: 1px solid var(--divider);
+  font-size: 12px;
+}
+.hvTrend .atLine span {
+  color: var(--sea);
+  font-weight: 650;
+  text-align: right;
+}
+.hvBars {
+  display: flex;
+  gap: 3px;
+  height: clamp(72px, 10vh, 110px);
+  margin: 12px 0 3px;
+  border-bottom: 1px solid var(--divider);
+}
+.phDialog .hvBars button:not(.maplibregl-ctrl button) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: end;
+  background: transparent;
+  padding: 0;
+  color: #8498b0;
+  border-radius: 2px;
+}
+.hvBars i {
+  background: #c9d6e5;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+}
+.hvTrend small i {
+  display: inline-block;
+  background: #7189ca;
+  border-radius: 2px;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+}
+.hvBars [data-period="reference"] i {
+  background: #7189ca;
+}
+.hvBars button[aria-pressed="true"] i {
+  background: var(--sea);
+}
+.hvBars button[aria-pressed="true"] span {
+  color: var(--sea);
+  font-weight: 900;
+  border-bottom: 2px solid var(--sea);
+}
+.hvBars button:is(:hover, :focus-visible) i {
+  background: #194671;
+}
+.hvExports {
+  margin: 6px 0 13px;
+}
+.phDialog .hvExports button:not(.maplibregl-ctrl button) {
+  flex: 1;
+  padding: 9px 5px;
+  gap: 6px;
+  white-space: normal;
+  font-size: 12px;
+}
+.hvExports button svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.hvSide details {
+  border-top: 1px solid var(--divider);
+  font-size: 12px;
+  color: var(--faint);
+}
+.hvSide summary {
+  padding: 10px 0;
+  font-weight: 610;
+  cursor: pointer;
+  color: #395476;
+}
+.hvSide details a {
+  color: var(--sea);
+  text-decoration: underline;
+}
+.hvTable table {
+  margin: 0 0 6px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.hvTable th,
+.hvTable td {
+  text-align: right;
+  padding: 6px 2px;
+  border-bottom: 1px solid #e8eff4;
+}
+.hvTable th:first-child,
+.hvTable td:first-child {
+  text-align: left;
+}
+.hvTable tr[aria-current] {
+  background: #e5f4f1;
+  color: var(--sea);
+  font-weight: 700;
+}
+.phDialog .hvTable button:not(.maplibregl-ctrl button) {
+  background: transparent;
+  font-size: 11px;
+  padding: 0;
+  color: var(--sea);
+}
+.hvTable small {
+  display: block;
+  margin-bottom: 12px;
+}
+.hvSource {
+  margin-top: 7px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.45;
+  align-items: flex-start;
+}
+@media (min-width: 811px) and (max-width: 1070px) {
+  .phDialog .phHead h2 {
+    display: none;
+  }
+  .hvTop {
+    grid-template-columns: 1.1fr 1fr auto;
+  }
+  .hvTop > div:first-child {
+    display: none;
+  }
+  .hvSide {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 810px), (max-height: 620px) {
+  .hvWorkspace {
+    overflow: auto;
+  }
+  .hvTop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .hvTop > div:first-child,
+  .hvTop .atSwitch {
+    grid-column: span 2;
+  }
+  .hvTop > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .hvTop h3 {
+    font-size: 14px;
+  }
+  .hvTop small {
+    text-align: right;
+    font-size: 11px;
+  }
+  .hvTop .atSwitch button {
+    flex: 1;
+  }
+  .hvBody {
+    display: block;
+  }
+  .hvMapTitle {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .hvMapTitle b {
+    font-size: 12px;
+  }
+  .hvMap {
+    min-height: clamp(332px, 48vh, 482px);
+  }
+  .hvSide {
+    border-left: 0;
+    border-top: 1px solid var(--divider);
+    padding: 12px;
+  }
+  .hvStats b {
+    font-size: 14px;
+  }
+  .hvSide .hvTable {
+    overflow-x: auto;
+  }
+}
+@media (max-width: 810px) {
+  .phDialog .phHead {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .phDialog .phHead .phViews {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+@media (max-width: 435px) {
+  .phDialog .phHead .phViews {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap: 2px;
+  }
+  .phDialog .phHead .phViews button:not(.maplibregl-ctrl button) {
+    padding: 5px 2px;
+  }
+}
