@@ -1,0 +1,551 @@
+.csWorkspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  --field: #008474;
+  --area: #586eb3;
+}
+.csControls {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.65fr) minmax(105px, 0.55fr)
+    auto;
+  gap: 12px;
+  align-items: end;
+  padding: 3px 18px 11px;
+  background: #f7f9fd;
+  border-bottom: 1px solid var(--divider);
+}
+.csWorkspace label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+  min-width: 0;
+}
+.csWorkspace .atPrimary {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.csWorkspace p {
+  margin: 6px 0 0;
+  color: var(--faint);
+  line-height: 1.5;
+}
+.csWorkspace .csNotice {
+  margin: 0;
+  padding: 8px 18px;
+  background: #fff3e4;
+  color: #854313;
+}
+.csBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(425px, 0.81fr) minmax(0, 1fr);
+}
+.csBody h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+.csBody .atLine {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.csViewer,
+.csAnalysis {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.csViewer {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  gap: 8px;
+}
+.csViewer h3 svg {
+  color: var(--sea);
+}
+.csViewer .atSwitch {
+  flex: none;
+  white-space: nowrap;
+}
+.csStage {
+  flex: 1;
+  container-type: size;
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+  background: #eaf0f6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.csImage {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  background: #eaf0f6;
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  text-align: center;
+}
+.csImage img,
+.csOverlay {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.csImage:not(:has(img)) > :is(svg, .csDistance, .csNorth) {
+  display: none;
+}
+.csField,
+.csMarked {
+  vector-effect: non-scaling-stroke;
+  fill: transparent;
+  stroke-width: 1;
+}
+.csField {
+  cursor: pointer;
+}
+.csField[data-masked="true"] {
+  stroke: #ffffffbd;
+}
+.csField:hover {
+  stroke: white;
+  fill: #ffffff35;
+  stroke-width: 2;
+}
+.csMarked {
+  pointer-events: none;
+  stroke-width: 2;
+  stroke: #ffe250;
+  filter: drop-shadow(0 0 1px #36310b);
+}
+.csDistance,
+.csNorth {
+  position: absolute;
+  background: #102640b3;
+  color: white;
+  font-size: 11px;
+  font-weight: 650;
+  pointer-events: none;
+}
+.csNorth {
+  right: 9px;
+  top: 9px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.csDistance {
+  bottom: 10px;
+  left: 10px;
+  width: 19.53125%;
+  border-bottom: 2px solid white;
+  padding: 3px;
+  border-radius: 4px 4px 0 0;
+}
+.csLegend,
+.csLinks,
+.csLinks a {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--faint);
+  gap: 8px;
+}
+.csLegend b {
+  color: var(--ink);
+  font-weight: 620;
+}
+.csLegend i {
+  height: 9px;
+  border-radius: 3px;
+  flex: 1;
+}
+.csInvalid {
+  margin-left: 6px;
+}
+.csInvalid::before {
+  content: "";
+  margin-right: 5px;
+  display: inline-block;
+  background: #c6d0dc;
+  height: 9px;
+  width: 9px;
+  border-radius: 2px;
+}
+.csInspect {
+  background: #eff5fb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 18px;
+}
+.csInspect select {
+  padding: 6px;
+}
+.csInspect b {
+  margin-top: 9px;
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+.csInspect > div:last-child b {
+  color: var(--sea);
+}
+.csLinks {
+  flex-wrap: wrap;
+}
+.csLinks > span {
+  margin-right: auto;
+}
+.csLinks a {
+  font-weight: 600;
+  color: var(--sea);
+  text-decoration: none;
+  gap: 2px;
+}
+.csLinks a:hover {
+  text-decoration: underline;
+}
+.csLinks svg {
+  width: 13px;
+  height: 13px;
+}
+.csCredit {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--faint);
+}
+.csAnalysis {
+  border-left: 1px solid var(--divider);
+}
+.csAnalysis section {
+  padding: 15px 19px;
+}
+.csValues {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  margin: 13px 0;
+}
+.csValues b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  margin-top: 1px;
+}
+.csValues > :first-child b {
+  color: var(--sea);
+}
+.csValues > :nth-child(2) b {
+  color: var(--area);
+}
+.csValues > :not(:last-child) small::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--field);
+  margin-right: 6px;
+}
+.csValues > :nth-child(2) small::before {
+  border-radius: 2px;
+  background: var(--area);
+}
+.csTimeline {
+  display: flex;
+  gap: 9px;
+  padding: 6px 0 30px;
+}
+.csAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  min-width: 25px;
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 0;
+}
+.csTrace {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 72px;
+  border-block: 1px solid var(--divider);
+  position: relative;
+}
+.csTrace::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  border-top: 1px dashed var(--divider);
+}
+.csTrace svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.csTrace path {
+  stroke: var(--area);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke-dasharray: 4 3;
+}
+.csTrace path + path {
+  stroke: var(--field);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.phDialog .atWorkspace .csTrace button {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  font-size: 11px;
+  padding: 0;
+  color: var(--faint);
+}
+.csTrace button i {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  background: var(--area);
+  border-radius: 1px;
+}
+.csTrace button .csCrop {
+  background: var(--field);
+  border-radius: 50%;
+  border: 1px solid white;
+  width: 9px;
+  height: 9px;
+}
+.csTrace button span {
+  position: absolute;
+  top: calc(100% + 6px);
+  padding: 3px;
+  line-height: 15px;
+  border-radius: 5px;
+}
+.phDialog
+  .csWorkspace
+  .csTrace
+  button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #00776610;
+}
+.csTrace button[aria-pressed="true"] span {
+  background: var(--sea);
+  color: white;
+  font-weight: 650;
+}
+.csWorkspace .csExcluded {
+  color: #91421a;
+}
+.csCaution {
+  display: flex;
+  align-items: start;
+  gap: 7px;
+  margin: 0 19px;
+  background: #fff4e2;
+  color: #804207;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.csTest table {
+  width: 100%;
+  text-align: right;
+  font-size: 12px;
+  border-spacing: 0;
+  margin: 10px 0;
+}
+.csWorkspace .csDetection {
+  color: var(--ink);
+}
+.csTest :is(td, th) {
+  padding: 6px;
+  border-bottom: 1px solid #e8edf5;
+}
+.csTest th {
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--faint);
+  vertical-align: bottom;
+  background: #f5f8fc;
+}
+.csTest :is(td, th):first-child {
+  text-align: left;
+}
+.csTest td:nth-child(2) {
+  color: #244ca7;
+  font-weight: 580;
+}
+.csTest td[data-best="true"] {
+  background: #e6f5f1;
+  color: var(--sea);
+  font-weight: 670;
+}
+.csMethod {
+  border-top: 1px solid var(--divider);
+  background: #f7f9fd;
+}
+@media (max-width: 1080px) {
+  .csControls,
+  .csAnalysis section,
+  .csViewer {
+    padding-inline: 12px;
+  }
+  .csCaution {
+    margin-inline: 12px;
+  }
+  .csInspect {
+    gap: 10px;
+  }
+  .csTest :is(td, th) {
+    padding: 5px 4px;
+  }
+}
+@media (max-width: 930px), (max-height: 700px) {
+  .trWorkspace:has(.csWorkspace) {
+    overflow: auto;
+  }
+  .csWorkspace,
+  .csBody {
+    display: block;
+    flex: none;
+  }
+  .csViewer,
+  .csAnalysis {
+    overflow: visible;
+  }
+  .csAnalysis {
+    border-left: 0;
+    border-top: 1px solid var(--divider);
+  }
+  .csStage {
+    flex: none;
+    height: auto;
+    width: 100%;
+    aspect-ratio: 1;
+    max-height: 510px;
+  }
+}
+@media (max-width: 680px) {
+  .trWorkspace .fcNav > span {
+    display: none;
+  }
+  .trWorkspace .fcNav .atSwitch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .phDialog .trWorkspace .fcNav .atSwitch button {
+    flex: 1;
+    padding: 8px 5px;
+    font-size: 11.5px;
+  }
+  .csControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .csWorkspace label,
+  .csWorkspace small {
+    font-size: 11px;
+  }
+  .csWorkspace .csControls select {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .phDialog .csControls .atPrimary {
+    font-size: 12px;
+    min-height: 33px;
+    padding: 7px;
+  }
+  .csViewer .atSwitch {
+    gap: 0;
+  }
+  .phDialog .csWorkspace .csViewer .atSwitch button {
+    font-size: 11px;
+    padding: 8px 5px;
+  }
+  .csViewer {
+    gap: 7px;
+  }
+  .csViewer h3 {
+    font-size: 14px;
+  }
+  .csInspect {
+    gap: 8px;
+    padding: 8px;
+  }
+  .csInspect b {
+    font-size: 13px;
+  }
+  .csInspect select {
+    font-size: 12px;
+  }
+  .csLinks > span {
+    width: 100%;
+  }
+  .csValues b {
+    font-size: 18px;
+  }
+  .csValues {
+    grid-template-columns: 1.05fr 1fr 0.7fr;
+  }
+  .csValues small {
+    letter-spacing: -0.25px;
+  }
+  .csTest table {
+    font-size: 11px;
+  }
+  .csTest :is(td, th) {
+    padding: 6px 3px;
+  }
+  .csTest th {
+    font-size: 10px;
+  }
+  .csTest td:not(:first-child) {
+    white-space: nowrap;
+  }
+  .csTrace button span {
+    font-size: 10px;
+  }
+  .csLegend {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .phDialog .trWorkspace .fcNav .atSwitch button {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+  .csViewer .atSwitch {
+    width: 100%;
+  }
+  .csViewer .atSwitch button {
+    flex: 1;
+  }
+  .csTrace button span {
+    padding: 2px;
+    font-size: 9px;
+  }
+}

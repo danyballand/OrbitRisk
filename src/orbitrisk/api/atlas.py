@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
-from orbitrisk.catalog import harvest
+from orbitrisk.catalog import harvest, parcel_scenes
 from orbitrisk.catalog import training as environment
 from orbitrisk.timeseries import atlas, backtest, backtest_store, forecast, training
 from orbitrisk.timeseries.world import Cancelled
@@ -226,6 +226,41 @@ def backtest_zip(options: Annotated[backtest.Options, Query()]) -> Response:
     name = f"orbitrisk-backtest-{options.crop}-{options.target}-{result['version'][:10]}.zip"
     return Response(
         backtest_store.bundle(result),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{name}"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.get("/parcel-scenes")
+def parcel_report(crop: harvest.Crop = "wheat") -> dict[str, Any]:
+    try:
+        return parcel_scenes.report(crop)
+    except KeyError as exc:
+        raise HTTPException(422, "Aucun site pilote pour cette culture.") from exc
+
+
+@router.get("/parcel-image")
+def parcel_image(
+    crop: harvest.Crop,
+    department: Annotated[str, Query(pattern=r"^(?:[0-9]{2}|2[AB])$")],
+    year: Annotated[int, Query(ge=2018, le=2025)],
+) -> Response:
+    try:
+        content = parcel_scenes.image(crop, department, year)
+    except KeyError as exc:
+        raise HTTPException(404, "Image indisponible pour cette sélection.") from exc
+    return Response(content, media_type="image/png", headers={"Cache-Control": "private, no-cache"})
+
+
+@router.get("/parcel-scenes.zip")
+def parcel_archive(crop: harvest.Crop = "wheat") -> Response:
+    data = parcel_report(crop)
+    name = f"orbitrisk-parcelles-{crop}-{data['version'][:10]}.zip"
+    return Response(
+        parcel_scenes.bundle(crop),
         media_type="application/zip",
         headers={
             "Content-Disposition": f'attachment; filename="{name}"',

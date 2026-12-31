@@ -141,7 +141,8 @@ function App() {
     "local" | "analogues" | "atlas" | "recoltes" | "entrainement" | null
   >(() => {
     const view = new URLSearchParams(location.search).get("view");
-    if (view === "modeles" || view === "backtests") return "entrainement";
+    if (view === "modeles" || view === "backtests" || view === "parcelles")
+      return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")
       return view;
     return view === "analogues" || view === "monde" ? "analogues" : null;

@@ -1,0 +1,116 @@
+import { type Crop } from "./harvestData";
+import { api } from "./worldData";
+
+export type Parcel = {
+  id: string;
+  code: string;
+  path: string;
+  pixels: number;
+  total: number;
+  ndvi: number | null;
+};
+
+export type Scene = {
+  year: number;
+  date: string | null;
+  scene_id: string | null;
+  source_url: string | null;
+  rpg_url: string;
+  clear_pct: number | null;
+  ndvi: number | null;
+  crop_ndvi: number | null;
+  pixels: number;
+  total: number;
+  eligible: boolean;
+  reason: string | null;
+  parcels: Parcel[];
+};
+
+export type Site = {
+  department: string;
+  name: string;
+  lon: number;
+  lat: number;
+  scenes: Scene[];
+};
+
+export const methods = {
+  baseline: "Fréquence historique",
+  weather: "Météo seule",
+  department: "+ MODIS départemental",
+  local: "+ Sentinel-2 sur la zone",
+  crop: "+ Sentinel-2 sur la culture",
+};
+type Score = { brier: number; tp: number; fp: number; fn: number };
+export type Comparison = {
+  years: number[];
+  n: number;
+  positives: number;
+  scores: Record<keyof typeof methods, Score>;
+  rows: {
+    year: number;
+    department: string;
+    actual: number;
+    baseline: number;
+    weather: number;
+    department_ndvi: number;
+    local: number;
+    crop: number;
+  }[];
+};
+export type Data = {
+  version: string;
+  crop: Crop;
+  crop_label: string;
+  crops: Crop[];
+  years: number[];
+  sites: Site[];
+  legend: { value: number; color: string }[];
+  backtest: Comparison | null;
+  note?: string;
+};
+
+export function scenes(token: string, crop: Crop, signal: AbortSignal) {
+  return api<Data>(token, "parcel-scenes?crop=" + crop, signal, {}, "atlas");
+}
+
+export async function parcelImage(
+  token: string,
+  crop: Crop,
+  department: string,
+  year: number,
+  signal: AbortSignal,
+) {
+  const query = new URLSearchParams({ crop, department, year: String(year) });
+  const response = await fetch("/v2/atlas/parcel-image?" + query, {
+    headers: { "X-API-Key": token },
+    signal,
+  });
+  if (
+    !response.ok ||
+    !response.headers.get("Content-Type")?.startsWith("image/png")
+  )
+    throw Error("Image Sentinel-2 indisponible.");
+  return response.blob();
+}
+
+export async function archive(token: string, data: Data) {
+  const response = await fetch(
+    "/v2/atlas/parcel-scenes.zip?crop=" + data.crop,
+    {
+      headers: { "X-API-Key": token },
+    },
+  );
+  if (!response.ok)
+    throw Error("Téléchargement impossible. Réessaie dans un instant.");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(await response.blob());
+  a.download =
+    "orbitrisk-parcelles-" +
+    data.crop +
+    "-" +
+    data.version.slice(0, 10) +
+    ".zip";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

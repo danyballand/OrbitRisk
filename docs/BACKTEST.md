@@ -72,7 +72,8 @@ déjà présents, il dégrade légèrement le score. Ces écarts ne démontrent
 aucun avantage systématique du satellite. Le NDVI est estimé à partir
 d’images de visualisation MODIS via GIBS et couvre le département entier.
 Les forêts, les villes et les autres cultures contribuent au signal.
-Une mesure limitée aux parcelles de blé constituerait un test distinct.
+La [phase 26](PARCEL_SCENES.md) évalue un autre signal sur un échantillon
+de sites, avec des images Sentinel-2 à 10 m et les parcelles de chaque année.
 
 ## Autres cultures et territoires
 

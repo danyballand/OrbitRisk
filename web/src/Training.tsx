@@ -21,6 +21,7 @@ import {
 import "./training.css";
 import { Forecast, type Report } from "./Forecast";
 import { Backtests } from "./Backtests";
+import { CropScenes } from "./CropScenes";
 
 function Choice<T extends string>({
   label,
@@ -486,19 +487,21 @@ export function Training({ token }: { token: string }) {
   const params = new URLSearchParams(location.search);
   const [mode, changeMode] = useState(params.get("view") ?? "entrainement");
   const modeling = mode === "modeles",
-    replay = mode === "backtests";
+    replay = mode === "backtests",
+    parcels = mode === "parcelles";
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
-    if (replay) {
+    if (replay || parcels) {
       if (!params.has("crop")) initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
     }
     return initial;
   });
   const [picked, choose] = useState(Number(params.get("year")) || 2025);
-  const [code, select] = useState(
-    () => departments.find((d) => d.code === params.get("zone"))?.code ?? "33",
+  const [selected, select] = useState(
+    () => departments.find((d) => d.code === params.get("zone"))?.code,
   );
+  const code = selected ?? (parcels && options.crop !== "wine" ? "28" : "33");
   const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
@@ -507,7 +510,7 @@ export function Training({ token }: { token: string }) {
     Object.entries(options).map(([k, v]) => [k, String(v)]),
   ).toString();
   useEffect(() => {
-    if (replay) return;
+    if (replay || parcels) return;
     const ctrl = new AbortController();
     warn("");
     api<Dataset | Report>(
@@ -524,7 +527,7 @@ export function Training({ token }: { token: string }) {
         if (!ctrl.signal.aborted) warn(e.message);
       });
     return () => ctrl.abort();
-  }, [token, query, retry, modeling, replay]);
+  }, [token, query, retry, modeling, replay, parcels]);
   const ready =
     result &&
     "scores" in result === modeling &&
@@ -552,7 +555,7 @@ export function Training({ token }: { token: string }) {
           aria-label="Entraînement agricole"
         >
           <button
-            aria-pressed={!modeling && !replay}
+            aria-pressed={!modeling && !replay && !parcels}
             onClick={() => changeMode("entrainement")}
           >
             Données
@@ -563,17 +566,35 @@ export function Training({ token }: { token: string }) {
           <button aria-pressed={replay} onClick={() => changeMode("backtests")}>
             Backtests
           </button>
+          <button
+            aria-pressed={parcels}
+            onClick={() => changeMode("parcelles")}
+          >
+            Parcelles
+          </button>
         </div>
         <span>
-          {replay
-            ? "Évaluation année par année"
-            : modeling
-              ? "Prévisions rétrospectives"
-              : "Jeu de données"}{" "}
+          {parcels
+            ? "Sentinel-2 et parcelles agricoles"
+            : replay
+              ? "Évaluation année par année"
+              : modeling
+                ? "Prévisions rétrospectives"
+                : "Jeu de données"}{" "}
           · France métropolitaine
         </span>
       </div>
-      {replay ? (
+      {parcels ? (
+        <CropScenes
+          token={token}
+          crop={options.crop}
+          changeCrop={(crop) => set({ ...options, crop })}
+          code={code}
+          select={select}
+          picked={picked}
+          choose={choose}
+        />
+      ) : replay ? (
         <Backtests
           token={token}
           options={options}
