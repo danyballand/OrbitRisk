@@ -1,3 +1,5 @@
+import { Phenomena } from "./Phenomena";
+import { Layers } from "lucide-react";
 import { Catalog, type Dataset } from "./Catalog";
 import { ObjectHistory, type Anchor, example } from "./History";
 import { History } from "lucide-react";
@@ -135,6 +137,7 @@ function App() {
         : [...prev, d],
     );
   }
+  const [phenomena, setPhenomena] = useState(false);
   const [catalog, setCatalog] = useState(false);
   const [modal, setModal] = useState("");
   const [token, setToken] = useState(
@@ -268,6 +271,14 @@ function App() {
           )}
         </div>
         <div className="spacer" />
+        <button
+          className="historyOpen phOpen"
+          aria-label="Évolutions"
+          onClick={() => setPhenomena(true)}
+        >
+          <Layers />
+          <span>Évolutions</span>
+        </button>
         <button
           className="historyOpen"
           aria-label="Historiques d’exemple"
@@ -602,6 +613,15 @@ function App() {
           </div>
         </aside>
       </main>
+      {phenomena && (
+        <Phenomena
+          initial={city.code}
+          plan={basemap !== "none"}
+          token={token}
+          area={selection?.area}
+          close={() => setPhenomena(false)}
+        />
+      )}
       {catalog && (
         <Catalog
           plan={basemap !== "none"}

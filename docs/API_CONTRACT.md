@@ -473,3 +473,23 @@ scores match this survey fingerprint. It contains the classifier and
 training identifiers, threshold and a `scores` mapping from track ID to
 two chronological presence scores. The original `result` remains unchanged.
 [Annotation files and evaluation](POOL_REVIEWS.md) are handled separately.
+
+## Territory changes
+
+Authenticated `GET /v2/phenomena` lists the available towns, annual
+classification years, building editions and object survey pairs.
+`POST /v2/phenomena` takes a Gironde code, topic, start and end years.
+
+```json
+{"code":"33281","topic":"vegetation","start":2017,"end":2023}
+```
+
+Topics are `water`, `trees`, `vegetation`, `built`, `buildings`, `solar_panel`
+and `pool`. An optional polygonal GeoJSON Feature named `area` is supported
+for the first five. Object comparisons select the most recent matching
+municipal survey. Photo pairs remain available via the survey photo route.
+The GeoJSON response contains change features and metadata for sources,
+common and excluded area, series, gain and loss. See the [measurement
+rules](PHENOMENA.md) for units and interpretation. Unknown towns return
+404, missing survey pairs or cadastral editions return 409, and invalid
+periods or missing comparable pixels return 422.

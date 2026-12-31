@@ -1,0 +1,67 @@
+{
+  "schema": "orbitrisk.review.v1",
+  "target": "solar_panel",
+  "sha256": "d935be401d3ea3ec217f31b1193c414552514a7848ef040eb5283ff3938022b9",
+  "labels": {
+    "2021-2024-1": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-2": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-3": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-4": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-5": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-6": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-7": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-8": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-9": [
+      "absent",
+      "visible"
+    ],
+    "2021-2024-10": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-11": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-12": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-13": [
+      "absent",
+      "unsure"
+    ],
+    "2021-2024-14": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-15": [
+      "absent",
+      "absent"
+    ]
+  }
+}

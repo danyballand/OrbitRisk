@@ -24,6 +24,7 @@ from orbitrisk.detection.model import (
     THRESHOLD,
     Image,
     evaluate,
+    method_for,
     predict,
     samples,
     train,
@@ -115,6 +116,7 @@ def detect(
     reference: list[list[int]] | None = None,
     *,
     include_preview: bool = True,
+    target: str = "pool",
 ) -> Scene:
     rgb, t, fingerprint = image
     _, height, width = rgb.shape
@@ -127,7 +129,7 @@ def detect(
         "block": block,
         "rgb_sha256": fingerprint,
         "training": training,
-        "method": METHOD,
+        "method": method_for(target),
         "sklearn": sklearn.__version__,
         "threshold": THRESHOLD,
         "width": width,
@@ -140,12 +142,12 @@ def detect(
         left, top = d.x - d.width / 2, d.y - d.height / 2
         props = {
             "name": f"{block}-{i}",
-            "class": "pool",
+            "class": target,
             "status": "candidate",
             "block": block,
             "year": year,
             "score": d.score,
-            "method": METHOD,
+            "method": method_for(target),
             "rgb_sha256": fingerprint,
             "box": [left, top, d.width, d.height],
             "edge": min(left, top, width - left - d.width, height - top - d.height) < 5,

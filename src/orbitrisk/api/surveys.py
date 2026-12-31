@@ -37,7 +37,7 @@ def surveys(request: Request) -> dict[str, Any]:
           FROM orbitrisk.observation WHERE dataset_id=(SELECT max(id) FROM orbitrisk.dataset
           WHERE topic='contours_communaux') ORDER BY name""").fetchall()
         results = db.execute("""SELECT id,summary,sha256 FROM orbitrisk.municipal_survey
-             ORDER BY id DESC""").fetchall()
+             WHERE COALESCE(result->>'target','pool')='pool' ORDER BY id DESC""").fetchall()
     return dict(towns=towns, results=results, local=local(request))
 
 

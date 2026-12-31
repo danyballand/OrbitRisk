@@ -1,4 +1,4 @@
-"""Resumable municipal pool survey on aligned, padded IGN imagery."""
+"""Resumable municipal pool or solar survey on aligned, padded IGN imagery."""
 
 import argparse
 import hashlib
@@ -27,7 +27,7 @@ from orbitrisk.detection.evidence import digest
 from orbitrisk.detection.evidence import signature as fingerprint
 from orbitrisk.detection.grid import SPAN, Core, plan
 from orbitrisk.detection.imagery import ORIGIN, PITCH, ROOT, tile
-from orbitrisk.detection.model import METHOD, THRESHOLD
+from orbitrisk.detection.model import THRESHOLD, Image, method_for
 from orbitrisk.detection.pipeline import LABELS, SOURCE, detect, fit
 from orbitrisk.detection.tracking import Record, groups
 
@@ -53,12 +53,31 @@ def read_tile(request: tuple[int, int, int]) -> bytes:
     raise RuntimeError("Unreachable")
 
 
-def scan(core: Core, year: int, model: ExtraTreesClassifier, training: str) -> Record:
+def mosaic(core: Core, blobs: list[bytes]) -> Image:
+    rgb = np.empty((3, (core.h + 2) * 256, (core.w + 2) * 256), dtype=np.uint8)
+    for i, blob in enumerate(blobs):
+        y, x = divmod(i, core.w + 2)
+        with MemoryFile(blob) as mem, mem.open() as src:
+            patch = src.read()
+        if patch.shape != (3, 256, 256) or np.ptp(patch) == 0:
+            raise ValueError(f"No imagery at {core.key}")
+        rgb[:, y * 256 : y * 256 + 256, x * 256 : x * 256 + 256] = patch
+    return rgb
+
+
+def scan(
+    core: Core, year: int, model: ExtraTreesClassifier, training: str, target: str = "pool"
+) -> Record:
     (ROOT / str(year)).mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         blobs = list(pool.map(read_tile, [(year, x, y) for x, y in core.tiles()]))
     signature = fingerprint(
-        dict(version=VERSION, method=METHOD, training=training, sklearn=sklearn.__version__),
+        dict(
+            version=VERSION,
+            method=method_for(target),
+            training=training,
+            sklearn=sklearn.__version__,
+        ),
         year,
         core,
         blobs,
@@ -66,14 +85,7 @@ def scan(core: Core, year: int, model: ExtraTreesClassifier, training: str) -> R
     dest = CACHE / f"{signature}.json"
     if dest.exists():
         return dict(json.loads(dest.read_bytes()))
-    rgb = np.empty((3, (core.h + 2) * 256, (core.w + 2) * 256), dtype=np.uint8)
-    for i, blob in enumerate(blobs):
-        y, x = divmod(i, core.w + 2)
-        with MemoryFile(blob) as mem, mem.open() as src:
-            patch = src.read()
-        if patch.shape != (3, 256, 256) or np.ptp(patch) == 0:
-            raise ValueError(f"No imagery at {year}/{core.key}")
-        rgb[:, y * 256 : y * 256 + 256, x * 256 : x * 256 + 256] = patch
+    rgb = mosaic(core, blobs)
     t = from_origin((core.x - 1) * SPAN - ORIGIN, ORIGIN - (core.y - 1) * SPAN, PITCH, PITCH)
     scene = detect(
         model,
@@ -82,6 +94,7 @@ def scan(core: Core, year: int, model: ExtraTreesClassifier, training: str) -> R
         core.key,
         (rgb, t, hashlib.sha256(rgb.tobytes()).hexdigest()),
         include_preview=False,
+        target=target,
     )
     features = [
         dict(type="Feature", properties=p, geometry=g)
@@ -193,9 +206,10 @@ def publish(db: Any, boundary_id: int, result: Record) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", choices=["pool", "solar_panel"], default="pool")
     parser.add_argument("codes", nargs="+")
     parser.add_argument("--years", type=int, nargs="+", default=[2021, 2024])
-    parser.add_argument("--threshold", type=float, default=THRESHOLD)
+    parser.add_argument("--threshold", type=float)
     parser.add_argument("--plan", action="store_true")
     parser.add_argument(
         "--partial",
@@ -203,6 +217,9 @@ def main() -> None:
         help="Publish only the shared covered area on tile failures",
     )
     args = parser.parse_args()
+    target = args.target
+    if args.threshold is None:
+        args.threshold = 0.60 if target == "solar_panel" else THRESHOLD
     years = sorted(set(args.years))
     if len(years) < 2 or min(years) < 1900 or max(years) > 2100 or not 0.4 <= args.threshold <= 1:
         parser.error("Choose at least two distinct editions and a threshold from 0.4 to 1")
@@ -210,7 +227,12 @@ def main() -> None:
         areas = {code: boundary(db, code) for code in args.codes}
         if not args.plan:
             initialize(db)
-            model, training = fit(json.loads(LABELS.read_bytes()))
+            if target == "solar_panel":
+                from orbitrisk.detection.solar import fit_solar
+
+                model, training = fit_solar()
+            else:
+                model, training = fit(json.loads(LABELS.read_bytes()))
         for code, (bid, sha, name, geom) in areas.items():
             cores = plan(geom)
             tiles = {xy for c in cores for xy in c.tiles()}
@@ -230,7 +252,7 @@ def main() -> None:
                 runs[year] = {}
                 for i, core in enumerate(cores, 1):
                     try:
-                        runs[year][core.key] = scan(core, year, model, training)
+                        runs[year][core.key] = scan(core, year, model, training, target)
                     except (OSError, ValueError) as exc:
                         print("Failed", year, core.key, exc, flush=True)
                         if not args.partial:
@@ -243,7 +265,7 @@ def main() -> None:
                 source=SOURCE,
                 license="LO-2.0",
                 boundary_sha256=sha,
-                method=METHOD,
+                method=method_for(target),
                 training=training,
                 version=VERSION,
                 sklearn=sklearn.__version__,
@@ -251,6 +273,8 @@ def main() -> None:
                     str(y): {k: r["signature"] for k, r in run.items()} for y, run in runs.items()
                 },
             )
+            if target != "pool":
+                result["target"] = target
             print("Survey", publish(db, bid, result), result["editions"], flush=True)
 
 

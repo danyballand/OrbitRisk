@@ -16,6 +16,10 @@ METHOD = "orbitrisk.pool.extra_trees.v1"
 THRESHOLD = 0.75
 
 
+def method_for(target: str) -> str:
+    return {"pool": METHOD, "solar_panel": "orbitrisk.solar.extra_trees.v1"}[target]
+
+
 @dataclass(frozen=True)
 class Detection:
     x: float

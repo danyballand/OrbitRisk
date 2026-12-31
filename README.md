@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Explore territory changes](docs/PHENOMENA.md) across vegetation, water, built areas, buildings, solar arrays and pools.
+
 [Review covered pools and retrain a second classifier](docs/POOL_REVIEWS.md) with dated visual corrections.
 
 [Run municipal pool surveys](docs/MUNICIPAL_SURVEYS.md) with shared coverage, photo comparison and CSV or GeoJSON exports.

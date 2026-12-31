@@ -341,3 +341,20 @@ def test_survey_api(db, monkeypatch):
     assert client.post(url + "/job/33001").status_code == 409
     assert client.delete(url + "/job/33002").status_code == 409
     assert client.delete(url + "/job/33001").json()["stopping"]
+
+
+def test_phenomenon_options_and_gaps(db, monkeypatch):
+    from orbitrisk.api import phenomena
+
+    db.row_factory = psycopg.rows.dict_row
+    monkeypatch.setattr(phenomena, "connection", lambda: nullcontext(db))
+    client = TestClient(app)
+    url = "/v2/phenomena"
+    query = dict(topic="trees", code="33281", start=2017, end=2023)
+    assert client.get(url).status_code == 401
+    assert client.post(url, json=query).status_code == 401
+    client.headers["X-API-Key"] = "dev-orbitrisk-key"
+    assert client.get(url).json()["towns"] == []
+    assert client.post(url, json=query).status_code == 404
+    assert client.post(url, json={**query, "start": 2023}).status_code == 422
+    assert client.post(url, json={**query, "topic": "unknown"}).status_code == 422

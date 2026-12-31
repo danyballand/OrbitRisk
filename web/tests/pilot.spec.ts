@@ -458,3 +458,41 @@ test("review disagreements are separate from the original counts", async ({
   await expect(v.getByLabel("Annotation 2021")).toHaveValue("");
   await expect(v.locator(".surveyYears strong")).toHaveText(["22", "24"]);
 });
+
+test("phenomena, common areas, solar evidence and time series", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Évolutions", exact: true }).click();
+  const v = page.getByRole("dialog", { name: "Évolutions du territoire" });
+  const [topic, town, from, to] = [0, 1, 2, 3].map((i) =>
+    v.locator(".phControls select").nth(i),
+  );
+  await expect(v.locator(".phChart b")).toHaveCount(7);
+  await expect(v.locator(".phNet")).toContainText("-162,01");
+  await from.selectOption("2020");
+  await to.selectOption("2022");
+  await expect(v.locator(".phChart b")).toHaveCount(3);
+  await topic.selectOption("water");
+  await expect(v.locator(".phPanel h3")).toHaveText("Surfaces en eau");
+  const csv = page.waitForEvent("download");
+  await v.getByText("Série CSV").click();
+  expect((await csv).suggestedFilename()).toBe("water-33281-2020-2022.csv");
+  await topic.selectOption("buildings");
+  await expect(v.locator(".phPanel h3")).toHaveText("Bâtiments");
+  await topic.selectOption("solar_panel");
+  await town.selectOption("33402");
+  await expect(v.locator(".phPanel")).toContainText("Sainte-Foy-la-Grande");
+  await expect(v.locator(".phPanel")).toContainText("examen visuel");
+  await v.locator(".phLegend").getByText(/Gain/).click();
+  await v.locator(".phInspect").click();
+  await expect(v.locator(".phPhotos img")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 840 });
+  await v.getByText("← Carte").click();
+  await expect(v.locator(".phMap canvas")).toBeVisible();
+  await topic.selectOption("pool");
+  await expect(v.locator(".phPanel h3")).toHaveText("Piscines");
+  expect(errors).toEqual([]);
+});

@@ -38,6 +38,8 @@ Use **Catalogue → Détections IA** to [review pool candidates](DETECTION.md).
 Use **Catalogue → Piscines par commune** for [municipal surveys](MUNICIPAL_SURVEYS.md).
 Run the optional detection setup, the three municipal examples and the [review experiment](POOL_REVIEWS.md) before the full browser test suite.
 
+Use **Évolutions** for the [multi-theme explorer](PHENOMENA.md). Prepare its annual maps and solar examples for the full browser tests.
+
 ## Install from a checkout
 
 Set up the [pilot database](CADASTRE.md) and [boundary releases](CADASTRE_CHANGES.md).
