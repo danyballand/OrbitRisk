@@ -1,3 +1,4 @@
+import { PoolReviews, type Check } from "./PoolReviews";
 import { useEffect, useRef, useState } from "react";
 import type { Polygon, MultiPolygon, Feature, Position } from "geojson";
 import { ArrowLeft, Download } from "lucide-react";
@@ -32,7 +33,11 @@ type Catalog = {
   local: boolean;
 };
 type Surface = Polygon | MultiPolygon;
-type Track = Feature<Polygon, { status: Status }>;
+type SourceBox = { properties: { score: number } };
+type Track = Feature<
+  Polygon,
+  { status: Status; before: SourceBox[]; after: SourceBox[] }
+>;
 type Result = Omit<Summary, "comparisons"> & {
   boundary: Surface;
   coverage: Surface;
@@ -88,12 +93,16 @@ function Overview({
   token,
   surveyId,
   period,
+  survey,
+  model,
 }: {
   data: Result;
   features: Track[];
   token: string;
   surveyId: number;
   period: Pair;
+  survey: string;
+  model?: Check;
 }) {
   const [index, setIndex] = useState(-1);
   const [src, setSrc] = useState("");
@@ -165,6 +174,15 @@ function Overview({
               ? "Photos indisponibles. Vérifiez le cache local."
               : "Chargement des deux photos…"}
           </p>
+        )}
+        {src && (
+          <PoolReviews
+            survey={survey}
+            code={data.code}
+            track={String(track.id)}
+            years={[period.start, period.end]}
+            model={model}
+          />
         )}
         <small>
           Le centre de chaque photo correspond au même point. Une bâche ou une
@@ -254,7 +272,8 @@ export function Surveys({
   const [code, setCode] = useState("");
   const [id, setId] = useState(0);
   const [pair, setPair] = useState(0);
-  const [filter, setFilter] = useState<Status>();
+  const [filter, setFilter] = useState<Status | "review">();
+  const [model, setModel] = useState<Check>();
   const [detail, setDetail] = useState<Result>();
   const [plan, setPlan] = useState<Plan>();
   const [job, setJob] = useState<Job>();
@@ -312,6 +331,7 @@ export function Surveys({
     if (!code) return;
     const c = new AbortController();
     setDetail(undefined);
+    setModel(undefined);
     setPlan(undefined);
     setFilter(undefined);
     setError("");
@@ -320,8 +340,10 @@ export function Surveys({
       .then((r) => r.json())
       .then((r) => {
         if (c.signal.aborted) return;
-        if (key) setDetail(r.result);
-        else setPlan(r);
+        if (key) {
+          setDetail(r.result);
+          setModel(r.review_model);
+        } else setPlan(r);
       })
       .catch((e) => {
         if (!c.signal.aborted) setError(e.message);
@@ -350,6 +372,18 @@ export function Surveys({
     }
   }
   const p = detail?.comparisons[pair];
+  const conflicts =
+    model && p && detail
+      ? p.features.filter((f) => {
+          const scores = model.scores[String(f.id)];
+          return scores?.some((score, i) => {
+            const detected = (
+              i === 0 ? f.properties.before : f.properties.after
+            ).some((box) => box.properties.score >= detail.threshold);
+            return detected !== score >= model.threshold;
+          });
+        })
+      : [];
   const done = new Set(catalog?.results.map((r) => r.summary.code));
   function select(value: string) {
     setPair(0);
@@ -462,12 +496,18 @@ export function Surveys({
               <Overview
                 key={key + "-" + pair + "-" + filter}
                 surveyId={current.id}
+                survey={current.sha256}
+                model={model}
                 token={token}
                 period={p}
                 data={detail}
-                features={p.features.filter(
-                  (f) => !filter || f.properties.status === filter,
-                )}
+                features={
+                  filter === "review"
+                    ? conflicts
+                    : p.features.filter(
+                        (f) => !filter || f.properties.status === filter,
+                      )
+                }
               />
               <small>
                 © IGN · BD ORTHO · Contours administratifs · Nord en haut
@@ -507,6 +547,18 @@ export function Surveys({
                   </button>
                 ))}
               </div>
+              {model && (
+                <button
+                  className="conflicts"
+                  aria-pressed={filter === "review"}
+                  disabled={!conflicts.length}
+                  onClick={() =>
+                    setFilter(filter === "review" ? undefined : "review")
+                  }
+                >
+                  Désaccords entre modèles · {conflicts.length}
+                </button>
+              )}
               <small>
                 Les changements peuvent venir de la visibilité ou du modèle.
                 Sélectionnez un point pour voir les deux photos du rapprochement
@@ -521,6 +573,15 @@ export function Surveys({
                       type: "FeatureCollection",
                       ...meta,
                       ...comparisons[pair],
+                      review_model: model && {
+                        ...model,
+                        scores: Object.fromEntries(
+                          p.features.map((f) => [
+                            f.id,
+                            model.scores[String(f.id)],
+                          ]),
+                        ),
+                      },
                       sha256: current.sha256,
                     }),
                     detail.code + "-" + p.start + "-" + p.end + ".geojson",

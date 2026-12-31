@@ -5,6 +5,7 @@ import json
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 from rasterio.io import MemoryFile
 
 from orbitrisk.detection.grid import Core
@@ -22,7 +23,7 @@ def signature(info: dict[str, Any], year: int, core: Core, blobs: list[bytes]) -
     )
 
 
-def evidence(result: dict[str, Any], track_id: str) -> bytes:
+def crops_for(result: dict[str, Any], track_id: str) -> NDArray[np.uint8]:
     pair = next(
         (p for p in result["comparisons"] if track_id.startswith(f"{p['start']}-{p['end']}-")), None
     )
@@ -56,6 +57,11 @@ def evidence(result: dict[str, Any], track_id: str) -> bytes:
                 crops[:, y0:y1, side * 192 + x0 : side * 192 + x1] = src.read()[
                     :, y0 - dy : y1 - dy, x0 - dx : x1 - dx
                 ]
+    return crops
+
+
+def evidence(result: dict[str, Any], track_id: str) -> bytes:
+    crops = crops_for(result, track_id)
     with MemoryFile() as mem:
         with mem.open(driver="PNG", width=384, height=192, count=3, dtype="uint8") as out:
             out.write(crops)

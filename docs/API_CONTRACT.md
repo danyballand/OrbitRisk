@@ -465,3 +465,11 @@ All routes require the catalog API key. Under `/v2/catalog/surveys` use
   An occupied worker or mismatched cancellation request returns 409.
 
 See [municipal surveys](MUNICIPAL_SURVEYS.md) for shared coverage and limits.
+
+## Optional crop review
+
+`GET /v2/catalog/surveys/{id}` may also return `review_model` when local
+scores match this survey fingerprint. It contains the classifier and
+training identifiers, threshold and a `scores` mapping from track ID to
+two chronological presence scores. The original `result` remains unchanged.
+[Annotation files and evaluation](POOL_REVIEWS.md) are handled separately.

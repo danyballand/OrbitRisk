@@ -1,0 +1,75 @@
+{
+  "schema": "orbitrisk.review.v1",
+  "target": "pool",
+  "sha256": "54e0d36249d571103051f1916a1c7969e1a55f93a3565f2493ff016116ce1f7d",
+  "labels": {
+    "2021-2024-1": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-2": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-3": [
+      "visible",
+      "partial"
+    ],
+    "2021-2024-4": [
+      "visible",
+      "unsure"
+    ],
+    "2021-2024-5": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-6": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-7": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-8": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-9": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-10": [
+      "visible",
+      "partial"
+    ],
+    "2021-2024-11": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-12": [
+      "visible",
+      "unsure"
+    ],
+    "2021-2024-13": [
+      "visible",
+      "absent"
+    ],
+    "2021-2024-14": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-15": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-16": [
+      "absent",
+      "absent"
+    ],
+    "2021-2024-17": [
+      "partial",
+      "visible"
+    ]
+  }
+}

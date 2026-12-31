@@ -405,3 +405,56 @@ test("municipal survey geography, filtering and exports", async ({ page }) => {
   await expect(v.locator(".surveyYears strong")).toHaveText(["38", "28"]);
   expect(errors).toEqual([]);
 });
+
+test("pool labels are dated, persistent and exportable", async ({ page }) => {
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  await page.getByRole("button", { name: "Piscines par commune" }).click();
+  const v = page.getByRole("dialog", { name: "Piscines par commune" });
+  await v.getByLabel("Commune du suivi").selectOption("33402");
+  await expect(v.locator(".surveyMap circle")).toHaveCount(17);
+  await v.locator(".surveyMap circle").first().press("Enter");
+  const a = v.getByLabel("Annotation 2021");
+  const b = v.getByLabel("Annotation 2024");
+  await a.selectOption("visible");
+  await b.selectOption("covered");
+  await v.getByLabel("Cas suivant").click();
+  await expect(a).toHaveValue("");
+  await v.getByLabel("Cas précédent").click();
+  await expect(a).toHaveValue("visible");
+  await expect(b).toHaveValue("covered");
+  const download = page.waitForEvent("download");
+  await v.getByText("Annotations (2) · JSON").click();
+  const stream = await (await download).createReadStream();
+  stream.setEncoding("utf8");
+  let raw = "";
+  for await (const chunk of stream) raw += chunk;
+  const result = JSON.parse(raw);
+  expect(result.sha256).toMatch(/^[a-f0-9]{64}$/);
+  expect(result.labels).toEqual({ "2021-2024-1": ["visible", "covered"] });
+  await page.setViewportSize({ width: 390, height: 840 });
+  await expect(v.locator(".poolLabels")).toBeVisible();
+  expect(
+    await v
+      .locator(".surveyScroll")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});
+
+test("review disagreements are separate from the original counts", async ({
+  page,
+}) => {
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  await page.getByRole("button", { name: "Piscines par commune" }).click();
+  const v = page.getByRole("dialog", { name: "Piscines par commune" });
+  await v.getByLabel("Commune du suivi").selectOption("33263");
+  await expect(v.locator(".surveyYears strong")).toHaveText(["22", "24"]);
+  await v.getByText("Désaccords entre modèles · 6").click();
+  await expect(v.locator(".surveyMap circle")).toHaveCount(6);
+  await v.locator(".surveyMap circle").first().press("Enter");
+  await v.getByText("Afficher le second avis IA").click();
+  await expect(v.locator(".poolLabels small")).toHaveCount(2);
+  await expect(v.getByLabel("Annotation 2021")).toHaveValue("");
+  await expect(v.locator(".surveyYears strong")).toHaveText(["22", "24"]);
+});

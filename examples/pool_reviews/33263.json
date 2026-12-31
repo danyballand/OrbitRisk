@@ -1,0 +1,127 @@
+{
+  "schema": "orbitrisk.review.v1",
+  "target": "pool",
+  "sha256": "66354aa5ad2edce122d5be041a00fabb0f121827490a86895053dd3a35e33735",
+  "labels": {
+    "2021-2024-1": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-2": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-3": [
+      "partial",
+      "visible"
+    ],
+    "2021-2024-4": [
+      "partial",
+      "visible"
+    ],
+    "2021-2024-5": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-6": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-7": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-8": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-9": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-10": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-11": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-12": [
+      "visible",
+      "absent"
+    ],
+    "2021-2024-13": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-14": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-15": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-16": [
+      "visible",
+      "absent"
+    ],
+    "2021-2024-17": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-18": [
+      "visible",
+      "partial"
+    ],
+    "2021-2024-19": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-20": [
+      "visible",
+      "covered"
+    ],
+    "2021-2024-21": [
+      "visible",
+      "absent"
+    ],
+    "2021-2024-22": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-23": [
+      "absent",
+      "visible"
+    ],
+    "2021-2024-24": [
+      "visible",
+      "visible"
+    ],
+    "2021-2024-25": [
+      "absent",
+      "visible"
+    ],
+    "2021-2024-26": [
+      "absent",
+      "visible"
+    ],
+    "2021-2024-27": [
+      "partial",
+      "visible"
+    ],
+    "2021-2024-28": [
+      "absent",
+      "visible"
+    ],
+    "2021-2024-29": [
+      "absent",
+      "visible"
+    ],
+    "2021-2024-30": [
+      "unsure",
+      "visible"
+    ]
+  }
+}

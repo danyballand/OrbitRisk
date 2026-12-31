@@ -36,7 +36,7 @@ Use **Catalogue** to [browse sources, overlay weather stations and download samp
 
 Use **Catalogue → Détections IA** to [review pool candidates](DETECTION.md).
 Use **Catalogue → Piscines par commune** for [municipal surveys](MUNICIPAL_SURVEYS.md).
-Run the optional detection setup and the three municipal examples before the full browser test suite.
+Run the optional detection setup, the three municipal examples and the [review experiment](POOL_REVIEWS.md) before the full browser test suite.
 
 ## Install from a checkout
 

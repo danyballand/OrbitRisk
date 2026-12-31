@@ -83,3 +83,5 @@ Counts describe detections. In a visual spot check at Tarnès, some apparent
 losses were consistent with covered pools. Training and validation in
 Mérignac provide no accuracy estimate for these towns. Independent reference
 data would be needed to estimate construction or demolition rates.
+
+See [phase 12](POOL_REVIEWS.md) for per-year corrections and optional second opinions.

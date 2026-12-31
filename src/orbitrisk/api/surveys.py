@@ -1,8 +1,10 @@
 """Read municipal surveys and optionally run a single local survey process."""
 
+import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 from threading import Lock, Thread
 from typing import Any
 
@@ -127,7 +129,17 @@ def survey(survey_id: int) -> dict[str, Any]:
         ).fetchone()
     if not row:
         raise HTTPException(404, "Unknown survey")
-    return dict(row)
+    payload = dict(row)
+    path = Path("data/processed/reviews") / f"{row['sha256']}.json"
+    if path.is_file():
+        model = json.loads(path.read_bytes())
+        if (
+            model.get("survey_sha256") == row["sha256"]
+            and model.get("target") == "pool"
+            and row["result"]["code"] not in model["training_codes"]
+        ):
+            payload["review_model"] = model
+    return payload
 
 
 @router.get("/{survey_id}/photos/{track_id}")
