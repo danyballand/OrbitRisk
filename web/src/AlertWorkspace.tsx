@@ -32,13 +32,16 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
   Results,
   ...props
 }: PilotProps & {
-  view: "alertes" | "fiabilite";
+  view: "alertes" | "fiabilite" | "signaux";
   methods: Record<M, string>;
   initial: M;
   defaultMonth: number;
   Results: ComponentType<AlertProps<D, M>>;
 }) {
-  const scope = view === "alertes" ? "alerts" : "reliability";
+  const scope = (
+    { alertes: "alerts", fiabilite: "reliability", signaux: "signals" } as const
+  )[view];
+  const methodLabel = view === "signaux" ? "Algorithme" : "Règle d’alerte";
   const { token, crop, picked, choose, changeCrop } = props;
   const [method, change] = useState<M>(initial);
   const [month, pick] = useState(() => {
@@ -80,7 +83,10 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
   return (
     <div
       className={
-        view === "fiabilite" ? "alWorkspace rlWorkspace" : "alWorkspace"
+        "alWorkspace" +
+        { alertes: "", fiabilite: " rlWorkspace", signaux: " sgWorkspace" }[
+          view
+        ]
       }
     >
       {error ? (
@@ -131,9 +137,9 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
               </select>
             </label>
             <label>
-              Règle d’alerte
+              {methodLabel}
               <select
-                aria-label="Règle d’alerte"
+                aria-label={methodLabel}
                 value={method}
                 onChange={(e) => change(e.target.value as M)}
               >
@@ -170,7 +176,7 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
         </>
       ) : (
         <div className="trLoading" role="status">
-          Chargement des alertes départementales…
+          Chargement des résultats départementaux…
         </div>
       )}
     </div>
@@ -190,21 +196,26 @@ export function AlertMap<R extends Location>({
   read,
   decisionMissing = false,
   riskLabel = "Risque calibré",
+  outcomes = categories,
+  outcomeLabel = "Alertes",
   children,
 }: Pick<PilotProps, "code" | "select"> & {
   period: { year: number; month: number; rows: R[] };
   read: (row: R) => Display;
   decisionMissing?: boolean;
   riskLabel?: string;
+  outcomes?: typeof categories;
+  outcomeLabel?: string;
   children: ReactNode;
 }) {
   const [layer, show] = useState<Layer>("outcome");
   const { year, month, rows } = period;
-  const counts = categories.map(() => 0);
+  const counts = outcomes.map(() => 0);
+  const label = (k: Layer) => (k === "outcome" ? outcomeLabel : layers[k]);
   const values: Record<string, number | null> = {};
   for (const row of rows) {
     const result = read(row);
-    const category = categories.indexOf(result.category);
+    const category = outcomes.indexOf(result.category);
     counts[category]++;
     values[row.department] =
       layer === "risk"
@@ -231,7 +242,7 @@ export function AlertMap<R extends Location>({
         >
           {(Object.keys(layers) as Layer[]).map((k) => (
             <button key={k} aria-pressed={layer === k} onClick={() => show(k)}>
-              {layers[k]}
+              {label(k)}
             </button>
           ))}
         </div>
@@ -246,17 +257,17 @@ export function AlertMap<R extends Location>({
           unit="%"
           year={year}
           delta={false}
-          categories={layer === "outcome" ? categories : undefined}
+          categories={layer === "outcome" ? outcomes : undefined}
           mode={layer === "outcome" ? undefined : layer}
           riskLabel={riskLabel}
           ariaLabel={
-            layers[layer] + " par département · " + date(month) + " " + year
+            label(layer) + " par département · " + date(month) + " " + year
           }
         />
       </div>
       {layer === "outcome" && (
         <div className="alLegend">
-          {categories.map((c, i) =>
+          {outcomes.map((c, i) =>
             !counts[i] && (i === 4 || decisionMissing) ? null : (
               <span key={c.label}>
                 <b>

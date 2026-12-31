@@ -99,3 +99,18 @@ def test_invalid_or_uncovered_department_rejected_before_download(zones, climate
     monkeypatch.setattr(weather.atlas_weather, "grid", lambda *_: pytest.fail("network"))
     with pytest.raises(ValueError, match="Contour départemental"):
         weather.collect(zones)
+
+
+def test_soil_stock_is_an_independent_area_weighted_layer(climate):
+    climate["soil"] = climate["ppt"].copy()
+    # Rain and solar coverage are irrelevant for the independently observed stock.
+    climate["srad"][:, :, :] = np.nan
+    climate["soil"][1, :, 1] = np.nan
+    zone = rectangle(1, 0, 2.5, 1)
+    result = weather.collect({"33": zone}, soil_only=True)
+    records = result["records"]
+    assert records[0]["soil_mm"] == pytest.approx((10 + 20 / 2) / 1.5)
+    assert records[1]["soil_mm"] == 21
+    assert records[1]["coverage"] == pytest.approx(100 / 3)
+    assert result["meta"]["units"]["soil_mm"] == "mm"
+    assert all(r["variable"] == "soil" for r in result["meta"]["requests"])

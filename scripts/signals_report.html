@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OrbitRisk · Apport des données agricoles</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f5f6;
+        color: #172e43;
+        font:
+          15px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 32px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #116a61;
+        font-weight: 650;
+        border-bottom: 1px solid #c9d6d9;
+        padding-bottom: 15px;
+      }
+      header b {
+        white-space: nowrap;
+        font-size: 19px;
+        letter-spacing: -0.7px;
+      }
+      header b::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 4px solid #148477;
+        transform: rotate(-30deg);
+        border-radius: 95% 25%;
+        margin-right: 10px;
+        vertical-align: -3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(27px, 3vw, 40px);
+        margin: 22px 0 5px;
+        line-height: 1.13;
+        letter-spacing: -1.4px;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.5px;
+      }
+      p {
+        color: #466075;
+      }
+      section,
+      aside {
+        background: white;
+        border: 1px solid #d6e0e5;
+        border-radius: 16px;
+        padding: 22px;
+        min-width: 0;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 22px 0 16px;
+      }
+      label,
+      small,
+      .key,
+      footer,
+      th {
+        font-size: 13px;
+        font-weight: 500;
+        color: #53697c;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+      }
+      select,
+      button {
+        font: inherit;
+        font-weight: 600;
+        background: white;
+        color: #19354b;
+        border: 1px solid #c9d8e1;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+      select {
+        font-size: 15px;
+        padding: 9px 28px 9px 10px;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #247abd;
+        outline-offset: 2px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.38fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      table {
+        width: calc(100% + 10px);
+        margin: 16px -5px 12px;
+        border-spacing: 5px;
+        font-size: 14px;
+      }
+      th:not([scope="row"]) {
+        text-align: center;
+      }
+      th[scope="row"] {
+        max-width: 132px;
+        text-align: left;
+        font-weight: 600;
+        color: #19354b;
+      }
+      td,
+      th {
+        padding: 0;
+      }
+      td button {
+        border: 2px solid transparent;
+        width: 100%;
+        padding: 16px 2px;
+        background: #edf2f5;
+        font-weight: 650;
+      }
+      td button:hover {
+        border-color: #748d9c;
+      }
+      td button[aria-pressed="true"] {
+        border-color: #0f3048;
+        box-shadow: inset 0 0 0 2px white;
+      }
+      [data-sign="up"] {
+        color: #056557;
+        background: #d3f0e7;
+      }
+      [data-sign="down"] {
+        color: #a03928;
+        background: #ffe5d9;
+      }
+      .key {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 10px 0 15px;
+      }
+      .key span {
+        padding: 3px 9px;
+        border-radius: 5px;
+      }
+      .detail {
+        margin: 12px 0 20px;
+        font-size: 14px;
+      }
+      dl {
+        margin: 0 0 17px;
+      }
+      dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        border-bottom: 1px solid #e6eced;
+        padding: 8px 0;
+      }
+      dt {
+        color: #456074;
+      }
+      dd {
+        font-weight: 620;
+        margin: 0;
+      }
+      .years {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 6px 12px;
+        margin: 7px 0 11px;
+        font-size: 13px;
+      }
+      .track {
+        height: 9px;
+        background: linear-gradient(
+          to right,
+          #edf1f4 49.5%,
+          #a1aeb5 49.5%,
+          #a1aeb5 50.5%,
+          #edf1f4 50.5%
+        );
+        position: relative;
+      }
+      .track i {
+        position: absolute;
+        height: 100%;
+        background: #167b6e;
+        left: 50%;
+      }
+      .track i.loss {
+        background: #d36a49;
+        left: auto;
+        right: 50%;
+      }
+      .caption {
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 22px;
+      }
+      footer p {
+        margin: 6px 0;
+      }
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 580px) {
+        main {
+          padding: 14px;
+        }
+        section,
+        aside {
+          padding: 13px;
+        }
+        header {
+          font-size: 12px;
+          gap: 12px;
+        }
+        label,
+        select {
+          width: 100%;
+          min-width: 0;
+        }
+        table {
+          font-size: 11px;
+          border-spacing: 2px;
+          width: calc(100% + 4px);
+          margin-inline: -2px;
+        }
+        th {
+          font-size: 11px;
+        }
+        td button {
+          letter-spacing: -0.25px;
+          padding: 15px 0;
+        }
+        th[scope="row"] {
+          max-width: 66px;
+          hyphens: auto;
+        }
+        body {
+          font-size: 14px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          padding: 0;
+        }
+        .layout {
+          grid-template-columns: 1.3fr 1fr;
+        }
+        section,
+        aside {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><b>OrbitRisk</b> France métropolitaine · 2022–2025</header>
+      <h1>Quelles données améliorent les prévisions&nbsp;?</h1>
+      <p>
+        Risque d’une baisse du rendement départemental d’au moins 10 % par
+        rapport aux cinq années précédentes.
+      </p>
+      <form>
+        <label
+          >Ajout testé<select id="variant">
+            <option value="water">Eau du sol</option>
+            <option value="events">Extrêmes météo</option>
+            <option value="anomaly">Anomalies MODIS</option>
+            <option value="full">Tous les ajouts départementaux</option>
+            <option value="parcel">Parcelles Sentinel-2</option>
+          </select></label
+        >
+        <label
+          >Algorithme<select id="algorithm">
+            <option value="forest">Forêt aléatoire</option>
+            <option value="logit">Régression logistique</option>
+          </select></label
+        >
+      </form>
+      <div class="layout">
+        <section>
+          <h2>Gain sur le score de Brier</h2>
+          <p class="caption" id="baseline"></p>
+          <table aria-label="Gain par culture et date de simulation">
+            <thead>
+              <tr>
+                <th>Culture</th>
+                <th>1ᵉʳ mai</th>
+                <th>1ᵉʳ juin</th>
+                <th>1ᵉʳ juil.</th>
+                <th>1ᵉʳ août</th>
+              </tr>
+            </thead>
+            <tbody id="matrix"></tbody>
+          </table>
+          <div class="key">
+            <span data-sign="up">+ Erreur réduite</span
+            ><span data-sign="down">− Erreur accrue</span>
+          </div>
+          <p class="caption">
+            Sélectionnez une case pour examiner les résultats annuels. Le gain
+            est la différence entre le score initial et celui obtenu avec les
+            nouvelles mesures. Plus le score de Brier est faible, plus les
+            probabilités sont proches des résultats observés.
+          </p>
+        </section>
+        <aside aria-live="polite" id="details"></aside>
+      </div>
+      <footer>
+        <p>
+          Chaque prévision exclut sa région de l’apprentissage et utilise les
+          récoltes jusqu’à deux ans avant l’année simulée. La météo et les
+          images s’arrêtent un mois entier avant la date d’émission. Les cas
+          sont identiques au sein de chaque comparaison, mais peuvent varier
+          selon le mois. Le 1ᵉʳ août peut suivre la récolte.
+        </p>
+        <p>
+          Les séries peuvent avoir été révisées. Des dates de publication
+          manquent et les masques de parcelles sont rétrospectifs. Quatre
+          campagnes ne suffisent pas à établir la fiabilité des prévisions
+          futures.
+        </p>
+        <p>
+          Sources et protocole dans SIGNALS.md · TerraClimate, NASA POWER et
+          GIBS, Copernicus Sentinel-2, RPG, Douanes et Agreste.
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __SIGNAL_DATA__
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const reports = JSON.parse(byId("data").textContent);
+      const names = {
+        wheat: "Blé tendre",
+        wine: "Vigne",
+        maize: "Maïs grain",
+        potato: "Pomme de terre",
+        carrot: "Carotte",
+      };
+      const months = { 5: "mai", 6: "juin", 7: "juillet", 8: "août" };
+      const fmt = new Intl.NumberFormat("fr-FR", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4,
+      });
+      const fixed = (x) => (x == null ? "—" : fmt.format(x));
+      const sign = (x) => (x == null ? "—" : (x > 0 ? "+" : "") + fixed(x));
+      const change = (key, a, b) => a[key] + " → " + b[key];
+      let crop = "wheat",
+        month = "6";
+      function draw() {
+        const chosen = byId("variant").value,
+          algorithm = byId("algorithm").value;
+        const pilot = chosen === "parcel",
+          panel = pilot ? "pilot" : "country",
+          baseline = pilot ? "full" : "base";
+        const crops = Object.keys(names).filter((k) => reports[k]?.[panel]);
+        if (!crops.includes(crop)) crop = crops[0];
+        byId("baseline").textContent = pilot
+          ? "Les sites pilotes comparent le modèle départemental complet au même modèle enrichi du NDVI et du NDMI sur les parcelles. Les deux sont réentraînés sur les mêmes sites."
+          : "La référence combine six variables météo et deux indices de végétation MODIS.";
+        const matrix = byId("matrix");
+        matrix.replaceChildren();
+        for (const key of crops) {
+          const tr = matrix.insertRow();
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = names[key];
+          tr.append(th);
+          for (const m of Object.keys(months)) {
+            const gain =
+              reports[key][panel][m].scores[algorithm]?.[chosen]?.gain;
+            const cell = tr.insertCell();
+            const button = document.createElement("button");
+            button.setAttribute(
+              "aria-label",
+              names[key] + " · 1er " + months[m] + " · " + sign(gain),
+            );
+            button.setAttribute(
+              "aria-pressed",
+              String(key === crop && m === month),
+            );
+            button.type = "button";
+            button.textContent = sign(gain);
+            button.dataset.sign = gain > 0 ? "up" : gain < 0 ? "down" : "";
+            button.onclick = () => {
+              crop = key;
+              month = m;
+              draw();
+              matrix
+                .querySelector('[aria-pressed="true"]')
+                .focus({ preventScroll: true });
+            };
+            cell.append(button);
+          }
+        }
+        const group = reports[crop][panel][month];
+        const results = group.scores[algorithm],
+          box = byId("details");
+        box.innerHTML =
+          "<h2>" + names[crop] + " · 1ᵉʳ " + months[month] + "</h2>";
+        if (!results) {
+          box.insertAdjacentHTML(
+            "beforeend",
+            "<p>Historique insuffisant pour ce test.</p>",
+          );
+          return;
+        }
+        const a = results[baseline],
+          b = results[chosen],
+          s = group.stability[algorithm][chosen];
+        const years = Object.entries(group.annual).map(([y, g]) => [
+          y,
+          g[algorithm][chosen].gain,
+        ]);
+        const max = Math.max(...years.map(([_, v]) => Math.abs(v))) || 1;
+        const bars = years
+          .map(
+            ([y, v]) =>
+              "<span>" +
+              y +
+              '</span><span class="track"><i class="' +
+              (v < 0 ? "loss" : "") +
+              '" style="width:' +
+              (Math.abs(v) / max) * 50 +
+              '%"></i></span><b>' +
+              sign(v) +
+              "</b>",
+          )
+          .join("");
+        const item = (k, v) =>
+          "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>";
+        box.insertAdjacentHTML(
+          "beforeend",
+          '<p class="detail">' +
+            b.n +
+            " cas communs dont " +
+            b.positives +
+            " baisses de rendement.</p><small>Référence → avec ajout</small><dl>" +
+            item("Score de Brier", fixed(a.brier) + " → " + fixed(b.brier)) +
+            item("Détections à 50 %", change("tp", a, b)) +
+            item("Fausses alertes à 50 %", change("fp", a, b)) +
+            item(
+              "Brier de la fréquence historique",
+              fixed(results.frequency.brier),
+            ) +
+            '</dl><strong>Gain par campagne</strong><div class="years">' +
+            bars +
+            '</div><p class="caption">L’erreur diminue sur ' +
+            s.years_better +
+            " des " +
+            s.years +
+            " campagnes et dans " +
+            s.regions_better +
+            " des " +
+            s.regions +
+            " régions testées.</p>" +
+            '<p class="caption" style="margin-top: 10px"><strong>' +
+            (b.brier < results.frequency.brier
+              ? "Le modèle enrichi fait mieux que la fréquence historique."
+              : b.brier > results.frequency.brier
+                ? "La fréquence historique reste plus précise que le modèle enrichi."
+                : "Le score du modèle enrichi égale celui de la fréquence historique.") +
+            "</strong></p>",
+        );
+      }
+      byId("variant").onchange = byId("algorithm").onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>

@@ -14,6 +14,7 @@ from orbitrisk.api.phenomena import router as phenomena_router
 from orbitrisk.api.reliability import router as reliability_router
 from orbitrisk.api.routes import router, v2_router
 from orbitrisk.api.season import router as season_router
+from orbitrisk.api.signals import router as signals_router
 from orbitrisk.api.surveys import router as surveys_router
 from orbitrisk.api.world import router as world_router
 
@@ -30,6 +31,7 @@ app.include_router(atlas_router)
 app.include_router(season_router)
 app.include_router(alerts_router)
 app.include_router(reliability_router)
+app.include_router(signals_router)
 app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)

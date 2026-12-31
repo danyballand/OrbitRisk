@@ -5,6 +5,9 @@ campagne simulée. Chaque département est évalué par un modèle qui n’a
 jamais appris sur sa région. L’onglet [Alertes](ALERTS.md) conserve le
 modèle national pour comparaison.
 
+La vue [Signaux](SIGNALS.md) mesure l’apport de nouvelles variables
+en comparant deux algorithmes sur les mêmes départements et échéances.
+
 ## Deux exemples à rejouer
 
 Choisir le blé tendre au 1er juin 2024. Une baisse désigne un rendement

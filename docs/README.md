@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Agricultural signals](SIGNALS.md) compares the predictive value of soil water, weather extremes, MODIS anomalies and Sentinel-2 observations on cropped parcels.
 - [Yield alerts on unseen regions](RELIABILITY.md) compares two false alarm limits and explains individual predictions across five crops.
 - [Early yield alerts](ALERTS.md) replays the national comparison at four dates.
 - [2022 drought validation report](2022_DROUGHT_VALIDATION_REPORT.md): readout across all 10 parcels

@@ -147,7 +147,8 @@ function App() {
       view === "parcelles" ||
       view === "saison" ||
       view === "alertes" ||
-      view === "fiabilite"
+      view === "fiabilite" ||
+      view === "signaux"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")

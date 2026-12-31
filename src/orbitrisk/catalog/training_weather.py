@@ -55,8 +55,9 @@ def _weights(
     return indices[keep], areas[keep]
 
 
-def collect(zones: dict[str, BaseGeometry]) -> dict[str, Any]:
+def collect(zones: dict[str, BaseGeometry], *, soil_only: bool = False) -> dict[str, Any]:
     """Return all department/month pairs, including months without usable cells."""
+    fields = ("soil_mm",) if soil_only else FIELDS
     bounds = shapely.box(
         WEST / 30 + OFFSET,
         (NORTH - ROWS * HEIGHT) / 30 + OFFSET,
@@ -72,7 +73,7 @@ def collect(zones: dict[str, BaseGeometry]) -> dict[str, Any]:
     months = (LAST - FIRST + 1) * 12
     area = np.zeros(len(departments))
     covered = np.zeros((len(departments), months))
-    sums = np.zeros((len(departments), months, len(FIELDS)))
+    sums = np.zeros((len(departments), months, len(fields)))
     meta: dict[str, Any] = dict(
         start=FIRST,
         end=LAST,
@@ -88,6 +89,14 @@ def collect(zones: dict[str, BaseGeometry]) -> dict[str, Any]:
         ),
         requests=[],
     )
+    if soil_only:
+        meta.update(
+            units=dict(soil_mm="mm", coverage="%"),
+            method=(
+                "Stock hydrique modélisé, moyenne des mailles valides pondérées par "
+                "leur surface dans le département (EPSG:6933)."
+            ),
+        )
     for row in range(ROWS):
         for col in range(COLUMNS):
             left, top = WEST + col * WIDTH, NORTH - row * HEIGHT
@@ -101,12 +110,16 @@ def collect(zones: dict[str, BaseGeometry]) -> dict[str, Any]:
             if not any(len(indices) for indices, _ in weights.values()):
                 continue
             args = (left / 30, top / 30, WIDTH, HEIGHT, FIRST, LAST, lambda _: None)
-            weather = atlas_weather.grid(*args)
-            sun = atlas_weather.solar(*args)
+            if soil_only:
+                weather = atlas_weather._read(*args, (("soil", "soil_mm"),))
+            else:
+                weather = atlas_weather.grid(*args)
+                sun = atlas_weather.solar(*args)
+                weather["solar"] = sun["solar"]
+                weather["requests"].extend(sun["requests"])
             meta.update(source=weather["source"], url=weather["url"])
-            meta["requests"].extend(weather["requests"] + sun["requests"])
-            weather["solar"] = sun["solar"]
-            layers = [weather[key].reshape(months, -1) for key in FIELDS]
+            meta["requests"].extend(weather["requests"])
+            layers = [weather[key].reshape(months, -1) for key in fields]
             for i, (indices, areas) in weights.items():
                 values = [layer[:, indices] for layer in layers]
                 valid = np.logical_and.reduce([np.isfinite(v) for v in values])
@@ -117,7 +130,8 @@ def collect(zones: dict[str, BaseGeometry]) -> dict[str, Any]:
                     sums[i, :, j] += (np.where(valid, v, 0) * areas).sum(axis=1)
     if np.any(area <= 0):
         raise ValueError("Aucune surface de maille dans un département.")
-    sums[:, :, FIELDS.index("solar")] *= 0.024
+    if "solar" in fields:
+        sums[:, :, fields.index("solar")] *= 0.024
     records = []
     for i, code in enumerate(departments):
         for t, support in enumerate(covered[i]):
@@ -129,7 +143,7 @@ def collect(zones: dict[str, BaseGeometry]) -> dict[str, Any]:
                     coverage=round(float(100 * support / area[i]), 6),
                     **{
                         key: round(float(sums[i, t, j] / support), 6) if support else None
-                        for j, key in enumerate(FIELDS)
+                        for j, key in enumerate(fields)
                     },
                 )
             )

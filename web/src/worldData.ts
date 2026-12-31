@@ -115,7 +115,13 @@ export async function api<T>(
   path: string,
   signal: AbortSignal,
   init: RequestInit = {},
-  scope: "world" | "atlas" | "season" | "alerts" | "reliability" = "world",
+  scope:
+    | "world"
+    | "atlas"
+    | "season"
+    | "alerts"
+    | "reliability"
+    | "signals" = "world",
 ): Promise<T> {
   const res = await fetch("/v2/" + scope + "/" + path, {
     ...init,

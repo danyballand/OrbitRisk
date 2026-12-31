@@ -94,15 +94,19 @@ export async function pilotImage(
 export async function archive(
   token: string,
   data: Pick<Data, "crop" | "version">,
-  view: "parcelles" | "saison" | "alertes" | "fiabilite" = "parcelles",
+  view:
+    "parcelles" | "saison" | "alertes" | "fiabilite" | "signaux" = "parcelles",
 ) {
   const url =
     view === "parcelles"
       ? "/v2/atlas/parcel-scenes.zip?crop=" + data.crop
       : "/v2/" +
-        { saison: "season", alertes: "alerts", fiabilite: "reliability" }[
-          view
-        ] +
+        {
+          saison: "season",
+          alertes: "alerts",
+          fiabilite: "reliability",
+          signaux: "signals",
+        }[view] +
         "/" +
         data.crop +
         "/export";
