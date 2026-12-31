@@ -47,14 +47,8 @@ def prepare(raw: bytes, lat: float, lon: float) -> dict[str, Any]:
     )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("latitude", type=float)
-    parser.add_argument("longitude", type=float)
-    args = parser.parse_args()
-    lat, lon = args.latitude, args.longitude
-    if lat * 4 % 1 or lon * 4 % 1 or not (44 <= lat <= 46 and -1.5 <= lon <= 0.5):
-        parser.error("Use a Gironde grid point at 0.25 degree intervals")
+def download(lat: float, lon: float) -> Path:
+    """Fetch a validated ERA5 grid point and publish it atomically."""
     params = dict(
         latitude=lat,
         longitude=lon,
@@ -73,7 +67,18 @@ def main() -> None:
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(dict(**data, url=url), allow_nan=False))
     temp.replace(path)
-    print(path)
+    return path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("latitude", type=float)
+    parser.add_argument("longitude", type=float)
+    args = parser.parse_args()
+    lat, lon = args.latitude, args.longitude
+    if lat * 4 % 1 or lon * 4 % 1 or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        parser.error("Use a geographic grid point at 0.25 degree intervals")
+    print(download(lat, lon))
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+import { France } from "./France";
 import { Playback } from "./Playback";
 import { Territories } from "./Territories";
 import { Climate } from "./Climate";
@@ -470,7 +471,9 @@ export function Phenomena({
   initial: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [view, setView] = useState<"local" | "compare" | "play">("local");
+  const [view, setView] = useState<"local" | "compare" | "play" | "france">(
+    "local",
+  );
   const [options, setOptions] = useState<Options>();
   const [topic, setTopic] = useState<Topic>("vegetation");
   const [town, setTown] = useState(initial);
@@ -575,9 +578,17 @@ export function Phenomena({
           >
             Animer
           </button>
+          <button
+            aria-pressed={view === "france"}
+            onClick={() => setView("france")}
+          >
+            France
+          </button>
         </nav>
       </div>
-      {view === "play" ? (
+      {view === "france" ? (
+        <France token={token} initial={area} />
+      ) : view === "play" ? (
         <Playback token={token} initial={town} />
       ) : view === "compare" ? (
         <Territories

@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 
 from orbitrisk.api.cadastre import router as cadastre_router
 from orbitrisk.api.catalog import router as catalog_router
+from orbitrisk.api.france import router as france_router
 from orbitrisk.api.phenomena import router as phenomena_router
 from orbitrisk.api.routes import router, v2_router
 from orbitrisk.api.surveys import router as surveys_router
@@ -21,6 +22,7 @@ app.include_router(v2_router)
 app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)
+app.include_router(france_router)
 app.include_router(catalog_router)
 
 

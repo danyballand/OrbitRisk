@@ -11,7 +11,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from shapely.geometry import shape
 
-from orbitrisk.api.auth import require_api_key
+from orbitrisk.api.auth import loopback, require_api_key
 from orbitrisk.api.catalog import connection
 from orbitrisk.detection.evidence import evidence
 from orbitrisk.detection.grid import plan
@@ -22,12 +22,7 @@ job: dict[str, Any] = {}
 
 
 def local(request: Request) -> bool:
-    return bool(
-        os.getenv("ORBITRISK_LOCAL_SURVEYS") == "1"
-        and request.client
-        and request.client.host in ("127.0.0.1", "::1")
-        and request.url.hostname in ("localhost", "127.0.0.1", "::1")
-    )
+    return os.getenv("ORBITRISK_LOCAL_SURVEYS") == "1" and loopback(request)
 
 
 @router.get("")

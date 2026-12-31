@@ -4,7 +4,7 @@ from threading import RLock
 from time import monotonic
 from typing import Any
 
-from fastapi import Header, status
+from fastapi import Header, Request, status
 
 from orbitrisk.api.errors import risk_http_exception
 from orbitrisk.config import get_settings
@@ -65,3 +65,11 @@ def require_api_key(x_api_key: str | None = Header(default=None, alias="X-API-Ke
             retryable=True,
         )
     return x_api_key
+
+
+def loopback(request: Request) -> bool:
+    return bool(
+        request.client
+        and request.client.host in ("127.0.0.1", "::1")
+        and request.url.hostname in ("localhost", "127.0.0.1", "::1")
+    )

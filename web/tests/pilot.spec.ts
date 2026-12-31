@@ -653,3 +653,56 @@ test("animate yearly maps, inspect changes, drag the divider and export GIF fram
   expect(requests).toHaveLength(1);
   expect(errors).toEqual([]);
 });
+
+test("national search, multi-town history, ERA5 and freehand polygon", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Évolutions", exact: true }).click();
+  const v = page.getByRole("dialog", { name: "Évolutions du territoire" });
+  await v.getByRole("button", { name: "France", exact: true }).click();
+  const input = v.getByLabel("Rechercher en France");
+  await input.fill("2A004");
+  await expect(v.locator(".frMatches button").first()).toContainText("Ajaccio");
+  for (const [code, city] of [
+    ["75056", "Paris"],
+    ["69123", "Lyon"],
+  ]) {
+    await input.fill(code);
+    await v.locator(".frMatches").getByText(city, { exact: true }).click();
+    await expect(v.locator(".frTags")).toContainText(city);
+  }
+  await v.getByText("Analyser les 2 communes").click();
+  await expect(v.locator(".frBatch button")).toHaveCount(2, { timeout: 60000 });
+  await expect(v.locator(".frChart button[aria-pressed]")).toHaveCount(7);
+  const csv = page.waitForEvent("download");
+  await v.getByText("CSV du lot").click();
+  expect((await csv).suggestedFilename()).toBe("france-built.csv");
+  await v.locator(".frBatch button").last().click();
+  await expect(v.locator(".frSummary")).toContainText("Lyon");
+  await v.getByRole("button", { name: "Année 2019", exact: true }).click();
+  await expect(v.locator(".frSummary")).toContainText("2019");
+  await v.locator(".frTags button").filter({ hasText: "Lyon" }).click();
+  await v.getByLabel("Indicateur", { exact: true }).selectOption("dry");
+  await v.getByText("Analyser", { exact: true }).click();
+  await expect(v.locator(".frLegend")).toContainText("ERA5", {
+    timeout: 60000,
+  });
+  await expect(v.locator(".frChart button[aria-pressed]")).toHaveCount(10);
+  await v.getByText("Tracer une zone").click();
+  const map = v.locator(".frMap canvas");
+  for (const [x, y] of [
+    [350, 210],
+    [490, 220],
+    [450, 350],
+  ])
+    await map.click({ position: { x, y } });
+  await v.getByText("Valider le tracé").click();
+  await v.getByLabel("Nom du tracé").fill("Test · Paris");
+  await page.setViewportSize({ width: 390, height: 840 });
+  await expect(map).toBeVisible();
+  expect(await v.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
