@@ -145,7 +145,8 @@ function App() {
       view === "modeles" ||
       view === "backtests" ||
       view === "parcelles" ||
-      view === "saison"
+      view === "saison" ||
+      view === "alertes"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")

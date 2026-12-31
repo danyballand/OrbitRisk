@@ -1,0 +1,575 @@
+.alWorkspace,
+.alMapPanel {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.alWorkspace {
+  --alBlue: #254aa6;
+  --alTile: #f2f6fb;
+}
+.alControls {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.25fr) minmax(100px, 0.65fr) minmax(110px, 0.75fr)
+    minmax(0, 1.25fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 3px 18px 10px;
+  border-bottom: 1px solid var(--divider);
+  background: #f7f9fd;
+}
+.alControls label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.alControls .atPrimary {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.alControls .atPrimary span:last-child {
+  display: none;
+}
+.alWorkspace > p {
+  margin: 0;
+  padding: 8px 18px;
+  color: #89420f;
+  background: #fff3e5;
+}
+.alBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(470px, 1fr);
+}
+.alBody h3 {
+  font-size: 15px;
+}
+.alMapHeader,
+.alLegend,
+.alNote,
+.alWarning,
+.alMissing,
+.alStatus,
+.alMetrics,
+.alLocal a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--faint);
+}
+.alMapHeader {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--divider);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.alMapHeader h3 {
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.phDialog .atWorkspace .alBody .atSwitch button {
+  font-size: 11.5px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+.alMissing,
+.alWarning,
+.alNote {
+  padding: 9px 16px;
+  line-height: 1.45;
+}
+.alMissing {
+  background: #f2effc;
+  color: #49377f;
+}
+.alMissing b,
+.alWarning b {
+  display: block;
+}
+.phDialog .alWorkspace .alMissing button {
+  flex: none;
+  background: white;
+  margin-left: auto;
+  color: #49377f;
+  font-size: 11px;
+  padding: 7px 9px;
+}
+.alWarning {
+  background: #ffefe2;
+  color: #883605;
+}
+.alWarning svg {
+  width: 20px;
+  height: 20px;
+}
+.alMap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.alLegend {
+  padding: 10px 16px;
+  font-size: 11px;
+  justify-content: space-evenly;
+  text-align: center;
+  align-items: start;
+}
+.alLegend span {
+  flex: 1;
+}
+.alLegend b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  gap: 5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.alLegend i {
+  height: 11px;
+  width: 11px;
+  border-radius: 3px;
+  background: #c0cad8;
+}
+.alNote {
+  border-top: 1px solid var(--divider);
+  font-size: 11.5px;
+}
+.alNote svg {
+  color: var(--sea);
+}
+.alDetail {
+  border-left: 1px solid var(--divider);
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.alDetail section {
+  padding: 12px 17px;
+}
+.alDetail section + section {
+  border-top: 1px solid var(--divider);
+}
+.alDetail p {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  color: var(--faint);
+}
+.alDetail .atLine {
+  flex-wrap: wrap;
+}
+.alLocal select {
+  flex: 1;
+  min-width: 160px;
+  max-width: 76%;
+  font-size: 14px;
+  padding: 7px 8px;
+  font-weight: 620;
+}
+.alLocal a {
+  color: var(--sea);
+  gap: 2px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.alLocal a:hover {
+  text-decoration: underline;
+}
+.alLocal a svg {
+  width: 14px;
+  height: 14px;
+}
+.alStatus {
+  margin: 8px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.alStatus strong {
+  color: var(--ink);
+}
+.alStatus b {
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: var(--sea);
+  background: #e5f4ed;
+}
+.alStatus [data-status="fp"] {
+  color: #92400c;
+  background: #fff0d6;
+}
+.alStatus [data-status="fn"] {
+  color: #aa2744;
+  background: #ffe8ec;
+}
+.alStatus [data-status="tp"] {
+  color: white;
+  background: #067865;
+}
+.alStatus [data-status="abstain"] {
+  color: #503a93;
+  background: #f1edfc;
+}
+.alValues {
+  background: var(--alTile);
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 10px;
+  gap: 6px;
+}
+.alValues b {
+  display: block;
+  font-size: 18px;
+  margin-top: 1px;
+  letter-spacing: -0.4px;
+}
+.alWorkspace .alValues small {
+  font-size: 11px;
+}
+.alValues [data-active="true"] b {
+  color: var(--alBlue);
+}
+.alValues > :last-child {
+  padding-left: 10px;
+  border-left: 1px solid #d5deed;
+}
+.alValues > :last-child b {
+  color: #85350a;
+}
+.alHistory {
+  margin-top: 7px;
+}
+.alHistory > div,
+.phDialog .alWorkspace .alHistory button {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 58px 52px;
+  gap: 8px;
+  padding: 5px 7px;
+  width: 100%;
+  color: var(--faint);
+  font-size: 11px;
+  text-align: right;
+  background: transparent;
+}
+.alHistory > * > :first-child {
+  text-align: left;
+}
+.alHistory > div span:nth-child(2) {
+  text-align: center;
+}
+.alHistory button b {
+  color: var(--alBlue);
+}
+.alTrack {
+  position: relative;
+  height: 8px;
+  border-radius: 3px;
+  background: #dce5f1;
+}
+.alTrack i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #5273ce;
+  border-radius: 3px;
+}
+.alTrack .alMark {
+  bottom: -3px;
+  top: -3px;
+  width: 2px;
+  transform: translateX(-1px);
+  background: #943d09;
+  box-shadow: 0 0 0 1px #fff;
+}
+.phDialog .alWorkspace .alHistory button:hover {
+  background: #f4f7fb;
+}
+.phDialog .alWorkspace .alHistory button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #edf2ff;
+  font-weight: 680;
+}
+.alComparison table,
+.alPilot table {
+  width: 100%;
+  margin: 7px 0;
+  border-spacing: 0;
+  font-size: 12px;
+  text-align: right;
+}
+.alDetail :is(td, th) {
+  padding: 6px 7px;
+  border-bottom: 1px solid #e6ecf4;
+}
+.alDetail :is(td, th):first-child {
+  text-align: left;
+}
+.alDetail th {
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--faint);
+  background: var(--alTile);
+}
+.alScores tbody tr {
+  cursor: pointer;
+}
+.alScores tbody tr:hover {
+  background: #f1f5fa;
+}
+.alScores tbody tr[data-selected="true"] {
+  background: #e5f5f0;
+  color: var(--sea);
+}
+.alScores td[data-excess="true"] {
+  background: #ffead9;
+  color: #9b400a;
+  font-weight: 690;
+}
+.phDialog .alDetail .alScores button {
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+  justify-content: start;
+  width: 100%;
+  padding: 0;
+}
+.alScores button i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #9db1c5;
+  background: white;
+  flex: none;
+}
+.alScores button[aria-pressed="true"] i {
+  background: var(--sea);
+  box-shadow: inset 0 0 0 2px white;
+  border-color: var(--sea);
+}
+.alMetrics {
+  flex-wrap: wrap;
+  margin: 9px 0;
+  padding: 8px 10px;
+  font-size: 11px;
+  background: var(--alTile);
+  border-radius: 8px;
+  justify-content: space-between;
+}
+.alMetrics b {
+  font-size: 13px;
+  color: var(--ink);
+}
+.alDetail .alConcentration,
+.alDetail .alReason {
+  color: #894111;
+}
+.alDetail .alEarly {
+  border-left: 3px solid #8eacd9;
+  padding-left: 10px;
+}
+.alEarly b {
+  color: var(--ink);
+}
+.alAudit details {
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 11px;
+  border-top: 1px solid var(--divider);
+  padding-top: 10px;
+}
+.alAudit summary {
+  font-weight: 620;
+  cursor: pointer;
+}
+@media (max-width: 1120px) {
+  .alControls {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .alMapHeader,
+  .alNote,
+  .alWarning,
+  .alMissing,
+  .alLegend,
+  .alDetail section {
+    padding: 10px 12px;
+  }
+  .alMapHeader > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .alLegend {
+    gap: 5px;
+  }
+  .alDetail :is(td, th) {
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 970px), (max-height: 720px) {
+  .trWorkspace:has(.alWorkspace) {
+    overflow: auto;
+  }
+  .alWorkspace,
+  .alBody,
+  .alMapPanel {
+    flex: none;
+    display: block;
+  }
+  .alMap {
+    height: clamp(342px, 51dvh, 520px);
+  }
+  .alMapHeader {
+    display: flex;
+  }
+  .alDetail {
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--divider);
+  }
+}
+@media (max-width: 820px) {
+  .alControls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .alControls label:last-of-type {
+    grid-column: span 2;
+  }
+  .alControls label,
+  .alWorkspace select {
+    font-size: 12px;
+  }
+  .phDialog .alControls .atPrimary {
+    padding: 8px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+}
+@media (max-width: 580px) {
+  .alMap {
+    height: clamp(310px, 96vw, 430px);
+  }
+  .alMapHeader .atSwitch {
+    flex: 1;
+  }
+  .alMapHeader .atSwitch button {
+    flex: 1;
+  }
+  .alControls {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  .alWorkspace .alControls select {
+    padding: 7px 4px;
+  }
+  .alControls label {
+    font-size: 11px;
+  }
+  .phDialog .alControls .atPrimary {
+    font-size: 11px;
+    gap: 4px;
+    padding: 8px 4px;
+  }
+  .alControls .atPrimary svg {
+    width: 13px;
+    height: 13px;
+  }
+  .alLegend {
+    font-size: 10px;
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .alMapHeader h3 {
+    font-size: 14px;
+  }
+  .alNote,
+  .alMapHeader small {
+    font-size: 11px;
+  }
+  .alStatus {
+    font-size: 11px;
+  }
+  .alMissing {
+    flex-wrap: wrap;
+  }
+  .alValues {
+    gap: 4px;
+    padding: 8px;
+  }
+  .alWorkspace .alValues small {
+    font-size: 10px;
+  }
+  .alValues b {
+    font-size: 15px;
+  }
+  .alValues > :last-child {
+    padding-left: 6px;
+  }
+  .alHistory > div,
+  .phDialog .alWorkspace .alHistory button {
+    grid-template-columns: 60px minmax(0, 1fr) 50px 44px;
+    gap: 5px;
+  }
+  .alComparison table,
+  .alPilot table,
+  .phDialog .alDetail .alScores button {
+    font-size: 11px;
+  }
+  .alDetail :is(td, th) {
+    padding: 6px 3px;
+  }
+  .alDetail th {
+    font-size: 10px;
+  }
+  .alScores td:not(:first-child) {
+    white-space: nowrap;
+  }
+  .alScores button i {
+    display: none;
+  }
+  .alDetail .atLine {
+    gap: 5px;
+  }
+  .alLocal select {
+    min-width: 130px;
+  }
+  .alWorkspace .alComparison h3 {
+    font-size: 14px;
+  }
+  .phDialog .atWorkspace .alBody .atSwitch button {
+    font-size: 11px;
+    padding: 7px;
+  }
+  .alMetrics {
+    gap: 5px;
+  }
+  .alMetrics span {
+    display: grid;
+    gap: 3px;
+  }
+}
+@media (max-width: 450px) {
+  .alControls .atPrimary span:first-of-type {
+    display: none;
+  }
+  .alControls .atPrimary span:last-child {
+    display: inline;
+  }
+  .trWorkspace .fcNav .atSwitch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

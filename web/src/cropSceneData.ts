@@ -94,12 +94,16 @@ export async function pilotImage(
 export async function archive(
   token: string,
   data: Pick<Data, "crop" | "version">,
-  view: "parcelles" | "saison" = "parcelles",
+  view: "parcelles" | "saison" | "alertes" = "parcelles",
 ) {
   const url =
-    view === "saison"
-      ? "/v2/season/" + data.crop + "/export"
-      : "/v2/atlas/parcel-scenes.zip?crop=" + data.crop;
+    view === "parcelles"
+      ? "/v2/atlas/parcel-scenes.zip?crop=" + data.crop
+      : "/v2/" +
+        (view === "saison" ? "season" : "alerts") +
+        "/" +
+        data.crop +
+        "/export";
   const response = await fetch(url, { headers: { "X-API-Key": token } });
   if (!response.ok)
     throw Error("Téléchargement impossible. Réessaie dans un instant.");

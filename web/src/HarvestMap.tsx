@@ -10,6 +10,8 @@ type Props = {
   year: number;
   delta: boolean;
   mode?: "risk" | "event" | "error";
+  categories?: readonly { label: string; color: string; dark: boolean }[];
+  riskLabel?: string;
   ariaLabel?: string;
 };
 type Department = (typeof departments)[number];
@@ -99,6 +101,8 @@ export function HarvestMap({
   year,
   delta,
   mode,
+  categories,
+  riskLabel = "Probabilité",
   ariaLabel,
 }: Props) {
   const [hover, inspect] = useState<{
@@ -106,7 +110,9 @@ export function HarvestMap({
     left: number;
     top: number;
   }>();
-  const { cuts, colors, single } = scale(values, delta, mode, unit);
+  const { cuts, colors, single } = categories
+    ? { cuts: [], colors: categories.map((c) => c.color), single: undefined }
+    : scale(values, delta, mode, unit);
   const signed = mode === "error" || (!mode && delta);
   const suffix = mode === "risk" || (!mode && delta) ? "%" : unit;
   const description =
@@ -117,6 +123,7 @@ export function HarvestMap({
   function observation(d: Department) {
     const n = values[d.code];
     if (n == null || !Number.isFinite(n)) return null;
+    if (categories && !categories[n]) return null;
     if (mode === "event" && n !== 0 && n !== 1) return null;
     if (mode === "risk" && (n < 0 || n > 100)) return null;
     return n;
@@ -124,6 +131,7 @@ export function HarvestMap({
   function value(d: Department) {
     const n = observation(d);
     if (n == null) return "Sans données";
+    if (categories) return categories[n].label;
     if (mode === "event") return eventLabels[n];
     if (mode === "error" && Math.abs(n) < 0.005) return "0 " + suffix;
     return (signed && n > 0 ? "+" : "") + number.format(n) + " " + suffix;
@@ -144,13 +152,16 @@ export function HarvestMap({
     const bin =
       v == null
         ? -1
-        : cuts.filter((c) => (mode === "error" && c < 0 ? v > c : v >= c))
-            .length;
-    const dark =
-      bin >= 0 &&
-      colors.length > 1 &&
-      (bin / (colors.length - 1) >= 0.75 ||
-        (mode === "error" ? bin < 2 : !mode && delta && bin === 0));
+        : categories
+          ? v
+          : cuts.filter((c) => (mode === "error" && c < 0 ? v > c : v >= c))
+              .length;
+    const dark = categories
+      ? categories[bin]?.dark
+      : bin >= 0 &&
+        colors.length > 1 &&
+        (bin / (colors.length - 1) >= 0.75 ||
+          (mode === "error" ? bin < 2 : !mode && delta && bin === 0));
     const control = inset || !paris.includes(d);
     return (
       <g key={d.code}>
@@ -219,7 +230,7 @@ export function HarvestMap({
     );
   }
   return (
-    <div className="harvestMap" data-mode={mode}>
+    <div className="harvestMap" data-mode={categories ? "categories" : mode}>
       <div className="hmFrame">
         <svg
           viewBox="0 0 2360 2200"
@@ -273,57 +284,58 @@ export function HarvestMap({
           Etalab 2025 · ODbL
         </a>
       </div>
-      <div className="hmLegend">
-        <span className={mode ? "hmCaption" : undefined}>
-          {year}
-          {mode !== "event" &&
-            " · " + (mode === "risk" ? "Probabilité" : suffix)}
-          {mode && <b>{description}</b>}
-        </span>
-        <div
-          className="hmKey"
-          title={
-            mode
-              ? description
-              : delta
-                ? "Variation en pourcentage"
-                : "Seuils par quintiles de l’année choisie"
-          }
-        >
-          <div className="hmColors">
-            {colors.map((color) => (
-              <i key={color} style={{ background: color }} />
-            ))}
+      {!categories && (
+        <div className="hmLegend">
+          <span className={mode ? "hmCaption" : undefined}>
+            {year}
+            {mode !== "event" && " · " + (mode === "risk" ? riskLabel : suffix)}
+            {mode && <b>{description}</b>}
+          </span>
+          <div
+            className="hmKey"
+            title={
+              mode
+                ? description
+                : delta
+                  ? "Variation en pourcentage"
+                  : "Seuils par quintiles de l’année choisie"
+            }
+          >
+            <div className="hmColors">
+              {colors.map((color) => (
+                <i key={color} style={{ background: color }} />
+              ))}
+            </div>
+            <div className="hmTicks">
+              {mode === "event"
+                ? eventLabels.map((label, i) => (
+                    <span key={label} style={{ left: i === 0 ? "25%" : "75%" }}>
+                      {label}
+                    </span>
+                  ))
+                : cuts.map((c, i) => (
+                    <span
+                      key={c}
+                      style={{ left: ((i + 1) * 100) / colors.length + "%" }}
+                    >
+                      {signed && c > 0 ? "+" : ""}
+                      {short.format(c)}
+                      {mode === "risk" && " %"}
+                    </span>
+                  ))}
+              {!cuts.length && (
+                <span style={{ left: "50%" }}>
+                  {single == null ? "Aucune valeur" : number.format(single)}
+                </span>
+              )}
+            </div>
           </div>
-          <div className="hmTicks">
-            {mode === "event"
-              ? eventLabels.map((label, i) => (
-                  <span key={label} style={{ left: i === 0 ? "25%" : "75%" }}>
-                    {label}
-                  </span>
-                ))
-              : cuts.map((c, i) => (
-                  <span
-                    key={c}
-                    style={{ left: ((i + 1) * 100) / colors.length + "%" }}
-                  >
-                    {signed && c > 0 ? "+" : ""}
-                    {short.format(c)}
-                    {mode === "risk" && " %"}
-                  </span>
-                ))}
-            {!cuts.length && (
-              <span style={{ left: "50%" }}>
-                {single == null ? "Aucune valeur" : number.format(single)}
-              </span>
-            )}
-          </div>
+          <span>
+            <i style={{ background: missing }} />
+            Sans données
+          </span>
         </div>
-        <span>
-          <i style={{ background: missing }} />
-          Sans données
-        </span>
-      </div>
+      )}
     </div>
   );
 }

@@ -23,6 +23,7 @@ import { Forecast, type Report } from "./Forecast";
 import { Backtests } from "./Backtests";
 import { CropScenes } from "./CropScenes";
 import { Season } from "./Season";
+import { Alerts } from "./Alerts";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -30,6 +31,7 @@ const modes = [
   ["backtests", "Backtests", "Évaluation année par année"],
   ["parcelles", "Parcelles", "Sentinel-2 et parcelles agricoles"],
   ["saison", "Saison", "Suivi de la végétation de mars à août"],
+  ["alertes", "Alertes", "Alertes rétrospectives de baisse du rendement"],
 ] as const;
 
 function Choice<T extends string>({
@@ -500,11 +502,13 @@ export function Training({ token }: { token: string }) {
   const [mode, , description] = active;
   const modeling = mode === "modeles",
     replay = mode === "backtests",
-    pilot = mode === "parcelles" || mode === "saison";
-  const PilotView = mode === "saison" ? Season : CropScenes;
+    specialized =
+      mode === "parcelles" || mode === "saison" || mode === "alertes";
+  const Analysis =
+    mode === "alertes" ? Alerts : mode === "saison" ? Season : CropScenes;
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
-    if (replay || pilot) {
+    if (replay || specialized) {
       if (!params.has("crop")) initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
     }
@@ -514,7 +518,8 @@ export function Training({ token }: { token: string }) {
   const [selected, select] = useState(
     () => departments.find((d) => d.code === params.get("zone"))?.code,
   );
-  const code = selected ?? (pilot && options.crop !== "wine" ? "28" : "33");
+  const code =
+    selected ?? (specialized && options.crop !== "wine" ? "28" : "33");
   const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
@@ -523,7 +528,7 @@ export function Training({ token }: { token: string }) {
     Object.entries(options).map(([k, v]) => [k, String(v)]),
   ).toString();
   useEffect(() => {
-    if (replay || pilot) return;
+    if (replay || specialized) return;
     const ctrl = new AbortController();
     warn("");
     api<Dataset | Report>(
@@ -540,7 +545,7 @@ export function Training({ token }: { token: string }) {
         if (!ctrl.signal.aborted) warn(e.message);
       });
     return () => ctrl.abort();
-  }, [token, query, retry, modeling, replay, pilot]);
+  }, [token, query, retry, modeling, replay, specialized]);
   const ready =
     result &&
     "scores" in result === modeling &&
@@ -579,8 +584,8 @@ export function Training({ token }: { token: string }) {
         </div>
         <span>{description} · France métropolitaine</span>
       </div>
-      {pilot ? (
-        <PilotView
+      {specialized ? (
+        <Analysis
           token={token}
           crop={options.crop}
           changeCrop={(crop) => set({ ...options, crop })}
