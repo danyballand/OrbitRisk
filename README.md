@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare 2021 and 2024 pool detections](docs/TRACKING.md) with synchronized photos and export the reviewed changes.
+
 [Review pool candidates on dated IGN photos](docs/DETECTION.md) for four sectors of Mérignac in 2021 and 2024.
 
 [Rank territories, map changes and compare paired indicators](docs/SPATIAL_STATISTICS.md) across two periods.

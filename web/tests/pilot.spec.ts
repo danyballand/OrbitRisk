@@ -299,3 +299,63 @@ test("pool review on dated photos", async ({ page }) => {
   await expect(v).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test("pool changes, linked photos, evidence and export", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  await page.getByText("Détections IA").click();
+  const v = page.getByRole("dialog", { name: "Détection de piscines" });
+  await v.getByText("Comparer les années").click();
+  await expect(v.locator(".trackImages image")).toHaveCount(2);
+  await expect(v.locator(".trackCounts b")).toHaveText(["13", "7", "18", "5"]);
+  await v
+    .locator(".trackCounts button")
+    .filter({ hasText: "Disparition" })
+    .click();
+  await expect(v.locator(".candidateList button")).toHaveCount(7);
+  await expect(
+    v.locator(".trackImages section").last().locator("rect[stroke-dasharray]"),
+  ).toHaveCount(1);
+  await v.getByText("×4", { exact: true }).first().click();
+  const photos = v.locator(".photo");
+  await expect(photos).toHaveCount(2);
+  await expect(photos.first()).toHaveAttribute("viewBox", /384 384$/);
+  expect(await photos.last().getAttribute("viewBox")).toEqual(
+    await photos.first().getAttribute("viewBox"),
+  );
+  await v.getByText("À revoir", { exact: true }).click();
+  const download = page.waitForEvent("download");
+  await v.locator(".visionSave").click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("suivi-2021-2024.geojson");
+  const stream = await file.createReadStream();
+  stream.setEncoding("utf8");
+  let raw = "";
+  for await (const chunk of stream) raw += chunk;
+  const result = JSON.parse(raw);
+  expect(result.features).toHaveLength(43);
+  expect(
+    result.features.filter(
+      (f: { properties: { review: string } }) =>
+        f.properties.review === "À revoir",
+    ),
+  ).toHaveLength(1);
+  await v.getByRole("button", { name: "Une seule photo", exact: true }).click();
+  await v.getByText("Comparer les années").click();
+  await v
+    .locator(".trackCounts button")
+    .filter({ hasText: "Disparition" })
+    .click();
+  await expect(
+    v.getByRole("button", { name: "À revoir", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await v.getByLabel("Secteur du suivi").selectOption("test");
+  await expect(v.locator(".trackCounts b")).toHaveText(["1", "0", "2", "0"]);
+  await expect(v.locator(".candidateList button")).toHaveCount(3);
+  await page.setViewportSize({ width: 390, height: 840 });
+  await expect(v.locator(".trackImages image")).toHaveCount(2);
+  expect(await v.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});

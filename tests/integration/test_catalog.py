@@ -243,10 +243,23 @@ def test_detection_publication_and_review_api(db, monkeypatch):
     pytest.importorskip("sklearn")
     from orbitrisk.detection.pipeline import Scene, publish
 
-    meta = {"block": "sample", "year": 2024}
+    meta = dict(
+        block="sample",
+        year=2024,
+        width=100,
+        height=100,
+        training="test",
+        method="tree",
+        sklearn="1",
+        footprint={"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]},
+    )
     geom = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
     preview = b"test image"
-    scene = Scene(meta, preview, [(None, None, dict(score=0.85, block="sample"), geom)])
+    scene = Scene(
+        meta,
+        preview,
+        [(None, None, {"score": 0.85, "block": "sample", "class": "pool", "edge": False}, geom)],
+    )
     key = publish(db, 2024, [scene])
     assert publish(db, 2024, [scene]) == key
     empty = publish(db, 2021, [Scene({**meta, "year": 2021}, preview, [])])
@@ -255,6 +268,8 @@ def test_detection_publication_and_review_api(db, monkeypatch):
     client = TestClient(app)
     url = f"/v2/catalog/{key}/scenes"
     assert client.get(url).status_code == 401
+    path = f"/v2/catalog/{empty}/tracks/{key}"
+    assert client.get(path).status_code == 401
     assert client.get(url + "/sample").status_code == 401
     client.headers["X-API-Key"] = "dev-orbitrisk-key"
     assert client.get(url).json()["features"][0]["properties"]["score"] == 0.85
@@ -262,3 +277,9 @@ def test_detection_publication_and_review_api(db, monkeypatch):
     assert client.get(url + "/absent").status_code == 404
     assert client.get(url.replace(key, empty)).json()["features"] == []
     assert len(client.get("/v2/catalog?topic=pool_candidates").json()["datasets"]) == 2
+
+    assert client.get(path).json()["counts"] == {"appeared": 1}
+    assert client.get(path + "?threshold=0.9").json()["features"] == []
+    assert client.get(path + "?threshold=2").status_code == 422
+    assert client.get(path.replace(empty, key)).status_code == 422
+    assert client.get(path.replace(empty, "dataset-9999")).status_code == 404

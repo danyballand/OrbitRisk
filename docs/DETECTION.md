@@ -73,3 +73,5 @@ them if absent. It writes all candidate boxes in WGS84 to a new file without
 publishing to PostGIS. Use a north-up EPSG:3857 GeoTIFF with three RGB byte
 bands, full coverage, square pixels, even dimensions of 64–2048 pixels and
 ground sampling of 0.17–0.26 m. Validate on new imagery before using counts.
+
+Use [cross-year tracking](TRACKING.md) to inspect changes between editions.

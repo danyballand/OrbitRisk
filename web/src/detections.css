@@ -189,3 +189,109 @@
     margin: 0;
   }
 }
+.trackPeriod,
+.trackImages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.trackPeriod {
+  padding: 0 16px 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.trackImages {
+  background: #101929;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  min-height: 0;
+}
+.trackImages section {
+  min-width: 0;
+  width: 50%;
+  font-size: 14px;
+}
+.trackImages .photo {
+  aspect-ratio: 1;
+  flex: none;
+  max-height: calc(94dvh - 270px);
+}
+.trackCounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.trackCounts button {
+  display: block;
+  text-align: left;
+  padding: 9px;
+  font-size: 12px;
+}
+.trackCounts b {
+  display: block;
+  font-size: 21px;
+}
+.trackCounts button:disabled {
+  opacity: 0.55;
+}
+.tracking .candidateList {
+  max-height: 190px;
+}
+@media (max-width: 1100px) {
+  .trackImages .photoTools {
+    gap: 3px;
+  }
+  .trackImages .photoTools button {
+    padding: 5px;
+  }
+}
+@media (max-width: 940px) {
+  .tracking {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr;
+  }
+  .trackImages .photo {
+    max-height: 24dvh;
+  }
+  .trackImages section {
+    font-size: 12px;
+  }
+  .trackImages section:nth-child(2) .photoTools button:not(:last-child) {
+    display: none;
+  }
+  .trackImages .photoTools button {
+    padding: 3px;
+    font-size: 11px;
+  }
+  .trackImages .photoTools {
+    height: 25px;
+  }
+  .trackImages .photoView {
+    padding: 2px;
+  }
+  .trackImages small {
+    font-size: 10px;
+  }
+  .trackImages {
+    padding: 5px;
+  }
+  .trackPeriod {
+    padding: 0 10px 6px;
+    font-size: 11px;
+  }
+  .trackCounts b {
+    font-size: 15px;
+    margin-right: 6px;
+    display: inline;
+  }
+  .trackCounts button {
+    padding: 5px;
+  }
+}
+.vision .trackSector {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px;
+}

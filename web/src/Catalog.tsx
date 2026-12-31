@@ -33,11 +33,13 @@ export async function read(path: string, token: string, signal: AbortSignal) {
   });
   if (!r.ok)
     throw new Error(
-      r.status === 503
-        ? "Catalogue indisponible. Vérifiez la base et son initialisation."
-        : r.status === 429
-          ? "Limite atteinte. Réessayez dans une minute."
-          : "Accès impossible. Vérifiez la clé API.",
+      r.status === 422 && path.includes("/tracks/")
+        ? "Ces millésimes ne sont pas comparables."
+        : r.status === 503
+          ? "Catalogue indisponible. Vérifiez la base et son initialisation."
+          : r.status === 429
+            ? "Limite atteinte. Réessayez dans une minute."
+            : "Accès impossible. Vérifiez la clé API.",
     );
   return r;
 }

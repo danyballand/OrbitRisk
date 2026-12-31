@@ -430,3 +430,19 @@ the catalog. Missing runs and unknown blocks return HTTP 404.
   with private caching for one hour.
 
 [Review notes](DETECTION.md) exist only in the browser and its exports.
+
+## Candidate tracking
+
+Authenticated `GET /v2/catalog/{earlier}/tracks/{later}?threshold=0.75`
+accepts two chronological detection dataset keys and a score cutoff from
+0.40 through 1. Unknown runs return 404. Invalid chronology, invalid cutoff
+or lack of any compatible block returns 422.
+
+The response is a GeoJSON FeatureCollection with dataset keys, years,
+threshold, method, matching and search radii in metres, paired scene
+metadata, excluded blocks and counts by nonempty category. Each feature
+uses the first above-threshold candidate box in chronological dataset
+order as its anchor. Properties contain block, status (persistent,
+appeared, disappeared or uncertain), reasons, pair distance when available
+and the original before and after feature arrays. IDs are local to the
+comparison. See [matching rules and limits](TRACKING.md).

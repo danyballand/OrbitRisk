@@ -389,18 +389,34 @@ def spatial(
 def scenes(key: str) -> dict[str, Any]:
     """Dated imagery metadata and the associated candidate boxes."""
     with connection() as db:
-        records = db.execute(
-            """SELECT dataset_id,metadata FROM orbitrisk.detection_scene
-            WHERE 'dataset-'||dataset_id=%s ORDER BY block""",
-            (key,),
-        ).fetchall()
-        if not records:
-            raise HTTPException(404, "Unknown detection run")
-        rows = db.execute(
-            """SELECT ordinal,properties,ST_AsGeoJSON(geom,15,0)::json AS geometry
-             FROM orbitrisk.observation WHERE dataset_id=%s ORDER BY ordinal""",
-            (records[0]["dataset_id"],),
-        ).fetchall()
+        return load_scenes(db, key)
+
+
+@router.get("/{key}/tracks/{later}")
+def tracks(key: str, later: str, threshold: float = Query(0.75, ge=0.4, le=1)) -> dict[str, Any]:
+    from orbitrisk.detection.tracking import compare
+
+    with connection() as db:
+        first, last = load_scenes(db, key), load_scenes(db, later)
+    try:
+        return {**compare(first, last, threshold), "datasets": [key, later]}
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+def load_scenes(db: Any, key: str) -> dict[str, Any]:
+    records = db.execute(
+        """SELECT dataset_id,metadata FROM orbitrisk.detection_scene
+        WHERE 'dataset-'||dataset_id=%s ORDER BY block""",
+        (key,),
+    ).fetchall()
+    if not records:
+        raise HTTPException(404, "Unknown detection run")
+    rows = db.execute(
+        """SELECT ordinal,properties,ST_AsGeoJSON(geom,15,0)::json AS geometry
+         FROM orbitrisk.observation WHERE dataset_id=%s ORDER BY ordinal""",
+        (records[0]["dataset_id"],),
+    ).fetchall()
     return {
         "type": "FeatureCollection",
         "scenes": [r["metadata"] for r in records],

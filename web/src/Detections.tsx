@@ -1,214 +1,27 @@
 import { useEffect, useRef, useState } from "react";
-import type { Feature, Polygon } from "geojson";
-import { ArrowLeft, Download, Scan, Eye, EyeOff } from "lucide-react";
+
+import { ArrowLeft, Download } from "lucide-react";
 import { read, type Dataset } from "./Catalog";
 import { number } from "./data";
+import { Tracks } from "./Tracks";
 import "./detections.css";
 
-type Scene = {
-  year: number;
-  block: string;
-  threshold: number;
-  width: number;
-  height: number;
-  method: string;
-  evaluation: { matched: number; predicted: number; reference: number };
-};
-type Candidate = Feature<
-  Polygon,
-  {
-    name: string;
-    block: string;
-    score: number;
-    box: [number, number, number, number];
-    edge: boolean;
-  }
->;
+import {
+  Photo,
+  displayName,
+  initial,
+  sectors,
+  states,
+  type Candidate,
+  type Scene,
+  type Reviews,
+  type Verdict,
+} from "./Photo";
 type Run = {
   type: "FeatureCollection";
   scenes: Scene[];
   features: Candidate[];
 };
-const sectors: Record<string, string> = {
-  homes: "Jardins",
-  east: "Est",
-  south: "Centre",
-  test: "Nord",
-};
-const states = {
-  accepted: "Probable",
-  rejected: "Écarté",
-  unsure: "Incertain",
-};
-type Verdict = keyof typeof states;
-type Reviews = Record<string, Verdict>;
-type View = { x: number; y: number; zoom: number };
-const initial: View = { x: 0.5, y: 0.5, zoom: 1 };
-function displayName(name: string) {
-  const [sector, id] = name.split("-");
-  return (sectors[sector] ?? sector) + " · n° " + id;
-}
-function photoUrl(key: string, block: string) {
-  return "/" + key + "/scenes/" + encodeURIComponent(block);
-}
-function Photo({
-  scene,
-  token,
-  runKey,
-  features,
-  selected,
-  choose,
-  reviews,
-  view,
-  setView,
-}: {
-  scene: Scene;
-  token: string;
-  runKey: string;
-  features: Candidate[];
-  selected: string;
-  choose: (item: Candidate) => void;
-  reviews: Reviews;
-  view: View;
-  setView: (v: View) => void;
-}) {
-  const [url, setUrl] = useState("");
-  const [hidden, setHidden] = useState(false);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    const controller = new AbortController();
-    let src = "";
-    read(photoUrl(runKey, scene.block), token, controller.signal)
-      .then((r) => r.blob())
-      .then((blob) => {
-        if (controller.signal.aborted) return;
-        src = URL.createObjectURL(blob);
-        setUrl(src);
-      })
-      .catch((e) => {
-        if (!controller.signal.aborted) setError(e.message);
-      });
-    return () => {
-      controller.abort();
-      if (src) URL.revokeObjectURL(src);
-    };
-  }, [runKey, scene.block, token]);
-  const size = scene.width / view.zoom;
-  const origin = (v: number) =>
-    Math.max(0, Math.min(scene.width - size, v * scene.width - size / 2));
-  const left = origin(view.x),
-    top = origin(view.y);
-  return (
-    <div className="photoView">
-      <div className="photoTools">
-        <button aria-label="Vue entière" onClick={() => setView(initial)}>
-          <Scan />
-        </button>
-        {[1, 2, 4, 8].map((z) => (
-          <button
-            key={z}
-            aria-pressed={view.zoom === z}
-            onClick={() => setView({ ...view, zoom: z })}
-          >
-            ×{z}
-          </button>
-        ))}
-        <button
-          aria-label={
-            hidden ? "Afficher les détections" : "Masquer les détections"
-          }
-          onClick={() => setHidden(!hidden)}
-        >
-          {hidden ? <EyeOff /> : <Eye />}
-        </button>
-      </div>
-      {url ? (
-        <svg
-          className="photo"
-          viewBox={[left, top, size, size].join(" ")}
-          preserveAspectRatio="xMidYMid meet"
-          onClick={(e) => {
-            const svg = e.currentTarget,
-              pt = svg.createSVGPoint();
-            pt.x = e.clientX;
-            pt.y = e.clientY;
-            const p = pt.matrixTransform(svg.getScreenCTM()!.inverse());
-            if (
-              p.x < left ||
-              p.y < top ||
-              p.x > left + size ||
-              p.y > top + size
-            )
-              return;
-            setView({
-              x: p.x / scene.width,
-              y: p.y / scene.height,
-              zoom: Math.min(8, view.zoom * 2),
-            });
-          }}
-        >
-          <svg
-            x={left}
-            y={top}
-            width={size}
-            height={size}
-            viewBox={[left, top, size, size].join(" ")}
-            overflow="hidden"
-          >
-            <image
-              href={url}
-              x="0"
-              y="0"
-              width={scene.width}
-              height={scene.height}
-            />
-            {!hidden &&
-              features.map((f) => {
-                const {
-                  name,
-                  box: [x, y, w, h],
-                  score,
-                } = f.properties;
-                return (
-                  <rect
-                    key={name}
-                    x={x - 4}
-                    y={y - 4}
-                    width={w + 8}
-                    height={h + 8}
-                    fill="transparent"
-                    stroke={
-                      name === selected
-                        ? "#fff"
-                        : reviews[name] === "rejected"
-                          ? "#ff6572"
-                          : reviews[name] === "accepted"
-                            ? "#46ffb7"
-                            : "#ffdc42"
-                    }
-                    strokeWidth={name === selected ? 4 : 2.5}
-                    vectorEffect="non-scaling-stroke"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      choose(f);
-                    }}
-                  >
-                    <title>
-                      {displayName(name)} · {number(score, 2)}
-                    </title>
-                  </rect>
-                );
-              })}
-          </svg>
-        </svg>
-      ) : (
-        <p role="status">{error || "Chargement de la photographie…"}</p>
-      )}
-      <small>© IGN · BD ORTHO {scene.year} · Cliquer pour agrandir</small>
-    </div>
-  );
-}
-
 export function Detections({
   runs,
   token,
@@ -218,6 +31,7 @@ export function Detections({
   token: string;
   close: () => void;
 }) {
+  const [tracking, setTracking] = useState(false);
   const ref = useRef<HTMLDialogElement>(null);
   const [key, setKey] = useState(runs[0].key);
   const dataset = runs.find((d) => d.key === key)!;
@@ -321,40 +135,59 @@ export function Detections({
           <ArrowLeft />
           Catalogue
         </button>
-        <h2>Piscines candidates</h2>
-        <select
-          aria-label="Millésime de la photo"
-          value={key}
-          onChange={(e) => setKey(e.target.value)}
-        >
-          {runs.map((d) => (
-            <option key={d.key} value={d.key}>
-              Mérignac · {d.start_date.slice(0, 4)}
-              {runs.filter((o) => o.start_date === d.start_date).length > 1
-                ? " · " + d.key
-                : ""}
-            </option>
-          ))}
-        </select>
-        {scene && (
-          <select
-            aria-label="Secteur de la photo"
-            value={block}
-            onChange={(e) => {
-              setBlock(e.target.value);
-              setSelected("");
-              setView(initial);
-            }}
+        <h2>{tracking ? "Évolution des piscines" : "Piscines candidates"}</h2>
+        {runs.some((d) => d.start_date !== dataset.start_date) && (
+          <button
+            aria-pressed={tracking}
+            onClick={() => setTracking(!tracking)}
           >
-            {data?.scenes.map((s) => (
-              <option key={s.block} value={s.block}>
-                {sectors[s.block] ?? s.block}
-              </option>
-            ))}
-          </select>
+            {tracking ? "Une seule photo" : "Comparer les années"}
+          </button>
+        )}
+        {!tracking && (
+          <>
+            <select
+              aria-label="Millésime de la photo"
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+            >
+              {runs.map((d) => (
+                <option key={d.key} value={d.key}>
+                  Mérignac · {d.start_date.slice(0, 4)}
+                  {runs.filter((o) => o.start_date === d.start_date).length > 1
+                    ? " · " + d.key
+                    : ""}
+                </option>
+              ))}
+            </select>
+            {scene && (
+              <select
+                aria-label="Secteur de la photo"
+                value={block}
+                onChange={(e) => {
+                  setBlock(e.target.value);
+                  setSelected("");
+                  setView(initial);
+                }}
+              >
+                {data?.scenes.map((s) => (
+                  <option key={s.block} value={s.block}>
+                    {sectors[s.block] ?? s.block}
+                  </option>
+                ))}
+              </select>
+            )}
+          </>
         )}
       </div>
-      {!scene ? (
+      {tracking ? (
+        <Tracks
+          runs={runs}
+          token={token}
+          threshold={threshold}
+          current={dataset}
+        />
+      ) : !scene ? (
         <p role="status">{error || "Lecture des détections…"}</p>
       ) : (
         <div className="visionBody">
