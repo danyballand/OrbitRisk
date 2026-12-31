@@ -1,16 +1,19 @@
 """One local regional job per server process, with immutable observations on disk."""
 
 import logging
+from functools import lru_cache
 from threading import Lock, Thread
 from typing import Annotated, Any
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from pydantic import BaseModel, ConfigDict, Field
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
 from orbitrisk.catalog import harvest
-from orbitrisk.timeseries import atlas, training
+from orbitrisk.catalog import training as environment
+from orbitrisk.timeseries import atlas, forecast, training
 from orbitrisk.timeseries.world import Cancelled
 
 router = APIRouter(prefix="/v2/atlas", dependencies=[Depends(require_api_key), Depends(local)])
@@ -130,3 +133,73 @@ def training_zip(options: Annotated[training.Options, Query()]) -> Response:
             "Cache-Control": "no-store",
         },
     )
+
+
+fit_lock = Lock()
+
+
+@lru_cache(maxsize=6)
+def _experiment(
+    options: training.Options, harvest_version: str, environment_version: str
+) -> forecast.Experiment:
+    """Bound memory use. Both snapshots are immutable for the life of a cache entry."""
+    return forecast.run(options)
+
+
+def _models(options: training.Options) -> forecast.Experiment:
+    try:
+        # Multiple tabs may ask for the same fit before the first one finishes.
+        with fit_lock:
+            return _experiment(options, harvest.load()[1], environment.load().version)
+    except forecast.InsufficientData as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ImportError as exc:
+        raise HTTPException(
+            503, "Installez l’option forecast d’OrbitRisk pour entraîner les modèles."
+        ) from exc
+    except (OSError, EOFError, ValueError, KeyError) as exc:
+        logging.getLogger(__name__).exception("Failed to fit agricultural models")
+        raise HTTPException(500, "Impossible de préparer ces modèles agricoles.") from exc
+
+
+@router.get("/forecast")
+def forecasts(options: Annotated[training.Options, Query()]) -> dict[str, Any]:
+    return _models(options).report
+
+
+@router.get("/forecast.zip")
+def forecast_zip(options: Annotated[training.Options, Query()]) -> Response:
+    experiment = _models(options)
+    name = (
+        f"orbitrisk-modeles-{options.crop}-{options.target}-{experiment.report['version'][:10]}.zip"
+    )
+    return Response(
+        forecast.bundle(experiment),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{name}"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+class Scenario(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    department: str = Field(pattern=r"^(?:[0-9]{2}|2[AB])$")
+    version: str = Field(pattern=r"^[a-f0-9]{64}$")
+    x: dict[str, float] = Field(min_length=1, max_length=16)
+
+
+@router.post("/forecast/scenario")
+def forecast_scenario(
+    options: Annotated[training.Options, Query()], scenario: Scenario
+) -> dict[str, Any]:
+    if scenario.department not in harvest.DEPARTMENTS:
+        raise HTTPException(422, "Code départemental invalide.")
+    experiment = _models(options)
+    if experiment.report["version"] != scenario.version:
+        raise HTTPException(409, "La version du modèle a changé. Rechargez les résultats.")
+    try:
+        return forecast.scenario(experiment, scenario.department, scenario.x)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc

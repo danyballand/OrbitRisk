@@ -16,8 +16,10 @@ import {
   type Group,
   type Options,
   type Row,
+  type Selection,
 } from "./trainingData";
 import "./training.css";
+import { Forecast, type Report } from "./Forecast";
 
 function Choice<T extends string>({
   label,
@@ -311,12 +313,13 @@ const fold = (s: string) =>
     .replace(/\p{Diacritic}/gu, "")
     .trim();
 
-function Explorer({ data }: { data: Dataset }) {
-  const params = new URLSearchParams(location.search);
-  const [picked, choose] = useState(Number(params.get("year")) || 2025);
-  const [code, select] = useState(
-    () => departments.find((d) => d.code === params.get("zone"))?.code ?? "33",
-  );
+function Explorer({
+  data,
+  code,
+  select,
+  picked,
+  choose,
+}: { data: Dataset } & Selection) {
   const [search, filter] = useState("");
   const [status, only] = useState("all");
   const year = data.years.includes(picked) ? picked : data.years.at(-1)!;
@@ -480,7 +483,13 @@ function Explorer({ data }: { data: Dataset }) {
 
 export function Training({ token }: { token: string }) {
   const [options, set] = useState(defaults);
-  const [result, store] = useState<Dataset>();
+  const params = new URLSearchParams(location.search);
+  const [picked, choose] = useState(Number(params.get("year")) || 2025);
+  const [code, select] = useState(
+    () => departments.find((d) => d.code === params.get("zone"))?.code ?? "33",
+  );
+  const [modeling, changeMode] = useState(params.get("view") === "modeles");
+  const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
   const [retry, reload] = useState(0);
@@ -490,7 +499,13 @@ export function Training({ token }: { token: string }) {
   useEffect(() => {
     const ctrl = new AbortController();
     warn("");
-    api<Dataset>(token, "training?" + query, ctrl.signal, {}, "atlas")
+    api<Dataset | Report>(
+      token,
+      (modeling ? "forecast?" : "training?") + query,
+      ctrl.signal,
+      {},
+      "atlas",
+    )
       .then((data) => {
         if (!ctrl.signal.aborted) store(data);
       })
@@ -498,9 +513,10 @@ export function Training({ token }: { token: string }) {
         if (!ctrl.signal.aborted) warn(e.message);
       });
     return () => ctrl.abort();
-  }, [token, query, retry]);
+  }, [token, query, retry, modeling]);
   const ready =
     result &&
+    "scores" in result === modeling &&
     Object.entries(options).every(
       ([k, v]) => result.options[k as keyof Options] === v,
     );
@@ -509,7 +525,7 @@ export function Training({ token }: { token: string }) {
     warn("");
     downloading(true);
     try {
-      await download(token, query, result);
+      await download(token, query, result, modeling);
     } catch (e) {
       warn((e as Error).message);
     } finally {
@@ -518,6 +534,24 @@ export function Training({ token }: { token: string }) {
   }
   return (
     <div className="atWorkspace trWorkspace">
+      <div className="fcNav">
+        <div
+          className="atSwitch"
+          role="group"
+          aria-label="Entraînement agricole"
+        >
+          <button aria-pressed={!modeling} onClick={() => changeMode(false)}>
+            Données
+          </button>
+          <button aria-pressed={modeling} onClick={() => changeMode(true)}>
+            Modèles
+          </button>
+        </div>
+        <span>
+          {modeling ? "Prévisions rétrospectives" : "Jeu de données"} · France
+          métropolitaine
+        </span>
+      </div>
       <div className="trControls">
         <Choice
           label="Culture"
@@ -576,12 +610,32 @@ export function Training({ token }: { token: string }) {
       )}
       {!ready && !error && (
         <div className="trLoading" role="status">
-          Assemblage des données…
+          {modeling
+            ? "Entraînement des modèles et calcul des erreurs…"
+            : "Assemblage des données…"}
         </div>
       )}
-      {result && (
+      {result && "scores" in result === modeling && (
         <div className="trResult" hidden={!ready}>
-          <Explorer data={result} />
+          {"scores" in result ? (
+            <Forecast
+              data={result}
+              token={token}
+              query={query}
+              code={code}
+              select={select}
+              picked={picked}
+              choose={choose}
+            />
+          ) : (
+            <Explorer
+              data={result}
+              code={code}
+              select={select}
+              picked={picked}
+              choose={choose}
+            />
+          )}
         </div>
       )}
     </div>

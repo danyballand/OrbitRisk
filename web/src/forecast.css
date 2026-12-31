@@ -1,0 +1,415 @@
+.fcNav,
+.fcToolbar,
+.fcAnnual,
+.fcAnnual > div,
+.fcNote,
+.fcDetail a,
+.fcValues {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fcNav {
+  padding: 8px 18px;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--faint);
+  background: #f7f9fd;
+}
+.fcNav + .trControls {
+  padding-top: 2px;
+}
+.fcNav > span {
+  margin-left: auto;
+  text-align: right;
+}
+.phDialog .trWorkspace .fcNav .atSwitch button {
+  padding: 7px 16px;
+}
+.fcBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(380px, 34vw, 436px);
+  min-height: 0;
+}
+.fcLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.fcToolbar {
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--divider);
+  flex-wrap: wrap;
+}
+.fcToolbar > div:first-child {
+  margin-right: auto;
+  min-width: 0;
+}
+.fcToolbar h3 {
+  margin-bottom: 3px;
+}
+.fcMap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.fcAnnual {
+  padding: 10px 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.fcAnnual > div {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.fcAnnual .atLine {
+  color: var(--faint);
+  gap: 10px;
+}
+.fcAnnual .atLine b {
+  color: var(--ink);
+}
+.phDialog .fcLeft .fcAnnual button {
+  padding: 6px 9px;
+  font-size: 12px;
+  color: var(--faint);
+  background: #f0f4fa;
+}
+.phDialog .fcLeft .fcAnnual button[aria-pressed="true"] {
+  color: white;
+  background: var(--sea);
+}
+.fcNote {
+  padding: 10px 18px;
+  line-height: 1.55;
+  border-top: 1px solid var(--divider);
+  font-size: 12px;
+  color: var(--faint);
+}
+.fcNote svg {
+  flex: none;
+  color: var(--sea);
+}
+.fcDetail {
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  max-height: none;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 15px 19px;
+  border-left: 1px solid var(--divider);
+}
+.fcDetail select {
+  font-weight: 620;
+  font-size: 14px;
+  width: 70%;
+}
+.fcDetail a {
+  color: var(--sea);
+  gap: 1px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fcDetail a:hover {
+  text-decoration: underline;
+}
+.fcDetail p {
+  color: var(--faint);
+  margin: 7px 0;
+}
+.fcDetail .atLine {
+  flex-wrap: wrap;
+}
+.fcReading {
+  margin: 11px 0 16px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #eef3ff;
+}
+.fcReading .atLine span,
+.fcComparison .atLine > span {
+  font-size: 12px;
+  color: var(--faint);
+}
+.fcValues {
+  margin: 12px 0 8px;
+  align-items: start;
+  color: var(--faint);
+  font-size: 12px;
+}
+.fcValues > div {
+  flex: 1;
+}
+.fcValues > div + div {
+  border-left: 1px solid #d5deed;
+  padding-left: 14px;
+}
+.fcValues strong {
+  display: block;
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  margin-top: 3px;
+}
+.fcValues > div:first-child strong {
+  color: #234abd;
+}
+.fcComparison h3 {
+  font-size: 16px;
+}
+.fcComparison .atLine > span {
+  font-variant-numeric: tabular-nums;
+}
+.fcScores {
+  font-size: 12px;
+  text-align: right;
+  border-spacing: 0;
+  border-collapse: separate;
+  width: 100%;
+  margin: 5px 0;
+}
+.fcScores td,
+.fcScores th {
+  padding: 8px 9px;
+}
+.fcScores th {
+  font-weight: 600;
+  color: var(--faint);
+  font-size: 11px;
+  vertical-align: bottom;
+  padding-block: 4px;
+}
+.fcScores td {
+  border-bottom: 1px solid #e8edf5;
+}
+.fcScores :is(td, th):first-child {
+  text-align: left;
+}
+.fcScores tr[data-selected="true"] {
+  background: #e8f5f2;
+  color: var(--sea);
+}
+.fcScores tbody tr {
+  cursor: pointer;
+}
+.fcScores tbody tr:hover {
+  background: #f4f7fc;
+}
+.phDialog .fcDetail .fcScores tr button {
+  padding: 2px 0;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+  justify-content: start;
+  width: 100%;
+}
+.fcScores button i {
+  border: 1px solid #9db1c5;
+  background: white;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border-radius: 50%;
+}
+.fcScores [aria-pressed="true"] i {
+  border-color: var(--sea);
+  background: var(--sea);
+  box-shadow: inset 0 0 0 2px white;
+}
+.fcDetail .fcGain,
+.fcDetail .fcAlert {
+  color: #85441c;
+  background: #fff2e3;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.fcDetail .fcGain[data-improved="true"] {
+  color: #056759;
+  background: #eaf7f1;
+}
+.fcDetail details {
+  border-bottom: 1px solid var(--divider);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 11px 0;
+}
+.fcDetail summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.fcDetail details[open] summary {
+  color: var(--sea);
+  margin-bottom: 8px;
+}
+.fcDetail details .atLine {
+  margin-bottom: 4px;
+}
+.fcScenario form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.fcScenario form :is(small, .atLine) {
+  grid-column: span 2;
+}
+.fcScenario label {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--faint);
+}
+.fcScenario input {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  border: 1px solid #d0daeb;
+  color: var(--ink);
+  padding: 8px;
+  border-radius: 7px;
+  margin-top: 5px;
+}
+.phDialog .fcScenario form button {
+  font-size: 12px;
+  padding: 7px 12px;
+}
+.fcSimulation {
+  background: #f3f6fb;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.fcSimulation .atLine {
+  margin-top: 7px;
+  color: var(--faint);
+}
+.fcSimulation b {
+  color: var(--ink);
+}
+@media (max-width: 1100px) {
+  .fcNav {
+    padding-inline: 13px;
+  }
+  .fcDetail {
+    padding: 10px 13px;
+  }
+  .fcToolbar,
+  .fcAnnual,
+  .fcNote {
+    padding: 8px 13px;
+  }
+  .fcToolbar > div:first-child {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .fcToolbar select {
+    margin-left: auto;
+  }
+  .fcToolbar h3 {
+    font-size: 15px;
+    margin-bottom: 0;
+  }
+  .fcToolbar {
+    gap: 6px;
+  }
+  .fcAnnual {
+    gap: 6px;
+  }
+  .fcNote {
+    font-size: 11px;
+  }
+}
+@media (max-width: 940px), (max-height: 690px) {
+  .trWorkspace:has(.fcBody) {
+    overflow: auto;
+  }
+  .trResult:has(.fcBody):not([hidden]),
+  .fcBody {
+    display: block;
+    flex: none;
+  }
+  .fcMap {
+    flex: none;
+    height: clamp(355px, 53dvh, 520px);
+  }
+  .fcDetail {
+    border-left: 0;
+    border-top: 1px solid var(--divider);
+    overflow: visible;
+  }
+}
+@media (max-width: 680px) {
+  .fcNav {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .phDialog .trWorkspace .fcNav .atSwitch button {
+    padding: 7px 10px;
+  }
+  .phDialog .fcToolbar .atSwitch button {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+  .fcToolbar .atSwitch {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .fcToolbar select {
+    padding-inline: 4px;
+  }
+  .fcToolbar h3 {
+    font-size: 14px;
+  }
+  .fcToolbar small {
+    font-size: 11px;
+  }
+  .fcScores td,
+  .fcScores th {
+    padding-inline: 5px;
+  }
+  .fcScores button {
+    gap: 5px;
+  }
+  .fcValues strong {
+    font-size: 19px;
+  }
+  .fcAnnual .atLine {
+    gap: 6px;
+    font-size: 11px;
+  }
+}
+.fcBreakdown {
+  width: 100%;
+  margin: 12px 0;
+  border-spacing: 0;
+  text-align: right;
+  font-size: 11px;
+}
+.fcBreakdown caption {
+  font-size: 12px;
+  text-align: left;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.fcBreakdown td,
+.fcBreakdown th {
+  padding: 5px 3px;
+  border-bottom: 1px solid var(--divider);
+}
+.fcBreakdown th {
+  vertical-align: bottom;
+  color: var(--faint);
+  font-weight: 550;
+}
+.fcBreakdown tr > :first-child {
+  text-align: left;
+}

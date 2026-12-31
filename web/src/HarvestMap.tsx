@@ -9,6 +9,8 @@ type Props = {
   unit: string;
   year: number;
   delta: boolean;
+  mode?: "risk" | "event" | "error";
+  ariaLabel?: string;
 };
 type Department = (typeof departments)[number];
 const paris = departments.filter((d) =>
@@ -25,18 +27,50 @@ const diverging = [
   "#00665f",
 ];
 const missing = "#c0cad8";
+const risk = ["#fff0cc", "#ffc270", "#f78942", "#bd4020", "#861538"];
+const events = ["#a9dece", "#a82640"];
+const eventLabels = ["Non", "Oui"];
+const residual = [
+  "#24498e",
+  "#366da9",
+  "#a3c8e8",
+  "#eee7d2",
+  "#f8c38b",
+  "#ba5029",
+  "#91273e",
+];
 const number = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 const short = new Intl.NumberFormat("fr-FR", {
   maximumSignificantDigits: 3,
   notation: "compact",
 });
 
-function scale(values: Props["values"], delta: boolean) {
+function scale(
+  values: Props["values"],
+  delta: boolean,
+  mode: Props["mode"],
+  unit: string,
+): {
+  cuts: number[];
+  colors: string[];
+  single?: number;
+} {
+  if (mode === "risk") return { cuts: [10, 25, 50, 75], colors: risk };
+  if (mode === "event") return { cuts: [1], colors: events };
+  if (mode === "error") {
+    // Keep the same error bands when comparing years or models.
+    const [a, b, c] =
+      unit === "hl/ha"
+        ? [2, 5, 10]
+        : unit === "t/ha"
+          ? [0.5, 1.5, 3]
+          : [10, 25, 50];
+    return { cuts: [-c, -b, -a, a, b, c], colors: residual };
+  }
   if (delta)
     return {
       cuts: [-40, -20, -5, 5, 20, 40],
       colors: diverging,
-      single: undefined,
     };
   // Quantiles keep smaller producing areas legible. Never split equal values.
   const sorted = departments
@@ -64,22 +98,35 @@ export function HarvestMap({
   unit,
   year,
   delta,
+  mode,
+  ariaLabel,
 }: Props) {
   const [hover, inspect] = useState<{
     d: Department;
     left: number;
     top: number;
   }>();
-  const { cuts, colors, single } = scale(values, delta);
-  const suffix = delta ? "%" : unit;
+  const { cuts, colors, single } = scale(values, delta, mode, unit);
+  const signed = mode === "error" || (!mode && delta);
+  const suffix = mode === "risk" || (!mode && delta) ? "%" : unit;
+  const description =
+    mode === "error" ? "Estimation − observation" : "Baisse d’au moins 10 %";
   const active = departments.find((d) => d.code === selected);
   const region = departments.find((d) => "r" + d.region === selected);
   const entry = active ?? region ?? departments[0];
-  function value(d: Department) {
+  function observation(d: Department) {
     const n = values[d.code];
-    return n == null || !Number.isFinite(n)
-      ? "Sans données"
-      : (delta && n > 0 ? "+" : "") + number.format(n) + " " + suffix;
+    if (n == null || !Number.isFinite(n)) return null;
+    if (mode === "event" && n !== 0 && n !== 1) return null;
+    if (mode === "risk" && (n < 0 || n > 100)) return null;
+    return n;
+  }
+  function value(d: Department) {
+    const n = observation(d);
+    if (n == null) return "Sans données";
+    if (mode === "event") return eventLabels[n];
+    if (mode === "error" && Math.abs(n) < 0.005) return "0 " + suffix;
+    return (signed && n > 0 ? "+" : "") + number.format(n) + " " + suffix;
   }
   function preview(d: Department, node: SVGPathElement) {
     const box = node.getBoundingClientRect();
@@ -93,13 +140,17 @@ export function HarvestMap({
     });
   }
   function area(d: Department, inset = false) {
-    const v = values[d.code];
+    const v = observation(d);
     const bin =
-      v == null || !Number.isFinite(v) ? -1 : cuts.filter((c) => v >= c).length;
+      v == null
+        ? -1
+        : cuts.filter((c) => (mode === "error" && c < 0 ? v > c : v >= c))
+            .length;
     const dark =
       bin >= 0 &&
       colors.length > 1 &&
-      (bin / (colors.length - 1) >= 0.75 || (delta && bin === 0));
+      (bin / (colors.length - 1) >= 0.75 ||
+        (mode === "error" ? bin < 2 : !mode && delta && bin === 0));
     const control = inset || !paris.includes(d);
     return (
       <g key={d.code}>
@@ -168,12 +219,14 @@ export function HarvestMap({
     );
   }
   return (
-    <div className="harvestMap">
+    <div className="harvestMap" data-mode={mode}>
       <div className="hmFrame">
         <svg
           viewBox="0 0 2360 2200"
           role="group"
-          aria-label={"Départements de France métropolitaine · " + year}
+          aria-label={
+            ariaLabel ?? "Départements de France métropolitaine · " + year
+          }
         >
           {departments.map((d) => area(d))}
           {outline(active?.path ?? region?.regionPath)}
@@ -221,15 +274,20 @@ export function HarvestMap({
         </a>
       </div>
       <div className="hmLegend">
-        <span>
-          {year} · {suffix}
+        <span className={mode ? "hmCaption" : undefined}>
+          {year}
+          {mode !== "event" &&
+            " · " + (mode === "risk" ? "Probabilité" : suffix)}
+          {mode && <b>{description}</b>}
         </span>
         <div
           className="hmKey"
           title={
-            delta
-              ? "Variation en pourcentage"
-              : "Seuils par quintiles de l’année choisie"
+            mode
+              ? description
+              : delta
+                ? "Variation en pourcentage"
+                : "Seuils par quintiles de l’année choisie"
           }
         >
           <div className="hmColors">
@@ -238,15 +296,22 @@ export function HarvestMap({
             ))}
           </div>
           <div className="hmTicks">
-            {cuts.map((c, i) => (
-              <span
-                key={c}
-                style={{ left: ((i + 1) * 100) / colors.length + "%" }}
-              >
-                {delta && c > 0 ? "+" : ""}
-                {short.format(c)}
-              </span>
-            ))}
+            {mode === "event"
+              ? eventLabels.map((label, i) => (
+                  <span key={label} style={{ left: i === 0 ? "25%" : "75%" }}>
+                    {label}
+                  </span>
+                ))
+              : cuts.map((c, i) => (
+                  <span
+                    key={c}
+                    style={{ left: ((i + 1) * 100) / colors.length + "%" }}
+                  >
+                    {signed && c > 0 ? "+" : ""}
+                    {short.format(c)}
+                    {mode === "risk" && " %"}
+                  </span>
+                ))}
             {!cuts.length && (
               <span style={{ left: "50%" }}>
                 {single == null ? "Aucune valeur" : number.format(single)}

@@ -10,6 +10,8 @@ sur un département pour lire les variables et le motif d’une éventuelle
 exclusion. **Télécharger ZIP** inclut toutes les campagnes de la culture
 choisie. La recherche et le filtre de statut agissent seulement sur l’écran.
 
+La [phase 24](FORECAST.md) utilise ces données pour entraîner deux modèles par cible et comparer leurs résultats à une référence simple dans la vue **Modèles**.
+
 ## Exemple de lecture
 
 En Gironde au 1er juillet 2025, la fenêtre mensuelle s’arrête en mai. De

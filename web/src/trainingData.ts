@@ -112,16 +112,31 @@ export function displayTarget(data: Dataset, row?: Row) {
     : number(row.y) + " " + data.yield_unit;
 }
 
-export async function download(token: string, query: string, data: Dataset) {
-  const response = await fetch("/v2/atlas/training.zip?" + query, {
-    headers: { "X-API-Key": token },
-  });
+export type Selection = {
+  code: string;
+  picked: number;
+  select: (code: string) => void;
+  choose: (year: number) => void;
+};
+
+export async function download(
+  token: string,
+  query: string,
+  data: Pick<Dataset, "options" | "version">,
+  modeling = false,
+) {
+  const response = await fetch(
+    "/v2/atlas/" + (modeling ? "forecast" : "training") + ".zip?" + query,
+    {
+      headers: { "X-API-Key": token },
+    },
+  );
   if (!response.ok)
     throw Error("Téléchargement impossible. Réessaie dans un instant.");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(await response.blob());
   a.download =
-    "orbitrisk-" +
+    (modeling ? "orbitrisk-modeles-" : "orbitrisk-") +
     data.options.crop +
     "-" +
     data.options.target +

@@ -34,6 +34,7 @@ orbitrisk = "orbitrisk.cli:main"
 [project.optional-dependencies]
 spatial = ["psycopg[binary]>=3.2,<4"]
 vision = ["scikit-learn>=1.5,<1.9"]
+forecast = ["scikit-learn>=1.5,<1.9"]
 harvest = ["python-calamine>=0.12,<1", "openpyxl>=3.1,<4"]
 dev = [
   "pytest>=8.2",

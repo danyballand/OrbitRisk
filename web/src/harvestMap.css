@@ -87,6 +87,17 @@
   color: #526780;
   font-weight: 550;
 }
+.harvestMap .hmLegend .hmCaption {
+  display: grid;
+  gap: 2px;
+}
+.harvestMap .hmCaption b {
+  font-weight: 650;
+  color: #233952;
+}
+.harvestMap[data-mode="event"] .hmColors {
+  gap: 2px;
+}
 .harvestMap .hmKey {
   flex: 1;
 }
