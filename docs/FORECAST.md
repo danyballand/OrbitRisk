@@ -119,8 +119,9 @@ territoire. Les campagnes d’un même département et les départements voisins
 sont liés. Les 274 observations de blé couvrent seulement trois années de
 test. Les archives révisées ne certifient pas les dates de disponibilité
 historiques. Selon la culture, une partie de la récolte peut avoir commencé
-avant la date simulée. La phase suivante devra tester plusieurs coupures
-chronologiques et géographiques, les délais de publication et la calibration.
+avant la date simulée. La [phase 25](BACKTEST.md) rejoue chaque campagne à
+cinq dates, avec exclusion géographique facultative, contrôle des notices
+et comparaison des probabilités aux fréquences observées.
 Les résultats de ce premier test sont désormais connus. Une nouvelle
 optimisation demandera une évaluation indépendante.
 

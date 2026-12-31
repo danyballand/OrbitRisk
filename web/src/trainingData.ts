@@ -122,21 +122,22 @@ export type Selection = {
 export async function download(
   token: string,
   query: string,
-  data: Pick<Dataset, "options" | "version">,
-  modeling = false,
+  data: { options: Pick<Options, "crop" | "target">; version: string },
+  scope: "forecast" | "training" | "backtest" = "training",
 ) {
-  const response = await fetch(
-    "/v2/atlas/" + (modeling ? "forecast" : "training") + ".zip?" + query,
-    {
-      headers: { "X-API-Key": token },
-    },
-  );
+  const response = await fetch("/v2/atlas/" + scope + ".zip?" + query, {
+    headers: { "X-API-Key": token },
+  });
   if (!response.ok)
     throw Error("Téléchargement impossible. Réessaie dans un instant.");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(await response.blob());
   a.download =
-    (modeling ? "orbitrisk-modeles-" : "orbitrisk-") +
+    (scope === "forecast"
+      ? "orbitrisk-modeles-"
+      : scope === "backtest"
+        ? "orbitrisk-backtest-"
+        : "orbitrisk-") +
     data.options.crop +
     "-" +
     data.options.target +

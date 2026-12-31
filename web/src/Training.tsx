@@ -20,6 +20,7 @@ import {
 } from "./trainingData";
 import "./training.css";
 import { Forecast, type Report } from "./Forecast";
+import { Backtests } from "./Backtests";
 
 function Choice<T extends string>({
   label,
@@ -482,13 +483,22 @@ function Explorer({
 }
 
 export function Training({ token }: { token: string }) {
-  const [options, set] = useState(defaults);
   const params = new URLSearchParams(location.search);
+  const [mode, changeMode] = useState(params.get("view") ?? "entrainement");
+  const modeling = mode === "modeles",
+    replay = mode === "backtests";
+  const [options, set] = useState<Options>(() => {
+    const initial = defaults();
+    if (replay) {
+      if (!params.has("crop")) initial.crop = "wheat";
+      if (!params.has("target")) initial.target = "drop_10";
+    }
+    return initial;
+  });
   const [picked, choose] = useState(Number(params.get("year")) || 2025);
   const [code, select] = useState(
     () => departments.find((d) => d.code === params.get("zone"))?.code ?? "33",
   );
-  const [modeling, changeMode] = useState(params.get("view") === "modeles");
   const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
@@ -497,6 +507,7 @@ export function Training({ token }: { token: string }) {
     Object.entries(options).map(([k, v]) => [k, String(v)]),
   ).toString();
   useEffect(() => {
+    if (replay) return;
     const ctrl = new AbortController();
     warn("");
     api<Dataset | Report>(
@@ -513,7 +524,7 @@ export function Training({ token }: { token: string }) {
         if (!ctrl.signal.aborted) warn(e.message);
       });
     return () => ctrl.abort();
-  }, [token, query, retry, modeling]);
+  }, [token, query, retry, modeling, replay]);
   const ready =
     result &&
     "scores" in result === modeling &&
@@ -525,7 +536,7 @@ export function Training({ token }: { token: string }) {
     warn("");
     downloading(true);
     try {
-      await download(token, query, result, modeling);
+      await download(token, query, result, modeling ? "forecast" : "training");
     } catch (e) {
       warn((e as Error).message);
     } finally {
@@ -540,103 +551,134 @@ export function Training({ token }: { token: string }) {
           role="group"
           aria-label="Entraînement agricole"
         >
-          <button aria-pressed={!modeling} onClick={() => changeMode(false)}>
+          <button
+            aria-pressed={!modeling && !replay}
+            onClick={() => changeMode("entrainement")}
+          >
             Données
           </button>
-          <button aria-pressed={modeling} onClick={() => changeMode(true)}>
+          <button aria-pressed={modeling} onClick={() => changeMode("modeles")}>
             Modèles
+          </button>
+          <button aria-pressed={replay} onClick={() => changeMode("backtests")}>
+            Backtests
           </button>
         </div>
         <span>
-          {modeling ? "Prévisions rétrospectives" : "Jeu de données"} · France
-          métropolitaine
+          {replay
+            ? "Évaluation année par année"
+            : modeling
+              ? "Prévisions rétrospectives"
+              : "Jeu de données"}{" "}
+          · France métropolitaine
         </span>
       </div>
-      <div className="trControls">
-        <Choice
-          label="Culture"
-          choices={crops}
-          value={options.crop}
-          onChange={(crop) => set({ ...options, crop })}
+      {replay ? (
+        <Backtests
+          token={token}
+          options={options}
+          set={set}
+          code={code}
+          select={select}
+          picked={picked}
+          choose={choose}
         />
-        <Choice
-          label="Cible"
-          choices={targets}
-          value={options.target}
-          onChange={(target) => set({ ...options, target })}
-        />
-        <Choice
-          label="Variables"
-          choices={packs}
-          value={options.features}
-          onChange={(features) => set({ ...options, features })}
-        />
-        <label>
-          Date simulée
-          <select
-            aria-label="Date simulée"
-            value={options.as_of}
-            onChange={(e) => set({ ...options, as_of: Number(e.target.value) })}
-          >
-            {[4, 5, 6, 7, 8].map((m) => (
-              <option value={m} key={m}>
-                1er {months[m - 1]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Début du test
-          <select
-            aria-label="Début du test"
-            value={options.test_from}
-            onChange={(e) =>
-              set({ ...options, test_from: Number(e.target.value) })
-            }
-          >
-            {[2019, 2020, 2021, 2022, 2023, 2024, 2025].map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-          </select>
-        </label>
-        <button className="atPrimary" disabled={!ready || busy} onClick={save}>
-          <Download size={16} /> {busy ? "Préparation…" : "Télécharger ZIP"}
-        </button>
-      </div>
-      {error && (
-        <p role="alert">
-          {error} <button onClick={() => reload(retry + 1)}>Réessayer</button>
-        </p>
-      )}
-      {!ready && !error && (
-        <div className="trLoading" role="status">
-          {modeling
-            ? "Entraînement des modèles et calcul des erreurs…"
-            : "Assemblage des données…"}
-        </div>
-      )}
-      {result && "scores" in result === modeling && (
-        <div className="trResult" hidden={!ready}>
-          {"scores" in result ? (
-            <Forecast
-              data={result}
-              token={token}
-              query={query}
-              code={code}
-              select={select}
-              picked={picked}
-              choose={choose}
+      ) : (
+        <>
+          <div className="trControls">
+            <Choice
+              label="Culture"
+              choices={crops}
+              value={options.crop}
+              onChange={(crop) => set({ ...options, crop })}
             />
-          ) : (
-            <Explorer
-              data={result}
-              code={code}
-              select={select}
-              picked={picked}
-              choose={choose}
+            <Choice
+              label="Cible"
+              choices={targets}
+              value={options.target}
+              onChange={(target) => set({ ...options, target })}
             />
+            <Choice
+              label="Variables"
+              choices={packs}
+              value={options.features}
+              onChange={(features) => set({ ...options, features })}
+            />
+            <label>
+              Date simulée
+              <select
+                aria-label="Date simulée"
+                value={options.as_of}
+                onChange={(e) =>
+                  set({ ...options, as_of: Number(e.target.value) })
+                }
+              >
+                {[4, 5, 6, 7, 8].map((m) => (
+                  <option value={m} key={m}>
+                    1er {months[m - 1]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Début du test
+              <select
+                aria-label="Début du test"
+                value={options.test_from}
+                onChange={(e) =>
+                  set({ ...options, test_from: Number(e.target.value) })
+                }
+              >
+                {[2019, 2020, 2021, 2022, 2023, 2024, 2025].map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              className="atPrimary"
+              disabled={!ready || busy}
+              onClick={save}
+            >
+              <Download size={16} /> {busy ? "Préparation…" : "Télécharger ZIP"}
+            </button>
+          </div>
+          {error && (
+            <p role="alert">
+              {error}{" "}
+              <button onClick={() => reload(retry + 1)}>Réessayer</button>
+            </p>
           )}
-        </div>
+          {!ready && !error && (
+            <div className="trLoading" role="status">
+              {modeling
+                ? "Entraînement des modèles et calcul des erreurs…"
+                : "Assemblage des données…"}
+            </div>
+          )}
+          {result && "scores" in result === modeling && (
+            <div className="trResult" hidden={!ready}>
+              {"scores" in result ? (
+                <Forecast
+                  data={result}
+                  token={token}
+                  query={query}
+                  code={code}
+                  select={select}
+                  picked={picked}
+                  choose={choose}
+                />
+              ) : (
+                <Explorer
+                  data={result}
+                  code={code}
+                  select={select}
+                  picked={picked}
+                  choose={choose}
+                />
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

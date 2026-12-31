@@ -13,7 +13,7 @@ from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
 from orbitrisk.catalog import harvest
 from orbitrisk.catalog import training as environment
-from orbitrisk.timeseries import atlas, forecast, training
+from orbitrisk.timeseries import atlas, backtest, backtest_store, forecast, training
 from orbitrisk.timeseries.world import Cancelled
 
 router = APIRouter(prefix="/v2/atlas", dependencies=[Depends(require_api_key), Depends(local)])
@@ -203,3 +203,32 @@ def forecast_scenario(
         return forecast.scenario(experiment, scenario.department, scenario.x)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/backtest")
+def backtest_report(options: Annotated[backtest.Options, Query()]) -> dict[str, Any]:
+    try:
+        return backtest_store.report(options)
+    except forecast.InsufficientData as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ImportError as exc:
+        raise HTTPException(
+            503, "Installez l’option forecast d’OrbitRisk pour le backtest."
+        ) from exc
+    except (OSError, EOFError, ValueError, KeyError) as exc:
+        logging.getLogger(__name__).exception("Failed to evaluate rolling forecasts")
+        raise HTTPException(500, "Impossible de calculer le backtest.") from exc
+
+
+@router.get("/backtest.zip")
+def backtest_zip(options: Annotated[backtest.Options, Query()]) -> Response:
+    result = backtest_report(options)
+    name = f"orbitrisk-backtest-{options.crop}-{options.target}-{result['version'][:10]}.zip"
+    return Response(
+        backtest_store.bundle(result),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{name}"',
+            "Cache-Control": "no-store",
+        },
+    )

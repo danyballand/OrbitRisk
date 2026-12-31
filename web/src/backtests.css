@@ -1,0 +1,394 @@
+.btWorkspace,
+.btBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.btWorkspace {
+  --btBlue: #244ca7;
+  --btDim: #f6f9fd;
+}
+.btWorkspace .atLine,
+.btTop,
+.btControls,
+.btCalendar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.btControls {
+  display: grid;
+  grid-template-columns: 1.04fr 1.15fr 1.03fr 0.86fr 0.94fr 1.07fr auto;
+  padding: 2px 18px 9px;
+  align-items: end;
+  background: #f7f9fd;
+  border-bottom: 1px solid var(--divider);
+}
+.btControls label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+}
+.btChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  grid-column: 1/-1;
+}
+.btControls label.btCheck {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.btCheck input {
+  accent-color: var(--sea);
+  margin: 0;
+}
+.btControls select,
+.btBody select {
+  padding-inline: 6px;
+  font-size: 12px;
+}
+.btWorkspace button.atPrimary {
+  min-height: 35px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.btLoading {
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+  line-height: 1.6;
+}
+.btLoading[role="status"]::before {
+  content: "";
+  display: block;
+  margin: 10px auto;
+  width: 25px;
+  height: 25px;
+  border: 3px solid #d5efeb;
+  border-top-color: var(--sea);
+  border-radius: 50%;
+  animation: btSpin 1s linear infinite;
+}
+@keyframes btSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btLoading[role="status"]::before {
+    animation: none;
+  }
+}
+.btError {
+  color: #8f431d;
+  background: #fff2e4;
+  margin: 0;
+  padding: 14px 18px;
+}
+.btTop {
+  border-bottom: 1px solid var(--divider);
+  padding: 10px 18px;
+  gap: 12px;
+}
+.btTop > div {
+  margin-right: auto;
+  min-width: 0;
+}
+.btTop h3 {
+  margin-bottom: 3px;
+}
+.btPanels {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.43fr) minmax(390px, 1fr);
+}
+.btLeft,
+.btRight {
+  width: auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  max-height: none;
+  scrollbar-width: thin;
+}
+.btRight {
+  border-left: 1px solid var(--divider);
+  padding: 14px 17px;
+}
+.btBody p {
+  margin: 5px 0;
+  color: var(--faint);
+  line-height: 1.45;
+}
+.btLeft > section {
+  padding: 13px 19px;
+}
+.btLeft > section + section {
+  border-top: 1px solid var(--divider);
+}
+.btPanels h3 {
+  font-size: 15px;
+  letter-spacing: -0.25px;
+}
+.btPanels .atLine > span {
+  font-size: 12px;
+  color: var(--faint);
+}
+.btDates .atLine,
+.btCalibrate h3,
+.btAnnual h3 {
+  margin-bottom: 8px;
+}
+.btSignal {
+  margin-top: 10px;
+  background: #edf7f5;
+  border-radius: 9px;
+  padding: 9px 13px;
+  color: var(--sea);
+  font-size: 12px;
+}
+.btSignal small {
+  display: block;
+  color: #416367;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.btCalendar > div {
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.btCalendar a {
+  flex: 1;
+  min-width: 100px;
+  border-radius: 8px;
+  background: var(--btDim);
+  color: var(--faint);
+  padding: 7px 10px;
+  text-decoration: none;
+  font-size: 11px;
+}
+.btCalendar a:hover {
+  background: #e8f4ff;
+}
+.btCalendar a b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--btBlue);
+  font-size: 12px;
+}
+.btCurrent {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #edf3ff;
+  margin-bottom: 14px;
+}
+.btTriplet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.btTriplet b,
+.btTriplet small {
+  display: block;
+}
+.btTriplet b {
+  margin-top: 2px;
+  font-size: 18px;
+  letter-spacing: -0.45px;
+}
+.btTriplet small {
+  font-size: 11px;
+}
+.btTriplet > div:first-child b {
+  color: var(--btBlue);
+}
+.btCurrent p.btCaution {
+  color: #82430b;
+  font-weight: 600;
+}
+.btCurrent p {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+}
+.btBody table {
+  border-spacing: 0;
+  font-size: 12px;
+  width: 100%;
+  text-align: right;
+}
+.btBody :is(td, th) {
+  border-bottom: 1px solid #e6ecf4;
+  padding: 6px 7px;
+}
+.btBody th {
+  font-weight: 550;
+  font-size: 11px;
+  color: var(--faint);
+  vertical-align: bottom;
+  background: var(--btDim);
+}
+.btBody :is(td, th):first-child {
+  text-align: left;
+}
+.btAnnual tbody tr {
+  cursor: pointer;
+}
+.btAnnual tbody tr:hover {
+  background: #f2f6ff;
+}
+.btAnnual [data-current="true"] {
+  background: #e6f4f1;
+  box-shadow: inset 3px 0 var(--sea);
+}
+.btAnnual [data-better="true"] {
+  color: var(--sea);
+  font-weight: 700;
+}
+.phDialog .btBody .btAnnual button {
+  background: transparent;
+  color: var(--btBlue);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 1px 3px;
+}
+.btLocal {
+  margin: 13px 0;
+}
+.btLocal select:first-child {
+  width: 72%;
+}
+.btLocal .btTriplet b {
+  font-size: 15px;
+}
+.btAudit {
+  padding: 11px 0;
+  border-top: 1px solid var(--divider);
+  font-size: 12px;
+}
+.btAudit summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.btFoot {
+  padding: 8px 18px;
+  border-top: 1px solid var(--divider);
+  color: var(--faint);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+@media (max-width: 1210px) {
+  .btControls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: 13px;
+  }
+  .btChecks:not(:has(label + label)) {
+    grid-column: auto;
+    align-self: center;
+  }
+  .btTop {
+    padding: 8px 12px;
+  }
+  .btLeft > section,
+  .btRight {
+    padding: 12px;
+  }
+  .btBody :is(td, th) {
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 940px), (max-height: 730px) {
+  .trWorkspace:has(.btWorkspace) {
+    overflow: auto;
+  }
+  .btWorkspace,
+  .btBody,
+  .btPanels {
+    display: block;
+    flex: none;
+  }
+  .btRight {
+    border-left: none;
+    border-top: 1px solid var(--divider);
+  }
+  .btLeft,
+  .btRight {
+    overflow: visible;
+  }
+  .btLoading {
+    margin: 25px auto;
+  }
+}
+@media (max-width: 670px) {
+  .btControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .btControls label.btCheck {
+    font-size: 10px;
+  }
+  .trWorkspace:has(.btWorkspace) .fcNav > span {
+    display: none;
+  }
+  .btTop {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btTop > div {
+    width: 100%;
+  }
+  .btTop h3 {
+    font-size: 15px;
+  }
+  .btTop small {
+    font-size: 11px;
+  }
+  .btTop select {
+    flex: 1;
+    min-width: 0;
+  }
+  .btTriplet b {
+    font-size: 16px;
+  }
+  .btCurrent {
+    padding: 10px;
+  }
+  .btCurrent .atLine {
+    flex-wrap: wrap;
+  }
+  .btCurrent .atLine span,
+  .btTriplet small,
+  .btBody th {
+    font-size: 10px;
+  }
+  .btBody td {
+    font-size: 11px;
+  }
+  .btBody :is(td, th) {
+    padding: 6px 3px;
+  }
+  .btPanels h3 {
+    font-size: 14px;
+  }
+  .btFoot {
+    padding: 10px 13px;
+  }
+  .phDialog .btWorkspace button.atPrimary {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+}
