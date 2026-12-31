@@ -1,3 +1,4 @@
+import { Territories } from "./Territories";
 import { Climate } from "./Climate";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -468,6 +469,7 @@ export function Phenomena({
   initial: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [compare, setCompare] = useState(false);
   const [options, setOptions] = useState<Options>();
   const [topic, setTopic] = useState<Topic>("vegetation");
   const [town, setTown] = useState(initial);
@@ -505,7 +507,7 @@ export function Phenomena({
     return () => c.abort();
   }, [token]);
   useEffect(() => {
-    if (!options || topic === "climate") return;
+    if (compare || !options || topic === "climate") return;
     setReport(undefined);
     setError("");
     if (!code || !end) return;
@@ -534,7 +536,7 @@ export function Phenomena({
         if (!c.signal.aborted) setError(e.message);
       });
     return () => c.abort();
-  }, [topic, code, start, end, selected, token, options]);
+  }, [topic, code, start, end, selected, token, options, compare]);
   return (
     <dialog
       ref={ref}
@@ -551,106 +553,135 @@ export function Phenomena({
         </button>
         <h2>
           <Layers />
-          Évolutions du territoire
+          {compare ? "Comparaison" : "Évolutions du territoire"}
         </h2>
+        <button
+          className="trToggle"
+          aria-pressed={compare}
+          onClick={() => setCompare(!compare)}
+        >
+          {compare ? "Par commune" : "Comparer"}
+        </button>
       </div>
-      <div className="phControls">
-        <label>
-          Phénomène
-          <select
-            value={topic}
-            onChange={(e) => {
-              const t = e.target.value as Topic;
-              if (t === "climate" || topic === "climate") {
-                setPeriod(t === "climate" ? [2016, 2025] : [2017, 2023]);
-                setReport(undefined);
-                setError("");
-                setCustom(false);
-              }
-              setTopic(t);
-            }}
-          >
-            {(Object.keys(topics) as Topic[]).map((t) => (
-              <option key={t} value={t}>
-                {topics[t][0]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Commune
-          <select
-            value={code ?? ""}
-            onChange={(e) => {
-              setTown(e.target.value);
-              setCustom(false);
-            }}
-          >
-            {!code && (
-              <option value="" disabled>
-                Choisir une commune
-              </option>
-            )}
-            {eligible.map((t) => (
-              <option value={t.code} key={t.code}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Début
-          <select
-            value={start ?? ""}
-            onChange={(e) => setPeriod([+e.target.value, end ?? 0])}
-          >
-            {starts.map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Fin
-          <select
-            value={end ?? ""}
-            onChange={(e) => setPeriod([start, +e.target.value])}
-          >
-            {ends.map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-          </select>
-        </label>
-        {topic !== "climate" && area && code === initial && !objects(topic) && (
-          <button aria-pressed={custom} onClick={() => setCustom(!custom)}>
-            Zone sélectionnée
-          </button>
-        )}
-      </div>
-      {topic === "climate" && code && end ? (
-        <Climate
-          key={[code, start, end].join("-")}
-          code={code}
-          start={start}
-          end={end}
+      {compare ? (
+        <Territories
           token={token}
-        />
-      ) : report ? (
-        <View
-          key={[topic, code, start, end, !!selected].join("-")}
-          data={report}
-          token={token}
-          plan={plan}
+          open={(code, t, a, b) => {
+            setReport(undefined);
+            setTown(code);
+            setTopic(t);
+            setPeriod([a, b]);
+            setCustom(false);
+            setCompare(false);
+          }}
         />
       ) : (
-        <p role="status">
-          {error ||
-            (!code && options
-              ? topic === "climate"
-                ? "Maille indisponible pour cette commune. Choisissez une commune couverte."
-                : "Aucune édition disponible pour ce phénomène."
-              : "Calcul des évolutions…")}
-        </p>
-      )}
+        <>
+          <div className="phControls">
+            <label>
+              Phénomène
+              <select
+                value={topic}
+                onChange={(e) => {
+                  const t = e.target.value as Topic;
+                  if (t === "climate" || topic === "climate") {
+                    setPeriod(t === "climate" ? [2016, 2025] : [2017, 2023]);
+                    setReport(undefined);
+                    setError("");
+                    setCustom(false);
+                  }
+                  setTopic(t);
+                }}
+              >
+                {(Object.keys(topics) as Topic[]).map((t) => (
+                  <option key={t} value={t}>
+                    {topics[t][0]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Commune
+              <select
+                value={code ?? ""}
+                onChange={(e) => {
+                  setTown(e.target.value);
+                  setCustom(false);
+                }}
+              >
+                {!code && (
+                  <option value="" disabled>
+                    Choisir une commune
+                  </option>
+                )}
+                {eligible.map((t) => (
+                  <option value={t.code} key={t.code}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Début
+              <select
+                value={start ?? ""}
+                onChange={(e) => setPeriod([+e.target.value, end ?? 0])}
+              >
+                {starts.map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Fin
+              <select
+                value={end ?? ""}
+                onChange={(e) => setPeriod([start, +e.target.value])}
+              >
+                {ends.map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
+            {topic !== "climate" &&
+              area &&
+              code === initial &&
+              !objects(topic) && (
+                <button
+                  aria-pressed={custom}
+                  onClick={() => setCustom(!custom)}
+                >
+                  Zone sélectionnée
+                </button>
+              )}
+          </div>
+          {topic === "climate" && code && end ? (
+            <Climate
+              key={[code, start, end].join("-")}
+              code={code}
+              start={start}
+              end={end}
+              token={token}
+            />
+          ) : report ? (
+            <View
+              key={[topic, code, start, end, !!selected].join("-")}
+              data={report}
+              token={token}
+              plan={plan}
+            />
+          ) : (
+            <p role="status">
+              {error ||
+                (!code && options
+                  ? topic === "climate"
+                    ? "Maille indisponible pour cette commune. Choisissez une commune couverte."
+                    : "Aucune édition disponible pour ce phénomène."
+                  : "Calcul des évolutions…")}
+            </p>
+          )}
+        </>
+      )}{" "}
     </dialog>
   );
 }

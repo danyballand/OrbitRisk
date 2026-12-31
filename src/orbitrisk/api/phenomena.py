@@ -13,11 +13,14 @@ from shapely.geometry import mapping, shape
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.catalog import connection
 from orbitrisk.cadastre.comparison import ComparisonRequest, CoverageError, compare
+from orbitrisk.catalog.territories import BOUNDARY, CACHE
 from orbitrisk.config import get_settings
 from orbitrisk.detection.cover_change import CLASSES, editions, measure
+from orbitrisk.detection.landcover import YEARS
 from orbitrisk.geo.aoi import geometry_from_feature
 from orbitrisk.schemas.request import GeoJSONFeature
 from orbitrisk.timeseries import climate
+from orbitrisk.timeseries import territories as territory
 
 router = APIRouter(prefix="/v2/phenomena", dependencies=[Depends(require_api_key)])
 Topic = Literal["water", "trees", "vegetation", "built", "buildings", "solar_panel", "pool"]
@@ -233,3 +236,57 @@ def analyze(q: Query) -> dict[str, Any]:
             raise HTTPException(422, str(exc)) from exc
     result["metadata"].update(code=q.code, name=town["name"], topic=q.topic)
     return result
+
+
+@router.get("/territories")
+def territories(
+    x: territory.Primary = "built",
+    y: territory.Secondary = "vegetation",
+    start: int = 2017,
+    end: int = 2023,
+    relative: bool = True,
+) -> dict[str, Any]:
+    if x == y or start >= end:
+        raise HTTPException(422, "Select distinct indicators and chronological years")
+    cache: dict[str, Any] = {}
+    if x == "pool":
+        if (start, end) != (2021, 2024) or y in CLASSES or relative:
+            raise HTTPException(422, "Pool counts require the 2021–2024 climate comparison")
+    else:
+        if start not in YEARS or end not in YEARS:
+            raise HTTPException(422, "Outside land cover years")
+        if not CACHE.is_file():
+            raise HTTPException(503, "Build municipal totals first")
+        cache = json.loads(CACHE.read_bytes())
+    with connection() as db:
+        towns = db.execute(f"""SELECT properties->>'code' AS code, properties->>'nom' AS name,
+            ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lon,
+            ST_AsSVG(ST_SimplifyPreserveTopology(ST_Transform(geom,2154),60),0,0) AS path,
+            d.sha256 FROM orbitrisk.observation JOIN orbitrisk.dataset d ON dataset_id=d.id
+            WHERE dataset_id=({BOUNDARY}) ORDER BY code""").fetchall()
+        if not towns:
+            raise HTTPException(404, "Missing municipal boundaries")
+        if cache and cache["boundary"] != towns[0]["sha256"]:
+            raise HTTPException(409, "Rebuild municipal totals after boundary update")
+        surveys = {}
+        if x == "pool":
+            surveys = {
+                r["code"]: r
+                for r in db.execute("""SELECT DISTINCT ON (code)
+                id,code,summary FROM orbitrisk.municipal_survey
+                WHERE COALESCE(result->>'target','pool')='pool'
+                AND summary->'comparisons' @> '[{"start":2021,"end":2024}]'::jsonb
+                AND summary->>'threshold'='0.75'
+                AND summary->>'covered_m2'=summary->>'area_m2'
+                ORDER BY code,id DESC""")
+            }
+    return dict(
+        **territory.compare(towns, cache.get("rows", {}), surveys, x, y, start, end, relative),
+        boundary=towns[0]["sha256"],
+        assets=cache.get("assets", {}),
+        x=x,
+        y=y,
+        start=start,
+        end=end,
+        relative=relative,
+    )

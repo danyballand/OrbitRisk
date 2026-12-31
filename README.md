@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare municipalities](docs/TERRITORIES.md) with maps, rankings and scatter plots for land cover, climate and pool detections.
+
 [Explore soil drought and climate](docs/CLIMATE.md) from 1991 to 2025 and compare with annual land cover.
 
 [Explore territory changes](docs/PHENOMENA.md) across vegetation, water, built areas, buildings, solar arrays and pools.

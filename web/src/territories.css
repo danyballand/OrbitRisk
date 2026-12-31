@@ -1,0 +1,217 @@
+.phHead .trToggle {
+  margin-left: auto;
+}
+.trGrid {
+  display: grid;
+  grid-template-columns: 1fr minmax(365px, 1.05fr) minmax(280px, 0.83fr);
+  min-height: 0;
+  flex: 1;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: #213451;
+}
+.trGrid section {
+  min-width: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.trMap {
+  background: #f5f8fc;
+  align-items: center;
+  gap: 10px;
+}
+.trMap svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.trMap path:hover {
+  stroke: #172e60;
+  stroke-width: 650;
+  cursor: pointer;
+}
+.trScale {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  font-size: 12px;
+}
+.trScale i {
+  width: 20px;
+  height: 10px;
+}
+.trScale span {
+  margin: 0 6px;
+}
+.trGrid small {
+  font-size: 12px;
+  color: #586d87;
+}
+.trBar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.trBar > b {
+  flex: 1;
+}
+.trRank {
+  border-inline: 1px solid var(--line);
+  gap: 12px;
+}
+.trGrid button:not(.maplibregl-ctrl button) {
+  font-size: 12px;
+  padding: 8px;
+  line-height: 1.35;
+}
+.trGrid button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  background: #2c52ba;
+  color: white;
+}
+.trBar input {
+  border: 1px solid #d5deef;
+  border-radius: 8px;
+  padding: 9px;
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+}
+.trLine,
+.trList button.trLine:not(.maplibregl-ctrl button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) 1fr 1fr;
+  gap: 4px;
+  text-align: right;
+  width: 100%;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  padding: 9px 6px;
+  font-size: 12px;
+  background: white;
+  color: #233857;
+  border-radius: 4px;
+  border-bottom: 1px solid #edf1f8;
+}
+.trLine > :first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.trRank > .trLine {
+  color: #60748e;
+  background: #f6f8fb;
+}
+.trList {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.trList button.trLine:not(.maplibregl-ctrl button):hover {
+  background: #e8f1fa;
+  color: #233857;
+}
+.trInfo {
+  overflow: auto;
+  line-height: 1.5;
+}
+.trInfo h3 {
+  margin: 17px 0 2px;
+  font-size: 16px;
+}
+.trInfo p {
+  margin: 7px 0;
+}
+.trFocus {
+  border: 1px solid #dbe3f4;
+  border-radius: 12px;
+  padding: 13px;
+  background: #f7faff;
+}
+.trFocus > b {
+  font-size: 16px;
+}
+.trPlot {
+  width: 100%;
+  flex-shrink: 0;
+  font:
+    11px Inter,
+    sans-serif;
+  fill: #58708c;
+}
+.trPlot circle {
+  cursor: pointer;
+}
+.trPlot circle:hover {
+  stroke: #213451;
+  stroke-width: 2;
+}
+@media (max-width: 1000px) {
+  .trGrid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 490px auto;
+    overflow: auto;
+  }
+  .trInfo {
+    grid-column: span 2;
+    overflow: visible;
+  }
+  .trPlot {
+    max-width: 330px;
+  }
+}
+@media (max-width: 720px) {
+  .phDialog .phHead {
+    gap: 6px;
+    padding: 10px;
+  }
+  .phDialog .phHead h2 {
+    font-size: 14px;
+  }
+  .phDialog .phHead button:not(.maplibregl-ctrl button) {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .phControls.trControls {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .phControls.trControls label {
+    grid-column: span 2;
+  }
+  .phControls.trControls label:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .trGrid {
+    display: block;
+    overflow: auto;
+  }
+  .trGrid section {
+    padding: 10px;
+  }
+  .trMap {
+    height: 400px;
+  }
+  .trRank {
+    height: 390px;
+  }
+  .trInfo {
+    overflow: visible;
+  }
+  .trBar {
+    flex-wrap: wrap;
+  }
+  .trGrid button:not(.maplibregl-ctrl button) {
+    font-size: 11px;
+  }
+}
+.trInfo .trPlot {
+  height: auto;
+  aspect-ratio: 300/174;
+}
+@media (max-width: 470px) {
+  .phDialog .phHead h2 {
+    font-size: 12px;
+  }
+}

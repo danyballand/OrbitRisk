@@ -22,7 +22,9 @@ def editions() -> list[int]:
     return [y for y in YEARS if (ROOT / f"{y}.tif").is_file() and (ROOT / f"{y}.json").is_file()]
 
 
-def stack(zone: BaseGeometry, years: list[int]) -> dict[str, Any]:
+def stack(
+    zone: BaseGeometry, years: list[int], *, manifest: dict[int, dict[str, object]] | None = None
+) -> dict[str, Any]:
     if not years or not set(years) <= set(editions()):
         raise ValueError("Missing or inverted editions")
     projected = mapping(transform(PROJECT, zone))
@@ -48,7 +50,7 @@ def stack(zone: BaseGeometry, years: list[int]) -> dict[str, Any]:
             tile = src.read(1, window=window, boundless=True, fill_value=0)
         common &= np.isin(tile, VALID)
         layers.append(tile)
-        sources.append(verified_source(path, year))
+        sources.append(manifest[year] if manifest is not None else verified_source(path, year))
     if not common.any():
         raise ValueError("No comparable pixels")
     return dict(

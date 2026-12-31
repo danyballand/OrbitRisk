@@ -350,12 +350,16 @@ def test_phenomenon_options_and_gaps(db, monkeypatch):
     monkeypatch.setattr(phenomena, "connection", lambda: nullcontext(db))
     client = TestClient(app)
     url = "/v2/phenomena"
+    compare = url + "/territories"
+    assert client.get(compare).status_code == 401
     assert client.get(url + "/climate?code=33281").status_code == 401
     query = dict(topic="trees", code="33281", start=2017, end=2023)
     assert client.get(url).status_code == 401
     assert client.post(url, json=query).status_code == 401
     client.headers["X-API-Key"] = "dev-orbitrisk-key"
     assert client.get(url).json()["towns"] == []
+    for suffix in ("?x=pool", "?start=2016", "?x=trees&y=trees", "?x=unknown", "?start=2023"):
+        assert client.get(compare + suffix).status_code == 422
     assert client.get(url + "/climate?code=33281").status_code == 404
     assert client.get(url + "/climate?code=bad").status_code == 422
     assert client.post(url, json=query).status_code == 404

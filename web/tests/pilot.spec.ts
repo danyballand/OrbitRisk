@@ -526,3 +526,46 @@ test("climate compares calendar months and exports the selected years", async ({
   await v.getByLabel("Phénomène").selectOption("water");
   await expect(v.locator(".phChart b")).toHaveCount(7);
 });
+
+test("compare municipalities, grouped climate, pool counts and drill down", async ({
+  page,
+}) => {
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Évolutions", exact: true }).click();
+  const v = page.getByRole("dialog", { name: "Évolutions du territoire" });
+  await v.getByRole("button", { name: "Comparer", exact: true }).click();
+  const rows = v.locator(".trList button");
+  await expect(rows).toHaveCount(534);
+  await expect(v.locator(".trPlot circle")).toHaveCount(534);
+  expect((await v.locator(".trPlot").boundingBox())!.height).toBeGreaterThan(
+    100,
+  );
+  await v.getByText(/Atypiques ·/).click();
+  await expect(rows).toHaveCount(21);
+  await v.getByLabel("Classer par").selectOption("vegetation");
+  await v.getByLabel("Mesure").selectOption("ha");
+  await expect(rows.first()).toContainText("Mérignac");
+  await expect(rows.first()).toContainText("-162,01");
+  await v.getByLabel("Rechercher une commune").fill("33281");
+  await expect(rows).toHaveCount(1);
+  const download = page.waitForEvent("download");
+  await v.getByText("CSV", { exact: true }).click();
+  expect((await download).suggestedFilename()).toBe(
+    "vegetation-built-2017-2023.csv",
+  );
+  await v.getByLabel("Croiser avec").selectOption("temp");
+  await expect(v.locator(".trPlot circle")).toHaveCount(6);
+  await v.getByLabel("Classer par").selectOption("pool");
+  await expect(rows).toHaveCount(5);
+  await expect(rows.first()).toContainText("Madirac");
+  await expect(v.locator(".trFocus")).toContainText("22 → 24");
+  await page.setViewportSize({ width: 390, height: 840 });
+  expect(
+    await v
+      .locator(".trGrid")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+  await v.getByText("Explorer la commune →").click();
+  await expect(v.locator(".phPanel h3")).toHaveText("Piscines");
+  await expect(v.locator(".phPanel")).toContainText("Madirac");
+});
