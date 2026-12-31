@@ -1,0 +1,335 @@
+.phViews {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f2f5fc;
+  border-radius: 12px;
+}
+.phDialog .phViews button:not(.maplibregl-ctrl button),
+.phDialog .tmModes button:not(.maplibregl-ctrl button) {
+  color: #465a76;
+  background: transparent;
+}
+.phDialog .phViews button[aria-pressed="true"]:not(.maplibregl-ctrl button),
+.phDialog .tmModes button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  background: #fff;
+  box-shadow: 0 1px 5px #1c3e6a22;
+  color: #234abd;
+}
+.tmControls {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.tmGrid {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 325px;
+  border-top: 1px solid var(--line);
+  color: #182e50;
+}
+.tmMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #f1f5fa;
+}
+.tmModes {
+  margin: 12px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #e6edf6;
+  border-radius: 10px;
+  padding: 4px;
+}
+.tmStage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+.tmStage canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.tmSymbol {
+  position: absolute;
+  bottom: 60px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  background: #fffefaed;
+  box-shadow: 0 1px 5px #1c3e6a18;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.tmSymbol i {
+  background: #5729bfc4;
+  border-radius: 50%;
+}
+.tmPlayer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  background: white;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.phDialog .tmPlayer button:not(.maplibregl-ctrl button) {
+  padding: 6px;
+  background: transparent;
+  color: #253b66;
+}
+.phDialog button.tmPlay:not(.maplibregl-ctrl button) {
+  background: #2b56d4;
+  color: white;
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+}
+.tmPlay svg {
+  fill: white;
+  width: 16px;
+}
+.tmPlayer output {
+  font-size: 18px;
+  font-weight: 650;
+}
+.tmPlayer select,
+.tmSide select {
+  border: 1px solid #d5deef;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+  font: inherit;
+  color: #223654;
+  min-width: 0;
+}
+.tmTrack {
+  flex: 1;
+  min-width: 0;
+  margin: 0 14px 0 4px;
+}
+.tmGrid input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #305be8;
+  cursor: pointer;
+}
+.tmTrack div,
+.tmEnds,
+.tmTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #5e728c;
+}
+.tmTrack div {
+  margin-top: 5px;
+}
+.tmSide {
+  min-height: 0;
+  overflow: auto;
+  padding: 21px;
+  border-left: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tmTop {
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.tmTop b {
+  font-size: 16px;
+  color: #213451;
+}
+.tmSide select {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tmSide h3 {
+  margin: 19px 0 0;
+  font-weight: 550;
+  font-size: 14px;
+  color: #5b6d84;
+}
+.tmValue {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+.tmValue span {
+  font-size: 18px;
+}
+.tmDelta {
+  color: #2a51b7;
+  font-weight: 600;
+}
+.tmBars {
+  display: flex;
+  gap: 3px;
+  margin: 17px 0 5px;
+  height: 75px;
+  border-bottom: 1px solid var(--line);
+}
+.phDialog .tmBars button:not(.maplibregl-ctrl button) {
+  align-items: end;
+  flex: 1;
+  background: none;
+  padding: 0;
+  min-width: 0;
+  border-radius: 0;
+}
+.tmBars i {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: #b9cbf3;
+}
+.tmBars button:hover i,
+.tmBars [aria-pressed="true"] i {
+  background: #305be8;
+}
+.tmExtra {
+  background: #f4efff;
+  border-radius: 8px;
+  padding: 10px;
+  color: #5e389f;
+}
+.tmHelp {
+  margin: 16px 0;
+  color: #516581;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.tmHelp label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+  color: #233c67;
+}
+.tmHelp input {
+  margin-top: 6px !important;
+}
+.tmSide small {
+  display: block;
+  margin-top: 12px;
+  color: #687b94;
+  font-size: 11px;
+}
+.phDialog button.tmExport:not(.maplibregl-ctrl button) {
+  width: 100%;
+  padding: 11px;
+  background: #284fc3;
+  color: white;
+}
+@media (max-width: 930px) {
+  .tmGrid {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .tmSide {
+    padding: 14px;
+  }
+  .phDialog .tmModes button:not(.maplibregl-ctrl button) {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .tmPlayer {
+    gap: 1px;
+    padding: 12px;
+  }
+}
+@media (max-width: 780px) {
+  .tmGrid {
+    display: block;
+    overflow: auto;
+  }
+  .tmMain {
+    height: clamp(440px, 60dvh, 580px);
+  }
+  .tmSide {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .tmSide select {
+    max-width: 100%;
+  }
+  .phDialog .phHead h2 {
+    display: none;
+  }
+  .phDialog .phHead button:not(.maplibregl-ctrl button) {
+    font-size: 11px;
+    padding: 7px;
+  }
+  .phViews {
+    gap: 0;
+  }
+  .tmModes {
+    gap: 0;
+    margin-top: 7px;
+    padding: 3px;
+  }
+  .phDialog .tmModes button:not(.maplibregl-ctrl button) {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+  .tmTrack {
+    margin: 0 7px;
+  }
+  .tmTrack span:not(:first-child, :last-child) {
+    display: none;
+  }
+  .tmPlayer select {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .tmPlayer output {
+    font-size: 14px;
+  }
+  .tmPlayer {
+    padding: 8px;
+  }
+  .phDialog button.tmPlay:not(.maplibregl-ctrl button) {
+    width: 34px;
+    height: 34px;
+  }
+  .tmSymbol {
+    font-size: 10px;
+    right: 3px;
+    bottom: 55px;
+  }
+}
+@media (max-height: 600px) {
+  .tmGrid {
+    overflow: auto;
+    display: block;
+  }
+  .tmMain {
+    height: 480px;
+  }
+}
+.tmExport {
+  margin-top: 16px;
+}
+.tmTip {
+  position: absolute;
+  background: white;
+  box-shadow: 0 4px 16px #13255124;
+  border-radius: 8px;
+  max-width: 230px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  pointer-events: none;
+}

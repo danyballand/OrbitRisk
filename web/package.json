@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.2",
+    "gifenc": "^1.0.3",
     "lucide-react": "^1.97.0",
     "maplibre-gl": "^6.23.1",
     "react": "^19.3.1",

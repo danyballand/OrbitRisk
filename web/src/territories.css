@@ -1,6 +1,3 @@
-.phHead .trToggle {
-  margin-left: auto;
-}
 .trGrid {
   display: grid;
   grid-template-columns: 1fr minmax(365px, 1.05fr) minmax(280px, 0.83fr);

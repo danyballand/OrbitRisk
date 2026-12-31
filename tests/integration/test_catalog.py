@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from orbitrisk.api import catalog
+from orbitrisk.api import auth, catalog
 from orbitrisk.api.main import app
 
 psycopg = pytest.importorskip("psycopg")
@@ -17,7 +17,9 @@ from orbitrisk.catalog.ingest import ingest, initialize  # noqa: E402
 
 
 @pytest.fixture
-def db():
+def db(monkeypatch):
+    # Isolate requests by test while enforcing the normal limit within each scenario.
+    monkeypatch.setattr(auth, "api_rate_limiter", auth.InMemoryRateLimiter())
     name = os.getenv("ORBITRISK_TEST_DB")
     if not name:
         pytest.skip("Set ORBITRISK_TEST_DB to a dedicated empty PostGIS database")
@@ -365,3 +367,53 @@ def test_phenomenon_options_and_gaps(db, monkeypatch):
     assert client.post(url, json=query).status_code == 404
     assert client.post(url, json={**query, "start": 2023}).status_code == 422
     assert client.post(url, json={**query, "topic": "unknown"}).status_code == 422
+
+
+def test_playback_snapshot_and_grid_fingerprints(db, monkeypatch, tmp_path):
+    from shapely.geometry import box, mapping
+
+    from orbitrisk.api import phenomena
+    from orbitrisk.catalog.ingest import Manifest, save
+    from orbitrisk.timeseries import climate
+
+    manifest = Manifest(
+        topic="contours_communaux",
+        kind="vector",
+        title="Test",
+        territory="33",
+        start_date="2020-01-01",
+        end_date="2020-12-31",
+        license="test",
+        source="fixture",
+        source_url="https://example.org",
+        files=["fixture"],
+    )
+    save(
+        db,
+        manifest,
+        [(None, None, dict(code="33001", nom="A"), mapping(box(-0.61, 44.82, -0.6, 44.83)))],
+        "a" * 64,
+    )
+    db.row_factory = psycopg.rows.dict_row
+    monkeypatch.setattr(phenomena, "connection", lambda: nullcontext(db))
+    monkeypatch.setattr(climate, "ROOT", tmp_path)
+    totals, grid = tmp_path / "totals", tmp_path / "grid"
+    monkeypatch.setattr(phenomena, "CACHE", totals)
+    monkeypatch.setattr(phenomena.transitions, "CACHE", grid)
+    client = TestClient(app)
+    url = "/v2/phenomena/timeline"
+    assert client.get(url).status_code == 401
+    client.headers["X-API-Key"] = "dev-orbitrisk-key"
+    assert client.get(url).json()["years"] == {}
+    totals.write_text(json.dumps(dict(boundary="wrong")))
+    assert client.get(url).status_code == 409
+    stamp = dict(boundary="a" * 64, assets={"2017": "digest"})
+    annual = {str(y): dict(built=1, water=0, trees=2, vegetation=3) for y in range(2017, 2024)}
+    totals.write_text(json.dumps(dict(**stamp, rows={"33001": dict(pixels=4, annual=annual)})))
+    grid.write_text(json.dumps(dict(**stamp, changes={"built": {}})))
+    result = client.get(url).json()
+    assert result["rows"][0]["values"]["built"]["2023"] == 25
+    assert result["rows"][0]["path"].startswith("M")
+    assert result["grid"]["changes"] == {"built": {}}
+    grid.write_text(json.dumps(dict(boundary="a" * 64, assets={})))
+    assert client.get(url).json()["grid"] is None

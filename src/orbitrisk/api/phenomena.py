@@ -13,13 +13,14 @@ from shapely.geometry import mapping, shape
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.catalog import connection
 from orbitrisk.cadastre.comparison import ComparisonRequest, CoverageError, compare
+from orbitrisk.catalog import transitions
 from orbitrisk.catalog.territories import BOUNDARY, CACHE
 from orbitrisk.config import get_settings
 from orbitrisk.detection.cover_change import CLASSES, editions, measure
 from orbitrisk.detection.landcover import YEARS
 from orbitrisk.geo.aoi import geometry_from_feature
 from orbitrisk.schemas.request import GeoJSONFeature
-from orbitrisk.timeseries import climate
+from orbitrisk.timeseries import climate, timeline
 from orbitrisk.timeseries import territories as territory
 
 router = APIRouter(prefix="/v2/phenomena", dependencies=[Depends(require_api_key)])
@@ -259,27 +260,8 @@ def territories(
             raise HTTPException(503, "Build municipal totals first")
         cache = json.loads(CACHE.read_bytes())
     with connection() as db:
-        towns = db.execute(f"""SELECT properties->>'code' AS code, properties->>'nom' AS name,
-            ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lon,
-            ST_AsSVG(ST_SimplifyPreserveTopology(ST_Transform(geom,2154),60),0,0) AS path,
-            d.sha256 FROM orbitrisk.observation JOIN orbitrisk.dataset d ON dataset_id=d.id
-            WHERE dataset_id=({BOUNDARY}) ORDER BY code""").fetchall()
-        if not towns:
-            raise HTTPException(404, "Missing municipal boundaries")
-        if cache and cache["boundary"] != towns[0]["sha256"]:
-            raise HTTPException(409, "Rebuild municipal totals after boundary update")
-        surveys = {}
-        if x == "pool":
-            surveys = {
-                r["code"]: r
-                for r in db.execute("""SELECT DISTINCT ON (code)
-                id,code,summary FROM orbitrisk.municipal_survey
-                WHERE COALESCE(result->>'target','pool')='pool'
-                AND summary->'comparisons' @> '[{"start":2021,"end":2024}]'::jsonb
-                AND summary->>'threshold'='0.75'
-                AND summary->>'covered_m2'=summary->>'area_m2'
-                ORDER BY code,id DESC""")
-            }
+        towns = map_towns(db, cache, 2154)
+        surveys = pool_surveys(db) if x == "pool" else {}
     return dict(
         **territory.compare(towns, cache.get("rows", {}), surveys, x, y, start, end, relative),
         boundary=towns[0]["sha256"],
@@ -290,3 +272,45 @@ def territories(
         end=end,
         relative=relative,
     )
+
+
+def map_towns(db: Any, cache: dict[str, Any], srid: Literal[2154, 32630]) -> list[dict[str, Any]]:
+    towns = db.execute(f"""SELECT properties->>'code' AS code, properties->>'nom' AS name,
+        ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lon,
+        ST_AsSVG(ST_SimplifyPreserveTopology(ST_Transform(geom,{srid}),60),0,0) AS path,
+        ST_X(ST_Transform(ST_PointOnSurface(geom),{srid})) AS x,
+        ST_Y(ST_Transform(ST_PointOnSurface(geom),{srid})) AS y,
+        d.sha256 FROM orbitrisk.observation JOIN orbitrisk.dataset d ON dataset_id=d.id
+        WHERE dataset_id=({BOUNDARY}) ORDER BY code""").fetchall()
+    if not towns:
+        raise HTTPException(404, "Missing municipal boundaries")
+    if cache and cache["boundary"] != towns[0]["sha256"]:
+        raise HTTPException(409, "Rebuild municipal totals after boundary update")
+    return list(towns)
+
+
+def pool_surveys(db: Any) -> dict[str, Any]:
+    return {
+        r["code"]: r
+        for r in db.execute("""SELECT DISTINCT ON (code)
+                id,code,summary FROM orbitrisk.municipal_survey
+                WHERE COALESCE(result->>'target','pool')='pool'
+                AND summary->'comparisons' @> '[{"start":2021,"end":2024}]'::jsonb
+                AND summary->>'threshold'='0.75'
+                AND summary->>'covered_m2'=summary->>'area_m2'
+                ORDER BY code,id DESC""")
+    }
+
+
+@router.get("/timeline")
+def playback() -> dict[str, Any]:
+    cache = json.loads(CACHE.read_bytes()) if CACHE.is_file() else {}
+    with connection() as db:
+        towns = map_towns(db, cache, 32630)
+        surveys = pool_surveys(db)
+    grid = None
+    if cache and transitions.CACHE.is_file():
+        candidate = json.loads(transitions.CACHE.read_bytes())
+        if all(candidate[k] == cache[k] for k in ("boundary", "assets")):
+            grid = {k: v for k, v in candidate.items() if k not in ("boundary", "assets")}
+    return timeline.series(towns, cache, surveys, grid)

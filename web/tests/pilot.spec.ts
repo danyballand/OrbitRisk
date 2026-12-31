@@ -569,3 +569,87 @@ test("compare municipalities, grouped climate, pool counts and drill down", asyn
   await expect(v.locator(".phPanel h3")).toHaveText("Piscines");
   await expect(v.locator(".phPanel")).toContainText("Madirac");
 });
+
+test("animate yearly maps, inspect changes, drag the divider and export GIF frames", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  const requests: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("request", (r) => {
+    if (r.url().includes("/phenomena/timeline")) requests.push(r.url());
+  });
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Évolutions", exact: true }).click();
+  const v = page.getByRole("dialog", { name: "Évolutions du territoire" });
+  const button = (name: string) => v.getByRole("button", { name, exact: true });
+  await button("Animer").click();
+  const [metric, overlay, from, to] = [0, 1, 2, 3].map((i) =>
+    v.locator(".tmControls select").nth(i),
+  );
+  const output = v.locator("output");
+  await expect(output).toHaveText("2023");
+  await expect(v.locator(".tmBars button")).toHaveCount(7);
+  await expect(v.locator(".tmDelta")).toContainText("+3,39 pt");
+  await button("Concentration").click();
+  await expect(v.locator(".tmHelp")).toContainText("carrés avec changement");
+  const map = v.locator(".tmStage canvas");
+  const bounds = (await map.boundingBox())!;
+  await map.hover({ position: { x: bounds.width / 2, y: bounds.height / 2 } });
+  await expect(v.locator(".tmTip")).toContainText("ha modifiés");
+  await button("Afficher 2017").click();
+  await expect(v.locator(".tmHelp")).toContainText("0 carrés avec changement");
+  await v.getByLabel("Vitesse").selectOption("250");
+  await button("Lire la série").click();
+  await expect(output).toHaveText("2023");
+  await expect(button("Lire la série")).toBeVisible();
+  await button("Avant / après").click();
+  await page.mouse.move(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.3,
+    bounds.y + bounds.height / 2,
+    { steps: 5 },
+  );
+  await page.mouse.up();
+  await expect(v.getByLabel("Séparateur avant et après")).toHaveValue("30");
+  await button("Valeur").click();
+  await from.selectOption("2019");
+  await to.selectOption("2021");
+  await overlay.selectOption("dry");
+  await expect(v.locator(".tmBars button")).toHaveCount(3);
+  await expect(v.locator(".tmExtra")).toContainText("Mois secs");
+  await v.getByLabel("Année affichée").press("ArrowLeft");
+  await expect(output).toHaveText("2020");
+  const saved = page.waitForEvent("download");
+  await button("Exporter le GIF").click();
+  const file = await saved;
+  expect(file.suggestedFilename()).toBe(
+    "gironde-built-dry-value-2019-2021.gif",
+  );
+  const chunks = [];
+  for await (const chunk of await file.createReadStream()) chunks.push(chunk);
+  const gif = Buffer.concat(chunks);
+  expect(gif.subarray(0, 6).toString()).toBe("GIF89a");
+  expect(gif.at(-1)).toBe(0x3b);
+  expect(gif.toString("latin1").split("\x21\xf9\x04")).toHaveLength(4);
+  await metric.selectOption("dry");
+  await expect(v.locator(".tmBars button")).toHaveCount(10);
+  await from.selectOption("1991");
+  await expect(v.locator(".tmBars button")).toHaveCount(35);
+  await overlay.selectOption("pool");
+  await expect(v.locator(".tmBars button")).toHaveCount(2);
+  await metric.selectOption("pool");
+  await expect(v.locator(".tmTop")).toContainText("5 communes");
+  await expect(overlay.locator('[value="built"]')).toBeDisabled();
+  await button("Année précédente").click();
+  await expect(output).toHaveText("2021");
+  await page.setViewportSize({ width: 390, height: 840 });
+  await expect(map).toBeVisible();
+  expect(await v.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(requests).toHaveLength(1);
+  expect(errors).toEqual([]);
+});

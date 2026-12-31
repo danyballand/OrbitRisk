@@ -1,3 +1,4 @@
+import { Playback } from "./Playback";
 import { Territories } from "./Territories";
 import { Climate } from "./Climate";
 import { useEffect, useRef, useState } from "react";
@@ -469,7 +470,7 @@ export function Phenomena({
   initial: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [compare, setCompare] = useState(false);
+  const [view, setView] = useState<"local" | "compare" | "play">("local");
   const [options, setOptions] = useState<Options>();
   const [topic, setTopic] = useState<Topic>("vegetation");
   const [town, setTown] = useState(initial);
@@ -507,7 +508,7 @@ export function Phenomena({
     return () => c.abort();
   }, [token]);
   useEffect(() => {
-    if (compare || !options || topic === "climate") return;
+    if (view !== "local" || !options || topic === "climate") return;
     setReport(undefined);
     setError("");
     if (!code || !end) return;
@@ -536,7 +537,7 @@ export function Phenomena({
         if (!c.signal.aborted) setError(e.message);
       });
     return () => c.abort();
-  }, [topic, code, start, end, selected, token, options, compare]);
+  }, [topic, code, start, end, selected, token, options, view]);
   return (
     <dialog
       ref={ref}
@@ -553,17 +554,32 @@ export function Phenomena({
         </button>
         <h2>
           <Layers />
-          {compare ? "Comparaison" : "Évolutions du territoire"}
+          Évolutions du territoire
         </h2>
-        <button
-          className="trToggle"
-          aria-pressed={compare}
-          onClick={() => setCompare(!compare)}
-        >
-          {compare ? "Par commune" : "Comparer"}
-        </button>
+        <nav className="phViews" aria-label="Vue des évolutions">
+          <button
+            aria-pressed={view === "local"}
+            onClick={() => setView("local")}
+          >
+            Par commune
+          </button>
+          <button
+            aria-pressed={view === "compare"}
+            onClick={() => setView("compare")}
+          >
+            Comparer
+          </button>
+          <button
+            aria-pressed={view === "play"}
+            onClick={() => setView("play")}
+          >
+            Animer
+          </button>
+        </nav>
       </div>
-      {compare ? (
+      {view === "play" ? (
+        <Playback token={token} initial={town} />
+      ) : view === "compare" ? (
         <Territories
           token={token}
           open={(code, t, a, b) => {
@@ -572,7 +588,7 @@ export function Phenomena({
             setTopic(t);
             setPeriod([a, b]);
             setCustom(false);
-            setCompare(false);
+            setView("local");
           }}
         />
       ) : (
