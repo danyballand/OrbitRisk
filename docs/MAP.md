@@ -35,7 +35,8 @@ See [object history](OBJECT_HISTORY.md) to follow successive versions and branch
 Use **Catalogue** to [browse sources, overlay weather stations and download samples](CATALOG.md).
 
 Use **Catalogue → Détections IA** to [review pool candidates](DETECTION.md).
-Run the optional detection setup before the full browser test suite.
+Use **Catalogue → Piscines par commune** for [municipal surveys](MUNICIPAL_SURVEYS.md).
+Run the optional detection setup and the three municipal examples before the full browser test suite.
 
 ## Install from a checkout
 

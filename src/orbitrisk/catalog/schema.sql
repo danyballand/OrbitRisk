@@ -70,3 +70,14 @@ CREATE TABLE IF NOT EXISTS orbitrisk.detection_scene (
     preview bytea NOT NULL,
     PRIMARY KEY (dataset_id,block)
 );
+
+CREATE TABLE IF NOT EXISTS orbitrisk.municipal_survey (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    boundary_id bigint NOT NULL REFERENCES orbitrisk.dataset(id),
+    code text NOT NULL,
+    sha256 text NOT NULL UNIQUE,
+    summary jsonb NOT NULL,
+    result jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS survey_by_commune ON orbitrisk.municipal_survey(code,id DESC);

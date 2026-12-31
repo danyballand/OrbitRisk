@@ -446,3 +446,22 @@ order as its anchor. Properties contain block, status (persistent,
 appeared, disappeared or uncertain), reasons, pair distance when available
 and the original before and after feature arrays. IDs are local to the
 comparison. See [matching rules and limits](TRACKING.md).
+
+## Municipal pool surveys
+
+All routes require the catalog API key. Under `/v2/catalog/surveys` use
+
+- `GET` on the base path for available municipalities, analysis summaries
+  and local worker availability.
+- `GET /plan/{code}` for block and tile estimates over the default two years.
+- `GET /{id}` for the immutable result, year pairs, common footprint and digest.
+- `GET /{id}/photos/{track_id}` for an aligned PNG from cached tiles.
+  Missing tracks return 404 and unavailable source imagery returns 409.
+- `GET /job` for current or last in-process progress. An empty object means
+  no job has run in this process.
+- `POST /job/{code}` to start one default survey (202), or
+  `DELETE /job/{code}` to request cancellation at a block boundary.
+  Both require loopback and explicit local worker enablement (403 otherwise).
+  An occupied worker or mismatched cancellation request returns 409.
+
+See [municipal surveys](MUNICIPAL_SURVEYS.md) for shared coverage and limits.

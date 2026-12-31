@@ -359,3 +359,49 @@ test("pool changes, linked photos, evidence and export", async ({ page }) => {
   expect(await v.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("municipal survey geography, filtering and exports", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/map/");
+  await page.getByRole("button", { name: "Catalogue", exact: true }).click();
+  await page.getByRole("button", { name: "Piscines par commune" }).click();
+  const v = page.getByRole("dialog", { name: "Piscines par commune" });
+  const town = v.getByLabel("Commune du suivi");
+  await town.selectOption("33402");
+  await expect(v.locator(".surveyYears strong")).toHaveText(["15", "8"]);
+  await expect(v.locator(".surveyMap circle")).toHaveCount(17);
+  await v.locator(".surveyLegend button").first().click();
+  await expect(v.locator(".surveyMap circle")).toHaveCount(2);
+  await v.locator(".surveyMap circle").first().press("Enter");
+  await expect
+    .poll(() =>
+      v
+        .locator(".surveyEvidence img")
+        .evaluate((el: HTMLImageElement) => el.naturalWidth),
+    )
+    .toBe(384);
+  await v.getByText("← Carte").click();
+  const download = page.waitForEvent("download");
+  await v.locator(".visionSave").click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("33402-2021-2024.geojson");
+  const stream = await file.createReadStream();
+  stream.setEncoding("utf8");
+  let raw = "";
+  for await (const chunk of stream) raw += chunk;
+  expect(JSON.parse(raw).features).toHaveLength(17);
+  const csv = page.waitForEvent("download");
+  await v.getByText("Tableau CSV").click();
+  expect((await csv).suggestedFilename()).toBe("piscines-communes.csv");
+  await town.selectOption("33103");
+  await expect(v.locator(".surveyYears strong")).toHaveText(["0", "0"]);
+  await expect(v.locator(".surveyStats")).toContainText("Couverture complète");
+  await page.setViewportSize({ width: 390, height: 840 });
+  await expect
+    .poll(() => v.locator(".surveyMap svg").evaluate((el) => el.clientHeight))
+    .toBeGreaterThan(150);
+  await town.selectOption("33524");
+  await expect(v.locator(".surveyYears strong")).toHaveText(["38", "28"]);
+  expect(errors).toEqual([]);
+});

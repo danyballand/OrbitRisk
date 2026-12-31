@@ -4,7 +4,8 @@ from collections import Counter
 from typing import Any
 
 from pyproj import Geod
-from shapely.geometry import shape
+from shapely import STRtree
+from shapely.geometry import box, shape
 
 GEOD = Geod(ellps="WGS84")
 MATCH_M = 3
@@ -23,8 +24,12 @@ def groups(scene: Record, sides: list[list[Record]], threshold: float) -> list[R
     props = [f["properties"] for f in items]
     centers = [shape(f["geometry"]).centroid for f in items]
     links: list[set[int]] = [set() for _ in items]
+    index = STRtree(centers[split:])
     for i in range(split):
-        for j in range(split, len(items)):
+        # Conservative envelope for metropolitan France, then exact WGS84 distance.
+        x, y = centers[i].coords[0]
+        for offset in index.query(box(x - 0.0002, y - 0.0002, x + 0.0002, y + 0.0002)):
+            j = split + int(offset)
             if (
                 props[i]["class"] == props[j]["class"]
                 and distance(centers[i], centers[j]) <= SEARCH_M

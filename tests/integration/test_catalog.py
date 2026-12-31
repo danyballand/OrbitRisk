@@ -283,3 +283,61 @@ def test_detection_publication_and_review_api(db, monkeypatch):
     assert client.get(path + "?threshold=2").status_code == 422
     assert client.get(path.replace(empty, key)).status_code == 422
     assert client.get(path.replace(empty, "dataset-9999")).status_code == 404
+
+
+def test_survey_api(db, monkeypatch):
+    pytest.importorskip("sklearn")
+    from shapely.geometry import box, mapping
+
+    from orbitrisk.api import surveys
+    from orbitrisk.catalog.ingest import Manifest, save
+    from orbitrisk.detection.grid import plan
+    from orbitrisk.detection.survey import boundary, publish, summarize
+
+    manifest = Manifest(
+        topic="contours_communaux",
+        kind="vector",
+        title="Test",
+        territory="33",
+        start_date="2020-01-01",
+        end_date="2020-12-31",
+        license="test",
+        source="fixture",
+        source_url="https://example.org",
+        files=["fixture"],
+    )
+    save(
+        db,
+        manifest,
+        [(None, None, dict(code="33001", nom="A"), mapping(box(-0.61, 44.82, -0.609, 44.821)))],
+        "a" * 64,
+    )
+    bid, _, name, area = boundary(db, "33001")
+    cores = plan(area)
+    data = summarize(
+        area, cores, {y: {c.key: {"features": []} for c in cores} for y in (2021, 2024)}, 0.75
+    )
+    data.update(name=name, code="33001")
+    key = publish(db, bid, data)
+    assert publish(db, bid, data) == key
+    db.row_factory = psycopg.rows.dict_row
+    monkeypatch.setattr(surveys, "connection", lambda: nullcontext(db))
+    client = TestClient(app)
+    url = "/v2/catalog/surveys"
+    assert client.get(url).status_code == 401
+    assert client.post(url + "/job/33001").status_code == 401
+    client.headers["X-API-Key"] = "dev-orbitrisk-key"
+    assert client.get(url).json()["results"][0]["id"] == key
+    assert client.get(f"{url}/{key}").json()["result"]["common"] == len(cores)
+    assert client.get(url + "/plan/33001").json()["blocks"] == 2 * len(cores)
+    assert client.get(url + "/plan/99999").status_code == 404
+    assert client.post(url + "/job/33001").status_code == 403
+    monkeypatch.setattr(surveys, "local", lambda request: True)
+    monkeypatch.setattr(surveys, "job", {})
+    monkeypatch.setattr(
+        surveys, "Thread", lambda **kwargs: type("NoWorker", (), {"start": lambda self: None})()
+    )
+    assert client.post(url + "/job/33001").status_code == 202
+    assert client.post(url + "/job/33001").status_code == 409
+    assert client.delete(url + "/job/33002").status_code == 409
+    assert client.delete(url + "/job/33001").json()["stopping"]

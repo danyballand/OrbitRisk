@@ -4,6 +4,7 @@ import argparse
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
 import numpy as np
@@ -39,7 +40,9 @@ def tile(year: int, x: int, y: int) -> Path:
             data = response.read(1_000_000)
         if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
             raise ValueError(f"Invalid source tile {x}/{y}")
-        dest.write_bytes(data)
+        with NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
+            tmp.write(data)
+        Path(tmp.name).replace(dest)
         time.sleep(0.13)
     return dest
 

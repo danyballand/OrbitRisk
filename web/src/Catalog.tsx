@@ -1,3 +1,4 @@
+import { Surveys } from "./Surveys";
 import { Detections } from "./Detections";
 import { Spatial } from "./Spatial";
 import { Series } from "./Series";
@@ -59,6 +60,7 @@ export function Catalog({
   token: string;
   close: () => void;
 }) {
+  const [survey, setSurvey] = useState(false);
   const [vision, setVision] = useState(false);
   const [compare, setCompare] = useState(false);
   const [analysis, setAnalysis] = useState<Dataset>();
@@ -125,6 +127,7 @@ export function Catalog({
       }}
       aria-label="Catalogue des données"
     >
+      {survey && <Surveys token={token} close={() => setSurvey(false)} />}
       {vision && runs.length > 0 && (
         <Detections runs={runs} token={token} close={() => setVision(false)} />
       )}
@@ -147,6 +150,11 @@ export function Catalog({
       )}
       <div className="catalogHead">
         <h2>Catalogue des données</h2>
+        {items?.some((d) => d.topic === "contours_communaux") && (
+          <button className="openVision" onClick={() => setSurvey(true)}>
+            Piscines par commune
+          </button>
+        )}
         {runs.length > 0 && (
           <button className="openVision" onClick={() => setVision(true)}>
             Détections IA

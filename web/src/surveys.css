@@ -1,0 +1,204 @@
+.catalogHead {
+  flex-wrap: wrap;
+}
+.catalogHead .openVision + .openVision {
+  margin-left: 0;
+}
+.surveys {
+  font-size: 14px;
+}
+.surveys .visionHead {
+  border-bottom: 1px solid var(--line);
+}
+.surveys select {
+  max-width: 100%;
+}
+.surveyScroll {
+  overflow: auto;
+  padding: 20px;
+}
+.surveyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+}
+.surveyMap {
+  display: flex;
+  flex-direction: column;
+  background: #f4f7fc;
+  padding: 18px;
+  border-radius: 12px;
+  gap: 10px;
+}
+.surveyMap svg {
+  flex: 1;
+  width: 100%;
+  max-height: 430px;
+}
+.surveyMap b {
+  font-size: 18px;
+}
+.surveys small,
+.surveyStats p {
+  color: #546580;
+  line-height: 1.55;
+  font-size: 12px;
+}
+.surveyStats p {
+  margin: 4px 0 12px;
+}
+.surveyYears,
+.surveyBar,
+.surveyLegend button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.surveyBar {
+  flex-wrap: wrap;
+}
+.surveyYears {
+  overflow: auto;
+}
+.surveyYears div {
+  flex: 1;
+  background: #edf3ff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #304876;
+}
+.surveyYears span {
+  display: block;
+  font-weight: bold;
+}
+.surveyYears strong {
+  font-size: 26px;
+  color: #142e64;
+}
+.surveyLegend {
+  margin: 12px 0;
+}
+.surveyLegend button {
+  color: inherit;
+  background: white;
+  width: 100%;
+  padding: 10px 6px;
+}
+.surveyLegend button:hover {
+  background: #edf3ff;
+}
+.surveyLegend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.surveyLegend b {
+  margin-left: auto;
+  font-size: 16px;
+}
+.surveyStats .visionSave {
+  margin: 12px 0 0;
+}
+.surveyTable {
+  overflow: auto;
+}
+.surveyTable table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+.surveyTable th,
+.surveyTable td {
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.surveyTable th {
+  font-weight: 500;
+  color: #53617c;
+}
+.surveyTable .active {
+  background: #eef4ff;
+}
+.surveyTable button {
+  background: transparent;
+  padding: 4px;
+}
+.surveyPlan {
+  background: #f4f7fc;
+  padding: 20px;
+  border-radius: 12px;
+}
+.surveyPlan button {
+  background: #315ce8;
+  color: white;
+}
+.surveyPlan button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 800px) {
+  .surveyGrid {
+    grid-template-columns: 100%;
+    gap: 14px;
+  }
+  .surveyScroll {
+    padding: 12px;
+  }
+  .surveyMap {
+    padding: 10px;
+  }
+  .surveyMap svg {
+    flex: auto;
+    max-height: 240px;
+  }
+  .surveyMap b {
+    font-size: 15px;
+  }
+  .surveys .visionHead select {
+    width: 100%;
+  }
+  .surveyBar h3 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .vision.surveys .visionHead select {
+    max-width: 100%;
+  }
+  .surveyGrid {
+    grid-template-rows: auto auto;
+  }
+  .surveys .surveyMap svg {
+    flex: none;
+    height: clamp(170px, 51vw, 240px);
+  }
+}
+.surveyMap circle {
+  cursor: pointer;
+}
+.surveyMap circle:hover,
+.surveyMap circle:focus {
+  stroke: #11264a;
+  stroke-width: 3px;
+}
+.surveyEvidence img {
+  width: 100%;
+  display: block;
+}
+.surveyEvidence .surveyBar b {
+  font-size: 13px;
+}
+.surveyDates {
+  display: flex;
+  justify-content: space-around;
+  margin: 16px 0 6px;
+}
+.surveyEvidence button {
+  background: white;
+}
+.surveyEvidence button:disabled {
+  opacity: 0.5;
+}

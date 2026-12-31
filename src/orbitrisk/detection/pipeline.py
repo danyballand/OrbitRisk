@@ -113,6 +113,8 @@ def detect(
     block: str,
     image: tuple[Image, Any, str],
     reference: list[list[int]] | None = None,
+    *,
+    include_preview: bool = True,
 ) -> Scene:
     rgb, t, fingerprint = image
     _, height, width = rgb.shape
@@ -149,6 +151,8 @@ def detect(
             "edge": min(left, top, width - left - d.width, height - top - d.height) < 5,
         }
         rows.append((None, None, props, bounds(t, left, top, left + d.width, top + d.height)))
+    if not include_preview:
+        return Scene(metadata, b"", rows)
     with MemoryFile() as mem:
         with mem.open(driver="PNG", width=width, height=height, count=3, dtype="uint8") as out:
             out.write(rgb)
