@@ -1,0 +1,26 @@
+.atlasMap {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.atlasMap .wpPicker .maplibregl-canvas {
+  cursor: grab;
+}
+.atlasMap .wpPicker .maplibregl-canvas:active {
+  cursor: grabbing;
+}
+.atlasMap .atlasTooltip {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: #192f4e;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #15233a30;
+  padding: 5px 9px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.3;
+  max-width: min(212px, 95%);
+  width: max-content;
+  overflow-wrap: anywhere;
+}

@@ -137,14 +137,13 @@ function App() {
         : [...prev, d],
     );
   }
-  const [phenomena, setPhenomena] = useState<"local" | "analogues" | null>(
-    () =>
-      ["analogues", "monde"].includes(
-        new URLSearchParams(location.search).get("view") ?? "",
-      )
-        ? "analogues"
-        : null,
-  );
+  const [phenomena, setPhenomena] = useState<
+    "local" | "analogues" | "atlas" | null
+  >(() => {
+    const view = new URLSearchParams(location.search).get("view");
+    if (view === "atlas") return "atlas";
+    return view === "analogues" || view === "monde" ? "analogues" : null;
+  });
   const [catalog, setCatalog] = useState(false);
   const [modal, setModal] = useState("");
   const [token, setToken] = useState(

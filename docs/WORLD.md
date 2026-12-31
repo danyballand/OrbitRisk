@@ -4,6 +4,10 @@ Dans [Satellite et météo](http://127.0.0.1:8000/map/?view=monde), suis un lieu
 au fil des années ou compare jusqu’à six sites. Depuis la carte, le chemin
 est **Évolutions → Analogues → Satellite + météo**.
 
+Pour étudier toute une région, ouvre [l’atlas agricole](ATLAS.md). Il découpe
+le territoire sur une grille climatique et permet de revenir ici pour
+examiner une image datée à l’intérieur d’une maille.
+
 ## Reproduire le premier essai
 
 1. Si un rapport est déjà ouvert, clique sur **Modifier les sites** puis

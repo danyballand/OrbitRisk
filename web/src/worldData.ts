@@ -115,8 +115,9 @@ export async function api<T>(
   path: string,
   signal: AbortSignal,
   init: RequestInit = {},
+  scope: "world" | "atlas" = "world",
 ): Promise<T> {
-  const res = await fetch("/v2/world/" + path, {
+  const res = await fetch("/v2/" + scope + "/" + path, {
     ...init,
     signal,
     headers: { "X-API-Key": token, "Content-Type": "application/json" },

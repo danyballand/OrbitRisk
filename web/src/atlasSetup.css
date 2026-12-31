@@ -1,0 +1,138 @@
+.atSetup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr);
+  min-height: 100%;
+  font-size: 13px;
+  color: #192f4c;
+}
+.atSetup > div {
+  padding: 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.atSetup h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.atSetup p,
+.atSetup small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #576b83;
+  margin: 0;
+}
+.atSetup .asTools,
+.atSetup .asError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.phDialog .atSetup .asTools button {
+  padding: 9px 11px;
+}
+.phDialog .atSetup .asTools button[aria-pressed="true"] {
+  color: white;
+  background: #3654cc;
+}
+.phDialog .atSetup .asTools button:enabled:hover {
+  filter: brightness(0.96);
+}
+.atSetup .asError {
+  color: #94380e;
+  background: #fff3e6;
+  padding: 10px 12px;
+  border-radius: 9px;
+  line-height: 1.45;
+}
+.atSetup .asMap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  min-height: 320px;
+  flex: 1;
+}
+.atSetup .asParams {
+  background: #f7f9fd;
+  border-left: 1px solid var(--line);
+  gap: 14px;
+}
+.atSetup label,
+.atSetup .asYears {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 12px;
+  color: #516581;
+  font-weight: 600;
+}
+.atSetup .asYears {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.atSetup .asParams input:not([type="checkbox"]),
+.atSetup .asParams select {
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #d5deed;
+  padding: 8px;
+  font: inherit;
+  color: #192f4c;
+  font-size: 13px;
+  font-weight: 500;
+  background: white;
+}
+.atSetup label.asLand {
+  display: flex;
+  align-items: center;
+  color: #192f4c;
+  font-size: 13px;
+}
+.atSetup .asLand input {
+  accent-color: #007467;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.atSetup .asNotes {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: white;
+  padding: 14px;
+}
+.atSetup .asParams p {
+  margin-top: 6px;
+}
+.atSetup .asSize {
+  display: flex;
+  gap: 3px;
+  flex-direction: column;
+  margin: 10px 0 6px;
+  color: #007467;
+  font-weight: 600;
+}
+.atSetup .asSize b {
+  font-size: 22px;
+}
+@media (max-width: 850px) {
+  .atSetup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atSetup .asParams {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 580px) {
+  .atSetup > div {
+    padding: 14px;
+  }
+  .phDialog .atSetup .asTools button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}

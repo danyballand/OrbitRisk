@@ -1,0 +1,558 @@
+.atWorkspace {
+  --sea: #006f63;
+  --ink: #192f4c;
+  --faint: #526780;
+  --divider: #dce4ef;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--ink);
+  --ocean: var(--sea);
+}
+.atWorkspace h3 {
+  margin: 0;
+  letter-spacing: -0.4px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.atWorkspace p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.atWorkspace small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.atWorkspace > p,
+.atResult > p {
+  padding: 9px 18px;
+  margin: 0;
+  color: #91421a;
+  background: #fff2e5;
+}
+.atScroll {
+  overflow: auto;
+  flex: 1;
+}
+.atWorkspace select,
+.atTuning input {
+  border-radius: 8px;
+  border: 1px solid #d5deed;
+  color: var(--ink);
+  background: white;
+  padding: 8px;
+  font:
+    500 13px "Inter Variable",
+    sans-serif;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 100%;
+}
+.atLine,
+.atBar,
+.atBar h3,
+.atOptions,
+.atSwitch,
+.atPlayer,
+.atValues,
+.atDownload,
+.atLegend,
+.atPhotoLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.atBar {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 18px;
+  gap: 12px;
+}
+.atBar h3 {
+  margin-right: auto;
+  white-space: nowrap;
+}
+.atBar h3 svg {
+  color: var(--sea);
+  width: 22px;
+  height: 22px;
+}
+.atBar select {
+  width: min(42%, 385px);
+}
+.phDialog .atWorkspace button.atPrimary {
+  background: var(--sea);
+  color: white;
+}
+.phDialog .atWorkspace button:hover:enabled:not(.maplibregl-ctrl button) {
+  filter: brightness(0.96);
+}
+.atResult {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.atOptions {
+  padding: 10px 18px;
+  align-items: flex-end;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+  background: #f7f9fd;
+}
+.atOptions label,
+.atTuning label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--faint);
+  font-size: 12px;
+}
+.atOptions label {
+  flex: 1 1 124px;
+}
+.atOptions label:nth-child(1) {
+  flex: 1.35 1 183px;
+}
+.atOptions label:nth-child(2) {
+  flex: 1.55 1 226px;
+}
+.atOptions label:nth-child(3) {
+  flex: 0.7 1 85px;
+}
+.atSwitch {
+  background: #e8eef6;
+  border-radius: 9px;
+  gap: 2px;
+  padding: 3px;
+}
+.phDialog .atWorkspace .atSwitch button {
+  padding: 8px 11px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 12px;
+}
+.phDialog .atWorkspace .atSwitch button[aria-pressed="true"] {
+  color: var(--sea);
+  background: white;
+  box-shadow: 0 1px 5px #0f264322;
+}
+.atBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 388px);
+  flex: 1;
+  min-height: 0;
+}
+.atLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.atStage {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  min-height: 235px;
+}
+.atStage .wpPicker {
+  background: #dfedf6;
+}
+.atLegend {
+  padding: 10px 17px;
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+  justify-content: center;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 550;
+  min-height: 51px;
+}
+.atLegend > div {
+  flex: 1;
+  max-width: 490px;
+}
+.atLegend > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.atLegend i {
+  display: block;
+  flex: 1;
+  height: 10px;
+}
+.atLegend span i {
+  width: 12px;
+  flex: none;
+  border-radius: 2px;
+}
+.atPalette {
+  display: flex;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.atTicks {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 14.2857% 0;
+}
+.atTicks span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.atPlayer {
+  padding: 12px 18px;
+  gap: 9px;
+}
+.atPlayer > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.atPlayer input {
+  margin: 0;
+  width: 100%;
+  accent-color: var(--sea);
+}
+.atPlayer select {
+  font-weight: 650;
+  color: var(--sea);
+}
+.phDialog .atWorkspace .atPlayer button {
+  padding: 8px;
+}
+.atSide {
+  width: auto;
+  max-height: none;
+  padding: 16px 18px;
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+}
+.atLine {
+  justify-content: space-between;
+}
+.atSide h3 {
+  font-size: 20px;
+  margin-bottom: 3px;
+}
+.atSide .atLine button:not(.maplibregl-ctrl button) {
+  padding: 6px 8px;
+  font-size: 12px;
+  gap: 4px;
+}
+.atSide .atLine svg {
+  width: 15px;
+  height: 15px;
+}
+.atOverview {
+  padding: 12px;
+  background: #f3f6fb;
+  border: 1px solid #e8edf5;
+  margin: 12px 0 7px;
+  border-radius: 11px;
+}
+.atValues {
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 6px;
+}
+.atValues strong {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  font-weight: 660;
+  overflow-wrap: anywhere;
+}
+.atValues svg {
+  color: #7d8ca2;
+  flex-shrink: 0;
+  width: 16px;
+}
+.atValues > div:nth-last-child(2) {
+  color: var(--sea);
+}
+.atValues > b {
+  align-self: flex-end;
+  background: #d6f1e8;
+  color: #006554;
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 13px;
+}
+.atValues > b[data-dir="minus"] {
+  background: #ffeadf;
+  color: #a74219;
+}
+.atNote {
+  font-size: 12px;
+  color: var(--faint);
+  line-height: 1.45;
+}
+.atShares {
+  margin: 12px 0 6px;
+}
+.atShares > div {
+  display: flex;
+  justify-content: space-between;
+}
+.atShares b {
+  display: block;
+  font-weight: 650;
+  font-size: 15px;
+}
+.atShares > div > div:first-child b {
+  color: #007067;
+}
+.atShares > div > div:last-child b {
+  color: #ae461f;
+}
+.atStack {
+  overflow: hidden;
+  height: 7px;
+  border-radius: 6px;
+  margin: 7px 0 5px;
+}
+.atStack i {
+  background: #c9d4df;
+}
+.atStack i:first-child {
+  background: #168a7d;
+}
+.atStack i:last-child {
+  background: #db703d;
+}
+.atSpark,
+.atRule,
+.atDetail {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 12px;
+}
+.atSpark .atLine b {
+  font-size: 12px;
+}
+.atBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  margin: 6px 0 4px;
+  height: clamp(54px, 7vh, 92px);
+}
+.phDialog .atWorkspace .atBars button {
+  padding: 0;
+  background: transparent;
+  flex: 1;
+  height: 100%;
+  align-items: flex-end;
+}
+.atBars i {
+  display: block;
+  max-width: 30px;
+  width: 100%;
+  background: #c5d3e2;
+  border-radius: 2px 2px 0 0;
+}
+.atBars [data-window="before"] i {
+  background: #4967b6;
+}
+.atBars [data-window="after"] i {
+  background: #138b7b;
+}
+.atBars button:hover i,
+.atBars button:focus i {
+  background: var(--ink);
+}
+.atRule > .atLine {
+  margin-bottom: 4px;
+}
+.atTuning {
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #f3f7fb;
+}
+.atParams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.atTuning p[role="alert"] {
+  color: #a63f24;
+}
+.atTuning > small {
+  display: block;
+  margin: 6px 0 9px;
+}
+.atTuning p {
+  color: #435979;
+  margin: 6px 0 10px;
+}
+.atDownload {
+  margin: 12px 0;
+}
+.phDialog .atWorkspace .atDownload button {
+  flex: 1;
+  font-size: 12px;
+}
+.atMethod {
+  font-size: 12px;
+  color: var(--faint);
+}
+.atMethod summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 3px 0;
+}
+.atMethod a,
+.atPhotoLink {
+  color: #254bb5;
+}
+.atPhotoLink {
+  margin-top: 8px;
+  font-weight: 550;
+  font-size: 12px;
+}
+.phDialog .atWorkspace .atDetail button {
+  display: grid;
+  grid-template-columns: 1fr 75px 72px;
+  text-align: right;
+  font-size: 12px;
+  gap: 3px;
+  width: 100%;
+  padding: 6px 0;
+  background: white;
+  color: var(--ink);
+}
+.phDialog .atWorkspace .atDetail button span:first-child {
+  text-align: left;
+  color: var(--faint);
+}
+@media (max-width: 1110px) {
+  .atOptions {
+    gap: 7px;
+    padding: 9px 12px;
+  }
+  .atSide {
+    padding: 13px;
+  }
+  .atBar {
+    padding: 9px 12px;
+  }
+  .atWorkspace .atOptions select {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  .atLegend {
+    gap: 9px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 955px) {
+  .atOptions {
+    flex-wrap: wrap;
+  }
+  .atBody {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .atValues strong {
+    font-size: 15px;
+  }
+  .atLegend {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .atLegend > div {
+    order: 2;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+  .atPlayer {
+    padding: 9px;
+    gap: 6px;
+  }
+  .atPlayer small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 810px) {
+  .atResult {
+    overflow: auto;
+    display: block;
+  }
+  .atBody {
+    display: block;
+  }
+  .atSide {
+    border-top: 1px solid var(--line);
+    border-left: none;
+    overflow: visible;
+  }
+  .atStage {
+    min-height: clamp(308px, 45vh, 430px);
+  }
+  .atBar {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .atOptions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .atSwitch {
+    grid-column: span 2;
+  }
+  .atSwitch button {
+    flex: 1;
+  }
+  .atBar select {
+    flex: 1 0 180px;
+  }
+  .atPlayer select {
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+  .atPlayer > div {
+    gap: 2px;
+  }
+}
+@media (max-width: 620px) {
+  .phDialog .phHead {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px;
+  }
+  .phDialog .phHead .phViews {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .phDialog .phHead .phViews button:not(.maplibregl-ctrl button) {
+    font-size: 11px;
+    padding: 6px 4px;
+  }
+  .atBar select {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .atBar h3 {
+    font-size: 15px;
+  }
+  .phDialog .atWorkspace .atBar button {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .atPlayer small {
+    display: none;
+  }
+  .atSide {
+    padding: 14px;
+  }
+}

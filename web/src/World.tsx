@@ -33,6 +33,33 @@ const running = (job?: Job) =>
   job?.state === "running" || job?.state === "saving";
 const years = Array.from({ length: 45 }, (_, i) => 1981 + i);
 
+// A cell link only prepares a local form. Acquisition always needs an explicit click.
+function fromAtlas(): Study | undefined {
+  const search = new URLSearchParams(location.search);
+  if (!search.get("lat") || !search.get("lon") || !search.get("year")) return;
+  const [lat, lon, year] = ["lat", "lon", "year"].map((k) =>
+    Number(search.get(k)),
+  );
+  if (
+    ![lat, lon].every(Number.isFinite) ||
+    Math.abs(lat) > 90 ||
+    Math.abs(lon) > 180 ||
+    !years.includes(year)
+  )
+    return;
+  const site = {
+    name: "Point de l’atlas",
+    lat: +lat.toFixed(4),
+    lon: +lon.toFixed(4),
+  };
+  return {
+    sites: [site],
+    start: Math.max(year >= 2018 ? 2018 : 1981, year - 4),
+    end: year,
+    month: year >= 2018 ? 7 : null,
+  };
+}
+
 function Setup({
   study,
   set,
@@ -341,14 +368,16 @@ function Setup({
 
 export function World({ token, current, remember, close, compare }: Props) {
   const [report, display] = useState(current);
-  const [study, set] = useState<Study>(current?.query ?? initial);
+  const [study, set] = useState<Study>(
+    () => current?.query ?? fromAtlas() ?? initial,
+  );
   const [history, archive] = useState<Summary[]>([]);
   const [job, update] = useState<Job>();
   const [busy, wait] = useState(true);
   const [error, fail] = useState("");
   const controller = useRef(new AbortController());
   const polling = useRef<number | undefined>(undefined);
-  const loaded = useRef(current?.id);
+  const loaded = useRef(!!current || !!fromAtlas());
   const request = useCallback(
     <T,>(path: string, init?: RequestInit) =>
       api<T>(token, path, controller.current.signal, init),

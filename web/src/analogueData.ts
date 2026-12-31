@@ -86,9 +86,11 @@ export function save(text: string, name: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
     new Blob([text], {
-      type: name.endsWith(".json")
-        ? "application/json"
-        : "text/csv;charset=utf-8",
+      type: name.endsWith(".geojson")
+        ? "application/geo+json"
+        : name.endsWith(".json")
+          ? "application/json"
+          : "text/csv;charset=utf-8",
     }),
   );
   a.download = name;

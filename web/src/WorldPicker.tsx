@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Globe2, Layers, Scan } from "lucide-react";
 import {
   Map as GLMap,
@@ -76,11 +76,24 @@ function Pins({
   map,
   points,
   choice,
+  onPick,
 }: {
   map: GLMap;
   points: Site[];
   choice?: Site;
+  onPick: Props["onPick"];
 }) {
+  useEffect(() => {
+    const click = ({ lngLat }: MapMouseEvent) => {
+      const lat = +lngLat.lat.toFixed(4),
+        lon = +lngLat.wrap().lng.toFixed(4);
+      onPick(lat, lon);
+    };
+    map.on("click", click);
+    return () => {
+      map.off("click", click);
+    };
+  }, [map, onPick]);
   const [, refresh] = useState(0);
   useEffect(() => {
     const redraw = () => refresh((n) => n + 1);
@@ -127,12 +140,59 @@ function Pins({
 }
 
 export function WorldPicker({ points, marker, onPick }: Props) {
+  const pins = points.filter((p) => Math.abs(p.lat) <= limit);
+  return (
+    <MapBackdrop
+      title="Choisir un lieu sur la carte"
+      fitLabel="Cadrer les lieux"
+      fit={pins.length ? (map) => frame(map, pins) : undefined}
+      polar={pins.length < points.length}
+      fallback="Utilisez les champs de coordonnées."
+    >
+      {(map) => (
+        <Pins
+          map={map}
+          points={pins}
+          onPick={onPick}
+          choice={
+            marker &&
+            Math.abs(marker.lat) <= limit &&
+            Math.abs(marker.lon) <= 180
+              ? marker
+              : undefined
+          }
+        />
+      )}
+    </MapBackdrop>
+  );
+}
+
+// Each mounted view owns its map and its own explicit opt-in to online tiles.
+export function MapBackdrop({
+  title,
+  fitLabel,
+  fit,
+  polar,
+  fallback,
+  children,
+}: {
+  title: string;
+  fitLabel: string;
+  fit?: (map: GLMap) => void;
+  polar?: boolean;
+  fallback?: string;
+  children: (map: GLMap) => ReactNode;
+}) {
   const node = useRef<HTMLDivElement>(null);
-  const initial = useRef(points);
+  const initial = useRef(fit);
   const [map, setMap] = useState<GLMap>();
   const [online, toggle] = useState(false);
   const [failed, fail] = useState(false);
   const [noGL, unsupported] = useState(false);
+  useEffect(() => {
+    // The local archive may finish loading before the map's first frame.
+    initial.current = fit;
+  }, [fit]);
   useEffect(() => {
     let m: GLMap;
     try {
@@ -145,7 +205,7 @@ export function WorldPicker({ points, marker, onPick }: Props) {
         touchPitch: false,
         doubleClickZoom: false,
         locale: {
-          "Map.Title": "Choisir un lieu sur la carte",
+          "Map.Title": title,
           "NavigationControl.ZoomIn": "Zoom avant",
           "NavigationControl.ZoomOut": "Zoom arrière",
         },
@@ -176,13 +236,23 @@ export function WorldPicker({ points, marker, onPick }: Props) {
     }
     m.touchZoomRotate.disableRotation();
     m.addControl(new NavigationControl({ showCompass: false }), "top-right");
-    const observer = new ResizeObserver(() => m.resize());
+    let previousWidth = node.current!.clientWidth;
+    const observer = new ResizeObserver(([entry]) => {
+      m.resize();
+      const width = entry.contentRect.width;
+      if (
+        width > 0 &&
+        Math.abs(width - previousWidth) > previousWidth * 0.3 &&
+        m.isStyleLoaded()
+      ) {
+        initial.current?.(m);
+      }
+      previousWidth = width;
+    });
     observer.observe(node.current!);
     m.on("load", () => {
-      frame(
-        m,
-        initial.current.filter((p) => Math.abs(p.lat) <= limit),
-      );
+      if (initial.current) initial.current(m);
+      else frame(m, []);
       setMap(m);
     });
     return () => {
@@ -190,18 +260,6 @@ export function WorldPicker({ points, marker, onPick }: Props) {
       m.remove();
     };
   }, []);
-  useEffect(() => {
-    if (!map) return;
-    const click = ({ lngLat }: MapMouseEvent) => {
-      const lat = +lngLat.lat.toFixed(4),
-        lon = +lngLat.wrap().lng.toFixed(4);
-      onPick(lat, lon);
-    };
-    map.on("click", click);
-    return () => {
-      map.off("click", click);
-    };
-  }, [map, onPick]);
   useEffect(() => {
     if (!map || !online) return;
     // Interactive, browser-cached tiles only. No geocoding or pin data.
@@ -217,7 +275,10 @@ export function WorldPicker({ points, marker, onPick }: Props) {
       tileSize: 256,
       maxzoom: 19,
     });
-    map.addLayer({ id: "streets", type: "raster", source: "osm" });
+    const overlay = map
+      .getStyle()
+      .layers.find((layer) => layer.id !== "land" && layer.id !== "water");
+    map.addLayer({ id: "streets", type: "raster", source: "osm" }, overlay?.id);
     return () => {
       map.off("error", fallback);
       if (map.getLayer("streets")) map.removeLayer("streets");
@@ -229,23 +290,12 @@ export function WorldPicker({ points, marker, onPick }: Props) {
     const timer = window.setTimeout(() => fail(false), 4500);
     return () => window.clearTimeout(timer);
   }, [failed]);
-  const pins = points.filter((p) => Math.abs(p.lat) <= limit);
   return (
     <div className="wpPicker">
       <div ref={node} className="wpSurface" />
       {map && (
         <>
-          <Pins
-            map={map}
-            points={pins}
-            choice={
-              marker &&
-              Math.abs(marker.lat) <= limit &&
-              Math.abs(marker.lon) <= 180
-                ? marker
-                : undefined
-            }
-          />
+          {children(map)}
           <div className="wpToolbar">
             <button
               type="button"
@@ -261,10 +311,10 @@ export function WorldPicker({ points, marker, onPick }: Props) {
             </button>
             <button
               type="button"
-              title="Cadrer les lieux"
-              aria-label="Cadrer les lieux"
-              disabled={!pins.length}
-              onClick={() => frame(map, pins)}
+              title={fitLabel}
+              aria-label={fitLabel}
+              disabled={!fit}
+              onClick={() => fit?.(map)}
             >
               <Scan />
             </button>
@@ -279,18 +329,14 @@ export function WorldPicker({ points, marker, onPick }: Props) {
           </div>
         </>
       )}
-      {noGL && (
-        <div className="wpNotice">
-          Carte indisponible. Utilisez les champs de coordonnées.
-        </div>
-      )}
+      {noGL && <div className="wpNotice">Carte indisponible. {fallback}</div>}
       {failed && (
         <div className="wpNotice" role="status">
           Plan indisponible · Retour au fond local
         </div>
       )}
       <div className="wpCredit">
-        {pins.length < points.length && "Au-delà de 85° hors carte · "}
+        {polar && "Au-delà de 85° hors carte · "}
         {online ? (
           <a
             href="https://www.openstreetmap.org/copyright"
