@@ -536,6 +536,21 @@ export function Harvest({ token }: { token: string }) {
               96 départements
             </button>
           </div>
+          {department && (
+            <a
+              className="hvTraining"
+              href={
+                "?view=entrainement&crop=" +
+                crop +
+                "&zone=" +
+                zone +
+                "&year=" +
+                y
+              }
+            >
+              Préparer les données <ExternalLink size={14} />
+            </a>
+          )}
           <Details
             size={size}
             list={list}

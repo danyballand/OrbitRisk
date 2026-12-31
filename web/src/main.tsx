@@ -138,10 +138,11 @@ function App() {
     );
   }
   const [phenomena, setPhenomena] = useState<
-    "local" | "analogues" | "atlas" | "recoltes" | null
+    "local" | "analogues" | "atlas" | "recoltes" | "entrainement" | null
   >(() => {
     const view = new URLSearchParams(location.search).get("view");
-    if (view === "atlas" || view === "recoltes") return view;
+    if (view === "atlas" || view === "recoltes" || view === "entrainement")
+      return view;
     return view === "analogues" || view === "monde" ? "analogues" : null;
   });
   const [catalog, setCatalog] = useState(false);

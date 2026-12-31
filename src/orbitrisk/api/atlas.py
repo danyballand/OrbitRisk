@@ -2,15 +2,15 @@
 
 import logging
 from threading import Lock, Thread
-from typing import Any
+from typing import Annotated, Any
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
 from orbitrisk.catalog import harvest
-from orbitrisk.timeseries import atlas
+from orbitrisk.timeseries import atlas, training
 from orbitrisk.timeseries.world import Cancelled
 
 router = APIRouter(prefix="/v2/atlas", dependencies=[Depends(require_api_key), Depends(local)])
@@ -107,3 +107,26 @@ def harvests(crop: harvest.Crop, department: str | None = None) -> dict[str, Any
         return harvest.series(crop, department)
     except (ValueError, OSError) as exc:
         raise HTTPException(500, "Archive des récoltes indisponible ou endommagée.") from exc
+
+
+@router.get("/training")
+def training_data(options: Annotated[training.Options, Query()]) -> dict[str, Any]:
+    try:
+        return training.build(options)
+    except (OSError, EOFError, ValueError, KeyError) as exc:
+        logging.getLogger(__name__).exception("Invalid training archive")
+        raise HTTPException(500, "Base d’entraînement indisponible ou endommagée.") from exc
+
+
+@router.get("/training.zip")
+def training_zip(options: Annotated[training.Options, Query()]) -> Response:
+    dataset = training_data(options)
+    name = f"orbitrisk-{options.crop}-{options.target}-{dataset['version'][:10]}.zip"
+    return Response(
+        training.bundle(dataset),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{name}"',
+            "Cache-Control": "no-store",
+        },
+    )

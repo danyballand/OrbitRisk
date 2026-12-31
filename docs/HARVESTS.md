@@ -6,6 +6,8 @@ les départements. Le panneau de droite affiche le territoire sélectionné,
 sa série annuelle et sa couverture. Les observations sont consultables
 hors ligne après l’installation.
 
+La [phase 23](TRAINING.md) associe chaque récolte départementale aux variables de météo, de végétation, de sol et de relief. Le lien **Préparer les données** conserve la culture, le département et l’année.
+
 ## Deux exemples à explorer
 
 - **[Vigne en Gironde en 2025](http://127.0.0.1:8000/map/?view=recoltes&zone=33&crop=wine&year=2025&mode=ecart).**

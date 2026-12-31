@@ -84,14 +84,17 @@ def _width(y: int) -> int:
     )
 
 
-def _surface(x: int, y: int) -> Floats:
+def _surface(x: int, y: int, requests: list[dict[str, str]] | None = None) -> Floats:
     prefix = _prefix(x, y)
     folder = f"{prefix}_DEM/"
     width = _width(y)
     grid = from_origin(x - 0.5 / width, y + 1 + 0.5 / HEIGHT, 1 / width, 1 / HEIGHT)
 
     def read(key: str) -> Floats:
-        with MemoryFile(_file(folder + key)) as mem, mem.open() as src:
+        raw = _file(folder + key)
+        if requests is not None:
+            requests.append(dict(url=BUCKET + folder + key, sha256=hashlib.sha256(raw).hexdigest()))
+        with MemoryFile(raw) as mem, mem.open() as src:
             if (
                 src.crs.to_epsg() != 4326
                 or (src.height, src.width) != (HEIGHT, width)

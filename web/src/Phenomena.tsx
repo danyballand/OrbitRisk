@@ -1,5 +1,6 @@
 import { Analogues } from "./Analogues";
 import { Harvest } from "./Harvest";
+import { Training } from "./Training";
 import { Atlas } from "./Atlas";
 import { France } from "./France";
 import { Playback } from "./Playback";
@@ -468,7 +469,7 @@ export function Phenomena({
   plan,
   initial,
 }: {
-  initialView: "local" | "analogues" | "atlas" | "recoltes";
+  initialView: "local" | "analogues" | "atlas" | "recoltes" | "entrainement";
   token: string;
   close: () => void;
   area?: Area;
@@ -477,7 +478,14 @@ export function Phenomena({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<
-    "local" | "compare" | "play" | "france" | "analogues" | "atlas" | "recoltes"
+    | "local"
+    | "compare"
+    | "play"
+    | "france"
+    | "analogues"
+    | "atlas"
+    | "recoltes"
+    | "entrainement"
   >(initialView);
   const [options, setOptions] = useState<Options>();
   const [topic, setTopic] = useState<Topic>("vegetation");
@@ -607,9 +615,17 @@ export function Phenomena({
           >
             Récoltes
           </button>
+          <button
+            aria-pressed={view === "entrainement"}
+            onClick={() => setView("entrainement")}
+          >
+            Entraînement
+          </button>
         </nav>
       </div>
-      {view === "recoltes" ? (
+      {view === "entrainement" ? (
+        <Training token={token} />
+      ) : view === "recoltes" ? (
         <Harvest token={token} />
       ) : view === "atlas" ? (
         <Atlas token={token} initial={area} />
