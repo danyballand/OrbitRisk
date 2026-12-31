@@ -11,6 +11,7 @@ from orbitrisk.api.france import router as france_router
 from orbitrisk.api.phenomena import router as phenomena_router
 from orbitrisk.api.routes import router, v2_router
 from orbitrisk.api.surveys import router as surveys_router
+from orbitrisk.api.world import router as world_router
 
 app = FastAPI(
     title="OrbitRisk API",
@@ -25,6 +26,7 @@ app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)
 app.include_router(france_router)
+app.include_router(world_router)
 app.include_router(catalog_router)
 
 

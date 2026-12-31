@@ -3,10 +3,20 @@ import {
   Download,
   FileUp,
   RotateCcw,
+  Satellite,
   Save,
   SlidersHorizontal,
 } from "lucide-react";
 import { AnalogMap } from "./AnalogMap";
+import { World } from "./World";
+import {
+  dateLabel,
+  fields,
+  months,
+  url,
+  type Field,
+  type Report,
+} from "./worldData";
 import worldCsv from "../../examples/analogues/world.csv?raw";
 import {
   exportScores,
@@ -28,7 +38,8 @@ const n = (value: number, precision = 0) =>
   format(Number(value.toPrecision(14)), precision);
 const years = (p: Period) =>
   p.start === p.end ? String(p.start) : p.start + "–" + p.end;
-const signed = (v: number) => (v > 0 ? "+" : "") + n(v, 2);
+const signed = (v: number) =>
+  (v > 0 ? "+" : "") + n(v, Math.abs(v) < 0.01 ? 4 : 2);
 const target = ([a, b]: [number, number]) =>
   a === b ? n(a, 2) : n(a, 2) + " à " + n(b, 2);
 const err = (e: unknown) =>
@@ -90,11 +101,13 @@ function Settings({
   result,
   model,
   international,
+  observation,
   edit,
 }: {
   result: Result;
   model: Model;
   international: boolean;
+  observation?: string;
   edit: (model: Model) => void;
 }) {
   const { catalog: c } = result;
@@ -257,6 +270,13 @@ function Settings({
               NASA POWER · MERRA-2
             </a>
           </p>
+        ) : observation ? (
+          <p>
+            {observation}. Météo NASA POWER sur une maille de 0,5° × 0,625°. Les
+            indices satellite, lorsqu’ils sont présents, décrivent un seul
+            passage par mois choisi. Les tolérances de départ sont indicatives.
+            Vérifie la saison locale de chaque site.
+          </p>
         ) : (
           <p>
             CSV utilisateur. La tolérance initiale correspond à l’étendue des
@@ -272,17 +292,19 @@ function Series({
   result,
   row,
   metric,
+  current,
+  set,
 }: {
   result: Result;
   row: Row;
   metric: string;
+  current: number;
+  set: (index: number) => void;
 }) {
-  const [index, set] = useState<number>();
   const { label, unit } = result.catalog.metrics[metric];
   const [lo, hi] = result.targets[metric];
   const d = row.details[metric];
   const values = row.series.map((y) => y.values[metric]);
-  const current = index ?? values.length - 1;
   const min = Math.min(lo, ...values);
   const max = Math.max(hi, ...values);
   const x = (i: number) =>
@@ -370,12 +392,65 @@ function Series({
   );
 }
 
-function Results({ result }: { result: Result }) {
+function ScenePair({
+  report,
+  model,
+  candidate,
+  year,
+}: {
+  report: Report;
+  model: Model;
+  candidate: string;
+  year: number;
+}) {
+  const { reference, baseline } = model;
+  const refYear =
+    year >= baseline.start && year <= baseline.end ? year : baseline.end;
+  return (
+    <div className="woPair">
+      {[reference, candidate].map((id) => {
+        if (!id) return null;
+        const site = report.sites.find((s) => s.id === id);
+        const observed = id === reference ? refYear : year;
+        const scene = site?.years.find((y) => y.year === observed)?.scene;
+        return (
+          <figure key={id}>
+            <figcaption>{site?.name}</figcaption>
+            {scene ? (
+              <>
+                <a href={scene.url} target="_blank" rel="noreferrer">
+                  <img
+                    src={url(scene)}
+                    alt={
+                      "Sentinel-2 · " +
+                      site?.name +
+                      " · " +
+                      dateLabel(scene.date)
+                    }
+                  />
+                </a>
+                <small>{dateLabel(scene.date)}</small>
+              </>
+            ) : (
+              <small>Image absente en {observed}</small>
+            )}
+          </figure>
+        );
+      })}
+      <small>Copernicus Sentinel-2 · images modifiées</small>
+    </div>
+  );
+}
+
+function Results({ result, report }: { result: Result; report?: Report }) {
   const [selected, select] = useState("");
   const [metric, inspect] = useState("");
   const { model: m, catalog: c, rows, excluded } = result;
   const ref = c.sites.find((s) => s.id === m.reference);
   const row = rows.find((s) => s.id === selected) ?? rows[0];
+  const [year, focus] = useState<number>();
+  const index = row?.series.findIndex((p) => p.year === year) ?? -1;
+  const current = index < 0 ? (row?.series.length ?? 0) - 1 : index;
   const rules = m.criteria.filter((r) => r.weight);
   const active = rules.find((r) => r.key === metric)?.key ?? rules[0].key;
   const points = [
@@ -450,6 +525,14 @@ function Results({ result }: { result: Result }) {
               </small>
             </details>
           ))}
+          {report && row && (
+            <ScenePair
+              report={report}
+              model={m}
+              candidate={row.id}
+              year={row.series[current].year}
+            />
+          )}
         </div>
       </div>
       {!row ? (
@@ -504,6 +587,8 @@ function Results({ result }: { result: Result }) {
               result={result}
               row={row}
               metric={active}
+              current={current}
+              set={(i) => focus(row.series[i].year)}
             />
           </div>
         </>
@@ -513,7 +598,16 @@ function Results({ result }: { result: Result }) {
 }
 
 export function Analogues({ token }: Props) {
-  const [job, start] = useState<{ body: RequestData; edit?: boolean }>({
+  const [showWorld, setWorld] = useState(
+    () => new URLSearchParams(location.search).get("view") === "monde",
+  );
+  const [lastReport, setLastReport] = useState<Report>();
+  const [observation, describe] = useState<Report>();
+  const [job, start] = useState<{
+    body: RequestData;
+    edit?: boolean;
+    study?: Report;
+  }>({
     body: {},
   });
   const [result, display] = useState<Result>();
@@ -522,10 +616,10 @@ export function Analogues({ token }: Props) {
   const [error, fail] = useState("");
   const [busy, wait] = useState(true);
   const input = useRef<HTMLInputElement>(null);
-  function submit(body: RequestData, edit = false) {
+  function submit(body: RequestData, edit = false, study?: Report) {
     fail("");
     wait(true);
-    start({ body, edit });
+    start({ body, edit, study: edit ? observation : study });
     if (edit) configure(body.model);
   }
   useEffect(() => {
@@ -538,7 +632,12 @@ export function Analogues({ token }: Props) {
             if (job.body.csv_data === worldCsv) {
               data.catalog.metrics.temp.label = "Température moyenne";
               data.catalog.metrics.pluie.label = "Précipitations";
+            } else if (job.study) {
+              for (const [k, v] of Object.entries(data.catalog.metrics)) {
+                v.label = fields[k.split("_")[0] as Field]?.[0] ?? v.label;
+              }
             }
+            describe(job.study);
             display(data);
             configure(data.model);
             source(job.body.csv_data);
@@ -560,6 +659,25 @@ export function Analogues({ token }: Props) {
   const valid = result && model === result.model;
   const international = csv === worldCsv;
   const custom = csv && !international;
+  const mixed = observation?.mixed && csv === observation.mixed.csv_data;
+  const origin = observation
+    ? mixed
+      ? "Sentinel-2 + météo · " + months[observation.query.month!]
+      : "Météo annuelle"
+    : undefined;
+  if (showWorld)
+    return (
+      <World
+        token={token}
+        current={lastReport}
+        remember={setLastReport}
+        close={() => setWorld(false)}
+        compare={(r, d) => {
+          submit({ csv_data: d.csv_data, model: d.model }, false, r);
+          setWorld(false);
+        }}
+      />
+    );
   return (
     <div className="anWorkspace">
       <div className="anBar">
@@ -572,10 +690,14 @@ export function Analogues({ token }: Props) {
           <option value="world">Monde · 8 mailles NASA POWER</option>
           {custom && (
             <option value="csv">
-              CSV importé · {result?.catalog.sites.length} sites
+              {origin ?? "CSV importé"} · {result?.catalog.sites.length} sites
             </option>
           )}
         </select>
+        <button className="woPrimary" onClick={() => setWorld(true)}>
+          <Satellite />
+          Satellite + météo
+        </button>
         <input
           hidden
           ref={input}
@@ -641,6 +763,7 @@ export function Analogues({ token }: Props) {
               result={result}
               model={model}
               international={international}
+              observation={origin}
               edit={(next) =>
                 submit(
                   { csv_data: csv, model: next, sha256: result.catalog.sha256 },
@@ -670,7 +793,11 @@ export function Analogues({ token }: Props) {
         </div>
         {result && (valid || busy) ? (
           <div className="anPanel" aria-busy={busy} inert={busy}>
-            <Results key={result.catalog.sha256} result={result} />
+            <Results
+              key={result.catalog.sha256}
+              result={result}
+              report={mixed ? observation : undefined}
+            />
           </div>
         ) : (
           <p role="status">

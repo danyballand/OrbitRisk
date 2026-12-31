@@ -5,6 +5,10 @@ Pour une première installation, suis le [guide de la carte](MAP.md). Les
 deux exemples de cet onglet sont fournis avec le projet. Leur consultation
 ne demande ni téléchargement météo ni import préalable de cadastre.
 
+Pour choisir tes propres lieux, ouvre [Satellite et météo](WORLD.md).
+Tu peux comparer les images Sentinel-2, la végétation, l’humidité et la
+météo du même mois ou utiliser uniquement les séries météo annuelles.
+
 ## Reproduire la comparaison entre Épernay et Dinard
 
 1. Conserve le jeu **France**. La référence est la moyenne des saisons

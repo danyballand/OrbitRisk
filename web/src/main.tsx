@@ -139,7 +139,9 @@ function App() {
   }
   const [phenomena, setPhenomena] = useState<"local" | "analogues" | null>(
     () =>
-      new URLSearchParams(location.search).get("view") === "analogues"
+      ["analogues", "monde"].includes(
+        new URLSearchParams(location.search).get("view") ?? "",
+      )
         ? "analogues"
         : null,
   );

@@ -1,0 +1,106 @@
+.wpPicker,
+.wpPicker .wpSurface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.wpPicker {
+  background: #dcebf6;
+  isolation: isolate;
+  font-size: 12px;
+}
+.wpPicker .maplibregl-canvas {
+  cursor: crosshair;
+}
+.wpPicker .wpToolbar {
+  position: absolute;
+  display: flex;
+  gap: 5px;
+  left: 10px;
+  top: 10px;
+}
+.wpPicker .wpToolbar button:not(.maplibregl-ctrl button) {
+  height: 31px;
+  line-height: 1;
+  gap: 5px;
+  border-radius: 7px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #233856;
+  background: white;
+  box-shadow: 0 1px 5px #15233a36;
+}
+.wpPicker .wpToolbar svg {
+  width: 16px;
+  height: 16px;
+}
+.wpPicker .wpToolbar button:hover:not(:disabled) {
+  color: #203fab;
+  background: #f0f4ff;
+}
+.wpPicker .wpToolbar button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  color: white;
+  background: #3654cc;
+}
+.wpPicker .wpPin {
+  position: absolute;
+  pointer-events: none;
+}
+.wpPicker .wpPin::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #007f70;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #0f244590;
+}
+.wpPicker .wpPin span {
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 15px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 130px;
+  font-weight: 600;
+  font-size: 11px;
+  background: #fff;
+  color: #174437;
+  box-shadow: 0 1px 5px #15233a2e;
+  border-radius: 5px;
+}
+.wpPicker .wpChoice::before,
+.wpPicker .wpChoice span {
+  background: #3654cc;
+  color: #fff;
+}
+.wpPicker .wpChoice::before {
+  box-shadow: 0 0 0 4px #3654cc40;
+}
+.wpPicker .wpCredit,
+.wpPicker .wpNotice {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 2px 5px;
+  background: #ffffffed;
+  color: #344967;
+  font-size: 11px;
+  line-height: 15px;
+}
+.wpPicker .wpCredit a {
+  color: inherit;
+}
+.wpPicker .wpNotice {
+  bottom: 25px;
+  right: 8px;
+  left: 8px;
+  pointer-events: none;
+  text-align: center;
+  border-radius: 5px;
+}
