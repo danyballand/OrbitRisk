@@ -1,5 +1,6 @@
+import { completeSite } from "./siteData";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Globe2, LoaderCircle, Plus, Undo2 } from "lucide-react";
+import { Globe2, LoaderCircle, Mountain, Plus, Undo2 } from "lucide-react";
 import { api, type Job } from "./worldData";
 import { AtlasSetup } from "./AtlasSetup";
 import { AtlasResults } from "./AtlasResults";
@@ -113,15 +114,28 @@ export function Atlas({ token, initial }: { token: string; initial?: Area }) {
           </option>
           {history.map((h) => (
             <option key={h.id} value={h.id}>
-              {h.name} · {h.start}–{h.end} · {h.count.toLocaleString("fr-FR")}{" "}
-              mailles{h.land ? " · Satellite" : ""}
+              {h.name} · {h.site ? "Enrichie" : "Standard"} · {h.start}–{h.end}{" "}
+              · {h.count.toLocaleString("fr-FR")} mailles
+              {h.land ? " · Satellite" : ""}
             </option>
           ))}
         </select>
+        {report && !completeSite(report) && !job && (
+          <button
+            disabled={busy}
+            title="Créer une nouvelle version sur la même grille et la même période, avec les données de sol, de relief et de rayonnement solaire. Le rapport d’origine sera conservé."
+            onClick={() => void launch({ ...report.query, site: true })}
+          >
+            <Mountain />
+            {report.query.site
+              ? "Réessayer l’enrichissement"
+              : "Ajouter sol et relief"}
+          </button>
+        )}
         {report ? (
           <button
             className="atPrimary"
-            disabled={busy}
+            disabled={busy || !!job}
             onClick={() => {
               display(undefined);
               warn("");

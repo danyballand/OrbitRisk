@@ -1,0 +1,153 @@
+.atFixedInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 2 1 300px;
+  align-self: center;
+  color: var(--sea);
+}
+.atFixedInfo small,
+.atInputs span small {
+  display: block;
+}
+.atFixedInfo svg {
+  width: 23px;
+  flex-shrink: 0;
+}
+.atFactors,
+.atGround section,
+.atCriteria {
+  padding: 12px 0 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.atFactors .atLine,
+.atGround .atLine {
+  margin-bottom: 5px;
+}
+.phDialog .atWorkspace :is(.atFactors, .atGround) button {
+  display: grid;
+  grid-template-columns: 1fr auto 13px;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  border-radius: 5px;
+  width: 100%;
+  padding: 7px 5px;
+  text-align: left;
+  background: white;
+  font-size: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.phDialog .atWorkspace .atFactors button {
+  grid-template-columns: 0.8fr 1.15fr 1fr 13px;
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+  padding: 8px 2px;
+}
+.atFactors button > i {
+  height: 2px;
+  max-width: 100%;
+  position: absolute;
+  bottom: -1px;
+  background: #1f9584;
+  left: 0;
+}
+.atFactors button b {
+  text-align: right;
+}
+.atFactors button span:nth-child(2),
+.atFactors button small {
+  color: var(--faint);
+  font-weight: 450;
+}
+.atFactors button span:nth-child(2) {
+  font-size: 11px;
+}
+.phDialog .atWorkspace :is(.atGround, .atFactors) button svg {
+  width: 13px;
+  height: 13px;
+  color: var(--faint);
+}
+.phDialog .atWorkspace .atGround button[aria-pressed="true"] {
+  color: var(--sea);
+  background: #e2f5ef;
+}
+.atGround > small,
+.atFactors > small,
+.atCriteria > small {
+  display: block;
+  margin: 10px 0;
+}
+.atInputs {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.28fr repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.atInputs > small {
+  grid-column: span 2;
+}
+.atInputs span small {
+  font-size: 10px;
+}
+.atInputs input {
+  padding: 7px 3px;
+  text-align: center;
+  appearance: textfield;
+}
+.atInputs input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.atFixedFoot {
+  padding: 10px 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.atValues[data-solar="true"] strong {
+  font-size: 15px;
+}
+.atValues[data-solar="true"] > b {
+  font-size: 11px;
+}
+.atValues[data-solar="true"] {
+  gap: 4px;
+}
+@media (max-width: 810px) {
+  .atFixedInfo {
+    grid-column: span 2;
+  }
+}
+.atLegend label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--sea);
+}
+.atLegend input {
+  margin: 0;
+  accent-color: var(--sea);
+}
+.atFactors b[data-change="minus"] {
+  color: #a74219;
+}
+.atFactors b[data-change="plus"] {
+  color: var(--sea);
+}
+@media (min-width: 956px) and (max-width: 1130px) {
+  .atLegend:has(label) {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .atLegend:has(label) > div {
+    order: 2;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+}

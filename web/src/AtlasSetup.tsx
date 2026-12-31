@@ -129,15 +129,15 @@ function parseZone(text: string) {
 
 export function AtlasSetup({ initial, previous, launch, disabled }: Props) {
   const input = useRef<HTMLInputElement>(null);
-  const [study, set] = useState<Study>(
-    previous ?? {
-      zone: examples[0],
-      name: examples[0].properties!.name,
-      start: 1981,
-      end: 2025,
-      land: true,
-    },
-  );
+  const [study, set] = useState<Study>({
+    zone: examples[0],
+    name: examples[0].properties!.name,
+    start: 1981,
+    end: 2025,
+    land: true,
+    ...previous,
+    site: previous?.site ?? true,
+  });
   const [drawing, trace] = useState<Position[]>();
   const [error, warn] = useState("");
   const [reading, read] = useState(false);
@@ -375,7 +375,7 @@ export function AtlasSetup({ initial, previous, launch, disabled }: Props) {
           <small>{extentLimit}</small>
         </div>
         <div>
-          <label className="asLand">
+          <label className="asOption">
             <input
               type="checkbox"
               checked={overlap && study.land}
@@ -394,6 +394,24 @@ export function AtlasSetup({ initial, previous, launch, disabled }: Props) {
             ) : (
               "Disponible uniquement de 2017 à 2023."
             )}
+          </p>
+        </div>
+        <div>
+          <label className="asOption">
+            <input
+              type="checkbox"
+              checked={study.site}
+              aria-describedby="asSiteInfo"
+              onChange={(e) => set({ ...study, site: e.target.checked })}
+            />
+            Sol, relief et soleil
+          </label>
+          <p id="asSiteInfo">
+            <strong>Cartes fixes</strong> du pH et de la texture (SoilGrids), de
+            l’altitude, de la pente et de l’exposition (Copernicus DEM GLO-90).
+            <br />
+            <strong>Rayonnement solaire mensuel</strong> (TerraClimate).
+            Téléchargements supplémentaires.
           </p>
         </div>
         <button

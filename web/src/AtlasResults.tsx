@@ -1,3 +1,18 @@
+import {
+  SiteSettings,
+  SiteMethod,
+  Factors,
+  FixedInfo,
+  Ground,
+} from "./AtlasSite";
+import {
+  fixedMetric,
+  completeSite,
+  provider,
+  readRules,
+  soilKeys,
+  terrainKeys,
+} from "./siteData";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -20,6 +35,7 @@ import {
   exportAtlas,
   format,
   isLand,
+  localCuts,
   metrics,
   period,
   profiles,
@@ -51,14 +67,16 @@ function Calendar({ report, profile }: { report: Report; profile: Profile }) {
 }
 function Settings({
   profile,
+  combined,
   apply,
   close,
 }: {
   profile: Profile;
+  combined: boolean;
   apply: (v: Profile) => void;
   close: () => void;
 }) {
-  const [bad, warn] = useState(false);
+  const [bad, warn] = useState("");
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     form.current?.scrollIntoView({ block: "nearest" });
@@ -80,8 +98,18 @@ function Settings({
         for (const [k] of fields) v[k] = Number(inputs.get(k));
         v.weight = Number(inputs.get("weight"));
         if (v.low > v.high || v.dry > v.wet) {
-          warn(true);
+          warn("Le minimum doit être inférieur ou égal au maximum.");
           return;
+        }
+        if (combined) {
+          const settings = readRules(inputs, profile);
+          if (!settings) {
+            warn(
+              "Vérifie les plages et garde un poids positif pour le climat ou le soleil.",
+            );
+            return;
+          }
+          v.rules = settings;
         }
         apply(v);
         close();
@@ -128,9 +156,8 @@ function Settings({
         />
       </label>
       <small>La pluie reçoit les points restants.</small>
-      {bad && (
-        <p role="alert">Le minimum doit être inférieur ou égal au maximum.</p>
-      )}
+      {combined && <SiteSettings profile={profile} />}
+      {bad && <p role="alert">{bad}</p>}
       <div className="atLine">
         <button
           type="button"
@@ -223,11 +250,17 @@ function Sparkline({
 }
 
 export function AtlasResults({ report }: { report: Report }) {
-  const [metric, change] = useState<Metric>("score");
+  const enriched = completeSite(report);
+  const primary = enriched ? "combined" : "score";
+  const [metric, change] = useState<Metric>(primary);
+  const fixed = fixedMetric(metric);
+  const combined = metric === "combined";
   const [profile, setProfile] = useState(profiles[0]);
   const [edit, tune] = useState(false);
   const [cell, pick] = useState<number>();
   const [mode, show] = useState<"change" | "after">("change");
+  const [local, contrast] = useState(false);
+  const side = useRef<HTMLElement>(null);
   const [playing, play] = useState(false);
   const land = isLand(metric);
   const data = useMemo(
@@ -235,21 +268,34 @@ export function AtlasResults({ report }: { report: Report }) {
     [report, metric, profile],
   );
   const { years } = data;
-  const count = years.length;
-  const [span, size] = useState(report.years.length >= 20 ? 10 : 1);
-  const [from, start] = useState(0);
-  const [to, end] = useState(count - span);
+  const count = fixed ? 1 : years.length;
+  const [duration, size] = useState(report.years.length >= 20 ? 10 : 1);
+  const [reference, start] = useState(0);
+  const [comparison, end] = useState(count - duration);
+  const [from, to, span] = fixed
+    ? [0, 0, 1]
+    : [reference, comparison, duration];
   const single = count === 1;
   const delta = !single && mode === "change";
   const earliest = single ? 0 : from + span;
   const last = count - span;
-  const a = period(years[from], span),
-    b = period(years[to], span);
+  const a = fixed ? "" : period(years[from], span),
+    b = fixed ? "Référence fixe" : period(years[to], span);
   const summary = useMemo(
     () => compare(data, metric, from, to, span),
     [data, metric, from, to, span],
   );
-  const legend = useMemo(() => scale(metric, delta), [metric, delta]);
+  const availableCuts = useMemo(
+    () =>
+      !delta && (fixed || combined || metric === "solar")
+        ? localCuts(data, span)
+        : undefined,
+    [delta, fixed, combined, metric, data, span],
+  );
+  const legend = useMemo(
+    () => scale(metric, delta, local ? availableCuts : undefined),
+    [metric, delta, local, availableCuts],
+  );
   const grid = useMemo(
     () => ({
       type: "FeatureCollection" as const,
@@ -295,6 +341,7 @@ export function AtlasResults({ report }: { report: Report }) {
     }
     play(false);
     change(k);
+    if (side.current) side.current.scrollTop = 0;
     tune(false);
   }
   const selected =
@@ -306,7 +353,7 @@ export function AtlasResults({ report }: { report: Report }) {
     summary.area ? n((km * 100) / summary.area, 1) + " %" : "—";
   const { gain, loss, area } = summary;
   const cut = metrics[metric].middle;
-  const score = metric === "score";
+  const score = metric === "score" || combined;
   function exportData(type: "csv" | "geojson") {
     exportAtlas(type, report, metric, profile, data, summary, from, to, span);
   }
@@ -320,7 +367,7 @@ export function AtlasResults({ report }: { report: Report }) {
             value={profile.title}
             onChange={(e) => {
               setProfile(profiles.find((p) => p.title === e.target.value)!);
-              choose("score");
+              choose(metric === "score" ? "score" : primary);
             }}
           >
             {profiles.map((p) => (
@@ -336,64 +383,103 @@ export function AtlasResults({ report }: { report: Report }) {
             onChange={(e) => choose(e.target.value as Metric)}
           >
             {keys
-              .filter((k) => !isLand(k) || report.landYears.length)
+              .filter(
+                (k) =>
+                  !fixedMetric(k) &&
+                  !isLand(k) &&
+                  (k !== "combined" || enriched) &&
+                  (k !== "solar" || report.site?.solar),
+              )
               .map((k) => (
                 <option key={k} value={k}>
                   {metrics[k].name}
                 </option>
               ))}
+            {report.site?.soil && (
+              <optgroup label="Sol · 0–5 cm">
+                {soilKeys.map((k) => (
+                  <option key={k} value={k}>
+                    {metrics[k].name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {report.site?.terrain && (
+              <optgroup label="Relief">
+                {terrainKeys.map((k) => (
+                  <option key={k} value={k}>
+                    {metrics[k].name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {!!report.landYears.length && (
+              <optgroup label="Satellite">
+                {keys.filter(isLand).map((k) => (
+                  <option key={k} value={k}>
+                    {metrics[k].name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </select>
         </label>
-        <label>
-          Moyenne
-          <select
-            aria-label="Durée de comparaison"
-            value={span}
-            onChange={(e) => range(count, Number(e.target.value))}
-          >
-            {[1, 3, 5, 10, 15, 20]
-              .filter((y) => y === 1 || y * 2 <= count)
-              .map((y) => (
-                <option key={y} value={y}>
-                  {y === 1 ? "1 an" : y + " ans"}
-                </option>
-              ))}
-          </select>
-        </label>
-        <label>
-          Référence
-          <select
-            aria-label="Référence régionale"
-            disabled={single}
-            value={from}
-            onChange={(e) => {
-              const i = Number(e.target.value);
-              play(false);
-              start(i);
-              end(Math.max(i + span, to));
-            }}
-          >
-            {years
-              .slice(0, Math.max(1, count - 2 * span + 1))
-              .map((year, i) => (
-                <option key={year} value={i}>
-                  {period(year, span)}
-                </option>
-              ))}
-          </select>
-        </label>
-        <div className="atSwitch">
-          <button
-            aria-pressed={delta}
-            disabled={single}
-            onClick={() => show("change")}
-          >
-            Évolution
-          </button>
-          <button aria-pressed={!delta} onClick={() => show("after")}>
-            Valeurs
-          </button>
-        </div>
+        {fixed ? (
+          <FixedInfo metric={metric} />
+        ) : (
+          <>
+            <label>
+              Moyenne
+              <select
+                aria-label="Durée de comparaison"
+                value={span}
+                onChange={(e) => range(count, Number(e.target.value))}
+              >
+                {[1, 3, 5, 10, 15, 20]
+                  .filter((y) => y === 1 || y * 2 <= count)
+                  .map((y) => (
+                    <option key={y} value={y}>
+                      {y === 1 ? "1 an" : y + " ans"}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label>
+              Référence
+              <select
+                aria-label="Référence régionale"
+                disabled={single}
+                value={from}
+                onChange={(e) => {
+                  const i = Number(e.target.value);
+                  play(false);
+                  start(i);
+                  end(Math.max(i + span, to));
+                }}
+              >
+                {years
+                  .slice(0, Math.max(1, count - 2 * span + 1))
+                  .map((year, i) => (
+                    <option key={year} value={i}>
+                      {period(year, span)}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <div className="atSwitch">
+              <button
+                aria-pressed={delta}
+                disabled={single}
+                onClick={() => show("change")}
+              >
+                Évolution
+              </button>
+              <button aria-pressed={!delta} onClick={() => show("after")}>
+                Valeurs
+              </button>
+            </div>
+          </>
+        )}
       </div>
       {report.warnings.map((msg) => (
         <p role="status" key={msg}>
@@ -412,6 +498,16 @@ export function AtlasResults({ report }: { report: Report }) {
             />
           </div>
           <div className="atLegend">
+            {availableCuts && (
+              <label title="Seuils calculés sur les mailles de la première et de la dernière fenêtre. Décoche pour comparer les couleurs entre régions.">
+                <input
+                  type="checkbox"
+                  checked={local}
+                  onChange={(e) => contrast(e.target.checked)}
+                />
+                Échelle locale
+              </label>
+            )}
             <span>
               {delta ? "Écart" : "Valeur"} · {unit(metric, delta)}
             </span>
@@ -435,76 +531,87 @@ export function AtlasResults({ report }: { report: Report }) {
               Sans données
             </span>
           </div>
-          <div className="atPlayer">
-            <button
-              aria-label={playing ? "Pause" : "Animer la carte"}
-              disabled={earliest === last}
-              className="atPrimary"
-              onClick={() => {
-                if (!playing && to === last) end(earliest);
-                play(!playing);
-              }}
-            >
-              {playing ? <Pause /> : <Play />}
-            </button>
-            <button
-              disabled={to <= earliest}
-              aria-label="Période précédente"
-              onClick={() => {
-                play(false);
-                end(to - 1);
-              }}
-            >
-              <ChevronLeft />
-            </button>
-            <div>
-              <input
-                aria-label="Période observée"
-                aria-valuetext={b}
-                type="range"
-                min={earliest}
-                max={last}
-                value={to}
+          {fixed ? (
+            <div className="atFixedFoot">
+              <b>
+                {n(area)} km² renseignés · {n((area * 100) / report.km2, 1)} %
+                de la zone.{" "}
+              </b>
+              Moyenne des points valides par maille. Les données de sol et de
+              relief restent constantes sur toute la période.
+            </div>
+          ) : (
+            <div className="atPlayer">
+              <button
+                aria-label={playing ? "Pause" : "Animer la carte"}
                 disabled={earliest === last}
+                className="atPrimary"
+                onClick={() => {
+                  if (!playing && to === last) end(earliest);
+                  play(!playing);
+                }}
+              >
+                {playing ? <Pause /> : <Play />}
+              </button>
+              <button
+                disabled={to <= earliest}
+                aria-label="Période précédente"
+                onClick={() => {
+                  play(false);
+                  end(to - 1);
+                }}
+              >
+                <ChevronLeft />
+              </button>
+              <div>
+                <input
+                  aria-label="Période observée"
+                  aria-valuetext={b}
+                  type="range"
+                  min={earliest}
+                  max={last}
+                  value={to}
+                  disabled={earliest === last}
+                  onChange={(e) => {
+                    play(false);
+                    end(Number(e.target.value));
+                  }}
+                />
+                <div className="atLine">
+                  <small>{period(years[earliest], span)}</small>
+                  {last !== earliest && (
+                    <small>{period(years[last], span)}</small>
+                  )}
+                </div>
+              </div>
+              <button
+                disabled={to >= last}
+                aria-label="Période suivante"
+                onClick={() => {
+                  play(false);
+                  end(to + 1);
+                }}
+              >
+                <ChevronRight />
+              </button>
+              <select
+                aria-label="Comparaison régionale"
+                value={to}
                 onChange={(e) => {
                   play(false);
                   end(Number(e.target.value));
                 }}
-              />
-              <div className="atLine">
-                <small>{period(years[earliest], span)}</small>
-                {last !== earliest && (
-                  <small>{period(years[last], span)}</small>
-                )}
-              </div>
+              >
+                {years.slice(earliest, last + 1).map((y, i) => (
+                  <option key={y} value={i + earliest}>
+                    {period(y, span)}
+                  </option>
+                ))}
+              </select>
             </div>
-            <button
-              disabled={to >= last}
-              aria-label="Période suivante"
-              onClick={() => {
-                play(false);
-                end(to + 1);
-              }}
-            >
-              <ChevronRight />
-            </button>
-            <select
-              aria-label="Comparaison régionale"
-              value={to}
-              onChange={(e) => {
-                play(false);
-                end(Number(e.target.value));
-              }}
-            >
-              {years.slice(earliest, last + 1).map((y, i) => (
-                <option key={y} value={i + earliest}>
-                  {period(y, span)}
-                </option>
-              ))}
-            </select>
-          </div>
+          )}
         </div>
-        <aside className="atSide">
+        <aside className="atSide" ref={side}>
           <div className="atLine">
             <h3>
               {selected ? "Maille " + (selected.id + 1) : report.query.name}
@@ -530,7 +637,7 @@ export function AtlasResults({ report }: { report: Report }) {
           </small>
           <div className="atOverview">
             <b>{metrics[metric].name}</b>
-            <div className="atValues">
+            <div className="atValues" data-solar={metric === "solar"}>
               {!single && (
                 <>
                   <div>
@@ -554,11 +661,13 @@ export function AtlasResults({ report }: { report: Report }) {
           {score && (
             <div className="atNote">
               Score indicatif sur 100 ·{" "}
-              <Calendar report={report} profile={profile} />. Le rendement
-              dépend aussi du sol et des pratiques.
+              <Calendar report={report} profile={profile} />.{" "}
+              {combined
+                ? "Seuls le climat et le soleil varient dans le temps. Le score ne prédit pas le rendement."
+                : "Le rendement dépend aussi du sol et des pratiques."}
             </div>
           )}
-          {!score && !land && (
+          {!score && !land && !fixed && (
             <div className="atNote">
               {metric === "rain" ? (
                 "Cumul sur l’année civile."
@@ -566,6 +675,8 @@ export function AtlasResults({ report }: { report: Report }) {
                 <>
                   Saison étudiée ·{" "}
                   <Calendar report={report} profile={profile} />.
+                  {metric === "solar" &&
+                    " Énergie moyenne reçue par jour sur une surface horizontale, sans correction du relief."}
                 </>
               )}
             </div>
@@ -576,16 +687,38 @@ export function AtlasResults({ report }: { report: Report }) {
               emplacements.{metric === "crop" && " Toutes cultures confondues."}
             </div>
           )}
-          {selected ? (
+          {fixed ? (
+            <>
+              <div className="atNote">
+                {metric === "exposure"
+                  ? "Part des points inclinés d’au moins 2° vers l’équateur (±60°). Le relief plat est inclus dans le total."
+                  : provider(metric) === "soil"
+                    ? "Estimations des 5 premiers centimètres du sol. Les fractions de texture sont exprimées en masse."
+                    : "Modèle de surface qui inclut la végétation et le bâti. Les eaux sont exclues."}
+                {!selected && " Clique sur une maille pour voir sa couverture."}
+              </div>
+              <Ground
+                report={report}
+                cell={cell}
+                metric={metric}
+                choose={choose}
+              />
+            </>
+          ) : selected ? (
             <>
               <div className="atDetail">
                 {(land
                   ? (["crop", "built", "water"] as const)
-                  : (["temp", "rain", "deficit"] as const)
+                  : ([
+                      "temp",
+                      "rain",
+                      "deficit",
+                      ...(report.site?.solar ? ["solar" as const] : []),
+                    ] as const)
                 ).map((k) => {
                   const series =
                     report.layers[
-                      k === "temp" || k === "deficit"
+                      k === "temp" || k === "deficit" || k === "solar"
                         ? k + "_" + profile.season
                         : k
                     ];
@@ -662,15 +795,17 @@ export function AtlasResults({ report }: { report: Report }) {
               <small>Clique sur une maille pour examiner ses mesures.</small>
             </>
           )}
-          <Sparkline
-            key={metric}
-            values={siteSeries}
-            years={years}
-            from={from}
-            to={to}
-            span={span}
-            metric={metric}
-          />
+          {!fixed && (
+            <Sparkline
+              key={metric}
+              values={siteSeries}
+              years={years}
+              from={from}
+              to={to}
+              span={span}
+              metric={metric}
+            />
+          )}
           {score && (
             <div className="atRule">
               <div className="atLine">
@@ -687,18 +822,34 @@ export function AtlasResults({ report }: { report: Report }) {
                 </button>
               </div>
               <small>
+                {combined && "Climat · "}
                 {n(profile.low, 1)} à {n(profile.high, 1)} °C ({profile.weight}{" "}
                 %) · {profile.dry} à {profile.wet} mm/an ({100 - profile.weight}{" "}
                 %)
               </small>
               {edit && (
                 <Settings
+                  combined={combined}
                   profile={profile}
                   close={() => tune(false)}
                   apply={setProfile}
                 />
               )}
             </div>
+          )}
+          {combined && (
+            <Factors
+              report={report}
+              ids={data.ids}
+              profile={profile}
+              cell={cell}
+              to={to}
+              span={span}
+              from={from}
+              delta={delta}
+              period={b}
+              choose={choose}
+            />
           )}
           <div className="atDownload">
             <button onClick={() => exportData("csv")}>
@@ -712,16 +863,19 @@ export function AtlasResults({ report }: { report: Report }) {
           </div>
           <details className="atMethod">
             <summary>Sources et méthode</summary>
+            {!fixed && (
+              <p>
+                Les périodes ont la même durée et ne se recouvrent pas. La
+                courbe donne les valeurs annuelles. La carte montre la moyenne
+                de la période sélectionnée ou son écart à la référence.
+              </p>
+            )}
             <p>
-              Les périodes ont la même durée et ne se recouvrent pas. La courbe
-              donne les valeurs annuelles. La carte montre la moyenne de la
-              période sélectionnée ou son écart à la référence.
-            </p>
-            <p>
-              Calcul sur les mailles renseignées chaque année pour cet
-              indicateur. Pondération selon la surface découpée dans le contour.
-              Les mailles côtières et les zones très petites restent
-              approximatives.
+              {fixed
+                ? "Calcul sur les mailles renseignées."
+                : "Calcul sur les mailles renseignées chaque année pour cet indicateur."}{" "}
+              Pondération selon la surface découpée dans le contour. Les mailles
+              côtières et les zones très petites restent approximatives.
             </p>
             <p>
               <a target="_blank" rel="noreferrer" href={report.weather.url}>
@@ -755,6 +909,15 @@ export function AtlasResults({ report }: { report: Report }) {
               . Les saisons, pondérations et pénalités sont exploratoires. Les
               classes satellite restent indépendantes du score.
             </p>
+            {report.site && <SiteMethod site={report.site} />}
+            {availableCuts && (
+              <p>
+                L’échelle locale répartit les moyennes des mailles des première
+                et dernière fenêtres en sept classes d’effectifs proches. Les
+                couleurs restent comparables pendant la lecture. Décoche cette
+                option pour comparer plusieurs territoires.
+              </p>
+            )}
             {report.land && (
               <p>
                 <a target="_blank" rel="noreferrer" href={report.land.url}>

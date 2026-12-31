@@ -200,3 +200,50 @@ test("la légende distingue absence, valeurs absolues et écarts symétriques", 
   expect(atlas.format(-0.001, "temp", true)).toBe("0 °C");
   expect(atlas.format(1.25, "temp", true)).toBe("+1,25 °C");
 });
+
+test("l’échelle locale ignore les lacunes et reste fixe pendant la lecture", () => {
+  const data = {
+    ids: [1, 1, 1, 1, 1, 1, 1, 0],
+    mean: [4, 13, 4],
+    years: [2001, 2002, 2003],
+    area: 7,
+    series: [
+      [1, 2, 3, 4, 5, 6, 7, 90],
+      [10, 11, 12, 13, 14, 15, 16, null],
+      [1, 2, 3, 4, 5, 6, 7, 90],
+    ],
+  };
+  const cuts = atlas.localCuts(data, 1);
+  expect(cuts).toEqual([2, 3, 4, 5, 6, 7]);
+  expect(atlas.scale("solar", false, cuts).cuts).toEqual(cuts);
+  expect(atlas.scale("solar", true, cuts).cuts).toEqual(
+    atlas.scale("solar", true).cuts,
+  );
+  expect(
+    atlas.localCuts({ ...data, series: [data.series[0].map(() => 5)] }, 1),
+  ).toBeUndefined();
+});
+
+test("l’altitude et l’orientation prennent effet seulement avec un poids positif", async () => {
+  const { combine, rules } = await import("../src/siteData");
+  const study = report();
+  study.site = {
+    values: {
+      ph: [6, 6, 6],
+      clay: [15, 15, 15],
+      slope: [0, 0, 0],
+      elevation: [800, 1300, null],
+      exposure: [30, 0, 30],
+    },
+  };
+  study.layers.solar_long = [[5, 5, 5]];
+  const climate = [[100, 100, 100]];
+  expect(combine(study, profile, climate)).toEqual([[100, 100, 100]]);
+  const settings = rules(profile);
+  settings.exposure.weight = 10;
+  settings.elevation.weight = 10;
+  expect(combine(study, { ...profile, rules: settings }, climate)).toEqual([
+    [100, 87.5, null],
+  ]);
+  expect(rules(profile).exposure.weight).toBe(0);
+});

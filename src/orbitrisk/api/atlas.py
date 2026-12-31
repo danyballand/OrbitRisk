@@ -56,7 +56,13 @@ def start(query: atlas.Study) -> dict[str, Any]:
         if job.get("state") in {"running", "saving"}:
             raise HTTPException(409, "Une analyse régionale est déjà en cours.")
         job.clear()
-        job.update(id=uuid4().hex, state="running", detail="Préparation", step=0, total=5)
+        job.update(
+            id=uuid4().hex,
+            state="running",
+            detail="Préparation",
+            step=0,
+            total=8 if query.site else 5,
+        )
         Thread(target=process, args=(query,), daemon=True).start()
         return job.copy()
 

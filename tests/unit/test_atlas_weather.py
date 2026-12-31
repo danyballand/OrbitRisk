@@ -42,12 +42,18 @@ def subset(url, *, shift=0, delay=0, version="v1.1", unit=None):
         ds.variables["time"].units = "days since 1900-01-01 00:00:00"
         temp = var in ("tmin", "tmax")
         layer = ds.createVariable(var, "i" if var == "ppt" else "h", tuple(axes))
-        layer.units = unit or ("degC" if temp else "mm")
+        layer.units = unit or ("W/m^2" if var == "srad" else "degC" if temp else "mm")
         layer._FillValue = np.int32(-2147483648) if var == "ppt" else np.int16(-32768)
         layer.scale_factor = np.float64(0.01 if temp else 0.1)
         layer.add_offset = np.float64(-99 if temp else 0)
-        layer[:] = {"ppt": 100 + start - 2020, "def": 9, "tmin": 10800, "tmax": 11600}[var]
-        if var in ("tmin", "ppt"):
+        layer[:] = {
+            "ppt": 100 + start - 2020,
+            "def": 9,
+            "tmin": 10800,
+            "tmax": 11600,
+            "srad": 2031,
+        }[var]
+        if var in ("tmin", "ppt", "srad"):
             layer[0, 0, 0] = layer._FillValue
         ds.flush()
         return data.getvalue()
@@ -122,3 +128,13 @@ def test_validation_cancellation_and_quota(download):
     with pytest.raises(HTTPError) as error:
         weather.grid(0, 0, 2, 1, 2021, 2023, Mock())
     assert error.value.code == 429 and download.call_count == 1
+
+
+def test_solar_flux_is_separate_and_validates_units(download):
+    flux = weather.solar(0, 0, 1, 1, 2020, 2021, Mock())
+    assert download.call_count == 1 and flux["requests"][0]["variable"] == "srad"
+    assert np.isnan(flux["solar"][0, 0, 0])
+    np.testing.assert_allclose(flux["solar"][1:], 203.1)
+    download.side_effect = lambda url, progress: subset(url, unit="mm")
+    with pytest.raises(ValueError, match="srad"):
+        weather.solar(0, 0, 1, 1, 2022, 2023, Mock())

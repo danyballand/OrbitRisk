@@ -5,6 +5,10 @@ repérer où le climat s’est rapproché ou éloigné d’un profil agricole, p
 examiner les observations de chaque maille. Les couches issues de Sentinel-2
 fournissent une seconde lecture du territoire, indépendante du score.
 
+La [phase 21](ATLAS_SITE.md) ajoute une option **Sol, relief et soleil**
+et une compatibilité multicritère. Cette page décrit le calcul climatique
+d’origine, toujours disponible dans le menu **Indicateur**.
+
 ## Première exploration
 
 1. Choisis **Nouvelle étude** si un rapport est déjà ouvert. Sélectionne
@@ -44,7 +48,7 @@ utilisent seulement les cellules dont les observations sont complètes. Les
 | Gironde | 1 176 | 17,28 °C | 18,44 °C | +1,16 °C |
 | Marne | 1 009 | 14,21 °C | 16,04 °C | +1,84 °C |
 
-En Bretagne, le profil pinot noir par défaut gagne plus de deux points sur
+En Bretagne, le score climatique du profil pinot noir par défaut gagne plus de deux points sur
 57,1 % de la surface comparable et en perd plus de deux sur 15,1 %. Les deux
 points correspondent à une convention d’affichage. La différence entre
 deux décennies ne constitue pas un test de tendance.
@@ -126,7 +130,7 @@ score = w × max(0, 1 − dT / 4) + (100 − w) × max(0, 1 − dP / 400)
 
 OrbitRisk moyenne ensuite les scores annuels de la fenêtre. Le poids initial
 de 70 % et les pénalités à 4 °C et 400 mm sont des choix exploratoires.
-Le score ignore notamment les sols, le gel tardif, les maladies, les extrêmes
+Le score climatique ignore notamment les sols, le gel tardif, les maladies, les extrêmes
 journaliers, l’irrigation et les pratiques agricoles. Il ne prédit ni le
 rendement ni la qualité du vin. Le déficit hydrique et les observations
 satellite sont consultables séparément pour confronter cette hypothèse
@@ -172,7 +176,7 @@ cette option. L’API vérifie la clé `X-API-Key` et un accès local.
 
 | Route | Usage |
 | --- | --- |
-| `POST /v2/atlas/job` | Étude avec `name`, `zone` (Feature), `start`, `end`, `land` (booléen) |
+| `POST /v2/atlas/job` | Étude avec `name`, `zone` (Feature), `start`, `end`, `land` et `site` (booléens) |
 | `GET /v2/atlas/job` | Progression du calcul régional unique |
 | `DELETE /v2/atlas/job/{id}` | Arrêt après les lectures en cours |
 | `GET /v2/atlas/reports` | Historique des rapports locaux |

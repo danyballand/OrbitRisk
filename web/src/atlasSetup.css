@@ -58,7 +58,7 @@
 .atSetup .asParams {
   background: #f7f9fd;
   border-left: 1px solid var(--line);
-  gap: 14px;
+  gap: 11px;
 }
 .atSetup label,
 .atSetup .asYears {
@@ -86,23 +86,26 @@
   font-weight: 500;
   background: white;
 }
-.atSetup label.asLand {
+.atSetup label.asOption {
   display: flex;
   align-items: center;
   color: #192f4c;
   font-size: 13px;
 }
-.atSetup .asLand input {
+.atSetup .asOption input {
   accent-color: #007467;
   margin: 0;
   width: 16px;
   height: 16px;
 }
+.atSetup .asOption + p {
+  line-height: 1.45;
+}
 .atSetup .asNotes {
   border: 1px solid var(--line);
   border-radius: 11px;
   background: white;
-  padding: 14px;
+  padding: 12px;
 }
 .atSetup .asParams p {
   margin-top: 6px;
@@ -111,7 +114,7 @@
   display: flex;
   gap: 3px;
   flex-direction: column;
-  margin: 10px 0 6px;
+  margin: 6px 0 4px;
   color: #007467;
   font-weight: 600;
 }

@@ -10,6 +10,7 @@ import sqlite3
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any, NamedTuple, Self
 
@@ -66,6 +67,7 @@ class Study(BaseModel):
     start: int = Field(strict=True, ge=1981, le=2025)
     end: int = Field(strict=True, ge=1981, le=2025)
     land: bool = Field(strict=True, default=True)
+    site: bool = Field(strict=True, default=False)
 
     @model_validator(mode="after")
     def validate_area(self) -> Self:
@@ -158,7 +160,7 @@ def seasons(
     weights = np.array(
         [calendar.monthrange(y, m)[1] for y in range(first, years[-1] + 1) for m in range(1, 13)]
     )
-    for name in ("rain", "temp", "deficit"):
+    for name in ("solar",) if "solar" in weather else ("rain", "temp", "deficit"):
         data = weather.pop(name)
         if data.shape != (len(weights), frame.height, frame.width):
             raise ValueError("Dimensions TerraClimate inattendues.")
@@ -177,11 +179,90 @@ def seasons(
                     obs = data[block, rows[mask], cols[mask]]
                     values[i, mask] = (
                         np.average(obs, axis=0, weights=weights[block])
-                        if name == "temp"
+                        if name in ("temp", "solar")
                         else obs.sum(axis=0, dtype=np.float64)
                     )
+            if name == "solar":
+                # Monthly mean flux in W/m² -> mean daily energy in kWh/m²/day.
+                values *= 24 / 1000
             output[key] = matrix(values)
     return output
+
+
+def static_values(
+    source: Data, provider: str, keys: tuple[str, ...], rows: Indices, cols: Indices
+) -> Data:
+    """Apply the coverage mask independently to each provider, preserving diagnostics."""
+    coverage = source.pop("coverage")[rows, cols]
+    samples = source.pop("samples")[rows, cols]
+    valid = (coverage >= MIN_COVERAGE) & (samples >= MIN_SAMPLES)
+    if not valid.any():
+        return {}
+    values = {
+        provider + "_coverage": matrix(coverage[None, :])[0],
+        provider + "_samples": samples.tolist(),
+    }
+    for key in keys:
+        v = source.pop(key)[rows, cols]
+        values[key] = matrix(np.where(valid, v, np.nan)[None, :])[0]
+    return values
+
+
+def enrich(
+    zone: BaseGeometry,
+    frame: Extent,
+    first: int,
+    years: list[int],
+    rows: Indices,
+    cols: Indices,
+    progress: Progress,
+    layers: Data,
+    warnings: list[str],
+) -> Data:
+    from orbitrisk.catalog import atlas_soil, atlas_terrain, atlas_weather
+
+    site: Data = {"values": {}, "min_coverage": MIN_COVERAGE, "min_samples": MIN_SAMPLES}
+    progress(5, "Rayonnement solaire de saison")
+    try:
+        solar = atlas_weather.solar(*frame, first, years[-1], lambda msg: progress(5, msg))
+        series = seasons(solar, first, years, rows, cols, frame)
+        if any(v is not None for grid in series.values() for line in grid for v in line):
+            site["solar"] = solar
+            layers.update(series)
+        else:
+            warnings.append("Rayonnement solaire absent sur ce territoire.")
+    except Cancelled:
+        raise
+    except Exception:
+        logging.getLogger(__name__).exception("Regional solar flux unavailable")
+        warnings.append("Rayonnement solaire indisponible. Relancez l’analyse pour réessayer.")
+    for step, provider, label, fetch, keys in (
+        (6, "terrain", "Relief", atlas_terrain.terrain, ("elevation", "slope", "exposure")),
+        (7, "soil", "Sol", atlas_soil.soil, ("ph", "clay", "sand", "silt", "soc")),
+    ):
+        progress(step, label + " · échantillonnage du territoire")
+        try:
+            source = fetch(
+                zone,
+                frame.west,
+                frame.north,
+                1 / RESOLUTION,
+                frame.width,
+                frame.height,
+                partial(progress, step),
+            )
+            observations = static_values(source, provider, keys, rows, cols)
+            if observations:
+                site[provider] = source
+                site["values"].update(observations)
+            else:
+                warnings.append(f"{label} · couverture insuffisante pour ce contour.")
+        except Cancelled:
+            raise
+        except Exception:
+            logging.getLogger(__name__).exception("Regional %s unavailable", provider)
+            warnings.append(f"{label} indisponible. Relancez l’analyse pour réessayer.")
+    return site
 
 
 def collect(query: Study, progress: Progress) -> Data:
@@ -250,9 +331,15 @@ def collect(query: Study, progress: Progress) -> Data:
             warnings.append("Occupation du sol indisponible. Relancez l’analyse pour réessayer.")
     elif query.land:
         warnings.append("Période hors de l’archive satellite 2017–2023.")
-    progress(5, "Préparation de la carte")
+    extra: Data = {}
+    if query.site:
+        site = enrich(zone, frame, first, years, rows, cols, progress, layers, warnings)
+        if any(k in site for k in ("soil", "terrain", "solar")):
+            extra["site"] = site
+    progress(8 if query.site else 5, "Préparation de la carte")
     return dict(
-        query=query.model_dump(),
+        query=query.model_dump(exclude={"site"} if not query.site else None),
+        **extra,
         cells=cells,
         years=years,
         landYears=dates if satellite else [],
@@ -292,6 +379,7 @@ def store(report: Data) -> str:
         end=query["end"],
         count=len(report["cells"]),
         land=bool(report["land"]),
+        site=bool(report.get("site")),
     )
     packed = gzip.compress(raw, compresslevel=3, mtime=0)
     with archive() as db:

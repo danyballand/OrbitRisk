@@ -92,7 +92,7 @@ def _decode(
         if (
             band.dimensions != ("time", "lat", "lon")
             or band.shape != (len(days), h, w)
-            or band.units != (b"degC" if var in ("tmin", "tmax") else b"mm")
+            or band.units != {"tmin": b"degC", "tmax": b"degC", "srad": b"W/m^2"}.get(var, b"mm")
             or not math.isfinite(band.add_offset)
             or not 0 < band.scale_factor <= 1
         ):
@@ -102,6 +102,8 @@ def _decode(
         values[band.data == band._FillValue] = np.nan
         values *= band.scale_factor
         values += band.add_offset
+        if var == "srad":
+            values[(values < 0) | (values > 1400)] = np.nan
         return np.asarray(values, dtype=np.float32)
 
 
@@ -151,6 +153,33 @@ def grid(
     mean daily lows and highs, in °C. rain and deficit are monthly mm totals.
     Unobserved cells, including latitudes outside the product, remain NaN.
     """
+    variables = (("ppt", "rain"), ("def", "deficit"), ("tmin", "temp"), ("tmax", "temp"))
+    return _read(west, north, width, height, start, end, progress, variables)
+
+
+def solar(
+    west: float,
+    north: float,
+    width: int,
+    height: int,
+    start: int,
+    end: int,
+    progress: Progress,
+) -> dict[str, Any]:
+    """Read monthly mean incident shortwave flux (W/m²) independently of the climate grid."""
+    return _read(west, north, width, height, start, end, progress, (("srad", "solar"),))
+
+
+def _read(
+    west: float,
+    north: float,
+    width: int,
+    height: int,
+    start: int,
+    end: int,
+    progress: Progress,
+    variables: tuple[tuple[str, str], ...],
+) -> dict[str, Any]:
     if not (-180 <= west <= 180 and -90 <= north <= 90):
         raise ValueError("Coordonnées TerraClimate invalides.")
     x, y = round(west * 30), round(north * 30)
@@ -171,7 +200,7 @@ def grid(
         url=f"https://doi.org/{DOI}",
         center_offset_degrees=dict(lat=OFFSET, lon=OFFSET),
         requests=[],
-        **{key: np.full(shape, np.nan, dtype=np.float32) for key in ("temp", "rain", "deficit")},
+        **{key: np.full(shape, np.nan, dtype=np.float32) for key in {key for _, key in variables}},
     )
     top = min(y, TOP)
     rows = top - max(y - height, BOTTOM)
@@ -181,7 +210,7 @@ def grid(
     for first in range(start, end + 1, years):
         last = min(first + years - 1, end)
         months = slice((first - start) * 12, (last - start + 1) * 12)
-        for var, key in (("ppt", "rain"), ("def", "deficit"), ("tmin", "temp"), ("tmax", "temp")):
+        for var, key in variables:
             layer, info = _layer(var, x, top, width, rows, first, last, progress)
             result["requests"].append(info)
             target = result[key][months, y - top : y - top + rows]

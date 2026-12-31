@@ -1,3 +1,4 @@
+import { combine, fixedMetric, provider, rules, type Rules } from "./siteData";
 import type { Area } from "./data";
 import { save } from "./analogueData";
 import type { Feature, Polygon, MultiPolygon } from "geojson";
@@ -7,6 +8,7 @@ export type Study = {
   start: number;
   end: number;
   land: boolean;
+  site?: boolean;
 };
 export type Summary = {
   id: string;
@@ -16,6 +18,7 @@ export type Summary = {
   created: string;
   count: number;
   land: boolean;
+  site?: boolean;
 };
 export type Cell = Feature<
   Polygon | MultiPolygon,
@@ -29,9 +32,18 @@ export type Cell = Feature<
     samples?: number;
   }
 >;
-type Source = { source: string; url: string };
+type Source = { source: string; url: string; attribution?: string };
+export type Site = {
+  solar?: Source;
+  terrain?: Source;
+  soil?: Source;
+  values: Record<string, (number | null)[]>;
+  min_samples?: number;
+  min_coverage?: number;
+};
 export type Report = {
   query: Study;
+  site?: Site;
   cells: Cell[];
   years: number[];
   landYears: number[];
@@ -50,6 +62,7 @@ export type Profile = {
   wet: number;
   weight: number;
   eco: number;
+  rules?: Rules;
 };
 export const profiles: Profile[] = [
   {
@@ -94,6 +107,12 @@ export const profiles: Profile[] = [
   },
 ];
 export const metrics = {
+  combined: {
+    name: "Compatibilité multicritère",
+    unit: "pts",
+    middle: 2,
+    cuts: [25, 45, 60, 70, 80, 90],
+  },
   score: {
     name: "Compatibilité climatique",
     unit: "pts",
@@ -117,6 +136,45 @@ export const metrics = {
     unit: "mm",
     middle: 10,
     cuts: [25, 50, 100, 150, 200, 300],
+  },
+  solar: {
+    name: "Rayonnement de saison",
+    unit: "kWh/m²/j",
+    middle: 0.1,
+    cuts: [2, 3, 4, 4.5, 5, 5.5],
+  },
+  ph: {
+    name: "pH du sol",
+    unit: "pH",
+    middle: 0,
+    cuts: [4.5, 5, 5.5, 6, 6.5, 7.5],
+  },
+  clay: { name: "Argile", unit: "%", middle: 0, cuts: [5, 10, 15, 20, 30, 40] },
+  sand: { name: "Sable", unit: "%", middle: 0, cuts: [15, 25, 35, 45, 55, 70] },
+  silt: {
+    name: "Limons",
+    unit: "%",
+    middle: 0,
+    cuts: [15, 25, 35, 45, 55, 70],
+  },
+  soc: {
+    name: "Carbone organique",
+    unit: "g/kg",
+    middle: 0,
+    cuts: [5, 10, 15, 20, 30, 50],
+  },
+  elevation: {
+    name: "Altitude",
+    unit: "m",
+    middle: 0,
+    cuts: [25, 50, 100, 200, 500, 1000],
+  },
+  slope: { name: "Pente", unit: "°", middle: 0, cuts: [1, 2, 4, 8, 15, 30] },
+  exposure: {
+    name: "Versants vers l’équateur",
+    unit: "%",
+    middle: 0,
+    cuts: [5, 10, 20, 30, 40, 50],
   },
   crop: {
     name: "Part de cultures",
@@ -146,7 +204,9 @@ const displayNumber = new Intl.NumberFormat("fr-FR", {
 });
 export const format = (value: number | null, k: Metric, delta = false) => {
   if (value == null) return "—";
-  const rounded = Number(value.toFixed(k === "temp" ? 2 : 1));
+  const rounded = Number(
+    value.toFixed(["temp", "ph", "solar"].includes(k) ? 2 : 1),
+  );
   return (
     (delta && rounded > 0 ? "+" : "") +
     displayNumber.format(rounded || 0) +
@@ -176,11 +236,29 @@ const sequential = [
 ];
 const noValue = "#b4bdcb";
 type Value = number | null;
-export function scale(k: Metric, delta: boolean) {
+// Use the two extreme windows to keep the local colour scale fixed when playing.
+// Discard collapsed quantiles instead of displaying equal labels on adjacent bins.
+export function localCuts(data: ReturnType<typeof annual>, span: number) {
+  const values: number[] = [];
+  const last = data.series.length - span;
+  for (let i = 0; i < data.ids.length; i++) {
+    if (!data.ids[i]) continue;
+    values.push(windowValues(data.series, i, 0, span)!);
+    if (last > 0) values.push(windowValues(data.series, i, last, span)!);
+  }
+  if (values.length < 7) return;
+  values.sort((a, b) => a - b);
+  const cuts = Array.from({ length: 6 }, (_, i) =>
+    Number(values[Math.floor(((i + 1) * values.length) / 7)].toFixed(2)),
+  );
+  return new Set(cuts).size === 6 ? cuts : undefined;
+}
+
+export function scale(k: Metric, delta: boolean, local?: number[]) {
   const def = metrics[k];
   const cuts = delta
     ? [-6, -3, -1, 1, 3, 6].map((v) => v * def.middle)
-    : def.cuts;
+    : (local ?? def.cuts);
   const palette = delta ? colors : sequential;
   function color(v: Value) {
     if (v == null) return noValue;
@@ -202,13 +280,23 @@ export function suitability(temp: Value, rain: Value, p: Profile): Value {
 }
 export function annual(report: Report, k: Metric, profile: Profile) {
   const layers = report.layers;
-  const series =
-    k === "score"
-      ? layers["temp_" + profile.season].map((line, i) =>
-          line.map((temp, j) => suitability(temp, layers.rain[i][j], profile)),
-        )
-      : layers[k === "temp" || k === "deficit" ? k + "_" + profile.season : k];
-  const years = isLand(k) ? report.landYears : report.years;
+  let series: Value[][];
+  if (fixedMetric(k)) series = [report.site!.values[k]];
+  else if (k === "score" || k === "combined") {
+    const climate = layers["temp_" + profile.season].map((line, i) =>
+      line.map((temp, j) => suitability(temp, layers.rain[i][j], profile)),
+    );
+    series = k === "combined" ? combine(report, profile, climate) : climate;
+  } else
+    series =
+      layers[
+        ["solar", "temp", "deficit"].includes(k) ? k + "_" + profile.season : k
+      ];
+  const years = fixedMetric(k)
+    ? []
+    : isLand(k)
+      ? report.landYears
+      : report.years;
   // A cell with incomplete observations is never reintroduced midway through an animation.
   const ids = report.cells.map((c, i) =>
     series.every((line) => line[i] != null) ? c.properties.km2 : 0,
@@ -290,35 +378,73 @@ export function exportAtlas(
   to: number,
   span: number,
 ) {
-  const source = isLand(key) ? report.land : report.weather;
-  const a = data.years.length === 1 ? "" : period(data.years[from], span),
-    b = period(data.years[to], span);
+  const site = report.site;
+  const fixed = fixedMetric(key);
+  const source = fixed
+    ? site![provider(key)]
+    : isLand(key)
+      ? report.land
+      : key === "solar"
+        ? site?.solar
+        : report.weather;
+  const a = data.years.length < 2 ? "" : period(data.years[from], span),
+    b = fixed ? "" : period(data.years[to], span);
+  const model = key === "combined" ? rules(profile) : undefined;
+  const staticKeys = Object.keys(site?.values ?? {});
   const method = {
     metric: key,
     unit: unit(key),
-    change_unit: unit(key, true),
-    reference: a,
-    comparison: b,
-    profile,
     source,
-    years: data.years,
-    method:
-      "Moyenne des valeurs annuelles sur les mailles complètes. Écart = comparaison − référence.",
-    score:
-      "Pénalités linéaires plafonnées à 4 °C et 400 mm. Valeur indicative sur 100.",
-    threshold: metrics[key].middle,
     area_km2: summary.area,
+    ...(site && {
+      site: {
+        soil: site.soil,
+        terrain: site.terrain,
+        solar: site.solar,
+        min_coverage: site.min_coverage,
+        min_samples: site.min_samples,
+        fixed: staticKeys,
+      },
+    }),
+    ...(fixed
+      ? {
+          method:
+            "Référence fixe. Moyenne des centres valides dans la maille découpée.",
+        }
+      : {
+          change_unit: unit(key, true),
+          reference: a,
+          comparison: b,
+          profile: model ? { ...profile, rules: model } : profile,
+          years: data.years,
+          method:
+            "Moyenne des valeurs annuelles sur les mailles complètes. Écart = comparaison − référence.",
+          score:
+            "Climat sur 100, pénalités linéaires plafonnées à 4 °C et 400 mm.",
+          ...(model && {
+            combined:
+              "Moyenne pondérée des notes annuelles sur 100. Chaque note décroît linéairement de 100 à 0 sur la tolérance hors plage. Toute valeur active manquante exclut la maille.",
+          }),
+          threshold: metrics[key].middle,
+        }),
   };
   const clean = (v: Value) => (v == null ? null : Number(v.toFixed(5)));
-  const rows = report.cells.map((c, i) => {
-    const row = summary.rows[i];
-    return {
-      ...c.properties,
-      reference_value: a ? clean(row.before) : null,
-      comparison_value: clean(row.after),
-      change: a ? clean(row.change) : null,
-    };
-  });
+  const rows = report.cells.map(
+    (c, i): Record<string, Value | string | undefined> => {
+      const row = summary.rows[i];
+      return {
+        ...c.properties,
+        ...Object.fromEntries(staticKeys.map((k) => [k, site!.values[k][i]])),
+        ...(fixed
+          ? { value: clean(row.after) }
+          : {
+              reference_value: a ? clean(row.before) : null,
+              comparison_value: clean(row.after),
+              change: a ? clean(row.change) : null,
+            }),
+      };
+    },
+  );
   if (type === "geojson") {
     const collection = {
       type: "FeatureCollection",
@@ -327,7 +453,7 @@ export function exportAtlas(
         ...c,
         properties: {
           ...rows[i],
-          annual: data.series.map((line) => clean(line[i])),
+          ...(!fixed && { annual: data.series.map((line) => clean(line[i])) }),
         },
       })),
     };
@@ -341,53 +467,55 @@ export function exportAtlas(
     "km2",
     "samples",
     "coverage",
-    "reference_value",
-    "comparison_value",
-    "change",
-  ] as const;
-  const fields = [
-    "region",
-    "metric",
-    "unit",
-    "change_unit",
-    "reference",
-    "comparison",
-    "profile",
-    "season",
-    "temperature_min",
-    "temperature_max",
-    "rain_min",
-    "rain_max",
-    "temperature_weight",
-    "source",
+    ...staticKeys,
+    ...(fixed ? ["value"] : ["reference_value", "comparison_value", "change"]),
   ];
-  const prefix = [
-    '"' +
-      report.query.name.replace(/^[=+@-]/, "'$&").replaceAll('"', '""') +
-      '"',
-    key,
-    method.unit,
-    method.change_unit,
-    a,
-    b,
-    profile.title,
-    profile.season,
-    profile.low,
-    profile.high,
-    profile.dry,
-    profile.wet,
-    profile.weight,
-    source?.url,
-  ];
+  const quote = (s: string) =>
+    '"' + s.replace(/^[=+@-]/, "'$&").replaceAll('"', '""') + '"';
+  const fields = {
+    region: quote(report.query.name),
+    metric: key,
+    unit: method.unit,
+    ...(!fixed && {
+      change_unit: unit(key, true),
+      reference: a,
+      comparison: b,
+      profile: profile.title,
+      season: profile.season,
+      temperature_min: profile.low,
+      temperature_max: profile.high,
+      rain_min: profile.dry,
+      rain_max: profile.wet,
+      temperature_weight: profile.weight,
+    }),
+    source: source?.url,
+    ...(site && {
+      soil_source: site.soil?.url,
+      terrain_source: site.terrain?.url,
+      terrain_attribution: quote(site.terrain?.attribution ?? ""),
+      solar_source: site.solar?.url,
+      min_samples: site.min_samples,
+      min_coverage: site.min_coverage,
+    }),
+    ...(model &&
+      Object.fromEntries(
+        Object.entries(model).flatMap(([k, r]) =>
+          Object.entries(r).map(([field, v]) => [k + "_" + field, v]),
+        ),
+      )),
+  };
+  const prefix = Object.values(fields);
   const lines = rows.map((row, i) =>
     [
       ...keys.map((k) => row[k]),
       ...prefix,
-      ...data.series.map((line) => clean(line[i])),
+      ...(fixed ? [] : data.series.map((line) => clean(line[i]))),
     ].join(","),
   );
   save(
-    [[...keys, ...fields, ...data.years].join(","), ...lines].join("\r\n"),
+    [[...keys, ...Object.keys(fields), ...data.years].join(","), ...lines].join(
+      "\r\n",
+    ),
     "orbitrisk-atlas-" + key + ".csv",
   );
 }
