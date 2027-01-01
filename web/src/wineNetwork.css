@@ -1,0 +1,185 @@
+.wnWorkspace .csControls {
+  grid-template-columns:
+    minmax(0, 1fr) minmax(110px, 0.4fr) minmax(0, 1.15fr)
+    auto;
+}
+.wnKey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  gap: 3px 9px;
+  border-bottom: 1px solid var(--divider);
+}
+.phDialog .wnWorkspace .wnKey button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  background: none;
+}
+.phDialog .wnWorkspace .wnKey button:hover:not(:disabled) {
+  background: #e9f1fb;
+}
+.wnKey i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.wnWorkspace .wnTimeline [role="group"] {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+.phDialog .wnWorkspace .wnTimeline button {
+  font-size: 11px;
+  padding: 5px 1px;
+}
+.wnTimeline .fuBar[data-signal="true"] i[data-up="true"] {
+  background: var(--sea);
+}
+.wnTimeline .fuBar[data-signal="true"] i[data-up="false"] {
+  background: #a63e2a;
+}
+.wnGrowth {
+  background: #f6fafb;
+}
+.wnTrack {
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 7px;
+  background: #e1e9f2;
+  margin-top: 8px;
+}
+.wnGrowth b {
+  color: var(--ink);
+}
+.wnTag {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 650;
+  background: #e5ebf3;
+}
+.wnTag[data-group="new"] {
+  color: #00665d;
+  background: #dbf5ee;
+}
+.wnTag[data-group="initial"] {
+  color: #354887;
+  background: #e5e9fb;
+}
+.wnWorkspace .wnLocation {
+  margin-top: 3px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.wnWorkspace .wnScores .wrHeading h3 {
+  margin-right: auto;
+}
+.wnWorkspace .wnScores .wrHeading select {
+  max-width: 100%;
+}
+.wnScoreBar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 35%;
+  height: 5px;
+  border-radius: 3px;
+  margin-right: 6px;
+  background: #e1e9f2;
+  overflow: hidden;
+}
+.wnScoreBar i {
+  display: block;
+  height: 100%;
+  background: #61779b;
+}
+.wnScores [data-multi="true"] .wnScoreBar i {
+  background: var(--sea);
+}
+.wnWorkspace .wnPaired summary {
+  line-height: 1.6;
+}
+@media (max-width: 850px) {
+  .wnWorkspace .csControls {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 0.45fr);
+  }
+}
+@media (max-width: 610px) {
+  .wnWorkspace .csControls label:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .wnWorkspace .wnTimeline [role="group"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .wnTimeline .fuBar {
+    height: 23px;
+  }
+  .wnScoreBar {
+    display: none;
+  }
+  .wnWorkspace .wnScores .wrHeading h3 {
+    flex-basis: 100%;
+  }
+  .wnWorkspace .wnScores .wrHeading select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 420px) {
+  .wnKey {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    padding: 5px 8px;
+  }
+  .phDialog .wnWorkspace .wnKey button {
+    white-space: normal;
+    text-align: left;
+    padding: 2px;
+    gap: 3px;
+    font-size: 10px;
+  }
+  .wnKey i {
+    flex: none;
+  }
+}
+.wnCompactNav {
+  display: none;
+}
+@media (max-width: 1230px) {
+  .trWorkspace .fcNav .wnCompactNav + .atSwitch {
+    display: none;
+  }
+  .trWorkspace .wnCompactNav {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .trWorkspace .wnCompactNav select {
+    width: min(190px, 62%);
+  }
+}
+.phDialog .wnWorkspace .wnGrowth button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  font-size: 12px;
+  background: #e1f4ef;
+  color: var(--sea);
+}
+.phDialog .wnWorkspace .wnGrowth button:hover {
+  text-decoration: underline;
+}
+.wnScores:focus:not(:focus-visible) {
+  outline: none;
+}

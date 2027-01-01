@@ -11,6 +11,9 @@ du 1er juillet sur 11 récoltes. La fréquence historique seule fait mieux aux
 quatre échéances de ce test.** Il est trop tôt pour utiliser ces résultats
 comme alerte. Le modèle de la [phase 44](WINE_RISKS.md) reste inchangé.
 
+La [phase 46](WINE_NETWORK.md) reprend le test du 1er juillet sur 35 départements
+et vérifie si le gain persiste sur les 11 récoltes de départ et les nouvelles zones.
+
 ## Lire un exemple
 
 Pour la Gironde, le risque étudié est une baisse du rendement viticole par

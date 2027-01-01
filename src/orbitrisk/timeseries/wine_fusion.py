@@ -45,7 +45,12 @@ NO_HISTORY = "Historique insuffisant hors région et stations partagées."
 
 
 def fit(
-    panel: str, fold: Data, accepted: dict[str, list[Data]], signals: Signals
+    panel: str,
+    fold: Data,
+    accepted: dict[str, list[Data]],
+    signals: Signals,
+    *,
+    methods: dict[str, list[str]] | None = None,
 ) -> tuple[dict[Trial, Data], Data]:
     """The weather baseline is refit on the exact same rows as every augmentation."""
     h = fold["horizon"]
@@ -86,7 +91,7 @@ def fit(
             result["probabilities"] = {}
     models: Data = {}
     if abstain is None:
-        for name, keys in MODELS[panel].items():
+        for name, keys in (MODELS[panel] if methods is None else methods).items():
             if name == "frequency":
                 frequency = fmean(labels)
                 models[name] = dict(probability=frequency)

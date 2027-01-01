@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Explore the expanded vineyard network](docs/WINE_NETWORK.md) across 35 departments and eight seasons. Compare July forecasts with the original pilot and see which imagery was available in time.
+
 [Test satellite and soil signals against weather forecasts](docs/WINE_FUSION.md) for wine yields. Inspect dated Sentinel-2 vineyard images and compare matched harvests with historical frequencies.
 
 [Backtest four weather hazards for wine yields](docs/WINE_RISKS.md) across the same harvests. Inspect daily readings, geographic exclusions and year-by-year stability.

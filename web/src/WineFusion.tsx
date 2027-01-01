@@ -5,17 +5,17 @@ import {
   Download,
   Droplets,
   MapPin,
-  Satellite,
+  ArrowRight,
 } from "lucide-react";
 import { HarvestMap } from "./HarvestMap";
-import { PilotImage, PilotLegend } from "./PilotControls";
+import { VineImagery } from "./VineImagery";
 import { archive } from "./cropSceneData";
 import type { Index } from "./fieldsData";
 import { number, percent, place } from "./harvestData";
 import { months, type Selection } from "./trainingData";
 import { date, rate } from "./wineCalendarData";
 import { points } from "./wineRisksData";
-import { api, dateLabel } from "./worldData";
+import { WineStudy } from "./WineStudy";
 import {
   defaultMethod,
   gap,
@@ -33,10 +33,8 @@ import {
   type Result,
   type Scope,
   type Score,
-  type Sentinel,
   type Site,
 } from "./wineFusionData";
-import "./wineFusion.css";
 
 type Props = Selection & { token: string };
 
@@ -311,110 +309,6 @@ function Soil({ issue }: { issue: Issue }) {
   );
 }
 
-function Imagery({
-  token,
-  site,
-  year,
-  month,
-  panel,
-  sentinel,
-  legends,
-  index,
-  setIndex,
-}: {
-  token: string;
-  site: Site;
-  year: number;
-  month: number;
-  panel: Panel;
-  sentinel: Sentinel;
-  legends: Report["legends"];
-  index: Index;
-  setIndex: (i: Index) => void;
-}) {
-  const { x, preview, dates, windows, mask_year } = sentinel;
-  const path = [
-    "wine-fusion/wine/image",
-    site.code,
-    year,
-    month,
-    panel,
-    index + ".png",
-  ].join("/");
-  return (
-    <section className="fuImagery">
-      <div className="wrHeading">
-        <h3>
-          <Satellite /> Vignes · Sentinel-2
-        </h3>
-        <div className="atSwitch" role="group" aria-label="Indice satellite">
-          {(["ndvi", "ndmi"] as const).map((i) => (
-            <button
-              key={i}
-              aria-pressed={index === i}
-              onClick={() => setIndex(i)}
-            >
-              {i.toUpperCase()}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="fuShot">
-        <div className="fdImage">
-          <PilotImage
-            key={path}
-            token={token}
-            path={path}
-            alt={
-              index.toUpperCase() +
-              " des vignes · " +
-              site.name +
-              " · " +
-              dateLabel(preview.date)
-            }
-          />
-        </div>
-        <div>
-          <b>
-            {months[month - 3]} {year} · {windows}{" "}
-            {windows > 1 ? "carrés" : "carré"} · {dates.length}{" "}
-            {dates.length > 1 ? "dates" : "date"}
-          </b>
-          <p>
-            Végétation (NDVI) <b>{number(x.s2_ndvi, 3)}</b>
-            <br />
-            Humidité du couvert (NDMI) <b>{number(x.s2_ndmi, 3)}</b>
-          </p>
-          <p>
-            Extrait du {dateLabel(preview.date)} · {preview.valid_pixels}{" "}
-            cellules de vigne exploitables ({number(preview.coverage_pct, 1)}{" "}
-            %). {index.toUpperCase()} de cet extrait{" "}
-            <b>{number(preview[index], 3)}</b>.
-          </p>
-        </div>
-      </div>
-      <PilotLegend index={index} colors={legends[index]} />
-      <details>
-        <summary>Images et dates de publication</summary>
-        <p>
-          Prises du mois · {dates.map(dateLabel).join(", ")}. Dernière édition
-          retenue le {dateLabel(sentinel.available)}. L’extrait montre un carré
-          de 2,56 km de côté. Le NDMI renseigne sur le couvert végétal. L’eau du
-          sol est estimée séparément.
-        </p>
-        <p>
-          Masque des vignes déclarées en {mask_year}. Sa date exacte de
-          publication n’est pas garantie. Les carrés observés ne représentent
-          qu’une partie du vignoble.
-        </p>
-        <p>
-          Scène {preview.scene_id} · édition du {dateLabel(preview.available)}.
-        </p>
-      </details>
-    </section>
-  );
-}
-
 function Study({
   token,
   data,
@@ -567,6 +461,12 @@ function Study({
           ))}
         </div>
         <strong data-dated={panel === "dated"}>{comparison}</strong>
+        <a
+          className="fuNetwork"
+          href={`?view=reseau-vigne&crop=wine&zone=${site.code}&year=${year}&panel=${panel === "combined" ? "retrospective" : panel === "regional" ? "modis" : "dated"}&index=${index}`}
+        >
+          Réseau viticole élargi <ArrowRight />
+        </a>
       </div>
       <div className="csControls">
         <label>
@@ -758,8 +658,11 @@ function Study({
             </details>
           </section>
           {panel !== "regional" && result.sentinel && (
-            <Imagery
-              {...{ token, site, year, month, panel, index, setIndex }}
+            <VineImagery
+              {...{ token, year, index, setIndex }}
+              name={site.name}
+              month={month - 2}
+              path={`wine-fusion/wine/image/${site.code}/${year}/${month}/${panel}/${index}.png`}
               sentinel={result.sentinel}
               legends={data.legends}
             />
@@ -787,36 +690,9 @@ function Study({
 }
 
 export function WineFusion(props: Props) {
-  const [report, store] = useState<Report>();
-  const [error, warn] = useState("");
-  const [attempt, retry] = useState(0);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    store(undefined);
-    warn("");
-    api<Report>(props.token, "wine", ctrl.signal, {}, "wine-fusion")
-      .then((data) => {
-        if (!ctrl.signal.aborted) store(data);
-      })
-      .catch((e) => {
-        if (!ctrl.signal.aborted) warn(e.message);
-      });
-    return () => ctrl.abort();
-  }, [props.token, attempt]);
   return (
-    <div className="csWorkspace wrWorkspace fuWorkspace">
-      {error ? (
-        <div className="trLoading" role="alert">
-          {error}
-          <button onClick={() => retry(attempt + 1)}>Réessayer</button>
-        </div>
-      ) : report ? (
-        <Study {...props} data={report} />
-      ) : (
-        <div className="trLoading" role="status">
-          Chargement des comparaisons météo et satellite…
-        </div>
-      )}
-    </div>
+    <WineStudy<Report> token={props.token} scope="wine-fusion">
+      {(data) => <Study {...props} data={data} />}
+    </WineStudy>
   );
 }

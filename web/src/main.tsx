@@ -163,6 +163,7 @@ function App() {
       view === "gel" ||
       view === "stations" ||
       view === "fusion" ||
+      view === "reseau-vigne" ||
       view === "multirisque"
     )
       return "entrainement";

@@ -41,6 +41,7 @@ import { WineFrost } from "./WineFrost";
 import { WineStations } from "./WineStations";
 import { WineRisks } from "./WineRisks";
 import { WineFusion } from "./WineFusion";
+import { WineNetwork } from "./WineNetwork";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -540,9 +541,10 @@ export function Training({ token }: { token: string }) {
   const params = new URLSearchParams(location.search);
   const stations = params.get("view") === "stations";
   const fusion = params.get("view") === "fusion";
+  const network = params.get("view") === "reseau-vigne";
   const initialMode = stations
     ? "gel"
-    : fusion
+    : fusion || network
       ? "multirisque"
       : params.get("view");
   const [active, changeMode] = useState(
@@ -572,7 +574,7 @@ export function Training({ token }: { token: string }) {
     calibration: WineCalibration,
     voisins: WineLocal,
     gel: stations ? WineStations : WineFrost,
-    multirisque: fusion ? WineFusion : WineRisks,
+    multirisque: network ? WineNetwork : fusion ? WineFusion : WineRisks,
   }[mode];
   const specialized = Analysis != null;
   const wineOnly = wineView(mode);
@@ -588,7 +590,7 @@ export function Training({ token }: { token: string }) {
   });
   const [picked, choose] = useState(
     Number(params.get("year")) ||
-      (mode === "gel" || mode === "multirisque" ? 2021 : 2025),
+      (network ? 2024 : mode === "gel" || mode === "multirisque" ? 2021 : 2025),
   );
   const [selected, select] = useState(
     () => departments.find((d) => d.code === params.get("zone"))?.code,
@@ -640,9 +642,35 @@ export function Training({ token }: { token: string }) {
       downloading(false);
     }
   }
+  function openMode(tab: (typeof modes)[number]) {
+    if (wineView(tab[0])) {
+      select(code);
+      set({ ...options, crop: "wine" });
+    }
+    changeMode(tab);
+  }
   return (
     <div className="atWorkspace trWorkspace">
       <div className="fcNav">
+        {Analysis === WineNetwork && (
+          <label className="wnCompactNav">
+            Entraînement
+            <select
+              aria-label="Outil agricole"
+              value={mode}
+              onChange={(event) => {
+                const next = modes.find(([id]) => id === event.target.value);
+                if (next) openMode(next);
+              }}
+            >
+              {modes.map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <div
           className="atSwitch"
           role="group"
@@ -652,13 +680,7 @@ export function Training({ token }: { token: string }) {
             <button
               key={tab[0]}
               aria-pressed={mode === tab[0]}
-              onClick={() => {
-                if (wineView(tab[0])) {
-                  select(code);
-                  set({ ...options, crop: "wine" });
-                }
-                changeMode(tab);
-              }}
+              onClick={() => openMode(tab)}
             >
               {tab[1]}
             </button>
