@@ -14,6 +14,7 @@ type Props = {
   categories?: readonly { label: string; color: string; dark: boolean }[];
   abstention?: { label: string; color: string };
   riskLabel?: string;
+  gap?: { label: string; cuts: readonly [number, number, number] };
   ariaLabel?: string;
 };
 type Department = (typeof departments)[number];
@@ -58,6 +59,7 @@ function scale(
   delta: boolean,
   mode: Props["mode"],
   unit: string,
+  gap?: Props["gap"],
 ): {
   cuts: number[];
   colors: string[];
@@ -65,8 +67,10 @@ function scale(
 } {
   if (mode === "risk") return { cuts: [10, 25, 50, 75], colors: risk };
   if (mode === "event") return { cuts: [1], colors: events };
-  if (mode === "gap")
-    return { cuts: [-10, -5, -1, 1, 5, 10], colors: residual };
+  if (mode === "gap") {
+    const [a, b, c] = gap?.cuts ?? [1, 5, 10];
+    return { cuts: [-c, -b, -a, a, b, c], colors: residual };
+  }
   if (mode === "error") {
     // Keep the same error bands when comparing years or models.
     const [a, b, c] =
@@ -113,6 +117,7 @@ export function HarvestMap({
   categories,
   abstention,
   riskLabel = "Probabilité",
+  gap,
   ariaLabel,
 }: Props) {
   const [hover, inspect] = useState<{
@@ -128,7 +133,7 @@ export function HarvestMap({
           colors: mode === "anomaly" ? anomalies : sequential,
           single: undefined,
         }
-      : scale(values, delta, mode, unit);
+      : scale(values, delta, mode, unit, gap);
   const centered = mode === "error" || mode === "gap" || mode === "anomaly";
   const signed = centered || (!mode && delta);
   const suffix = mode === "risk" || (!mode && delta) ? "%" : unit;
@@ -136,7 +141,7 @@ export function HarvestMap({
     mode === "anomaly"
       ? "Écart à la moyenne"
       : mode === "gap"
-        ? "Risque − multirisque"
+        ? (gap?.label ?? "Risque − multirisque")
         : mode === "error"
           ? "Estimation − observation"
           : "Baisse d’au moins 10 %";

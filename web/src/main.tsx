@@ -144,6 +144,7 @@ function App() {
     if (
       view === "modeles" ||
       view === "backtests" ||
+      view === "comparateur" ||
       view === "parcelles" ||
       view === "saison" ||
       view === "alertes" ||

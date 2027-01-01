@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare July yield forecasts](docs/CROP_COMPARISON.md) for wine, wheat, grain maize, potatoes and carrots. Replay seven seasons, compare six methods and check the separate dated Sentinel-2 vineyard sample.
+
 [Explore the expanded vineyard network](docs/WINE_NETWORK.md) across 35 departments and eight seasons. Compare July forecasts with the original pilot and see which imagery was available in time.
 
 [Test satellite and soil signals against weather forecasts](docs/WINE_FUSION.md) for wine yields. Inspect dated Sentinel-2 vineyard images and compare matched harvests with historical frequencies.

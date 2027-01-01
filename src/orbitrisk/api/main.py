@@ -10,6 +10,7 @@ from orbitrisk.api.atlas import router as atlas_router
 from orbitrisk.api.cadastre import router as cadastre_router
 from orbitrisk.api.catalog import router as catalog_router
 from orbitrisk.api.coverage import router as coverage_router
+from orbitrisk.api.crop_comparison import router as crop_comparison_router
 from orbitrisk.api.dated import router as dated_router
 from orbitrisk.api.fields import router as fields_router
 from orbitrisk.api.france import router as france_router
@@ -51,6 +52,7 @@ app.include_router(signals_router)
 app.include_router(selection_router)
 app.include_router(phenology_router)
 app.include_router(fields_router)
+app.include_router(crop_comparison_router)
 app.include_router(dated_router)
 app.include_router(spring_router)
 app.include_router(coverage_router)

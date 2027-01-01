@@ -115,6 +115,7 @@ export async function archive(
     | "stations"
     | "fusion"
     | "reseau-vigne"
+    | "comparateur"
     | "multirisque" = "parcelles",
 ) {
   const endpoint = {
@@ -131,6 +132,7 @@ export async function archive(
     stations: "wine-stations",
     fusion: "wine-fusion",
     "reseau-vigne": "wine-network",
+    comparateur: "crop-comparison",
     multirisque: "wine-risks",
   } as const;
   const url =
@@ -156,7 +158,8 @@ export async function archive(
   a.href = URL.createObjectURL(await response.blob());
   a.download =
     "orbitrisk-" +
-    (view === "cultures" ||
+    (view === "comparateur" ||
+    view === "cultures" ||
     view === "adate" ||
     view === "printemps" ||
     view === "reseau" ||

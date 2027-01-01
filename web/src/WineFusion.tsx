@@ -15,7 +15,7 @@ import { number, percent, place } from "./harvestData";
 import { months, type Selection } from "./trainingData";
 import { date, rate } from "./wineCalendarData";
 import { points } from "./wineRisksData";
-import { WineStudy } from "./WineStudy";
+import { ComparisonStudy } from "./ComparisonStudy";
 import {
   defaultMethod,
   gap,
@@ -691,8 +691,8 @@ function Study({
 
 export function WineFusion(props: Props) {
   return (
-    <WineStudy<Report> token={props.token} scope="wine-fusion">
+    <ComparisonStudy<Report> token={props.token} scope="wine-fusion">
       {(data) => <Study {...props} data={data} />}
-    </WineStudy>
+    </ComparisonStudy>
   );
 }

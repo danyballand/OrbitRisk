@@ -12,6 +12,8 @@ sur le premier réseau ne se confirme pas.** Les 25 nouvelles zones ajoutent
 la météo avec Sentinel‑2 estime moins bien le risque que la météo seule ou la
 fréquence historique des baisses. Aucune alerte n’est activée.
 
+Les [phases 47 à 51](CROP_COMPARISON.md) reprennent ces mêmes 58 récoltes pour vérifier le recalibrage des probabilités, puis étudient cinq cultures dans une analyse rétrospective distincte.
+
 ## Ce que l’on compare
 
 Pour chaque simulation au 1er juillet, l’événement est une baisse du rendement

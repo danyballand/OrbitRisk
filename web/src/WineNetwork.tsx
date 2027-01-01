@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { HarvestMap } from "./HarvestMap";
 import { VineImagery } from "./VineImagery";
-import { WineStudy } from "./WineStudy";
+import { ComparisonStudy } from "./ComparisonStudy";
 import { archive } from "./cropSceneData";
 import type { Index } from "./fieldsData";
 import { number, percent, place } from "./harvestData";
@@ -634,9 +634,11 @@ function Network({
             </button>
           ))}
         </div>
-        <strong data-dated={panel === "dated"}>
-          Réseau viticole · 1er juillet
-        </strong>
+        <a
+          href={`?view=comparateur&crop=wine&zone=${site.code}&year=${Math.max(2019, year)}`}
+        >
+          Comparer les modèles <ChartNoAxesCombined />
+        </a>
       </div>
       <div className="csControls">
         <label>
@@ -852,12 +854,12 @@ function Network({
 
 export function WineNetwork(props: Props) {
   return (
-    <WineStudy<Report>
+    <ComparisonStudy<Report>
       scope="wine-network"
       token={props.token}
       className="wnWorkspace"
     >
       {(data) => <Network {...props} data={data} />}
-    </WineStudy>
+    </ComparisonStudy>
   );
 }

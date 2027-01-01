@@ -1,15 +1,18 @@
 import { useEffect, useState, type ReactNode } from "react";
+import type { Crop } from "./harvestData";
 import { api } from "./worldData";
 import "./wineFusion.css";
 
-export function WineStudy<T>({
+export function ComparisonStudy<T>({
   token,
   scope,
+  crop = "wine",
   children,
   className = "",
 }: {
   token: string;
-  scope: "wine-fusion" | "wine-network";
+  scope: "wine-fusion" | "wine-network" | "crop-comparison";
+  crop?: Crop;
   children: (report: T) => ReactNode;
   className?: string;
 }) {
@@ -20,7 +23,7 @@ export function WineStudy<T>({
     const ctrl = new AbortController();
     store(undefined);
     warn("");
-    api<T>(token, "wine", ctrl.signal, {}, scope)
+    api<T>(token, crop, ctrl.signal, {}, scope)
       .then((data) => {
         if (!ctrl.signal.aborted) store(data);
       })
@@ -28,7 +31,7 @@ export function WineStudy<T>({
         if (!ctrl.signal.aborted) warn(e.message);
       });
     return () => ctrl.abort();
-  }, [scope, token, attempt]);
+  }, [scope, token, attempt, crop]);
   return (
     <div className={"csWorkspace wrWorkspace fuWorkspace " + className}>
       {error ? (

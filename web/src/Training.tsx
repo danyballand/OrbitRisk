@@ -20,6 +20,7 @@ import {
 } from "./trainingData";
 import "./training.css";
 import { Forecast, type Report } from "./Forecast";
+import { CropComparison } from "./CropComparison";
 import { Backtests } from "./Backtests";
 import { CropScenes } from "./CropScenes";
 import { Season } from "./Season";
@@ -47,6 +48,7 @@ const modes = [
   ["entrainement", "Données", "Jeu de données"],
   ["modeles", "Modèles", "Prévisions rétrospectives"],
   ["backtests", "Backtests", "Évaluation année par année"],
+  ["comparateur", "Comparatif", "Risque de baisse du rendement au 1er juillet"],
   ["parcelles", "Parcelles", "Sentinel-2 et parcelles agricoles"],
   ["saison", "Saison", "Suivi de la végétation de mars à août"],
   ["alertes", "Alertes", "Alertes rétrospectives de baisse du rendement"],
@@ -557,6 +559,7 @@ export function Training({ token }: { token: string }) {
     entrainement: null,
     modeles: null,
     backtests: null,
+    comparateur: CropComparison,
     parcelles: CropScenes,
     saison: Season,
     alertes: Alerts,
@@ -582,7 +585,11 @@ export function Training({ token }: { token: string }) {
     const initial = defaults();
     if (replay || specialized) {
       if (wineOnly) initial.crop = "wine";
-      else if (!params.has("crop") && mode !== "printemps")
+      else if (
+        !params.has("crop") &&
+        mode !== "printemps" &&
+        mode !== "comparateur"
+      )
         initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
     }
@@ -590,7 +597,11 @@ export function Training({ token }: { token: string }) {
   });
   const [picked, choose] = useState(
     Number(params.get("year")) ||
-      (network ? 2024 : mode === "gel" || mode === "multirisque" ? 2021 : 2025),
+      (network || mode === "comparateur"
+        ? 2024
+        : mode === "gel" || mode === "multirisque"
+          ? 2021
+          : 2025),
   );
   const [selected, select] = useState(
     () => departments.find((d) => d.code === params.get("zone"))?.code,
@@ -643,6 +654,7 @@ export function Training({ token }: { token: string }) {
     }
   }
   function openMode(tab: (typeof modes)[number]) {
+    if (tab[0] === "comparateur") select(code);
     if (wineView(tab[0])) {
       select(code);
       set({ ...options, crop: "wine" });
@@ -652,7 +664,7 @@ export function Training({ token }: { token: string }) {
   return (
     <div className="atWorkspace trWorkspace">
       <div className="fcNav">
-        {Analysis === WineNetwork && (
+        {(Analysis === WineNetwork || Analysis === CropComparison) && (
           <label className="wnCompactNav">
             Entraînement
             <select

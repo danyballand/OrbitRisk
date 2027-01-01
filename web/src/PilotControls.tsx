@@ -35,7 +35,8 @@ export function PilotControls({
   year,
   children,
 }: Pick<PilotProps, "token" | "changeCrop" | "select" | "choose" | "code"> & {
-  view: "parcelles" | "saison" | "cultures" | "adate" | "printemps";
+  view:
+    "parcelles" | "saison" | "cultures" | "adate" | "printemps" | "comparateur";
   data: { crop: Crop; version: string };
   choices: Crop[];
   site: Location;
@@ -47,7 +48,7 @@ export function PilotControls({
   const [busy, downloading] = useState(false);
   const [error, warn] = useState("");
   const dated = view === "adate" || view === "printemps";
-  const labels = dated ? crops : parcelCrops;
+  const labels = dated || view === "comparateur" ? crops : parcelCrops;
   async function save() {
     warn("");
     downloading(true);
@@ -77,7 +78,11 @@ export function PilotControls({
           </select>
         </label>
         <label>
-          {dated ? "Département · site central" : "Département · zone pilote"}
+          {view === "comparateur"
+            ? "Département"
+            : dated
+              ? "Département · site central"
+              : "Département · zone pilote"}
           <select
             aria-label="Département étudié"
             value={site.department}
