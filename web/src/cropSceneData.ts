@@ -101,7 +101,8 @@ export async function archive(
     | "fiabilite"
     | "signaux"
     | "selection"
-    | "calendrier" = "parcelles",
+    | "calendrier"
+    | "cultures" = "parcelles",
 ) {
   const url =
     view === "parcelles"
@@ -114,6 +115,7 @@ export async function archive(
           signaux: "signals",
           selection: "selection",
           calendrier: "phenology",
+          cultures: "fields",
         }[view] +
         "/" +
         data.crop +
@@ -125,7 +127,7 @@ export async function archive(
   a.href = URL.createObjectURL(await response.blob());
   a.download =
     "orbitrisk-" +
-    view +
+    (view === "cultures" ? "fields" : view) +
     "-" +
     data.crop +
     "-" +

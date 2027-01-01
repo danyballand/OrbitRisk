@@ -1,0 +1,337 @@
+.fdWorkspace .csControls {
+  grid-template-columns:
+    minmax(0, 1.1fr) minmax(0, 1.65fr) minmax(92px, 0.6fr)
+    minmax(104px, 0.7fr) auto;
+}
+@media (max-width: 740px) {
+  .fdWorkspace .csControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fdWorkspace .csControls label:nth-child(2) {
+    grid-column: span 2;
+    grid-row: 1;
+  }
+}
+.fdBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(390px, 1fr);
+  flex: 1;
+  min-height: 0;
+  font-size: 12px;
+}
+.fdViewer,
+.fdResults {
+  overflow: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.fdViewer,
+.fdResults section {
+  padding: 14px 18px;
+}
+.fdResults {
+  border-left: 1px solid var(--divider);
+}
+.fdResults section + section {
+  border-top: 1px solid var(--divider);
+}
+.fdBody .atLine,
+.fdCaption,
+.fdPair figcaption,
+.fdCount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.fdBody .atLine h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+}
+.fdHead svg {
+  color: var(--sea);
+  width: 19px;
+}
+.fdBody a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--sea);
+  font-weight: 600;
+}
+.fdBody a:hover {
+  text-decoration: underline;
+}
+.fdBody a svg {
+  width: 14px;
+  height: 14px;
+}
+.fdPair,
+.fdDates,
+.fdMonths,
+.fdValues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.phDialog .fdWorkspace .fdDates button,
+.phDialog .fdWorkspace .fdMonths button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 7px 3px;
+  border: 1px solid transparent;
+  background: #f2f5fa;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 500;
+}
+.phDialog .fdWorkspace .fdDates button[aria-pressed="true"],
+.phDialog .fdWorkspace .fdMonths button[aria-pressed="true"] {
+  color: #1845b6;
+  background: #edf2ff;
+  border-color: #6889e4;
+}
+.fdDates b {
+  font-weight: 650;
+}
+.fdDates i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a1aec2;
+}
+.fdDates [data-paired="true"] i {
+  background: var(--sea);
+}
+.fdPair figure {
+  margin: 0;
+  min-width: 0;
+}
+.fdPair figcaption {
+  font-weight: 600;
+  min-height: 24px;
+}
+.fdPair figcaption b {
+  font-size: 16px;
+  color: var(--area);
+  font-variant-numeric: tabular-nums;
+}
+.fdPair figure + figure figcaption b {
+  color: var(--sea);
+}
+.fdImage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  overflow: hidden;
+  color: var(--faint);
+  text-align: center;
+  background: #edf2f7;
+  margin: 5px 0 7px;
+}
+.fdImage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.fdImage .fdEmpty {
+  position: relative;
+  padding: 7px;
+}
+.fdCount,
+.fdCaption {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.fdCount b {
+  font-weight: 600;
+}
+.fdCaption {
+  margin-top: 10px;
+}
+.fdTimeline {
+  border-top: 1px solid var(--divider);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.fdTimeline .atLine span {
+  color: var(--faint);
+}
+.fdMonths {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.phDialog .fdWorkspace .fdMonths button {
+  display: grid;
+  gap: 2px;
+}
+.fdMonths strong {
+  font-size: 15px;
+}
+.fdMonths small {
+  font-size: 11px;
+}
+.fdValues {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.fdValues div {
+  display: grid;
+  align-content: space-between;
+  gap: 4px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #f3f6fa;
+  color: var(--faint);
+}
+.fdValues strong {
+  font-size: 18px;
+  color: var(--area);
+  letter-spacing: -0.4px;
+}
+.fdValues div:nth-child(2) {
+  background: #e8f6f2;
+}
+.fdValues div:nth-child(2) strong {
+  color: var(--sea);
+}
+.fdValues div:last-child strong {
+  color: var(--ink);
+}
+.fdComparison .atLine select {
+  font-size: 12px;
+  padding: 5px 7px;
+}
+.fdComparison table {
+  width: 100%;
+  margin-top: 10px;
+  border-spacing: 0;
+  text-align: right;
+  font-size: 12px;
+}
+.fdComparison th,
+.fdComparison td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--divider);
+}
+.fdComparison th {
+  font-weight: 600;
+}
+.fdComparison thead th {
+  background: #f3f6fb;
+  color: var(--faint);
+  font-size: 11px;
+}
+.fdComparison th:first-child {
+  text-align: left;
+}
+.fdComparison [data-model="zone"] {
+  color: #3553a4;
+  background: #f3f6ff;
+}
+.fdComparison [data-model="crop"] {
+  color: var(--sea);
+  background: #edf9f5;
+}
+.fdGain,
+.fdWorkspace p.fdMuted {
+  display: grid;
+  gap: 3px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  background: #f2f6fa;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.fdGain[data-direction="1"] {
+  background: #e2f5f0;
+  color: #006356;
+}
+.fdGain[data-direction="-1"] {
+  background: #fff3e4;
+  color: #884812;
+}
+.fdNotes summary {
+  margin: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sea);
+}
+.fdNotes small {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+}
+@media (max-width: 1060px) {
+  .fdViewer,
+  .fdResults section {
+    padding: 12px;
+  }
+  .fdCount {
+    font-size: 11px;
+  }
+}
+@media (max-width: 930px), (max-height: 700px) {
+  .fdBody {
+    display: block;
+  }
+  .fdResults,
+  .fdViewer {
+    overflow: visible;
+  }
+  .fdResults {
+    border-left: none;
+    border-top: 1px solid var(--divider);
+  }
+}
+@media (max-width: 530px) {
+  .fdPair,
+  .fdDates {
+    gap: 7px;
+  }
+  .fdPair figcaption,
+  .fdCount {
+    display: grid;
+    gap: 3px;
+  }
+  .fdValues span,
+  .fdComparison table {
+    font-size: 11px;
+  }
+  .fdValues div {
+    padding: 7px;
+  }
+  .fdValues strong {
+    font-size: 16px;
+  }
+  .fdComparison td,
+  .fdComparison th {
+    padding: 7px 3px;
+  }
+  .fdComparison thead th {
+    font-size: 10px;
+  }
+  .fdMonths strong {
+    font-size: 13px;
+  }
+  .fdMonths small {
+    font-size: 10px;
+  }
+  .phDialog .fdWorkspace .fdDates button {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OrbitRisk · Les cultures vues par Sentinel-2</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #152f44;
+        --mid: #425e73;
+        --line: #d6e3e7;
+        --green: #00695e;
+        --wine: #a3373f;
+        --cream: #f2f6f5;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font:
+          15px/1.48 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1120px, 94%);
+        margin: 26px auto 44px;
+      }
+      header,
+      .pair,
+      .heading,
+      .controls,
+      .scale {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        color: var(--green);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.7px;
+      }
+      header b::before {
+        content: "";
+        display: inline-block;
+        width: 11px;
+        height: 19px;
+        border: 4px solid currentColor;
+        border-radius: 90% 30%;
+        transform: rotate(-25deg);
+        vertical-align: -5px;
+        margin-right: 10px;
+      }
+      h1 {
+        font-size: clamp(26px, 3vw, 38px);
+        letter-spacing: -1.3px;
+        line-height: 1.13;
+        margin: 23px 0 10px;
+      }
+      h2 {
+        font-size: 19px;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+      p,
+      footer,
+      small {
+        color: var(--mid);
+      }
+      p {
+        margin: 6px 0;
+      }
+      section {
+        padding: 20px 22px;
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      label {
+        color: var(--mid);
+        font-size: 13px;
+      }
+      select {
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        display: block;
+        margin-top: 3px;
+        padding: 8px 14px 8px 10px;
+        border: 1px solid #b9ccd3;
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        min-width: 118px;
+      }
+      .controls {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 9px 16px;
+      }
+      .heading {
+        flex-wrap: wrap;
+      }
+      .heading .controls {
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin: 14px 0;
+      }
+      td,
+      th {
+        padding: 9px 8px;
+        text-align: right;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mid);
+      }
+      th:first-child {
+        text-align: left;
+      }
+      tbody th {
+        font-size: 14px;
+        color: var(--ink);
+      }
+      button {
+        cursor: pointer;
+        background: none;
+        text-align: left;
+        font: inherit;
+        border: 0;
+        color: var(--green);
+        padding: 4px 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      tr[data-current="true"] {
+        background: #e8f4f1;
+      }
+      .pos {
+        color: var(--green);
+        font-weight: 700;
+      }
+      .neg {
+        color: var(--wine);
+        font-weight: 700;
+      }
+      .note,
+      footer {
+        font-size: 13px;
+      }
+      #status {
+        border-left: 3px solid #228a7f;
+        padding-left: 12px;
+        margin: 12px 0 0;
+      }
+      .study {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 28px;
+        align-items: center;
+        margin-top: 15px;
+      }
+      .pair {
+        align-items: flex-start;
+        gap: 10px;
+      }
+      figure {
+        margin: 0;
+        width: calc(50% - 5px);
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border: 1px solid #c5d9dc;
+        border-radius: 9px;
+        background: #eef2f4;
+        image-rendering: pixelated;
+      }
+      figcaption {
+        font-size: 13px;
+        margin: 5px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+      figcaption b {
+        font-size: 16px;
+      }
+      .scale {
+        font-size: 12px;
+        color: var(--mid);
+        margin: 5px auto;
+        width: 85%;
+      }
+      .scale i {
+        height: 8px;
+        flex: 1;
+        border-radius: 6px;
+      }
+      #evidence {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 14px;
+      }
+      #source {
+        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+      #photoTitle {
+        font-size: 18px;
+        font-weight: 650;
+        color: var(--ink);
+      }
+      footer {
+        margin-top: 20px;
+      }
+      td span {
+        display: none;
+      }
+      [hidden] {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .study {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+        .pair {
+          max-width: 560px;
+          margin: 0 auto;
+        }
+        .scale {
+          max-width: 430px;
+        }
+        table {
+          font-size: 13px;
+        }
+        td,
+        th {
+          padding: 7px 3px;
+        }
+      }
+      @media (max-width: 740px) {
+        section {
+          padding: 14px;
+        }
+        form label {
+          flex: 1 1 36%;
+        }
+        select {
+          width: 100%;
+          min-width: 0;
+          padding: 7px 3px;
+        }
+        .controls {
+          gap: 7px;
+        }
+        .heading {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        header span {
+          text-align: right;
+          font-size: 11px;
+        }
+        body {
+          font-size: 14px;
+        }
+        table,
+        tbody,
+        td,
+        th {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          height: 1px;
+          width: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        tbody tr {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: end;
+          gap: 6px 12px;
+          border-top: 1px solid var(--line);
+          padding: 8px;
+        }
+        td,
+        th {
+          text-align: left;
+          border: 0;
+          padding: 0;
+        }
+        tbody th {
+          grid-column: 1/-1;
+        }
+        td span {
+          display: block;
+          font-size: 11px;
+          font-weight: 500;
+          color: var(--mid);
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          width: 100%;
+          margin: 0;
+        }
+        section {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>OrbitRisk</b
+        ><span>Sentinel-2 · France métropolitaine · 2018–2025</span>
+      </header>
+      <h1>Que change la délimitation des cultures ?</h1>
+      <p>
+        On compare la même image sur un carré de 2,56 km de côté et à
+        l’intérieur des parcelles de la culture déclarée. L’objectif est de
+        prévoir une baisse du rendement départemental d’au moins 10 % par
+        rapport aux cinq récoltes précédentes.
+      </p>
+      <section>
+        <div class="heading">
+          <h2>Erreur de prévision sur les mêmes récoltes</h2>
+          <form class="controls">
+            <label
+              >Prévision au<select id="issue">
+                <option value="5">1ᵉʳ mai</option>
+                <option value="6">1ᵉʳ juin</option>
+                <option value="7" selected>1ᵉʳ juillet</option>
+                <option value="8">1ᵉʳ août</option>
+              </select></label
+            >
+            <label
+              >Campagnes comparées<select id="scope">
+                <option value="all">2022–2025</option>
+                <option>2022</option>
+                <option>2023</option>
+                <option>2024</option>
+                <option>2025</option>
+              </select></label
+            >
+          </form>
+        </div>
+        <p class="note">
+          Le score de Brier mesure l’erreur des probabilités. Plus il est bas,
+          mieux c’est. Les trois colonnes précédées de « + » ajoutent des
+          mesures à la météo.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Culture</th>
+              <th>Cas</th>
+              <th>Baisses</th>
+              <th>Fréquence</th>
+              <th>Météo</th>
+              <th>+ MODIS</th>
+              <th>+ Zone entière</th>
+              <th>+ Parcelles</th>
+              <th>Gain du masque</th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p class="note">
+          <b class="pos">Un gain positif</b> indique une erreur plus faible sur
+          les parcelles. <b class="neg">Un gain négatif</b> indique une erreur
+          plus forte. Un tiret signale une comparaison impossible.
+        </p>
+        <p id="status" aria-live="polite"></p>
+      </section>
+      <section>
+        <div class="heading">
+          <h2>Une acquisition, deux mesures</h2>
+          <form class="controls">
+            <label
+              >Culture illustrée<select id="crop">
+                <option value="wheat">Blé tendre</option>
+                <option value="wine">Vigne</option>
+                <option value="maize">Maïs grain</option>
+                <option value="potato">Pomme de terre</option>
+                <option value="carrot">Carotte</option>
+              </select></label
+            >
+            <label
+              >Année de l’image<select id="year">
+                <option>2022</option>
+                <option>2023</option>
+                <option>2024</option>
+                <option selected>2025</option>
+              </select></label
+            >
+            <label
+              >Indice<select id="idx">
+                <option value="ndvi">Végétation · NDVI</option>
+                <option value="ndmi">Humidité · NDMI</option>
+              </select></label
+            >
+          </form>
+        </div>
+        <div class="study">
+          <div id="pictures">
+            <div class="pair">
+              <figure>
+                <img id="zone" alt="Indice sur toute la zone" />
+                <figcaption>Zone entière <b id="zValue"></b></figcaption>
+              </figure>
+              <figure>
+                <img id="field" alt="Même indice sur les parcelles déclarées" />
+                <figcaption>Parcelles <b id="fValue"></b></figcaption>
+              </figure>
+            </div>
+            <div class="scale">
+              <span id="min"></span><i id="scale"></i><span id="max"></span>
+            </div>
+          </div>
+          <div>
+            <p id="photoTitle"></p>
+            <p id="observation"></p>
+            <p id="source"></p>
+            <p class="note">
+              Exemple choisi pour son nombre de cellules claires dans la
+              culture, indépendamment du rendement. Le site peut changer d’un
+              mois à l’autre. Les pixels gris foncé sont invalides et le fond
+              clair est hors culture.
+            </p>
+            <div id="evidence"></div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <p>
+          La simulation utilise le mois qui se termine un mois entier avant
+          l’échéance. Pour chaque mois observé, les moyennes des deux zones
+          utilisent les mêmes dates admissibles. Au moins 25 cellules claires de
+          20 m et 60 % de couverture sont requises sur chaque surface.
+        </p>
+        <p>
+          Les calculs excluent la région évaluée et utilisent les récoltes au
+          plus tard jusqu’à N−2. Les données révisées, les déclarations de
+          culture connues après coup et les faibles effectifs limitent la portée
+          des résultats. Une simulation d’août peut suivre la récolte.
+        </p>
+        <p>
+          Produits Copernicus Sentinel modifiés · Registre parcellaire graphique
+          IGN / ASP. Les cinq archives par culture contiennent les mesures, les
+          données géographiques et les sources.
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __CROPS_DATA__
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const data = JSON.parse(el("data").textContent);
+      const names = [...el("crop").options].map((o) => [
+        o.value,
+        o.textContent,
+      ]);
+      const titles = [...document.querySelectorAll("thead th")].slice(1);
+      const fmt = (v, d = 4) =>
+        v == null
+          ? "—"
+          : v.toLocaleString("fr-FR", {
+              minimumFractionDigits: d,
+              maximumFractionDigits: d,
+            });
+      const sign = (v, d = 4) => (v > 0 ? "+" : "") + fmt(v, d);
+      const dates = new Intl.DateTimeFormat("fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+      const obsNames = ["mars", "avril", "mai", "juin"];
+      function draw() {
+        const issue = Number(el("issue").value),
+          scope = el("scope").value,
+          crop = el("crop").value,
+          year = el("year").value,
+          idx = el("idx").value;
+        const observed = issue - 2;
+        const summary = (key) =>
+          data[key].summary.find((s) => s.month === issue);
+        const stats = (key) =>
+          scope === "all" ? summary(key).scores : summary(key).annual[scope];
+        el("results").innerHTML = names
+          .map(([key, label]) => {
+            const s = stats(key);
+            const values = [
+              s.n,
+              s.positives,
+              fmt(s.frequency_brier),
+              ...["weather", "modis", "zone", "crop"].map((m) =>
+                fmt(s.methods[m].brier),
+              ),
+              sign(s.gain),
+            ];
+            return `<tr data-current="${key === crop}"><th scope="row"><button data-crop="${key}" aria-pressed="${key === crop}">${label}</button></th>${values.map((v, i) => `<td class="${i === 7 ? (s.gain > 0 ? "pos" : s.gain < 0 ? "neg" : "") : ""}"><span>${titles[i].textContent}</span>${v}</td>`).join("")}</tr>`;
+          })
+          .join("");
+        const s = stats(crop);
+        const label = el("crop").selectedOptions[0].textContent;
+        const counts = (k) => {
+          const { tp, fp } = s.methods[k];
+          return (
+            tp +
+            " détection" +
+            (tp > 1 ? "s" : "") +
+            " et " +
+            fp +
+            (fp > 1 ? " fausses alertes" : " fausse alerte")
+          );
+        };
+        el("status").textContent = s.n
+          ? label +
+            " · Au seuil de 50 %, le modèle utilisant les parcelles donne " +
+            counts("crop") +
+            ", contre " +
+            counts("zone") +
+            " pour la zone entière." +
+            (s.positives === 0
+              ? " Aucune baisse réelle sur cet échantillon."
+              : "")
+          : label + " · Aucun test comparable pour cette sélection.";
+        const declines = Object.entries(summary(crop).annual).filter(
+          ([, a]) => a.positives,
+        );
+        const detected = declines.filter(([, a]) => a.methods.crop.tp);
+        if (scope === "all" && declines.length > 1 && detected.length === 1) {
+          el("status").textContent +=
+            " Le modèle sur parcelles a repéré des baisses uniquement en " +
+            detected[0][0] +
+            ", sur " +
+            declines.length +
+            " campagnes avec des baisses.";
+        }
+        const example = data[crop].examples[observed][year];
+        el("pictures").hidden = !example;
+        el("photoTitle").textContent = example
+          ? example.name +
+            " (" +
+            example.code +
+            ") · " +
+            dates.format(new Date(example.date))
+          : "Aucune paire admissible en " +
+            obsNames[observed - 3] +
+            " " +
+            year +
+            ".";
+        el("source").textContent = example ? example.scene : "";
+        el("observation").textContent = "";
+        if (example) {
+          el("zone").src =
+            "data:image/png;base64," + example.pictures[idx + "_zone"];
+          el("field").src =
+            "data:image/png;base64," + example.pictures[idx + "_crop"];
+          el("zValue").textContent = fmt(example.zone[idx], 3);
+          el("fValue").textContent = fmt(example.crop[idx], 3);
+          el("observation").textContent =
+            "Écart de " +
+            sign(example.crop[idx] - example.zone[idx], 3) +
+            " sur cette image. La culture compte " +
+            fmt(example.crop.valid_pixels, 0) +
+            " cellules claires sur " +
+            fmt(example.crop.pixels, 0) +
+            ", soit " +
+            fmt(example.crop.coverage_pct, 1) +
+            " % de couverture.";
+          const green = idx === "ndvi";
+          el("min").textContent = green ? "−1" : "−0,5";
+          el("max").textContent = green ? "1" : "0,5";
+          el("scale").style.background = green
+            ? "linear-gradient(90deg,#29476b,#9f7454 40%,#e2b780 50%,#ece4a0 60%,#96c65b 70%,#198156 90%,#06433f)"
+            : "linear-gradient(90deg,#9f542b,#e8deb9,#087786)";
+        }
+        const gains = Object.values(summary(crop).without_year)
+          .map((s) => s.gain)
+          .filter((v) => v != null);
+        el("evidence").textContent =
+          data[crop].sites +
+          " sites étudiés. " +
+          data[crop].note +
+          (gains.length === 4
+            ? " Sur 2022–2025, en retirant chaque année à tour de rôle, le gain va de " +
+              sign(Math.min(...gains)) +
+              " à " +
+              sign(Math.max(...gains)) +
+              "."
+            : "");
+      }
+      el("results").addEventListener("click", (event) => {
+        const target = event.target.closest("[data-crop]");
+        if (target) {
+          el("crop").value = target.dataset.crop;
+          draw();
+          el("results")
+            .querySelector("[aria-pressed=true]")
+            .focus({ preventScroll: true });
+        }
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "scope") {
+          el("year").disabled = el("scope").value !== "all";
+          if (el("year").disabled) el("year").value = el("scope").value;
+        }
+        draw();
+      });
+      draw();
+    </script>
+  </body>
+</html>

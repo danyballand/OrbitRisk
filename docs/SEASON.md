@@ -6,6 +6,9 @@ les pixels effectivement observés à deux dates. Le graphique suit six mois
 et la grille compare les huit campagnes, de 2018 à 2025. Le sélecteur
 **Valeurs** permet de retrouver la mesure derrière un écart.
 
+La vue [Cultures](FIELDS.md) étend la comparaison à 30 sites de mars à juin.
+Elle mesure l’effet du découpage des parcelles sur les prévisions à dates identiques.
+
 À Villars, les 9 et 16 mai 2025, respectivement 4 091 et 4 361 cellules
 de blé tendre sont exploitables sur 4 361. Le NDVI passe de 0,886 à 0,856.
 Sa moyenne de mai atteint 0,871 et le NDMI moyen atteint 0,526. Le

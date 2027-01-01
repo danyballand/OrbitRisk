@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { type Crop, crops, place, number } from "./harvestData";
 import type { Selection } from "./trainingData";
@@ -33,14 +33,16 @@ export function PilotControls({
   code,
   years,
   year,
+  children,
 }: Pick<PilotProps, "token" | "changeCrop" | "select" | "choose" | "code"> & {
-  view: "parcelles" | "saison";
+  view: "parcelles" | "saison" | "cultures";
   data: { crop: Crop; version: string };
   choices: Crop[];
   site: Location;
   sites: Location[];
   year: number;
   years: number[];
+  children?: ReactNode;
 }) {
   const [busy, downloading] = useState(false);
   const [error, warn] = useState("");
@@ -101,12 +103,13 @@ export function PilotControls({
             ))}
           </select>
         </label>
+        {children}
         <button
           className="atPrimary"
           onClick={save}
           disabled={busy}
           title={
-            view === "saison"
+            view !== "parcelles"
               ? "Séries et résultats pour cette culture"
               : "Toutes les zones de cette culture · GeoTIFF, CSV et sources"
           }

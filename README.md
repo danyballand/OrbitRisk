@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare Sentinel-2 over whole sites and declared crops](docs/FIELDS.md) across 30 sites. Inspect paired vegetation and moisture maps, then check yield predictions against 243 departmental harvests.
+
 [Compare early crop monitoring strategies](docs/PHENOLOGY.md) on seven harvest seasons. Explore thermal time, local MODIS trajectories and the trade-off between inspections and missed yield declines.
 
 [Select yield models and audit abstentions](docs/SELECTION.md) across five crops. Check the first warning date for each harvest, missed declines and false alarms against a historical baseline.

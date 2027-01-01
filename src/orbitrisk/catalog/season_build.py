@@ -23,6 +23,24 @@ def _digest(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def read_bands(folder: Path, scene: Data, month: int, half: int, item: Data) -> tuple[Data, Data]:
+    # An absent download is a build error, not a meteorological gap.
+    with np.load(folder / f"{month}-{half}.npz", allow_pickle=False) as arrays:
+        metadata = json.loads(str(arrays["metadata"].item()))
+        bands = {k: arrays[k] for k in parcel_imagery._bands(True)}
+    day = parcel_imagery._check(item, season=True)
+    if (
+        metadata["id"] != item["id"]
+        or metadata["date"] != day.isoformat()
+        or metadata["crs"] != scene["crs"]
+        or metadata["transform"] != scene["transform"]
+        or (day.year, day.month, 1 if day.day <= 15 else 2) != (scene["year"], month, half)
+        or any(metadata["source"]["urls"][k] != item["assets"][k]["href"] for k in bands)
+    ):
+        raise ValueError(f"Acquisition différente du catalogue dans {folder}.")
+    return metadata, bands
+
+
 def _observation(
     archive: ZipFile,
     sources: Data,
@@ -49,20 +67,7 @@ def _observation(
             ndmi=None,
             status="missing",
         )
-    # An absent download is a build error, not a meteorological gap.
-    with np.load(folder / f"{month}-{half}.npz", allow_pickle=False) as arrays:
-        metadata = json.loads(str(arrays["metadata"].item()))
-        bands = {k: arrays[k] for k in parcel_imagery._bands(True)}
-    day = parcel_imagery._check(item, season=True)
-    if (
-        metadata["id"] != item["id"]
-        or metadata["date"] != day.isoformat()
-        or metadata["crs"] != scene["crs"]
-        or metadata["transform"] != scene["transform"]
-        or (day.year, day.month, 1 if day.day <= 15 else 2) != (scene["year"], month, half)
-        or any(metadata["source"]["urls"][k] != item["assets"][k]["href"] for k in bands)
-    ):
-        raise ValueError(f"Acquisition différente du catalogue dans {folder}.")
+    metadata, bands = read_bands(folder, scene, month, half, item)
     summary, grids = season_metrics.measure_maps(mask, **bands)
     key = f"{crop}/{scene['image_key']}/{month}-{half}"
     raw = grids.tobytes()

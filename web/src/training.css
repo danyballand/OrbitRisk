@@ -35,20 +35,23 @@
   }
   .trWorkspace .fcNav .atSwitch {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
   }
   .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+    flex: 1 0 15%;
     padding-inline: 2px;
     font-size: 11px;
   }
 }
-@media (max-width: 410px) {
-  .trWorkspace .fcNav .atSwitch {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 510px) {
+  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+    flex-basis: 23%;
   }
-  .trWorkspace .fcNav .atSwitch button:last-child {
-    grid-column: 1 / -1;
+}
+@media (max-width: 380px) {
+  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+    flex-basis: 30%;
   }
 }
 .trWorkspace {

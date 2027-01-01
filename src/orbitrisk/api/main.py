@@ -9,6 +9,7 @@ from orbitrisk.api.analogues import router as analogues_router
 from orbitrisk.api.atlas import router as atlas_router
 from orbitrisk.api.cadastre import router as cadastre_router
 from orbitrisk.api.catalog import router as catalog_router
+from orbitrisk.api.fields import router as fields_router
 from orbitrisk.api.france import router as france_router
 from orbitrisk.api.phenology import router as phenology_router
 from orbitrisk.api.phenomena import router as phenomena_router
@@ -36,6 +37,7 @@ app.include_router(reliability_router)
 app.include_router(signals_router)
 app.include_router(selection_router)
 app.include_router(phenology_router)
+app.include_router(fields_router)
 app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)

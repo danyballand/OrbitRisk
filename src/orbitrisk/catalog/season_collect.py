@@ -14,6 +14,7 @@ from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 
+from orbitrisk.catalog import harvest
 from orbitrisk.catalog import parcel_imagery as imagery
 from orbitrisk.catalog.parcel_sites import SITES, YEARS
 
@@ -83,15 +84,19 @@ def select(items: list[Row], year: int, grid: Row) -> dict[tuple[int, int], Row]
     return best
 
 
-def grids() -> dict[tuple[str, int], Row]:
-    result = {}
+def grids(*, fields: bool = False) -> dict[tuple[str, int], Row]:
+    result: dict[tuple[str, int], Row] = {}
     with ZipFile(Path(__file__).with_name("parcel_scenes.zip")) as z:
-        for crop, codes in PILOTS.items():
+        for crop in harvest.LABELS if fields else PILOTS:
             for site in json.loads(z.read(f"{crop}.json"))["sites"]:
                 code = site["department"]
-                if code in codes:
+                if fields or code in PILOTS[crop]:
                     for scene in site["scenes"]:
-                        result[code, scene["year"]] = {k: scene[k] for k in ("crs", "transform")}
+                        grid = {k: scene[k] for k in ("crs", "transform")}
+                        if result.setdefault((code, scene["year"]), grid) != grid:
+                            raise ValueError(f"{code} · grilles de parcelles incompatibles.")
+    if fields and set(result) != {(code, year) for code in SITES for year in YEARS}:
+        raise ValueError("Grilles de parcelles incomplètes.")
     return result
 
 
@@ -115,7 +120,7 @@ def _cached(file: Path, item: Row, grid: Row) -> bool:
         return False
 
 
-def collect(code: str, year: int, grid: Row) -> None:
+def collect(code: str, year: int, grid: Row, *, months: tuple[int, ...] = MONTHS) -> None:
     _, lon, lat = SITES[code]
     dest = ROOT / f"{code}-{year}"
     dest.mkdir(parents=True, exist_ok=True)
@@ -136,6 +141,8 @@ def collect(code: str, year: int, grid: Row) -> None:
             tmp.write(json.dumps(list(slots.values()), allow_nan=False).encode())
         Path(tmp.name).replace(index)
     for (month, half), item in sorted(slots.items()):
+        if month not in months:
+            continue
         file = dest / f"{month}-{half}.npz"
         if _cached(file, item, grid):
             continue
@@ -153,15 +160,17 @@ def collect(code: str, year: int, grid: Row) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 17))
+    parser.add_argument(
+        "--fields", action="store_true", help="Les 30 sites de Cultures de mars à juin."
+    )
     args = parser.parse_args()
-    grid = grids()
+    grid = grids(fields=args.fields)
+    months = (3, 4, 5, 6) if args.fields else MONTHS
     failed = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {
-            pool.submit(collect, code, y, grid[code, y]): (code, y)
-            for y in reversed(YEARS)
-            for codes in PILOTS.values()
-            for code in codes
+            pool.submit(collect, code, y, grid[code, y], months=months): (code, y)
+            for code, y in sorted(grid, key=lambda k: (-k[1], k[0]))
         }
         for job in as_completed(futures):
             try:
