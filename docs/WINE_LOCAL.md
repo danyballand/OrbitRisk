@@ -7,6 +7,9 @@ de juillet, l’erreur moyenne des probabilités reste presque identique.
 Le classement et la capacité à déclencher des alertes utiles doivent donc
 être évalués séparément.
 
+La [phase 42](WINE_FROST.md) examine les mêmes cellules de vigne sur des
+images Sentinel‑2 prises de part et d’autre d’un épisode de gel en station.
+
 [Comparer la Gironde et les Landes en juillet 2025](http://127.0.0.1:8000/map/?view=voisins&crop=wine&zone=33&year=2025&month=7&panel=dated&model=frost&neighbor=40)
 dans **Entraînement → Voisins**. Les points de référence sont distants
 de 97,6 km. La météo brute place les Landes juste devant la Gironde

@@ -23,7 +23,7 @@
 .trWorkspace .fcNav .atSwitch {
   flex-shrink: 0;
 }
-@media (min-width: 1161px) and (max-width: 1360px) {
+@media (min-width: 1191px) and (max-width: 1390px) {
   .trWorkspace .fcNav > span {
     display: none;
   }
@@ -36,7 +36,7 @@
     font-size: 11.5px;
   }
 }
-@media (max-width: 1160px) {
+@media (max-width: 1190px) {
   .trWorkspace .fcNav > span {
     display: none;
   }

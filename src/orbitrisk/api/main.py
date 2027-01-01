@@ -25,6 +25,7 @@ from orbitrisk.api.surveys import router as surveys_router
 from orbitrisk.api.vineyards import router as vineyards_router
 from orbitrisk.api.wine_calendar import router as wine_calendar_router
 from orbitrisk.api.wine_calibration import router as wine_calibration_router
+from orbitrisk.api.wine_frost import router as wine_frost_router
 from orbitrisk.api.wine_local import router as wine_local_router
 from orbitrisk.api.wine_models import router as wine_models_router
 from orbitrisk.api.world import router as world_router
@@ -52,6 +53,7 @@ app.include_router(coverage_router)
 app.include_router(vineyards_router)
 app.include_router(wine_calendar_router)
 app.include_router(wine_calibration_router)
+app.include_router(wine_frost_router)
 app.include_router(wine_local_router)
 app.include_router(wine_models_router)
 app.include_router(cadastre_router)
