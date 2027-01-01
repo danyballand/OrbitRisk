@@ -1,13 +1,23 @@
-# Observatoire agricole · phases 52 à 56
+# Observatoire agricole · phases 52 à 61
 
 Lancer `./scripts/cadastre-local serve` depuis le dépôt sur le Mac configuré,
 puis ouvrir [Évolutions → Observatoire](http://127.0.0.1:8000/map/?view=observatoire).
 Chaque onglet conserve les paramètres de l’étude dans l’adresse. Pour
 consulter les mêmes données sans serveur, ouvrir `bilan.html` dans le dossier
-extrait de l’archive. Garder les onze ZIP à côté du fichier HTML pour pouvoir
+extrait de l’archive. Garder les douze ZIP à côté du fichier HTML pour pouvoir
 télécharger les données.
 
-## Trois questions à explorer
+## Quatre questions à explorer
+
+### Où les changements se maintiennent-ils sur deux décennies ?
+
+[Explorer les territoires](http://127.0.0.1:8000/map/?view=observatoire&tab=territoires&profile=pinot&layer=persistent&cell=4049).
+Choisir un profil, zoomer sur une zone puis consulter les écarts selon la
+pondération de la température. La [grille de la phase 57](EARTH_GRID.md)
+retient 2 598 mailles terrestres avec des observations suffisantes.
+Les [phases 58 et 59](EARTH_SHIFT.md) distinguent les changements
+persistants. Les [phases 60 et 61](CLIMATE_TERRITORIES.md) permettent d’explorer
+la carte et de comparer les résultats aux points et aux études régionales.
 
 ### Le climat se rapproche-t-il des besoins d’une culture ?
 
@@ -58,10 +68,11 @@ installées, exécuter depuis la racine du dépôt les commandes suivantes.
 python -m orbitrisk.catalog.climate_shift_build
 python -m orbitrisk.catalog.parcel_change_build --verify
 python -m pytest -q tests/unit/test_{climate_shift,parcel_change,crop_robustness,observatory}.py
-python scripts/observatory_benchmark.py --output reports/phases52-56
+python -m pytest -q tests/unit/test_earth*.py
+python scripts/observatory_benchmark.py --output reports/phases57-61
 ```
 
 Le rapport embarque les données et les images. Les téléchargements associés
 contiennent les tables de résultats, les sources et, selon l’étude, les
-points GeoJSON ou les rasters GeoTIFF. Les trois fiches de méthode décrivent
+géométries GeoJSON ou les rasters GeoTIFF. Les fiches de méthode décrivent
 les routes de l’API locale, les unités et les règles de comparaison.

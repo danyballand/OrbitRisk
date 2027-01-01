@@ -1,0 +1,95 @@
+.obRoot .earthCheck {
+  margin: 0 18px 18px;
+  border: 1px solid var(--divider);
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--faint);
+}
+.earthCheck header,
+.earthCheck > div {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.earthCheck header {
+  align-items: center;
+  margin-bottom: 12px;
+}
+@media (min-width: 851px) {
+  .obRoot .earthCheck header select {
+    width: 265px;
+  }
+}
+.earthCheck h3 {
+  margin: 0;
+  color: var(--ink, #192f4e);
+  font-size: 17px;
+}
+.earthCheck p {
+  margin: 0 0 8px;
+}
+.earthCheck > div > div {
+  flex: 1;
+  min-width: 0;
+}
+.ecRows {
+  max-height: 310px;
+  overflow: auto;
+}
+.earthCheck table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.earthCheck td,
+.earthCheck th {
+  padding: 7px;
+  text-align: right;
+  border-bottom: 1px solid var(--divider);
+}
+.earthCheck thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f5fa;
+}
+.earthCheck th:first-child {
+  text-align: left;
+}
+.phDialog .earthCheck tbody button:not(.maplibregl-ctrl button) {
+  background: transparent;
+  color: var(--sea);
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+  font-weight: 650;
+}
+@media (max-width: 850px) {
+  .obRoot .earthCheck {
+    margin: 0 8px 12px;
+    padding: 12px;
+    font-size: 12px;
+  }
+  .earthCheck header,
+  .earthCheck > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .earthCheck td,
+  .earthCheck th {
+    padding: 6px 3px;
+    font-size: 11px;
+  }
+  .earthCheck .ecRows {
+    flex: auto;
+  }
+}

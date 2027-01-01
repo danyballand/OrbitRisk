@@ -2,7 +2,9 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
-[Open the agricultural observatory](docs/OBSERVATORY.md) to compare 44 growing seasons at 28 international sites, follow 1,854 French field footprints in Sentinel-2 imagery and test the stability of yield forecasts across years and regions.
+[Map persistent shifts in climate suitability](docs/CLIMATE_TERRITORIES.md) across 2,598 land cells over 44 growing seasons. Compare four crop profiles with regional studies and 28 international reference points.
+
+[Open the agricultural observatory](docs/OBSERVATORY.md) to follow 1,854 French field footprints in Sentinel-2 imagery and test the stability of yield forecasts across years and regions.
 
 [Compare July yield forecasts](docs/CROP_COMPARISON.md) for wine, wheat, grain maize, potatoes and carrots. Replay seven seasons, compare six methods and check the separate dated Sentinel-2 vineyard sample.
 

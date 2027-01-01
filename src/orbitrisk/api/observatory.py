@@ -8,12 +8,13 @@ from fastapi import APIRouter, Depends, Header, Response
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
-from orbitrisk.catalog import climate_shift, crop_robustness, harvest, parcel_change
+from orbitrisk.catalog import climate_shift, crop_robustness, earth, harvest, parcel_change
 from orbitrisk.timeseries import forecast
 
 router = APIRouter(
     prefix="/v2/observatory", dependencies=[Depends(require_api_key), Depends(local)]
 )
+Single = Literal["climate", "earth"]
 Study = Literal["parcels", "reliability"]
 
 
@@ -24,18 +25,24 @@ def _data(study: Study, crop: harvest.Crop) -> dict[str, Any]:
 
 
 @lru_cache(maxsize=12)
-def _body(study: Study | None, crop: harvest.Crop | None, version: str) -> bytes:
-    data = _data(study, crop) if study and crop else climate_shift.report()
+def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
+    if study == "earth":
+        data = earth.report()
+    elif study == "climate":
+        data = climate_shift.report()
+    else:
+        assert crop is not None
+        data = _data(study, crop)
     return forecast._json(data)
 
 
 @lru_cache(maxsize=12)
-def _compressed(study: Study | None, crop: harvest.Crop | None, version: str) -> bytes:
+def _compressed(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
     return gzip.compress(_body(study, crop, version), compresslevel=3, mtime=0)
 
 
 def _response(
-    study: Study | None, crop: harvest.Crop | None, version: str, encoding: str
+    study: Study | Single, crop: harvest.Crop | None, version: str, encoding: str
 ) -> Response:
     headers = {"Vary": "Accept-Encoding", "Cache-Control": "no-store"}
     compress = "gzip" in (v.strip().lower() for v in encoding.split(","))
@@ -59,12 +66,22 @@ def _zip(name: str, version: str, data: bytes) -> Response:
 
 @router.get("/climate")
 def climate(accept_encoding: str = Header(default="")) -> Response:
-    return _response(None, None, climate_shift.report()["version"], accept_encoding)
+    return _response("climate", None, climate_shift.report()["version"], accept_encoding)
 
 
 @router.get("/climate/export")
 def climate_archive() -> Response:
     return _zip("climate", climate_shift.report()["version"], climate_shift.bundle())
+
+
+@router.get("/earth")
+def territories(accept_encoding: str = Header(default="")) -> Response:
+    return _response("earth", None, earth.report()["version"], accept_encoding)
+
+
+@router.get("/earth/export")
+def territories_archive() -> Response:
+    return _zip("earth", earth.report()["version"], earth.bundle())
 
 
 @router.get("/{study}/{crop}")

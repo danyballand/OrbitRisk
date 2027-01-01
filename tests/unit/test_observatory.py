@@ -1,4 +1,4 @@
-"""Authenticated local access and correspondence between the three views and exports."""
+"""Authenticated local access and correspondence between the views and exports."""
 
 import hashlib
 import io
@@ -13,7 +13,7 @@ from orbitrisk.api.main import app
 from orbitrisk.catalog import climate_shift, crop_robustness, harvest, parcel_change
 
 BASE = "/v2/observatory/"
-PATHS = ("climate", "parcels/carrot", "reliability/wine")
+PATHS = ("climate", "earth", "parcels/carrot", "reliability/wine")
 
 
 @pytest.fixture

@@ -1,0 +1,158 @@
+.obGrid .esChart {
+  aspect-ratio: 2.25;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e2eff7;
+  isolation: isolate;
+}
+.esChart canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+.esChart canvas:active {
+  cursor: grabbing;
+}
+.esChart canvas:focus-visible {
+  outline: 3px solid #264fc4;
+  outline-offset: -3px;
+}
+.esZoom {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  padding: 2px;
+  gap: 1px;
+  background: white;
+  border: 1px solid #ccdbea;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px #24364e1a;
+}
+.phDialog .obGrid .esZoom button:not(.maplibregl-ctrl button) {
+  display: grid;
+  place-items: center;
+  color: #234465;
+  background: white;
+  padding: 5px;
+  border-radius: 5px;
+}
+.phDialog .obGrid .esZoom button:hover:not(.maplibregl-ctrl button) {
+  background: #e9f2f8;
+}
+.esZoom button:disabled {
+  opacity: 0.4;
+}
+.esZoom svg {
+  width: 16px;
+  height: 16px;
+}
+.esCredit {
+  color: #334e6b;
+  background: #ffffffc9;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 2px 5px;
+  border-top-left-radius: 5px;
+  font-size: 9px;
+  pointer-events: none;
+}
+.esTip {
+  position: absolute;
+  background: #152f4c;
+  box-shadow: 0 2px 5px #1e395827;
+  font-size: 11px;
+  color: white;
+  font-weight: 600;
+  padding: 6px 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  width: max-content;
+  max-width: min(212px, 94%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.esLegend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 13px;
+  flex-wrap: wrap;
+  color: #405472;
+  font-size: 11px;
+  font-weight: 550;
+}
+.esLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.esLegend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.esZones small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.esZones b {
+  flex-shrink: 0;
+}
+.esGrid .esWeights > div {
+  color: #425870;
+  background: #f0f5fa;
+}
+.esGrid .esWeights > div:nth-child(2) {
+  color: #006458;
+  background: #e2f5ee;
+}
+.esGrid .esWeights strong {
+  font-size: 16px;
+}
+.esGrid .obMetrics > div[data-status="behind"] {
+  background: #fcebf0;
+  color: #8f2f47;
+}
+.esGrid .obLines text {
+  font-size: 11px;
+}
+@media (max-width: 875px) {
+  .obGrid.esGrid > .obCol {
+    display: contents;
+  }
+  .esGrid .obCol:first-child > article:last-child {
+    order: 2;
+  }
+  .esGrid .obCol:last-child > article:last-child {
+    order: 3;
+  }
+}
+@media (max-width: 560px) {
+  .obGrid .esChart {
+    aspect-ratio: 1.8;
+  }
+  .esZoom {
+    top: 4px;
+    right: 4px;
+  }
+  .esLegend {
+    font-size: 10px;
+    gap: 5px 8px;
+  }
+  .esGrid .obLines text {
+    font-size: 14px;
+  }
+  .esGrid .esWeights strong {
+    font-size: 14px;
+  }
+}

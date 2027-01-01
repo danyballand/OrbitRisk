@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { ChartNoAxesCombined, Download, Earth, Scan } from "lucide-react";
+import {
+  ChartNoAxesCombined,
+  Download,
+  Earth,
+  Grid2X2,
+  Scan,
+} from "lucide-react";
 import { crops, type Crop } from "./harvestData";
 import { api } from "./worldData";
 import {
@@ -11,12 +17,14 @@ import {
   type Study,
 } from "./observatoryData";
 import { ClimateShift } from "./ClimateShift";
+import { EarthShift } from "./EarthShift";
 import { ParcelChange } from "./ParcelChange";
 import { CropRobustness } from "./CropRobustness";
 import "./observatory.css";
 
 const icons = {
   climat: Earth,
+  territoires: Grid2X2,
   parcelles: Scan,
   fiabilite: ChartNoAxesCombined,
 };
@@ -125,7 +133,7 @@ function StudyView({
       </div>
     );
   const controls =
-    tab === "climat" ? null : (
+    tab === "climat" || tab === "territoires" ? null : (
       <label>
         Culture {tab === "parcelles" ? "de référence · 2025" : ""}
         <select
@@ -154,7 +162,9 @@ function StudyView({
     controls,
     download: <DownloadReport {...{ data, path, token, offline }} />,
   };
-  return "profiles" in data ? (
+  return "grid" in data ? (
+    <EarthShift data={data} {...props} />
+  ) : "profiles" in data ? (
     <ClimateShift data={data} {...props} />
   ) : "panels" in data ? (
     <CropRobustness data={data} {...props} />
@@ -179,9 +189,12 @@ export function Observatory({
       ).entries(),
     ),
   );
-  const [tab, open] = useState<Tab>(() => keyOf(keys, initial.tab, "climat"));
+  const [tab, open] = useState<Tab>(() =>
+    keyOf(keys, initial.tab, offline?.reports.earth ? "territoires" : "climat"),
+  );
   const [selections, set] = useState<Record<Tab, Query>>(() => ({
     climat: {},
+    territoires: {},
     parcelles: {},
     fiabilite: {},
     [tab]: initial,
@@ -192,7 +205,12 @@ export function Observatory({
     query.crop,
     tab === "parcelles" ? "wine" : "wheat",
   );
-  const path = tab === "climat" ? "climate" : paths[tab] + "/" + crop;
+  const path =
+    tab === "climat"
+      ? "climate"
+      : tab === "territoires"
+        ? "earth"
+        : paths[tab] + "/" + crop;
   function update(values: Query) {
     set((prev) => ({ ...prev, [tab]: { ...prev[tab], ...values } }));
   }
@@ -202,7 +220,7 @@ export function Observatory({
     const params = new URLSearchParams({ view: "observatoire", tab });
     for (const [k, v] of Object.entries(query))
       if (k !== "view" && k !== "tab" && v) params.set(k, v);
-    if (tab !== "climat") params.set("crop", crop);
+    if (tab === "parcelles" || tab === "fiabilite") params.set("crop", crop);
     if (offline) url.hash = params.toString();
     else url.search = params.toString();
     history.replaceState(history.state, "", url);

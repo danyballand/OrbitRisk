@@ -1,4 +1,4 @@
-"""Generate the standalone dashboard and its eleven local downloads from archived data."""
+"""Generate the standalone dashboard and its local downloads from archived data."""
 
 import argparse
 import base64
@@ -7,7 +7,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any, get_args
 
-from orbitrisk.catalog import climate_shift, crop_robustness, harvest, parcel_change, parcel_scenes
+from orbitrisk.catalog import (
+    climate_shift,
+    crop_robustness,
+    earth,
+    harvest,
+    parcel_change,
+    parcel_scenes,
+)
 from orbitrisk.timeseries.forecast import _json
 
 Data = dict[str, Any]
@@ -86,6 +93,7 @@ def _data(out: Path) -> Data:
         archives[key] = filename
 
     add("climate", climate_shift.report(), climate_shift.bundle())
+    add("earth", earth.report(), earth.bundle())
     seen: dict[str, str] = {}
     for crop in get_args(harvest.Crop):
         add("reliability/" + crop, crop_robustness.report(crop), crop_robustness.bundle(crop))
@@ -130,7 +138,7 @@ def build(out: Path, web: Path = WEB) -> None:
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--output", type=Path, default=Path("reports/phases52-56"))
+    cli.add_argument("--output", type=Path, default=Path("reports/phases57-61"))
     cli.add_argument("--web", type=Path, default=WEB, help="Dossier web avec Vite installé.")
     args = cli.parse_args()
     build(args.output, args.web)
