@@ -4,6 +4,7 @@ import {
   AlertMap,
   AlertWorkspace,
   date,
+  useSample,
   type AlertProps,
 } from "./AlertWorkspace";
 import { pct } from "./alertData";
@@ -377,9 +378,12 @@ function Features({
 }
 
 function Results({ data, method, code, select, year, month, choose }: Props) {
-  const [panelKey, setPanel] = useState(
-    new URLSearchParams(location.search).get("panel"),
-  );
+  const { panel, sampleSwitch } = useSample(data.panels, {
+    code,
+    select,
+    year,
+    month,
+  });
   const [family, selectVariant] = useState<Variant>(() => {
     const requested = new URLSearchParams(location.search).get("variant");
     return (
@@ -389,7 +393,6 @@ function Results({ data, method, code, select, year, month, choose }: Props) {
         .find((k) => k === requested) ?? "full"
     );
   });
-  const panel = data.panels.find((p) => p.key === panelKey) ?? data.panels[0];
   const pilot = panel.key === "pilot";
   const variant = pilot ? "parcel" : family;
   const detail = useRef<HTMLDivElement>(null);
@@ -403,14 +406,6 @@ function Results({ data, method, code, select, year, month, choose }: Props) {
   const row = period?.rows.find((r) => r.department === code);
   const region =
     row?.region ?? departments.find((d) => d.code === code)!.region;
-  const switchPanel = (next: Panel) => {
-    setPanel(next.key);
-    const rows = next.periods.find(
-      (p) => p.month === month && p.year === year,
-    )?.rows;
-    if (rows?.length && !rows.some((r) => r.department === code))
-      select(rows[0].department);
-  };
   return (
     <div className="alBody">
       <AlertMap
@@ -423,17 +418,7 @@ function Results({ data, method, code, select, year, month, choose }: Props) {
         riskLabel="Score brut avec ajouts"
       >
         <div className="sgOptions">
-          <div role="group" aria-label="Échantillon" className="atSwitch">
-            {data.panels.map((p) => (
-              <button
-                key={p.key}
-                aria-pressed={p.key === panel.key}
-                onClick={() => switchPanel(p)}
-              >
-                {p.key === "pilot" ? "Parcelles pilotes" : "Départements"}
-              </button>
-            ))}
-          </div>
+          {sampleSwitch}
           <select
             value={variant}
             aria-label="Signaux ajoutés"
@@ -525,7 +510,11 @@ export function Signals(props: PilotProps) {
       {...props}
       view="signaux"
       methods={algorithms}
-      initial="forest"
+      initial={
+        new URLSearchParams(location.search).get("algorithm") === "logit"
+          ? "logit"
+          : "forest"
+      }
       defaultMonth={6}
       Results={Results}
     />

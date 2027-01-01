@@ -48,8 +48,16 @@ def _simulate(
 
 
 def replay(
-    crop: harvest.Crop, month: int, data: Data, panel: str, region: str, year: int
+    crop: harvest.Crop,
+    month: int,
+    data: Data,
+    panel: str,
+    region: str,
+    year: int,
+    *,
+    validation: bool = False,
 ) -> tuple[list[Data], Data]:
+    """Keep the outer region out of fitting and, for selection, out of validation too."""
     options = backtest.Options(crop=crop, target="drop_10", features="satellite", lag=2)
     held = set(backtest.REGIONS[region])
     candidates = data["rows"]
@@ -57,7 +65,9 @@ def replay(
         candidates = [dict(r, x={**r["x"], **r["parcel"]}) if r["pilot"] else r for r in candidates]
     ids = {r["id"] for r in candidates if r["eligible"] and (panel == "country" or r["pilot"])}
     train, audit = backtest._fit_rows(options, candidates, ids, held, year, month)
-    cohort = [r for r in candidates if r["year"] == year and r["department"] in held]
+    cohort = [
+        r for r in candidates if r["year"] == year and (r["department"] in held) != validation
+    ]
     test = [r for r in cohort if r["id"] in ids]
     reasons = Counter(
         reason for r in cohort if r["id"] not in ids for reason in (r["reasons"] or ["parcel"])

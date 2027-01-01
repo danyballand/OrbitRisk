@@ -95,7 +95,12 @@ export async function archive(
   token: string,
   data: Pick<Data, "crop" | "version">,
   view:
-    "parcelles" | "saison" | "alertes" | "fiabilite" | "signaux" = "parcelles",
+    | "parcelles"
+    | "saison"
+    | "alertes"
+    | "fiabilite"
+    | "signaux"
+    | "selection" = "parcelles",
 ) {
   const url =
     view === "parcelles"
@@ -106,6 +111,7 @@ export async function archive(
           alertes: "alerts",
           fiabilite: "reliability",
           signaux: "signals",
+          selection: "selection",
         }[view] +
         "/" +
         data.crop +

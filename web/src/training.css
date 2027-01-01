@@ -16,22 +16,23 @@
 .trHarvest {
   margin: 12px 0 4px;
 }
-@media (min-width: 681px) and (max-width: 900px) {
+@media (min-width: 681px) and (max-width: 1050px) {
   .trWorkspace .fcNav > span {
     display: none;
   }
   .trWorkspace .fcNav .atSwitch {
     width: 100%;
   }
-  .phDialog .trWorkspace .fcNav .atSwitch button {
+  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
     flex: 1;
-    padding-inline: 5px;
+    padding-inline: 4px;
+    font-size: 11.5px;
   }
 }
-@media (max-width: 580px) {
+@media (max-width: 680px) {
   .trWorkspace .fcNav .atSwitch {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .trWorkspace {

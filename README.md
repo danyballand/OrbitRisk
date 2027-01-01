@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Select yield models and audit abstentions](docs/SELECTION.md) across five crops. Check the first warning date for each harvest, missed declines and false alarms against a historical baseline.
+
 [Compare soil water, daily weather extremes and satellite anomalies](docs/SIGNALS.md) for five crops. Test two algorithms on held-out regions, explore a separate Sentinel-2 parcel study and export an interactive offline comparison of the 2022–2025 campaigns.
 
 [Test crop alerts on unseen regions](docs/RELIABILITY.md) across five crops and 94 French departments. Compare false alarms and missed declines under two thresholds, isolate individual campaigns, and inspect how weather and satellite observations contribute to each score.

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OrbitRisk · Sélection des modèles de rendement</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f7;
+        color: #172e43;
+        font:
+          15px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1140px;
+        margin: auto;
+        padding: 32px;
+      }
+      header,
+      form,
+      .split {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header,
+      .split {
+        justify-content: space-between;
+      }
+      header {
+        color: #10665f;
+        font-weight: 600;
+        border-bottom: 1px solid #c9d6d9;
+        padding-bottom: 14px;
+      }
+      header b {
+        font-size: 19px;
+        letter-spacing: -0.7px;
+      }
+      header b::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 4px solid #148477;
+        transform: rotate(-30deg);
+        border-radius: 95% 25%;
+        margin-right: 10px;
+        vertical-align: -3px;
+      }
+      h1 {
+        font-size: clamp(26px, 3vw, 40px);
+        line-height: 1.15;
+        letter-spacing: -1.3px;
+        margin: 22px 0 6px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0;
+        letter-spacing: -0.4px;
+      }
+      p {
+        color: #466075;
+        margin: 5px 0;
+      }
+      form {
+        margin: 22px 0;
+        align-items: end;
+      }
+      label,
+      footer,
+      small,
+      .head,
+      .hint {
+        font-size: 13px;
+        color: #466075;
+      }
+      select {
+        display: block;
+        margin-top: 5px;
+        padding: 10px 24px 10px 10px;
+        font-weight: 600;
+        font-family: inherit;
+        font-size: 15px;
+        min-width: 150px;
+        border: 1px solid #bdcdd2;
+        border-radius: 9px;
+        color: #172e43;
+        background: white;
+        cursor: pointer;
+      }
+      section {
+        background: white;
+        padding: 22px;
+        border: 1px solid #d6e0e5;
+        border-radius: 16px;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 1.5fr 1.42fr 1.2fr 1.05fr 1.1fr 1.1fr;
+        align-items: center;
+        gap: 20px;
+        padding: 14px 0;
+      }
+      .head {
+        margin-top: 12px;
+        font-weight: 550;
+        line-height: 1.25;
+      }
+      .line > span:nth-child(n + 3) {
+        text-align: right;
+      }
+      details {
+        border-top: 1px solid #d9e3e7;
+      }
+      summary {
+        cursor: pointer;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:hover,
+      details[open] summary {
+        background: #f6f9fa;
+      }
+      summary strong::before {
+        content: "+";
+        display: inline-grid;
+        place-items: center;
+        color: #0a6e66;
+        background: #e4f2ef;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        margin-right: 8px;
+      }
+      details[open] strong::before {
+        content: "−";
+      }
+      .bar {
+        background: #e6ecef;
+        display: block;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .bar i {
+        display: block;
+        height: 7px;
+        background: #148477;
+      }
+      .good {
+        color: #067567;
+      }
+      .bad {
+        color: #ae4024;
+      }
+      .metric {
+        font-weight: 650;
+      }
+      .inline {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+      .explain {
+        padding: 10px 14px 12px;
+        background: #f6f9fa;
+        font-size: 14px;
+      }
+      .help {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #d9e3e7;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 18px;
+      }
+      @media (max-width: 850px) {
+        main {
+          padding: 16px;
+        }
+        section {
+          padding: 14px;
+        }
+        header {
+          font-size: 13px;
+        }
+        .line {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px 14px;
+        }
+        .line > span:nth-child(n + 3) {
+          text-align: left;
+        }
+        summary strong {
+          grid-column: 1/-1;
+        }
+        .line .metric {
+          grid-column: 1/-1;
+          display: flex;
+          gap: 8px;
+          align-items: center;
+        }
+        .head {
+          display: none;
+        }
+        .inline {
+          position: static;
+          width: auto;
+          height: auto;
+          clip-path: none;
+          display: block;
+          font-size: 12px;
+          font-weight: 500;
+          color: #466075;
+        }
+        form {
+          gap: 8px;
+        }
+        label {
+          flex: 1 1 42%;
+          min-width: 0;
+        }
+        label:first-child {
+          flex-basis: 100%;
+        }
+        select {
+          width: 100%;
+          min-width: 0;
+          font-size: 14px;
+          padding-right: 4px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          padding: 0;
+        }
+        details {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><b>OrbitRisk</b> France métropolitaine · 2022–2025</header>
+      <h1>Quand le modèle peut-il émettre une prévision&nbsp;?</h1>
+      <p>
+        Risque d’une baisse de rendement départemental d’au moins 10 % par
+        rapport à la moyenne des cinq campagnes précédentes.
+      </p>
+      <form>
+        <label
+          >Échantillon
+          <select id="panel">
+            <option value="country">Départements</option>
+            <option value="pilot">Sites pilotes Sentinel-2</option>
+          </select>
+        </label>
+        <label
+          >Date simulée
+          <select id="month">
+            <option value="5">1ᵉʳ mai</option>
+            <option value="6">1ᵉʳ juin</option>
+            <option value="7">1ᵉʳ juillet</option>
+            <option value="8" selected>1ᵉʳ août</option>
+          </select>
+        </label>
+        <label
+          >Campagne
+          <select id="year">
+            <option value="all">2022–2025</option>
+            <option>2022</option>
+            <option>2023</option>
+            <option>2024</option>
+            <option>2025</option>
+          </select>
+        </label>
+      </form>
+      <section>
+        <div class="split">
+          <h2>Couverture et erreur de prévision</h2>
+          <span class="hint"
+            >Ouvrez une culture pour voir le détail des alertes.</span
+          >
+        </div>
+        <p id="description"></p>
+        <div class="line head" aria-hidden="true">
+          <span>Culture</span>
+          <span>Prévisions émises</span>
+          <span>Baisses sans prévision</span>
+          <span>Brier de la fréquence</span>
+          <span>Brier avec repli</span>
+          <span>Gain de Brier</span>
+        </div>
+        <div id="rows" aria-live="polite"></div>
+        <div class="help">
+          <p>
+            La couverture est la part des cas avec une prévision. Le nombre de
+            baisses sans prévision est rapporté au total des baisses observées.
+          </p>
+          <p>
+            Pour comparer tous les cas, on remplace chaque abstention par la
+            fréquence historique de baisse du jeu d’apprentissage. Ce repli sert
+            uniquement au calcul du score de Brier. Plus ce score est bas, plus
+            les probabilités sont proches des résultats observés.
+          </p>
+          <p>
+            Le gain est calculé avant arrondi en retirant le score du modèle
+            avec repli de celui de la fréquence seule.
+            <b class="good">Un gain positif réduit l’erreur.</b>
+            <b class="bad">Un gain négatif l’augmente.</b>
+          </p>
+        </div>
+      </section>
+      <footer>
+        <p>
+          Chaque cas représente un département pour une campagne. Les candidats
+          sont classés hors de la région évaluée, puis le premier doit confirmer
+          son avantage sur une campagne distincte. Sans validation suffisante,
+          le système s’abstient.
+        </p>
+        <p>
+          Ces simulations reposent sur des données parfois révisées ou sans date
+          de publication connue. Elles ne garantissent pas la performance
+          future.
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __SELECTION_DATA__
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const data = JSON.parse(byId("data").textContent);
+      const names = {
+        wheat: "Blé tendre",
+        wine: "Vigne",
+        maize: "Maïs grain",
+        potato: "Pomme de terre",
+        carrot: "Carotte",
+      };
+      const brier = (v, digits = 4) =>
+        v == null ? "—" : v.toFixed(digits).replace(".", ",");
+      const percent = (v) =>
+        v == null ? "—" : (v * 100).toFixed(1).replace(".", ",") + " %";
+      const field = (label, value, css = "") =>
+        `<span class="${css}"><span class="inline">${label}</span>${value}</span>`;
+
+      function row(crop, s, opened) {
+        if (!s?.n)
+          return `<p><b>${names[crop]}</b> · Aucun cas disponible.</p>`;
+        const gain = s.overall_frequency - s.combined_brier;
+        const digits = gain && Math.abs(gain) < 0.0001 ? 5 : 4;
+        const sign = gain > 0 ? "+" : "";
+        const style = gain > 0 ? "good" : gain < 0 ? "bad" : "";
+        const coverage = `<b>${percent(s.coverage)}</b> <small> · ${s.issued}/${s.n}</small>
+          <span class="bar"><i style="width:${100 * s.coverage}%"></i></span>`;
+        const missed = s.positives
+          ? `${s.missed_abstaining} sur ${s.positives}`
+          : "Aucune baisse";
+        const detail = s.issued
+          ? `Sur les ${s.issued} cas avec prévision, le score de Brier du modèle est de ${brier(s.brier)} contre ${brier(s.frequency_brier)} pour la fréquence historique.`
+          : "Le système s’abstient sur tous les cas. Le score avec repli est donc celui de la fréquence historique seule.";
+        return `<details data-crop="${crop}" ${opened ? "open" : ""}>
+          <summary class="line"><strong>${names[crop]}</strong>
+            ${field("Prévisions émises", coverage)}
+            ${field("Baisses sans prévision", missed)}
+            ${field("Brier de la fréquence", brier(s.overall_frequency, digits))}
+            ${field("Brier avec repli", brier(s.combined_brier, digits))}
+            ${field("Gain de Brier", sign + brier(gain, digits), "metric " + style)}
+          </summary>
+          <div class="explain">
+            <p>${detail}</p>
+            <p>Au seuil de 50 % · Baisses détectées ${s.tp} · Fausses alertes ${s.fp} · Rappel ${percent(s.recall)}</p>
+            <p>Le rappel inclut les baisses sans prévision parmi les cas manqués. Il reste indéfini en l’absence de baisse observée.</p>
+            <p>Sur tous les cas, la forêt de référence obtient un score de ${brier(s.base_brier)} et le premier candidat avant contrôle, un score de ${brier(s.unfiltered_brier)} avec repli si aucun candidat n’est disponible.</p>
+          </div>
+        </details>`;
+      }
+
+      function draw() {
+        const panel = byId("panel").value;
+        const month = byId("month").value;
+        const year = byId("year").value;
+        const root = byId("rows");
+        const opened = new Set(
+          [...root.querySelectorAll("details[open]")].map(
+            (d) => d.dataset.crop,
+          ),
+        );
+        byId("description").textContent =
+          panel === "pilot"
+            ? "Seuls le blé et la vigne sont suivis sur les sites pilotes. La forêt de référence utilise toutes les données départementales."
+            : "La forêt de référence associe les données météo et la végétation mesurée par MODIS.";
+        root.innerHTML = Object.keys(names)
+          .filter((k) => data[k]?.[panel])
+          .map((k) => row(k, data[k][panel][month][year], opened.has(k)))
+          .join("");
+      }
+      document.querySelector("form").onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>

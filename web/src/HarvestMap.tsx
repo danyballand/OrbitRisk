@@ -11,6 +11,7 @@ type Props = {
   delta: boolean;
   mode?: "risk" | "event" | "error";
   categories?: readonly { label: string; color: string; dark: boolean }[];
+  abstention?: { label: string; color: string };
   riskLabel?: string;
   ariaLabel?: string;
 };
@@ -102,6 +103,7 @@ export function HarvestMap({
   delta,
   mode,
   categories,
+  abstention,
   riskLabel = "Probabilité",
   ariaLabel,
 }: Props) {
@@ -129,6 +131,7 @@ export function HarvestMap({
     return n;
   }
   function value(d: Department) {
+    if (abstention && values[d.code] === null) return abstention.label;
     const n = observation(d);
     if (n == null) return "Sans données";
     if (categories) return categories[n].label;
@@ -167,7 +170,10 @@ export function HarvestMap({
       <g key={d.code}>
         <path
           d={d.path}
-          fill={colors[bin] ?? missing}
+          fill={
+            colors[bin] ??
+            (values[d.code] === null && abstention ? abstention.color : missing)
+          }
           role={control ? "button" : undefined}
           aria-hidden={!control}
           data-code={control ? d.code : undefined}
@@ -330,6 +336,12 @@ export function HarvestMap({
               )}
             </div>
           </div>
+          {abstention && (
+            <span>
+              <i style={{ background: abstention.color }} />
+              {abstention.label}
+            </span>
+          )}
           <span>
             <i style={{ background: missing }} />
             Sans données

@@ -26,6 +26,7 @@ import { Season } from "./Season";
 import { Alerts } from "./Alerts";
 import { Reliability } from "./Reliability";
 import { Signals } from "./Signals";
+import { ModelSelection } from "./ModelSelection";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -36,6 +37,7 @@ const modes = [
   ["alertes", "Alertes", "Alertes rétrospectives de baisse du rendement"],
   ["fiabilite", "Fiabilité", "Test sur des régions exclues de l’apprentissage"],
   ["signaux", "Signaux", "Apport des données aux prévisions de rendement"],
+  ["selection", "Sélection", "Sélection rétrospective des modèles"],
 ] as const;
 
 function Choice<T extends string>({
@@ -515,6 +517,7 @@ export function Training({ token }: { token: string }) {
     alertes: Alerts,
     fiabilite: Reliability,
     signaux: Signals,
+    selection: ModelSelection,
   }[mode];
   const specialized = Analysis != null;
   const [options, set] = useState<Options>(() => {

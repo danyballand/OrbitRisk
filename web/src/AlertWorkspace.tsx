@@ -32,16 +32,20 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
   Results,
   ...props
 }: PilotProps & {
-  view: "alertes" | "fiabilite" | "signaux";
+  view: "alertes" | "fiabilite" | "signaux" | "selection";
   methods: Record<M, string>;
   initial: M;
   defaultMonth: number;
   Results: ComponentType<AlertProps<D, M>>;
 }) {
-  const scope = (
-    { alertes: "alerts", fiabilite: "reliability", signaux: "signals" } as const
+  const [scope, methodLabel, className] = (
+    {
+      alertes: ["alerts", "Règle d’alerte", ""],
+      fiabilite: ["reliability", "Règle d’alerte", " rlWorkspace"],
+      signaux: ["signals", "Algorithme", " sgWorkspace"],
+      selection: ["selection", "Périmètre du bilan", " slWorkspace"],
+    } as const
   )[view];
-  const methodLabel = view === "signaux" ? "Algorithme" : "Règle d’alerte";
   const { token, crop, picked, choose, changeCrop } = props;
   const [method, change] = useState<M>(initial);
   const [month, pick] = useState(() => {
@@ -81,14 +85,7 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
   const data = loaded?.crop === crop ? loaded : undefined;
   const year = data?.years.includes(picked) ? picked : data?.years.at(-1);
   return (
-    <div
-      className={
-        "alWorkspace" +
-        { alertes: "", fiabilite: " rlWorkspace", signaux: " sgWorkspace" }[
-          view
-        ]
-      }
-    >
+    <div className={"alWorkspace" + className}>
       {error ? (
         <div className="trLoading" role="alert">
           {error} <button onClick={() => retry(attempt + 1)}>Réessayer</button>
@@ -188,6 +185,48 @@ type Layer = keyof typeof layers;
 export const date = (month: number) => "1er " + months[month - 1];
 
 type Location = { department: string; actual: 0 | 1 };
+type Sample = {
+  key: "pilot" | "country";
+  periods: { year: number; month: number; rows: Location[] }[];
+};
+
+export function useSample<P extends Sample>(
+  panels: P[],
+  {
+    code,
+    select,
+    year,
+    month,
+  }: Pick<PilotProps, "code" | "select"> & { year: number; month: number },
+) {
+  const [key, setKey] = useState(() =>
+    new URLSearchParams(location.search).get("panel"),
+  );
+  const panel = panels.find((p) => p.key === key) ?? panels[0];
+  function switchPanel(next: P) {
+    setKey(next.key);
+    const rows = next.periods.find(
+      (p) => p.month === month && p.year === year,
+    )?.rows;
+    if (rows?.length && !rows.some((r) => r.department === code))
+      select(rows[0].department);
+  }
+  const sampleSwitch = (
+    <div role="group" aria-label="Échantillon" className="atSwitch">
+      {panels.map((p) => (
+        <button
+          key={p.key}
+          aria-pressed={p.key === panel.key}
+          onClick={() => switchPanel(p)}
+        >
+          {p.key === "pilot" ? "Parcelles pilotes" : "Départements"}
+        </button>
+      ))}
+    </div>
+  );
+  return { panel, sampleSwitch };
+}
+
 type Display = { value: number | null; category: (typeof categories)[number] };
 export function AlertMap<R extends Location>({
   code,
@@ -198,6 +237,7 @@ export function AlertMap<R extends Location>({
   riskLabel = "Risque calibré",
   outcomes = categories,
   outcomeLabel = "Alertes",
+  abstention,
   children,
 }: Pick<PilotProps, "code" | "select"> & {
   period: { year: number; month: number; rows: R[] };
@@ -206,6 +246,7 @@ export function AlertMap<R extends Location>({
   riskLabel?: string;
   outcomes?: typeof categories;
   outcomeLabel?: string;
+  abstention?: Display["category"];
   children: ReactNode;
 }) {
   const [layer, show] = useState<Layer>("outcome");
@@ -258,6 +299,7 @@ export function AlertMap<R extends Location>({
           year={year}
           delta={false}
           categories={layer === "outcome" ? outcomes : undefined}
+          abstention={layer === "risk" ? abstention : undefined}
           mode={layer === "outcome" ? undefined : layer}
           riskLabel={riskLabel}
           ariaLabel={

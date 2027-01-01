@@ -1,0 +1,136 @@
+.slLocal .alValues {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.slLocal .alStatus [data-status="alert"] {
+  color: #a42540;
+  background: #ffe8ec;
+}
+.slLocal .slReason,
+.slCandidate strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.slLocal .slReason {
+  margin-top: 10px;
+}
+.slRanking {
+  margin: 9px 0;
+  font-size: 12px;
+}
+.slRanking summary {
+  color: var(--sea);
+  cursor: pointer;
+  font-weight: 600;
+}
+.slRanking table {
+  width: 100%;
+  margin: 8px 0;
+  border-spacing: 0;
+  font-size: 11.5px;
+  text-align: right;
+}
+.slRanking [data-first="true"] {
+  background: #edf2ff;
+  color: var(--alBlue);
+  font-weight: 600;
+}
+.slTimeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 12px;
+}
+.phDialog .atWorkspace .slTimeline button {
+  display: grid;
+  gap: 4px;
+  padding: 7px 1px;
+  font-size: 11px;
+  color: var(--faint);
+  font-weight: 500;
+  background: var(--alTile);
+  border: 1px solid transparent;
+}
+.phDialog .atWorkspace .slTimeline button:hover {
+  background: #e5ecfb;
+}
+.phDialog .atWorkspace .slTimeline button[aria-pressed="true"] {
+  color: var(--alBlue);
+  border-color: #6984ca;
+  background: #edf2ff;
+}
+.slTimeline i {
+  display: inline-block;
+  vertical-align: 1px;
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+  margin-right: 4px;
+  background: #c0cad8;
+}
+.slCoverage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--faint);
+  font-size: 12px;
+  gap: 7px;
+  margin: 10px 0;
+}
+.slCoverage strong {
+  color: var(--ink);
+}
+.slCoverage div {
+  width: 100%;
+  height: 7px;
+  border-radius: 4px;
+  background: #e5e9f2;
+}
+.slCoverage i {
+  display: block;
+  background: var(--sea);
+  border-radius: inherit;
+  height: 100%;
+}
+.slScores td[data-gain="1"] {
+  color: var(--sea);
+  font-weight: 650;
+}
+.slScores td[data-gain="-1"] {
+  color: #aa3a31;
+  font-weight: 650;
+}
+.slMetrics span {
+  display: grid;
+  gap: 3px;
+}
+@container (max-width: 580px) {
+  .slWorkspace .harvestMap .hmLegend {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .slWorkspace .harvestMap .hmKey {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 440px) {
+  .slTimeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slMetrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slComparison table,
+  .slRanking table {
+    font-size: 11px;
+  }
+  .slWorkspace .alDetail :is(td, th) {
+    padding: 5px 3px;
+  }
+  .slWorkspace .alDetail td:not(:first-child) {
+    white-space: nowrap;
+  }
+}

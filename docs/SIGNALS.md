@@ -13,6 +13,9 @@ sur les mêmes observations. Le périmètre permet de sélectionner une
 campagne ou une région, ou de retirer une année du bilan. La carte porte
 sur l’année sélectionnée. Le graphique montre les quatre campagnes.
 
+[Sélection](SELECTION.md) prolonge cette comparaison en choisissant le modèle
+sur les campagnes antérieures et en mesurant le coût des abstentions.
+
 ## Bilan sur les cinq cultures
 
 L’expérience couvre 95 départements et 1 767 cas distincts, chacun défini
