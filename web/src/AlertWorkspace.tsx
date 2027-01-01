@@ -32,7 +32,7 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
   Results,
   ...props
 }: PilotProps & {
-  view: "alertes" | "fiabilite" | "signaux" | "selection";
+  view: "alertes" | "fiabilite" | "signaux" | "selection" | "calendrier";
   methods: Record<M, string>;
   initial: M;
   defaultMonth: number;
@@ -44,6 +44,7 @@ export function AlertWorkspace<D extends Calendar, M extends string>({
       fiabilite: ["reliability", "Règle d’alerte", " rlWorkspace"],
       signaux: ["signals", "Algorithme", " sgWorkspace"],
       selection: ["selection", "Périmètre du bilan", " slWorkspace"],
+      calendrier: ["phenology", "Modèle", " pnWorkspace"],
     } as const
   )[view];
   const { token, crop, picked, choose, changeCrop } = props;

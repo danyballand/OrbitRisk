@@ -122,7 +122,8 @@ export async function api<T>(
     | "alerts"
     | "reliability"
     | "signals"
-    | "selection" = "world",
+    | "selection"
+    | "phenology" = "world",
 ): Promise<T> {
   const res = await fetch("/v2/" + scope + "/" + path, {
     ...init,

@@ -1,0 +1,132 @@
+.pnBudget,
+.pnVegetation figcaption {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  color: var(--faint);
+  font-size: 12px;
+}
+.pnBudget {
+  padding: 10px 16px;
+  justify-content: space-between;
+  background: #f7f9fd;
+  border-bottom: 1px solid var(--divider);
+}
+.pnBudget strong,
+.pnVegetation strong,
+.pnWindow strong {
+  color: var(--ink);
+  font-weight: 630;
+}
+.pnLocal .alValues {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pnVegetation {
+  margin: 12px 0;
+}
+.pnVegetation strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.pnVegetation span::before {
+  display: inline-block;
+  content: "";
+  width: 16px;
+  margin-right: 5px;
+  border-top: 3px solid #087867;
+  vertical-align: 3px;
+}
+.pnVegetation span:last-child::before {
+  border-top: 2px dashed #596f94;
+}
+.pnVegetation svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 145px;
+  margin: 3px auto;
+  fill: var(--faint);
+}
+.pnVegetation text {
+  font-size: 12px;
+}
+.pnVegetation .pnDifference {
+  color: var(--ink);
+  font-size: 12px;
+  margin: 7px 0;
+}
+.pnVegetation summary {
+  color: var(--sea);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+}
+.pnMetrics span {
+  display: grid;
+  gap: 4px;
+}
+.pnDates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+}
+.phDialog .atWorkspace .pnDates button {
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  padding: 6px 1px;
+  font-weight: 500;
+  color: var(--faint);
+  background: var(--alTile);
+  border: 1px solid transparent;
+}
+.phDialog .atWorkspace .pnDates button[aria-pressed="true"] {
+  border-color: #6984ca;
+  background: #edf2ff;
+  color: var(--alBlue);
+}
+.phDialog .atWorkspace .pnDates button:hover {
+  background: #e5ecfb;
+}
+.pnDates i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 4px 1px 0;
+  background: #c0cad8;
+}
+.pnWorkspace .pnComparison select {
+  width: auto;
+  max-width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.pnComparison th:first-child {
+  width: 34%;
+}
+@media (max-width: 485px) {
+  .pnBudget {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .pnMetrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .pnVegetation strong {
+    width: 100%;
+  }
+  .pnVegetation text {
+    font-size: 15px;
+  }
+  .pnWorkspace table {
+    font-size: 11px;
+  }
+  .phDialog .pnComparison .alScores button {
+    font-size: 11px;
+  }
+}

@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Crop calendars and early warnings](PHENOLOGY.md) evaluates thermal time, vegetation trajectories and three surveillance budgets from 2019 to 2025.
 - [Yield model selection](SELECTION.md) compares historical selection, abstention and first alerts on held-out regions.
 - [Agricultural signals](SIGNALS.md) compares the predictive value of soil water, weather extremes, MODIS anomalies and Sentinel-2 observations on cropped parcels.
 - [Yield alerts on unseen regions](RELIABILITY.md) compares two false alarm limits and explains individual predictions across five crops.

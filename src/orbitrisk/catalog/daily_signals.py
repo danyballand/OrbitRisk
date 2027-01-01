@@ -108,7 +108,7 @@ def aggregate(raw: bytes, department: str, lat: float, lon: float) -> list[Data]
     return rows
 
 
-def _collect(code: str, lat: float, lon: float) -> tuple[list[Data], Data]:
+def observations(code: str, lat: float, lon: float) -> tuple[list[Data], Data, Data]:
     url = _url(lat, lon)
     key = hashlib.sha256(url.encode()).hexdigest()
     cached = next(ROOT.glob(f"{key}-*.json.gz"), None)
@@ -135,7 +135,12 @@ def _collect(code: str, lat: float, lon: float) -> tuple[list[Data], Data]:
     content.pop("times", None)
     canonical = json.dumps(content, sort_keys=True, separators=(",", ":"), allow_nan=False)
     digest = hashlib.sha256(canonical.encode()).hexdigest()
-    return rows, dict(lat=lat, lon=lon, url=url, sha256=digest)
+    return rows, dict(lat=lat, lon=lon, url=url, sha256=digest), content["properties"]["parameter"]
+
+
+def _collect(code: str, lat: float, lon: float) -> tuple[list[Data], Data]:
+    rows, source, _ = observations(code, lat, lon)
+    return rows, source
 
 
 def decode(raw: bytes) -> Data:

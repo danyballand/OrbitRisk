@@ -12,6 +12,9 @@ une alerte entre mai et août. Seules 4 sont signalées dès le 1er juin.
 Les candidats retenus font en moyenne moins bien que la fréquence
 historique de baisse calculée hors région.
 
+[Calendrier](PHENOLOGY.md) élargit la comparaison à sept campagnes et
+mesure les détections à nombre de départements surveillés égal.
+
 ## Un exemple en Eure-et-Loir
 
 Ouvrir [le blé au 1er juin 2024](http://127.0.0.1:8000/map/?view=selection&crop=wheat&zone=28&year=2024&month=6).

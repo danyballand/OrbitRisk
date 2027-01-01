@@ -100,7 +100,8 @@ export async function archive(
     | "alertes"
     | "fiabilite"
     | "signaux"
-    | "selection" = "parcelles",
+    | "selection"
+    | "calendrier" = "parcelles",
 ) {
   const url =
     view === "parcelles"
@@ -112,6 +113,7 @@ export async function archive(
           fiabilite: "reliability",
           signaux: "signals",
           selection: "selection",
+          calendrier: "phenology",
         }[view] +
         "/" +
         data.crop +

@@ -16,7 +16,7 @@
 .trHarvest {
   margin: 12px 0 4px;
 }
-@media (min-width: 681px) and (max-width: 1050px) {
+@media (min-width: 761px) and (max-width: 1150px) {
   .trWorkspace .fcNav > span {
     display: none;
   }
@@ -29,10 +29,26 @@
     font-size: 11.5px;
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
+  .trWorkspace .fcNav > span {
+    display: none;
+  }
   .trWorkspace .fcNav .atSwitch {
+    width: 100%;
     display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 410px) {
+  .trWorkspace .fcNav .atSwitch {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trWorkspace .fcNav .atSwitch button:last-child {
+    grid-column: 1 / -1;
   }
 }
 .trWorkspace {

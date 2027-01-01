@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitRisk · Calendrier agricole</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #163347;
+        background: #f3f6f7;
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1130px;
+        margin: auto;
+        padding: 28px;
+      }
+      header,
+      form,
+      .heading,
+      .key {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      .heading {
+        justify-content: space-between;
+      }
+      header {
+        color: #11685f;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #c5d5d9;
+        font-weight: 600;
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.7px;
+      }
+      header b:before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 4px solid #148477;
+        transform: rotate(-30deg);
+        border-radius: 95% 25%;
+        margin-right: 10px;
+        vertical-align: -3px;
+      }
+      h1 {
+        font-size: clamp(26px, 3vw, 39px);
+        line-height: 1.13;
+        letter-spacing: -1.3px;
+        margin: 22px 0 8px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.3px;
+        margin: 0;
+      }
+      form {
+        margin: 20px 0;
+      }
+      p,
+      small,
+      footer,
+      form,
+      .key {
+        color: #465f72;
+      }
+      form,
+      footer,
+      .key,
+      small {
+        font-size: 13px;
+      }
+      p {
+        margin: 6px 0;
+      }
+      select {
+        display: block;
+        color: #17364b;
+        margin-top: 4px;
+        min-width: 150px;
+        padding: 9px 22px 9px 10px;
+        background: white;
+        border-radius: 8px;
+        font-size: 15px;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid #bed1dd;
+      }
+      section {
+        padding: 18px 22px;
+        border-radius: 16px;
+        background: white;
+        border: 1px solid #d5e0e5;
+        margin-bottom: 16px;
+      }
+      #curve {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+        margin: 20px 0 12px;
+      }
+      .key span:before {
+        content: "";
+        display: inline-block;
+        border-radius: 6px;
+        width: 15px;
+        height: 8px;
+        margin-right: 5px;
+      }
+      .key span:first-child:before,
+      .current .fill {
+        background: #087868;
+      }
+      .key span:last-child:before,
+      .standard .fill {
+        background: #8197ad;
+      }
+      .tick {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 70px;
+        gap: 8px;
+        align-items: center;
+        margin-top: 6px;
+      }
+      .tick b {
+        text-align: right;
+        font-size: 13px;
+      }
+      .current b {
+        color: #08685a;
+      }
+      .strip,
+      .fill {
+        display: block;
+        height: 10px;
+        border-radius: 3px;
+      }
+      .strip {
+        background: #edf1f4;
+      }
+      .heading {
+        gap: 6px;
+      }
+      table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 10px 6px;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      thead,
+      td span {
+        font-size: 13px;
+        font-weight: 500;
+        color: #476174;
+        line-height: 1.2;
+      }
+      td span {
+        display: none;
+      }
+      tbody tr,
+      tfoot tr {
+        border-top: 1px solid #d9e3e7;
+      }
+      tfoot {
+        font-weight: 600;
+        background: #eff7f5;
+      }
+      tr th:first-child {
+        padding-left: 10px;
+      }
+      td:last-child {
+        padding-right: 10px;
+      }
+      .note {
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      @media (max-width: 850px) {
+        main {
+          padding: 16px;
+        }
+        header {
+          font-size: 13px;
+        }
+        section {
+          padding: 14px;
+        }
+        #curve {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+        form {
+          gap: 8px;
+        }
+        label {
+          flex: 1 1 43%;
+          min-width: 0;
+        }
+        label:first-child {
+          flex-basis: 100%;
+        }
+        select {
+          font-size: 14px;
+          min-width: 0;
+          width: 100%;
+          padding-right: 5px;
+        }
+        table,
+        tbody,
+        tfoot,
+        td,
+        td span {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          height: 1px;
+          width: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        tr {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px 12px;
+          padding: 12px 0;
+        }
+        tr th:first-child {
+          grid-column: 1/-1;
+        }
+        tr th:first-child,
+        td {
+          padding: 0;
+          text-align: left;
+        }
+        td:last-child {
+          padding: 0;
+        }
+        tfoot {
+          padding: 0 6px;
+        }
+      }
+      @media (max-width: 510px) {
+        #curve {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          padding: 0;
+        }
+        section {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><b>OrbitRisk</b> France métropolitaine · 2019–2025</header>
+      <h1>Quand les baisses de rendement sont-elles repérées&nbsp;?</h1>
+      <p>
+        À chaque échéance, choisissez la part des départements à surveiller. La
+        liste retient les risques les plus élevés par culture et par année, avec
+        un arrondi au supérieur. Une baisse représente au moins 10 % de perte
+        par hectare par rapport à la moyenne des cinq campagnes précédentes.
+      </p>
+      <form>
+        <label
+          >Modèle
+          <select id="method">
+            <option value="base">Référence · météo et MODIS</option>
+            <option value="calendar">Calendrier climatique</option>
+            <option value="trajectory" selected>
+              Calendrier et trajectoire MODIS
+            </option>
+            <option value="blend">Trajectoire et fréquence historique</option>
+          </select></label
+        >
+        <label
+          >Campagnes
+          <select id="year">
+            <option value="all">2019–2025</option>
+            <option value="recent">2022–2025</option>
+            <option>2019</option>
+            <option>2020</option>
+            <option>2021</option>
+            <option>2022</option>
+            <option>2023</option>
+            <option>2024</option>
+            <option>2025</option>
+          </select></label
+        >
+        <label
+          >Date du bilan
+          <select id="month">
+            <option value="5">1ᵉʳ mai</option>
+            <option value="6" selected>1ᵉʳ juin</option>
+            <option value="7">1ᵉʳ juillet</option>
+            <option value="8">1ᵉʳ août</option>
+          </select></label
+        >
+        <label
+          >Part surveillée
+          <select id="budget">
+            <option value="5">5 %</option>
+            <option value="10" selected>10 %</option>
+            <option value="20">20 %</option>
+          </select>
+        </label>
+      </form>
+      <section>
+        <div class="heading">
+          <h2>Baisses repérées depuis le 1ᵉʳ mai</h2>
+          <div class="key">
+            <span>Modèle choisi</span><span id="standard">Météo et MODIS</span>
+          </div>
+        </div>
+        <div id="curve" aria-live="polite"></div>
+        <p class="note">
+          Pour chaque échéance, on retient les récoltes évaluables au moins une
+          fois depuis mai. Parmi celles qui ont ensuite subi une baisse, les
+          barres indiquent la part mise sous surveillance au moins une fois.
+          Chaque récolte compte une fois par culture, département et campagne.
+        </p>
+        <p id="cumulative" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2 id="date"></h2>
+        <p id="info"></p>
+        <table aria-labelledby="date">
+          <thead>
+            <tr>
+              <th scope="col">Culture</th>
+              <th scope="col">Sous surveillance</th>
+              <th scope="col">Baisses repérées</th>
+              <th scope="col">Fausses alertes</th>
+              <th scope="col">Baisses attendues au hasard</th>
+              <th scope="col">Brier du modèle</th>
+              <th scope="col">Brier de la fréquence</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+          <tfoot id="total"></tfoot>
+        </table>
+        <p id="range" aria-live="polite"></p>
+        <p class="note">
+          Le tirage au hasard utilise le même nombre de départements par culture
+          et par année. Le score de Brier mesure l’erreur des probabilités sur
+          tous les cas de la date. Plus il est bas, mieux c’est. Les moyennes
+          globales sont pondérées par le nombre de cas.
+        </p>
+      </section>
+      <footer>
+        <p id="description"></p>
+        <p>
+          L’apprentissage exclut la région étudiée et s’arrête au plus tard deux
+          campagnes avant l’année testée. Les observations s’arrêtent à la fin
+          du mois M−2, soit fin avril pour une simulation au 1ᵉʳ juin. Les
+          fenêtres sont indicatives et une alerte en août peut arriver après la
+          récolte. Certaines données ont été révisées ou n’ont pas de date de
+          publication connue. Ces résultats rétrospectifs ne garantissent pas la
+          performance future.
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __PHENOLOGY_DATA__
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const { reports, intervals } = JSON.parse(byId("data").textContent);
+      const names = {
+        wheat: "Blé tendre",
+        wine: "Vigne",
+        maize: "Maïs grain",
+        potato: "Pomme de terre",
+        carrot: "Carotte",
+      };
+      const descriptions = {
+        base: "La référence associe météo et observations de végétation MODIS.",
+        calendar:
+          "Le calendrier associe les mesures climatiques et l’eau du sol selon la fenêtre de la culture, sans indice de végétation.",
+        trajectory:
+          "La trajectoire ajoute l’évolution de la végétation départementale mesurée par MODIS au calendrier climatique.",
+        blend:
+          "Ce modèle combine 25 % de la probabilité issue de la trajectoire et 75 % de la fréquence historique de baisse de l’apprentissage.",
+      };
+      const crops = Object.keys(names);
+      const count = (v) => v.toLocaleString("fr-FR");
+      const score = (v, digits = 4) =>
+        v == null ? "—" : v.toFixed(digits).replace(".", ",");
+      const sum = (list, read) => list.reduce((n, r) => n + read(r), 0);
+      const headings = [...document.querySelectorAll("thead th")]
+        .slice(1)
+        .map((th) => th.textContent);
+      function bar(kind, hits, total) {
+        const percent = total ? (100 * hits) / total : 0;
+        const label = kind === "current" ? "Modèle choisi" : "Météo et MODIS";
+        return `<div class="tick ${kind}"><span class="strip"><span class="fill" style="width:${percent}%"></span></span><b aria-label="${label} · ${hits} sur ${total}">${count(hits)} / ${count(total)}</b></div>`;
+      }
+      function row(name, stats, method) {
+        const n = sum(stats, (r) => r.n);
+        const positives = sum(stats, (r) => r.positives);
+        const m = stats.map((r) => r.methods[method]);
+        const average = (read) =>
+          n ? sum(stats, (r) => read(r) * r.n) / n : null;
+        const values = [
+          count(sum(m, (r) => r.selected)) + " / " + count(n),
+          count(sum(m, (r) => r.tp)) + " / " + count(positives),
+          count(sum(m, (r) => r.fp)),
+          score(
+            sum(m, (r) => r.expected),
+            1,
+          ),
+          score(average((r) => r.methods[method].brier)),
+          score(average((r) => r.frequency_brier)),
+        ];
+        return (
+          `<tr><th scope="row">${name}</th>` +
+          values
+            .map(
+              (v, i) =>
+                `<td><span aria-hidden="true">${headings[i]}</span>${v}</td>`,
+            )
+            .join("") +
+          "</tr>"
+        );
+      }
+      function draw() {
+        const budget = byId("budget").value,
+          data = reports[budget],
+          year = byId("year").value,
+          month = byId("month"),
+          method = byId("method").value;
+        byId("standard").hidden = method === "base";
+        byId("curve").innerHTML = Array.from(month.options, (o) => {
+          const list = crops.map((k) => data[k][o.value][year].cumulative);
+          const total = sum(list, (r) => r.positives);
+          const targeted = (key) => sum(list, (r) => r.methods[key].tp);
+          return `<div><strong>${o.textContent}</strong>${bar("current", targeted(method), total)}${method === "base" ? "" : bar("standard", targeted("base"), total)}</div>`;
+        }).join("");
+        const current = crops.map((k) => data[k][month.value][year]);
+        const scores = current.map((d) => d.scores);
+        const available = sum(current, (d) => d.cumulative.n);
+        function firstHits(key) {
+          const tracked = sum(
+            current,
+            (d) => d.cumulative.methods[key].selected,
+          );
+          const detected = sum(current, (d) => d.cumulative.methods[key].tp);
+          return `${count(tracked)} récoltes sur ${count(available)}, dont ${count(detected)} baisses et ${count(tracked - detected)} fausses alertes`;
+        }
+        byId("cumulative").textContent =
+          `Au ${month.selectedOptions[0].textContent}, le modèle choisi a ciblé ${firstHits(method)}.` +
+          (method === "base"
+            ? ""
+            : ` La référence météo et MODIS a ciblé ${firstHits("base")}.`);
+        byId("date").textContent =
+          "Bilan du " + month.selectedOptions[0].textContent + " uniquement";
+        byId("info").textContent =
+          byId("method").selectedOptions[0].textContent +
+          " · " +
+          byId("year").selectedOptions[0].textContent;
+        byId("description").textContent = descriptions[method];
+        byId("rows").innerHTML = crops
+          .map((k, i) => row(names[k], [scores[i]], method))
+          .join("");
+        byId("total").innerHTML = row("Ensemble", scores, method);
+        const [low, high] = intervals[budget + "-" + month.value + "-" + year];
+        byId("range").textContent =
+          "Sur l’ensemble des cultures, 95 % au moins des tirages aléatoires de même taille repéreraient entre " +
+          low +
+          " et " +
+          high +
+          " baisses. Cette plage décrit le hasard sur ces récoltes passées.";
+      }
+      document.querySelector("form").onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>
