@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitRisk · Rendement de la vigne au 1er juillet</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f5ef;
+        color: #163936;
+        font:
+          15px/1.48 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1150px, 94%);
+        margin: 28px auto;
+      }
+      header,
+      section,
+      article,
+      .filters {
+        border-radius: 16px;
+        padding: 22px;
+      }
+      header {
+        background: #113f3d;
+        color: #eef8ec;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.22;
+        margin: 6px 0;
+      }
+      h2 {
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      small,
+      label,
+      footer {
+        font-size: 13px;
+        color: #49635e;
+      }
+      header small {
+        letter-spacing: 0.13em;
+        color: #a5e1c0;
+        font-weight: 650;
+      }
+      header b {
+        font-size: 15px;
+        max-width: 290px;
+        color: #ffdea4;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 18px 0;
+      }
+      label {
+        font-weight: 620;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        font: inherit;
+        font-weight: 500;
+        color: inherit;
+        background: white;
+        border: 1px solid #aac2b5;
+        border-radius: 8px;
+        padding: 10px 6px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.14fr 1fr;
+        gap: 14px;
+      }
+      section,
+      article {
+        background: white;
+        border: 1px solid #d6e2d9;
+        min-width: 0;
+      }
+      #support,
+      #station {
+        margin: 5px 0 15px;
+        color: #506960;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid #dce5df;
+        padding: 10px 5px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      th {
+        font-size: 12px;
+        color: #527066;
+      }
+      tr.focus {
+        background: #dcf4e5;
+        color: #034e42;
+        font-weight: bold;
+      }
+      #finding,
+      #prediction {
+        border-radius: 8px;
+        padding: 12px 14px;
+        background: #fff2db;
+        color: #694311;
+        margin: 12px 0;
+      }
+      #prediction {
+        background: #e5f4ed;
+        color: #145045;
+      }
+      #actual {
+        font-weight: 640;
+      }
+      .images {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+      figure {
+        margin: 0;
+        text-align: center;
+        min-width: 0;
+      }
+      img,
+      .empty {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        width: 100%;
+        background: #eef1ed;
+        color: #506960;
+        font-size: 12px;
+        border-radius: 6px;
+        margin: 4px 0;
+      }
+      figcaption {
+        font-size: 13px;
+      }
+      #legend {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 0;
+        font-size: 12px;
+      }
+      #legend span {
+        flex: 1;
+        height: 8px;
+        border-radius: 5px;
+      }
+      footer {
+        padding: 14px 0;
+      }
+      @media (max-width: 950px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        header {
+          display: block;
+        }
+        header b {
+          display: block;
+          max-width: none;
+          margin-top: 8px;
+        }
+      }
+      @media (max-width: 540px) {
+        section,
+        article,
+        header {
+          padding: 12px;
+        }
+        th,
+        td {
+          font-size: 11px;
+          padding: 8px 2px;
+          overflow-wrap: anywhere;
+        }
+        table {
+          table-layout: fixed;
+        }
+        th:first-child {
+          width: 30%;
+        }
+        label {
+          min-width: 0;
+        }
+        select {
+          font-size: 12px;
+        }
+        main {
+          margin: 12px auto;
+        }
+        .filters {
+          gap: 7px;
+        }
+        .images {
+          gap: 5px;
+        }
+        figcaption {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small
+            >ORBITRISK &nbsp; / &nbsp; VIGNE &nbsp; / &nbsp; 2022–2025</small
+          >
+          <h1>Peut-on anticiper une baisse du rendement ?</h1>
+          <p>
+            Simulation au 1er juillet · Baisse d’au moins 10 % par hectare par
+            rapport aux cinq années précédentes.
+          </p>
+        </div>
+        <b
+          >Les détections du modèle avec trajectoire se concentrent en 2024. En
+          2025, il manque les neuf baisses vérifiables du test principal.</b
+        >
+      </header>
+      <div class="filters">
+        <label
+          >Données comparées<select id="panel">
+            <option value="satellite">Météo et satellite</option>
+            <option value="weather">Météo seule</option>
+          </select></label
+        >
+        <label
+          >Couverture de la pluie<select id="variant">
+            <option value="forecasts">Au moins 98 % par mois</option>
+            <option value="complete">100 % par mois</option>
+          </select></label
+        >
+        <label
+          >Campagne du bilan<select id="scope">
+            <option value="all">Toutes les campagnes</option>
+          </select></label
+        >
+        <label>Site illustré<select id="site"></select></label>
+      </div>
+      <div class="grid">
+        <section>
+          <h2>Résultats sur les mêmes récoltes</h2>
+          <p id="support"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Modèle</th>
+                <th>Brier ↓</th>
+                <th>Détectées</th>
+                <th>Manquées</th>
+                <th>Fausses alertes</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+          <small
+            >Plus le score de Brier est faible, plus les probabilités se
+            rapprochent des résultats observés. Une alerte se déclenche à partir
+            de 50 %.</small
+          >
+          <p id="finding" aria-live="polite"></p>
+          <small
+            >Chaque sélection réunit les mêmes observations pour tous les
+            modèles du tableau. Changer les données ou la couverture change
+            aussi les récoltes et l’entraînement. La région testée est exclue de
+            l’apprentissage, qui s’arrête au plus tard deux campagnes avant le
+            test.</small
+          >
+        </section>
+        <article>
+          <h2 id="example"></h2>
+          <p id="station"></p>
+          <div class="images" id="images"></div>
+          <div id="legend">NDVI −1 <span></span> +1</div>
+          <small
+            >Première image exploitable de chaque mois, sur 2,56 km de côté. Le
+            tableau donne les moyennes de toutes les dates exploitables.</small
+          >
+          <table>
+            <thead>
+              <tr>
+                <th>Mois</th>
+                <th>Pluie (mm)</th>
+                <th>Gel (j)</th>
+                <th>≥ 25 °C (j)</th>
+                <th>NDVI</th>
+                <th>NDMI</th>
+              </tr>
+            </thead>
+            <tbody id="readings"></tbody>
+          </table>
+          <p id="prediction" aria-live="polite"></p>
+          <p id="actual"></p>
+        </article>
+      </div>
+      <footer>
+        Les indices de végétation (NDVI) et d’humidité (NDMI) portent sur tout
+        le carré satellite. La météo vient d’une station. Le rendement concerne
+        le département. Les tirets signalent une mesure absente. Données
+        Copernicus Sentinel modifiées, Météo-France SYNOP, NOAA ISD et Douanes.
+        Étude historique exploratoire.
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __SPRING_DATA__
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const db = JSON.parse(el("data").textContent);
+      const names = {
+        frequency: "Fréquence historique",
+        temp: "Température de mai",
+        rain: "Température et pluie",
+        frost: "Température et gel",
+        heat: "Température et chaleur",
+        weather: "Météo complète",
+        may: "Température et indices de mai",
+        combined: "Météo et indices de mai",
+        trajectory: "Météo et trajectoire",
+      };
+      const groups = {
+        satellite: ["frequency", "weather", "may", "combined", "trajectory"],
+        weather: ["frequency", "temp", "rain", "frost", "heat", "weather"],
+      };
+      const fmt = (v, n = 1) =>
+        v == null
+          ? "—"
+          : v.toLocaleString("fr-FR", { maximumFractionDigits: n });
+      const months = ["Mars", "Avril", "Mai"];
+      for (const y of db.years) el("scope").add(new Option(y, y));
+      for (const code of Object.keys(db.sites).sort())
+        el("site").add(new Option(code + " · " + db.sites[code], code));
+      el("site").value = "33";
+      el("legend").querySelector("span").style.background =
+        "linear-gradient(90deg," +
+        db.legends.ndvi
+          .map((x) => x.color + " " + (x.value + 1) * 50 + "%")
+          .join(",") +
+        ")";
+      function row(id, columns, focus = false) {
+        const tr = el(id).insertRow();
+        if (focus) tr.className = "focus";
+        for (const v of columns) tr.insertCell().textContent = v;
+      }
+      function render() {
+        const [panel, variant, scope, site] = [
+          "panel",
+          "variant",
+          "scope",
+          "site",
+        ].map((id) => el(id).value);
+        const stats = db.stats[variant][scope][panel];
+        const focus = groups[panel].at(-1);
+        const result = stats.methods[focus];
+        el("support").textContent =
+          stats.predicted +
+          " prévisions sur " +
+          stats.total +
+          " cas · " +
+          stats.n +
+          " vérifiables · " +
+          stats.positives +
+          " baisses";
+        el("scores").replaceChildren();
+        for (const name of groups[panel]) {
+          const m = stats.methods[name];
+          row(
+            "scores",
+            [
+              names[name],
+              fmt(m.brier, 4),
+              ...["tp", "fn", "fp"].map((k) => (stats.n ? m[k] : "—")),
+            ],
+            name === focus,
+          );
+        }
+        let note = "Aucune prévision vérifiable pour cette sélection.";
+        if (stats.n) {
+          const gain = result.gain_vs_frequency;
+          note =
+            names[focus] +
+            " donne une erreur " +
+            (gain === 0
+              ? "égale à"
+              : (gain > 0 ? "inférieure" : "supérieure") +
+                " de " +
+                fmt(Math.abs(gain), 4) +
+                " à") +
+            " celle de la fréquence historique.";
+          if (result.gain_range)
+            note +=
+              " En retirant une campagne à la fois, le gain va de " +
+              fmt(result.gain_range[0], 4) +
+              " à " +
+              fmt(result.gain_range[1], 4) +
+              ".";
+        }
+        el("finding").textContent = note;
+        const year = scope === "all" ? db.years.at(-1) : scope;
+        const r = db.cases[site + "-" + year];
+        el("example").textContent = db.sites[site] + " · " + year;
+        el("station").textContent =
+          "Station " +
+          r.station_name +
+          " à " +
+          fmt(r.distance_km) +
+          " km · Pluie mesurée sur " +
+          fmt(r.rain_coverage_pct, 2) +
+          " % des intervalles";
+        el("images").replaceChildren();
+        el("readings").replaceChildren();
+        r.months.forEach((m, i) => {
+          const fig = document.createElement("figure");
+          fig.append(months[i]);
+          const image = document.createElement(m.png ? "img" : "div");
+          if (m.png) {
+            image.src = "data:image/png;base64," + m.png;
+            image.alt = "NDVI du " + m.date;
+          } else {
+            image.className = "empty";
+            image.textContent = "Indisponible";
+          }
+          const caption = document.createElement("figcaption");
+          caption.textContent = m.date
+            ? m.date.slice(8) + "/" + m.date.slice(5, 7) + "/" + year
+            : "—";
+          fig.append(image, caption);
+          el("images").append(fig);
+          row("readings", [
+            months[i],
+            fmt(m.rain_mm),
+            fmt(m.frost_days),
+            fmt(m.hot_days),
+            fmt(m.ndvi, 3),
+            fmt(m.ndmi, 3),
+          ]);
+        });
+        const f = r[variant][panel];
+        const p = f.probabilities?.[focus];
+        el("prediction").textContent =
+          f.reason ||
+          names[focus] +
+            " au 1er juillet " +
+            year +
+            " · Risque de baisse de " +
+            fmt(100 * p) +
+            " %" +
+            (p >= 0.5 ? " · Alerte" : " · Sans alerte");
+        el("actual").textContent =
+          "Rendement départemental observé ensuite · " +
+          (r.actual == null
+            ? "Comparaison indisponible"
+            : fmt(r.change_pct) + " %");
+      }
+      for (const input of document.querySelectorAll("select"))
+        input.addEventListener("change", render);
+      render();
+    </script>
+  </body>
+</html>

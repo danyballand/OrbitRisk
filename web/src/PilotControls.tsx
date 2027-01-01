@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
-import { Download } from "lucide-react";
-import { type Crop, crops, place, number } from "./harvestData";
+import { ArrowUpRight, Download } from "lucide-react";
+import { type Crop, crops, place, number, percent } from "./harvestData";
 import type { Selection } from "./trainingData";
 import { archive, pilotImage, type Site } from "./cropSceneData";
 import "./cropScenes.css";
@@ -35,7 +35,7 @@ export function PilotControls({
   year,
   children,
 }: Pick<PilotProps, "token" | "changeCrop" | "select" | "choose" | "code"> & {
-  view: "parcelles" | "saison" | "cultures" | "adate";
+  view: "parcelles" | "saison" | "cultures" | "adate" | "printemps";
   data: { crop: Crop; version: string };
   choices: Crop[];
   site: Location;
@@ -46,7 +46,8 @@ export function PilotControls({
 }) {
   const [busy, downloading] = useState(false);
   const [error, warn] = useState("");
-  const labels = view === "adate" ? crops : parcelCrops;
+  const dated = view === "adate" || view === "printemps";
+  const labels = dated ? crops : parcelCrops;
   async function save() {
     warn("");
     downloading(true);
@@ -62,7 +63,7 @@ export function PilotControls({
     <>
       <div className="csControls">
         <label>
-          {view === "adate" ? "Récolte à vérifier" : "Culture"}
+          {dated ? "Récolte à vérifier" : "Culture"}
           <select
             aria-label="Culture"
             value={data.crop}
@@ -76,9 +77,7 @@ export function PilotControls({
           </select>
         </label>
         <label>
-          {view === "adate"
-            ? "Département · site central"
-            : "Département · zone pilote"}
+          {dated ? "Département · site central" : "Département · zone pilote"}
           <select
             aria-label="Département étudié"
             value={site.department}
@@ -210,5 +209,82 @@ export function PilotLegend({
       )}
       <span className="csInvalid">Invalide</span>
     </div>
+  );
+}
+
+type Harvest = {
+  year: number;
+  actual: 0 | 1 | null;
+  change_pct: number | null;
+};
+
+export function PilotOutcome({
+  children,
+  season,
+  site,
+  crop,
+  choose,
+}: {
+  children?: ReactNode;
+  season: Harvest;
+  site: { code: string; seasons: Harvest[] };
+  crop: Crop;
+  choose: (year: number) => void;
+}) {
+  const { year, actual, change_pct } = season;
+  const href =
+    "?" +
+    new URLSearchParams({
+      view: "recoltes",
+      crop,
+      year: String(year),
+      zone: site.code,
+    });
+  return (
+    <section className="dtOutcome">
+      <div className="atLine">
+        <h3>Après la récolte</h3>
+        <a href={href}>
+          Récoltes <ArrowUpRight />
+        </a>
+      </div>
+      <div className="dtObserved" data-drop={actual === 1}>
+        <div>
+          <b>
+            {crops[crop]} · {year}
+          </b>
+          <span>
+            {actual == null
+              ? "Récolte non vérifiable"
+              : actual === 1
+                ? "Baisse d’au moins 10 %"
+                : "Pas de baisse de 10 % ou plus"}
+          </span>
+        </div>
+        <strong>{percent(change_pct)}</strong>
+      </div>
+      <p>
+        Rendement départemental comparé à la moyenne des cinq récoltes
+        précédentes.
+      </p>
+      <div
+        className="dtYears"
+        role="group"
+        aria-label="Écart de rendement par campagne"
+      >
+        {site.seasons.map((s) => (
+          <button
+            key={s.year}
+            onClick={() => choose(s.year)}
+            aria-pressed={year === s.year}
+            data-drop={s.actual === 1}
+          >
+            {s.year}
+            <b>{percent(s.change_pct)}</b>
+          </button>
+        ))}
+      </div>
+      {children}
+    </section>
   );
 }

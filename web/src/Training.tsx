@@ -30,6 +30,7 @@ import { ModelSelection } from "./ModelSelection";
 import { Phenology } from "./Phenology";
 import { Fields } from "./Fields";
 import { Dated } from "./Dated";
+import { Spring } from "./Spring";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -44,6 +45,7 @@ const modes = [
   ["calendrier", "Calendrier", "Végétation et alertes"],
   ["cultures", "Cultures", "Sentinel-2 par culture"],
   ["adate", "À date", "Vigilance au 1er juillet"],
+  ["printemps", "Printemps", "Prévision au 1er juillet"],
 ] as const;
 
 function Choice<T extends string>({
@@ -527,12 +529,13 @@ export function Training({ token }: { token: string }) {
     calendrier: Phenology,
     cultures: Fields,
     adate: Dated,
+    printemps: Spring,
   }[mode];
   const specialized = Analysis != null;
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
     if (replay || specialized) {
-      if (!params.has("crop")) initial.crop = "wheat";
+      if (!params.has("crop") && mode !== "printemps") initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
     }
     return initial;

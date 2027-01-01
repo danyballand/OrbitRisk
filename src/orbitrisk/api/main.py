@@ -19,6 +19,7 @@ from orbitrisk.api.routes import router, v2_router
 from orbitrisk.api.season import router as season_router
 from orbitrisk.api.selection import router as selection_router
 from orbitrisk.api.signals import router as signals_router
+from orbitrisk.api.spring import router as spring_router
 from orbitrisk.api.surveys import router as surveys_router
 from orbitrisk.api.world import router as world_router
 
@@ -40,6 +41,7 @@ app.include_router(selection_router)
 app.include_router(phenology_router)
 app.include_router(fields_router)
 app.include_router(dated_router)
+app.include_router(spring_router)
 app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)

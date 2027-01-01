@@ -1,6 +1,7 @@
 """Edition checks for Sentinel-2 scenes shared by independent windows."""
 
 import json
+import sys
 from unittest.mock import MagicMock
 
 import pytest
@@ -155,3 +156,64 @@ def test_shared_tile_requires_identical_versions_in_every_local_index(
     (tmp_path / "45-2025/index.json").write_text(json.dumps([item]))
     with pytest.raises(ValueError, match="Versions différentes"):
         dates._scenes()
+
+
+def _for_month(sample, month):
+    item, record, path = sample
+    raw = json.dumps([item, record])
+    raw = raw.replace("20250516", f"2025{month:02d}16").replace("/2025/5/", f"/2025/{month}/")
+    item, record = json.loads(raw.replace("2025-05-", f"2025-{month:02d}-"))
+    return item, record, path.with_name(item["id"] + ".json")
+
+
+@pytest.mark.parametrize("month", [3, 4])
+def test_spring_slots_are_explicit_and_require_the_last_of_four_assets(sample, month):
+    item, record, path = _for_month(sample, month)
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="mois"):
+        dates.evidence(item)
+    assert dates.evidence(item, month=month)["available"] == "2025-05-16"
+    record["assets"]["scl"]["last_modified"] = "Tue, 01 Jul 2025 00:01:00 GMT"
+    path.write_text(json.dumps(record))
+    assert dates.evidence(item, month=month)["available"] == "2025-07-01"
+    del record["assets"]["swir16"]
+    path.write_text(json.dumps(record))
+    assert dates.evidence(item, month=month)["available"] is None
+
+
+@pytest.mark.parametrize("month", [2, 6, 8, 5.0, True])
+def test_evidence_rejects_non_spring_months_and_untyped_values(sample, month):
+    item, _, _ = sample
+    with pytest.raises(ValueError, match="mars"):
+        dates.evidence(item, month=month)
+
+
+def test_spring_cli_retains_may_default_and_deduplicates_before_head(sample, monkeypatch, tmp_path):
+    items = [_for_month(sample, month)[0] for month in range(3, 7)]
+    monkeypatch.setattr(dates.season_collect, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        dates.season_collect, "grids", lambda *, fields: {("28", 2025): {}, ("45", 2025): {}}
+    )
+    monkeypatch.setattr(
+        dates.season_collect,
+        "select",
+        lambda rows, y, g: {(m, 2): row for m, row in enumerate(rows, start=3)},
+    )
+    for code in ("28", "45"):
+        folder = tmp_path / f"{code}-2025"
+        folder.mkdir()
+        (folder / "index.json").write_text(json.dumps(items))
+
+    calls = []
+
+    def collect(item, *, month, refresh):
+        calls.append((item["id"], month, refresh))
+
+    monkeypatch.setattr(dates, "collect", collect)
+    monkeypatch.setattr(sys, "argv", ["dated_assets"])
+    dates.main()
+    assert calls == [(items[2]["id"], 5, False)]
+    calls.clear()
+    monkeypatch.setattr(sys, "argv", ["dated_assets", "--spring", "--refresh"])
+    dates.main()
+    assert sorted(calls) == [(item["id"], m, True) for m, item in enumerate(items[:3], start=3)]

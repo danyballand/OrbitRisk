@@ -103,8 +103,14 @@ export async function archive(
     | "selection"
     | "calendrier"
     | "cultures"
-    | "adate" = "parcelles",
+    | "adate"
+    | "printemps" = "parcelles",
 ) {
+  const endpoint = {
+    cultures: "fields",
+    adate: "dated",
+    printemps: "spring",
+  } as const;
   const url =
     view === "parcelles"
       ? "/v2/atlas/parcel-scenes.zip?crop=" + data.crop
@@ -116,8 +122,7 @@ export async function archive(
           signaux: "signals",
           selection: "selection",
           calendrier: "phenology",
-          cultures: "fields",
-          adate: "dated",
+          ...endpoint,
         }[view] +
         "/" +
         data.crop +
@@ -129,7 +134,9 @@ export async function archive(
   a.href = URL.createObjectURL(await response.blob());
   a.download =
     "orbitrisk-" +
-    (view === "cultures" ? "fields" : view === "adate" ? "dated" : view) +
+    (view === "cultures" || view === "adate" || view === "printemps"
+      ? endpoint[view]
+      : view) +
     "-" +
     data.crop +
     "-" +

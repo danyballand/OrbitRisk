@@ -1,0 +1,218 @@
+.sprWorkspace {
+  font-variant-numeric: tabular-nums;
+}
+.sprWorkspace .sprSource {
+  font-size: 11.5px;
+}
+.sprWeather table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: right;
+  margin-top: 9px;
+}
+.sprWeather :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--divider);
+}
+.sprWeather th {
+  font-weight: 600;
+}
+.sprWeather th:first-child {
+  text-align: left;
+}
+.sprWeather thead {
+  background: #f3f6fb;
+  color: var(--faint);
+  font-size: 11px;
+}
+.sprWeather tfoot {
+  background: #edf9f5;
+  color: var(--sea);
+  font-weight: 600;
+}
+.sprScenes {
+  border-top: 1px solid var(--divider);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.sprTrend {
+  position: relative;
+  height: 90px;
+  margin-top: 8px;
+  color: var(--field);
+  background: linear-gradient(180deg, #f3faf9, #f8fbfd);
+  border-radius: 8px;
+}
+.sprTrend svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sprTrend line {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+.sprTrend line.sprGrid {
+  stroke: var(--divider);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.sprTrend small {
+  position: absolute;
+  left: 1%;
+  font-size: 10px;
+  background: #f5fbfb;
+  color: var(--faint);
+  transform: translateY(-50%);
+}
+.sprDot {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  line-height: 20px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--sea);
+  padding: 0 3px 4px;
+  text-shadow:
+    0 0 3px white,
+    0 0 3px white;
+}
+.sprDot:not([data-empty="true"])::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--field);
+  width: 7px;
+  height: 7px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--field);
+  border-radius: 50%;
+}
+.sprMeans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 5px;
+  text-align: center;
+  font-weight: 600;
+}
+.sprWorkspace .sprSlope {
+  margin: 5px 0 9px;
+  text-align: center;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.sprScenes .dtTriptych figure {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.phDialog .sprScenes .dtTriptych select {
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 12px;
+  padding: 5px 6px;
+  min-width: 0;
+}
+.sprScenes .dtTriptych small {
+  font-size: 11px;
+  color: var(--faint);
+  margin: 3px 0;
+}
+.sprScenes figcaption:not([data-usable="true"]) {
+  color: var(--heat);
+}
+.sprScenes .fdImage {
+  padding: 3px;
+}
+.sprScenes .dtTriptych a {
+  font-size: 11px;
+}
+.sprResults h3 {
+  font-size: 15px;
+}
+.sprResults .atSwitch {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+}
+.sprResults .dtProb span:nth-child(2) {
+  background: #f0f3f8;
+  color: #425875;
+}
+.sprResults .dtProb span {
+  font-weight: 500;
+  gap: 4px;
+}
+.sprResults .dtProb b {
+  font-size: 19px;
+}
+.sprResults .sprEvaluation {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.sprResults tr[data-main="true"] {
+  background: #e8f6f2;
+  color: var(--sea);
+  font-weight: 600;
+}
+.sprResults td {
+  white-space: nowrap;
+}
+.sprResults td:first-of-type {
+  font-weight: 600;
+  border-right: 1px solid var(--divider);
+}
+.sprResults th:first-child {
+  width: 37%;
+}
+.sprResults th {
+  overflow-wrap: break-word;
+}
+.sprResults .fdGain {
+  margin: 10px 0 8px;
+}
+@media (max-width: 510px), (min-width: 931px) and (max-width: 1080px) {
+  .sprWeather :is(th, td),
+  .sprResults :is(th, td) {
+    padding: 6px 3px;
+    font-size: 11px;
+  }
+  .sprWeather thead th,
+  .sprResults thead th {
+    font-size: 10px;
+  }
+  .sprScenes .dtTriptych :is(small, a) {
+    font-size: 10px;
+  }
+  .phDialog .sprScenes .dtTriptych select {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+  .sprResults th:first-child {
+    width: auto;
+  }
+}
+@media (max-width: 380px) {
+  .sprWeather :is(th, td),
+  .sprResults :is(th, td) {
+    padding: 6px 2px;
+    font-size: 10px;
+  }
+  .sprWeather th:first-child,
+  .sprResults th:first-child {
+    overflow-wrap: anywhere;
+  }
+  .sprWeather thead th,
+  .sprResults thead th {
+    font-size: 9.5px;
+  }
+  .phDialog .sprResults .atSwitch button {
+    padding: 7px 3px;
+  }
+  .sprTrend small {
+    font-size: 9px;
+  }
+}

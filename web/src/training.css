@@ -20,7 +20,7 @@
   white-space: nowrap;
   padding-inline: 12px;
 }
-@media (min-width: 761px) and (max-width: 1150px) {
+@media (min-width: 841px) and (max-width: 1150px) {
   .trWorkspace .fcNav > span {
     display: none;
   }
@@ -33,7 +33,7 @@
     font-size: 11.5px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 840px) {
   .trWorkspace .fcNav > span {
     display: none;
   }
@@ -43,9 +43,14 @@
     flex-wrap: wrap;
   }
   .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-    flex: 1 0 15%;
+    flex: 1 0 13%;
     padding-inline: 2px;
     font-size: 11px;
+  }
+}
+@media (max-width: 650px) {
+  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+    flex-basis: 18%;
   }
 }
 @media (max-width: 510px) {

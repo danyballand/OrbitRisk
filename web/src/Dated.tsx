@@ -6,11 +6,12 @@ import {
   Thermometer,
 } from "lucide-react";
 import { api, dateLabel } from "./worldData";
-import { crops, number, percent, place, type Crop } from "./harvestData";
+import { crops, number, place, type Crop } from "./harvestData";
 import {
   PilotControls,
   PilotImage,
   PilotLegend,
+  PilotOutcome,
   type PilotProps,
 } from "./PilotControls";
 import { type Index } from "./fieldsData";
@@ -327,85 +328,6 @@ function Prediction({ season, crop }: { season: Season; crop: Crop }) {
   );
 }
 
-function Outcome({
-  season,
-  site,
-  crop,
-  choose,
-}: {
-  season: Season;
-  site: Site;
-  crop: Crop;
-  choose: (year: number) => void;
-}) {
-  const { year, actual, change_pct, signal } = season;
-  const href =
-    "?" +
-    new URLSearchParams({
-      view: "recoltes",
-      crop,
-      year: String(year),
-      zone: site.code,
-    });
-  return (
-    <section className="dtOutcome">
-      <div className="atLine">
-        <h3>Après la récolte</h3>
-        <a href={href}>
-          Récoltes <ArrowUpRight />
-        </a>
-      </div>
-      <div className="dtObserved" data-drop={actual === 1}>
-        <div>
-          <b>
-            {crops[crop]} · {year}
-          </b>
-          <span>
-            {actual == null
-              ? "Récolte non vérifiable"
-              : actual === 1
-                ? "Baisse d’au moins 10 %"
-                : "Pas de baisse de 10 % ou plus"}
-          </span>
-        </div>
-        <strong>{percent(change_pct)}</strong>
-      </div>
-      <p>
-        Rendement départemental comparé à la moyenne des cinq récoltes
-        précédentes.
-      </p>
-      <div
-        className="dtYears"
-        role="group"
-        aria-label="Écart de rendement par campagne"
-      >
-        {site.seasons.map((s) => (
-          <button
-            key={s.year}
-            onClick={() => choose(s.year)}
-            aria-pressed={year === s.year}
-            data-drop={s.actual === 1}
-          >
-            {s.year}
-            <b>{percent(s.change_pct)}</b>
-          </button>
-        ))}
-      </div>
-      {signal && actual != null && (
-        <p className="dtVerdict">
-          {signal.multi.alert
-            ? actual
-              ? "La règle à trois zones a repéré la baisse."
-              : "La règle à trois zones a produit une fausse alerte."
-            : actual
-              ? "La règle à trois zones a manqué la baisse."
-              : "Aucune alerte avec trois zones et aucune baisse d’au moins 10 %."}
-        </p>
-      )}
-    </section>
-  );
-}
-
 function Evaluation({ data, year }: { data: Report; year: number }) {
   const [annual, restrict] = useState(false);
   const stats = annual ? data.annual[year] : data.summary;
@@ -551,12 +473,25 @@ function Study({
         </div>
         <div className="fdResults">
           <Prediction season={season} crop={data.crop} />
-          <Outcome
+          <PilotOutcome
             season={season}
             site={site}
             crop={data.crop}
             choose={choose}
-          />
+          >
+            {" "}
+            {season.signal && season.actual != null && (
+              <p className="dtVerdict">
+                {season.signal.multi.alert
+                  ? season.actual
+                    ? "La règle à trois zones a repéré la baisse."
+                    : "La règle à trois zones a produit une fausse alerte."
+                  : season.actual
+                    ? "La règle à trois zones a manqué la baisse."
+                    : "Aucune alerte avec trois zones et aucune baisse d’au moins 10 %."}
+              </p>
+            )}
+          </PilotOutcome>
           <Evaluation data={data} year={year} />
           <section className="fdNotes">
             <details>

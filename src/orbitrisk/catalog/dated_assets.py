@@ -38,15 +38,17 @@ def _instant(value: str) -> datetime:
     return datetime.fromisoformat(value).astimezone(UTC)
 
 
-def _urls(item: Data) -> dict[str, str]:
+def _urls(item: Data, *, month: int = 5) -> dict[str, str]:
+    if type(month) is not int or month not in (3, 4, 5):
+        raise ValueError("Mois de campagne hors de la période mars–mai.")
     try:
         day = parcel_imagery._check(item, season=True)
     except (AttributeError, IndexError, KeyError, TypeError) as exc:
         raise ValueError("Scène ou métadonnées des bandes incomplètes.") from exc
     key = item["id"]
     match = re.fullmatch(r"S2[A-C]_(\d{2})([A-Z])([A-Z]{2})_(\d{8})_\d+_L2A", key)
-    if not match or match[4] != day.strftime("%Y%m%d") or day.month != 5:
-        raise ValueError("Identifiant ou date de la scène de mai incompatible.")
+    if not match or match[4] != day.strftime("%Y%m%d") or day.month != month:
+        raise ValueError("Identifiant ou date de la scène incompatible avec le mois attendu.")
     path = f"{BASE}{match[1]}/{match[2]}/{match[3]}/{day.year}/{day.month}/{key}/"
     urls = {k: path + code + ".tif" for k, code in BANDS.items()}
     if any(item["assets"][k]["href"] != url for k, url in urls.items()):
@@ -54,8 +56,8 @@ def _urls(item: Data) -> dict[str, str]:
     return urls
 
 
-def _version(item: Data, record: Data) -> Data:
-    urls = _urls(item)
+def _version(item: Data, record: Data, *, month: int = 5) -> Data:
+    urls = _urls(item, month=month)
     key = item["id"]
     if record.get("schema") != 1 or record.get("scene_id") != key:
         raise ValueError("Édition du cache ou scène incompatible.")
@@ -106,20 +108,20 @@ def _version(item: Data, record: Data) -> Data:
     )
 
 
-def evidence(item: Data) -> Data:
+def evidence(item: Data, *, month: int = 5) -> Data:
     """No fallback to sensing time when even one edition date is unavailable."""
-    _urls(item)
+    _urls(item, month=month)
     key = item["id"]
     path = ROOT / f"{key}.json"
     try:
         record = json.loads(path.read_bytes())
     except FileNotFoundError:
         record = dict(schema=1, scene_id=key, assets={})
-    return _version(item, record)
+    return _version(item, record, month=month)
 
 
-def _fetch(item: Data) -> Data:
-    urls = _urls(item)
+def _fetch(item: Data, *, month: int = 5) -> Data:
+    urls = _urls(item, month=month)
     assets = {}
     with closing(HTTPSConnection(urlsplit(BASE).netloc, timeout=20)) as connection:
         for band, url in urls.items():
@@ -137,11 +139,11 @@ def _fetch(item: Data) -> Data:
     return dict(schema=1, scene_id=item["id"], assets=assets)
 
 
-def collect(item: Data, *, refresh: bool = False) -> None:
-    if not refresh and evidence(item)["available"] is not None:
+def collect(item: Data, *, month: int = 5, refresh: bool = False) -> None:
+    if not refresh and evidence(item, month=month)["available"] is not None:
         return
-    record = _fetch(item)
-    if not _version(item, record)["available"]:
+    record = _fetch(item, month=month)
+    if not _version(item, record, month=month)["available"]:
         raise ValueError(f"{item['id']} · version non datée.")
     ROOT.mkdir(parents=True, exist_ok=True)
     path = ROOT / f"{item['id']}.json"
@@ -150,8 +152,9 @@ def collect(item: Data, *, refresh: bool = False) -> None:
     Path(tmp.name).replace(path)
 
 
-def _scenes() -> dict[str, Data]:
+def _scenes(*, spring: bool = False) -> dict[str, Data]:
     scenes: dict[str, Data] = {}
+    months = (3, 4, 5) if spring else (5,)
     for (code, year), grid in season_collect.grids(fields=True).items():
         folder = season_collect.ROOT / f"{code}-{year}"
         items = json.loads((folder / "index.json").read_bytes())
@@ -159,9 +162,9 @@ def _scenes() -> dict[str, Data]:
         if not slots or len(slots) != len(items):
             raise ValueError(f"{folder} · index Sentinel-2 incompatible.")
         for (month, _), item in slots.items():
-            if month == 5:
+            if month in months:
                 previous = scenes.setdefault(item["id"], item)
-                if _urls(item) != _urls(previous) or any(
+                if _urls(item, month=month) != _urls(previous, month=month) or any(
                     previous["properties"].get(key) != item["properties"].get(key)
                     for key in ("datetime", "created", "updated")
                 ):
@@ -173,17 +176,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=6, choices=range(1, 9))
     parser.add_argument("--refresh", action="store_true", help="Relire les versions S3.")
+    parser.add_argument("--spring", action="store_true", help="Inclure mars et avril avec mai.")
     args = parser.parse_args()
-    scenes = _scenes()
+    scenes = _scenes(spring=args.spring)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        jobs = [pool.submit(collect, item, refresh=args.refresh) for item in scenes.values()]
+        jobs = [
+            pool.submit(
+                collect,
+                item,
+                month=_instant(item["properties"]["datetime"]).month,
+                refresh=args.refresh,
+            )
+            for item in scenes.values()
+        ]
         try:
             for job in as_completed(jobs):
                 job.result()
         finally:
             for job in jobs:
                 job.cancel()
-    print(f"{len(scenes)} scènes de mai vérifiées · {ROOT}")
+    period = "mars à mai" if args.spring else "mai"
+    print(f"{len(scenes)} scènes de {period} vérifiées · {ROOT}")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,8 @@ aucune alerte. Le modèle apprend sur 88 récoltes hors Nouvelle-Aquitaine
 et estime le risque à 19,5 % avec trois zones. Le rendement viticole de
 Gironde baisse finalement de 10,5 %.
 
+La [phase 35](SPRING.md) étend le suivi à mars et avril et teste l’apport de la pluie, du gel, de la chaleur et des trajectoires de végétation et d’humidité.
+
 ## Les données disponibles à chaque échéance
 
 La date de prévision est le 1er juillet à 00 h UTC, avec des observations
