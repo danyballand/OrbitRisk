@@ -1,0 +1,62 @@
+{
+  "Global_cropland_3km_2003.tif": {
+    "bytes": 7020177,
+    "sha256": "5639b2a4e2a3a47d78ac6176f0f7dbf3e70a711fb6b59d8cb2aff9b98bc873a5",
+    "url": "https://glad.geog.umd.edu/Potapov/Global_Crop/Data/Global_cropland_3km_2003.tif"
+  },
+  "Global_cropland_3km_2007.tif": {
+    "bytes": 6926347,
+    "sha256": "6cc9329136d8bd94624d35cf469b583dc5d823290699a960e948e89aa0e9a187",
+    "url": "https://glad.geog.umd.edu/Potapov/Global_Crop/Data/Global_cropland_3km_2007.tif"
+  },
+  "Global_cropland_3km_2011.tif": {
+    "bytes": 6987702,
+    "sha256": "b619c127f25fbf464734499dae42b68fbd9a53181a89636c706dddedaf2cea13",
+    "url": "https://glad.geog.umd.edu/Potapov/Global_Crop/Data/Global_cropland_3km_2011.tif"
+  },
+  "Global_cropland_3km_2015.tif": {
+    "bytes": 7146403,
+    "sha256": "995df6f32fccedd6d3d1e80ed2f1da57c775d7cf3b4bbd48abe35e24b0cf494a",
+    "url": "https://glad.geog.umd.edu/Potapov/Global_Crop/Data/Global_cropland_3km_2015.tif"
+  },
+  "Global_cropland_3km_2019.tif": {
+    "bytes": 7416903,
+    "sha256": "8c816f54d856c3d130e2d761f17725dea858972bd265e71cc6534ea2833bd89f",
+    "url": "https://glad.geog.umd.edu/Potapov/Global_Crop/Data/Global_cropland_3km_2019.tif"
+  },
+  "cru_ts4.10.1981.1990.pet.dat.nc.gz": {
+    "bytes": 5870761,
+    "sha256": "5cf2539a607b35050e34ab1c66f4df0ffc5356b363ed42b6896664221cb10ba6",
+    "url": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/cruts.2604091129.v4.10/pet/cru_ts4.10.1981.1990.pet.dat.nc.gz"
+  },
+  "cru_ts4.10.1991.2000.pet.dat.nc.gz": {
+    "bytes": 5891449,
+    "sha256": "6eefd4c9fec6ce94aabe0106277d6d44cd7061f3616362cd662696df068ae930",
+    "url": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/cruts.2604091129.v4.10/pet/cru_ts4.10.1991.2000.pet.dat.nc.gz"
+  },
+  "cru_ts4.10.2001.2010.pet.dat.nc.gz": {
+    "bytes": 5918023,
+    "sha256": "a54a7185fb9a89c6e4f5625e4aa4e7da63c5fe8c2aff0ebebda48075eefd5bb6",
+    "url": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/cruts.2604091129.v4.10/pet/cru_ts4.10.2001.2010.pet.dat.nc.gz"
+  },
+  "cru_ts4.10.2011.2020.pet.dat.nc.gz": {
+    "bytes": 5951024,
+    "sha256": "f2452ff40c8723d25f60caf46ff7cbeb889d17314659f3968e2d2a533e903a19",
+    "url": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/cruts.2604091129.v4.10/pet/cru_ts4.10.2011.2020.pet.dat.nc.gz"
+  },
+  "cru_ts4.10.2021.2025.pet.dat.nc.gz": {
+    "bytes": 2994058,
+    "sha256": "20ee3f8c8c7de06e3642b9ee8ed3a95434c9305a90be83cb354ca31771d1cb47",
+    "url": "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/cruts.2604091129.v4.10/pet/cru_ts4.10.2021.2025.pet.dat.nc.gz"
+  },
+  "hwsd_soil_data_all_land.nc": {
+    "bytes": 676606,
+    "sha256": "79d0c6a6e1ec0b86318efb9f613fed0182090c114bb79a996bcdf61e143f0e09",
+    "url": "https://files.isimip.org/ISIMIP3a/InputData/geo_conditions/soil/hwsd_soil_data_all_land.nc"
+  },
+  "wc2.1_2.5m_elev.zip": {
+    "bytes": 17566799,
+    "sha256": "6761259f10b4d5ac421e9949d38cc80e8f586c54bba4ef30b1f257c4475774a9",
+    "url": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_2.5m_elev.zip"
+  }
+}

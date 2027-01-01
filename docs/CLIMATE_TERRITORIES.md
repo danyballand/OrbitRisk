@@ -92,13 +92,13 @@ Le lanceur local expose les routes authentifiées
 Le ZIP contient le manifeste, les contrôles d’intégrité, les séries annuelles,
 les zones et les comparaisons en CSV, les carrés de 2° en GeoJSON et cinq
 GeoTIFF géoréférencés. Les champs et unités sont décrits dans `LIRE.txt`.
-Le rapport autonome et ses douze téléchargements se reconstruisent à partir
+Le rapport autonome et ses treize téléchargements se reconstruisent à partir
 des archives du projet, sans requête aux fournisseurs.
 
 ```sh
 python -m orbitrisk.catalog.earth_grid_build
 python -m pytest -q tests/unit/test_earth*.py tests/unit/test_observatory.py
-python scripts/observatory_benchmark.py --output reports/phases57-61
+python scripts/observatory_benchmark.py --output reports/phases62-66
 ```
 
 Pour reconstruire aussi la référence régionale, il faut les quatre entrées

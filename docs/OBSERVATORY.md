@@ -1,13 +1,22 @@
-# Observatoire agricole · phases 52 à 61
+# Observatoire agricole · phases 52 à 66
 
 Lancer `./scripts/cadastre-local serve` depuis le dépôt sur le Mac configuré,
 puis ouvrir [Évolutions → Observatoire](http://127.0.0.1:8000/map/?view=observatoire).
 Chaque onglet conserve les paramètres de l’étude dans l’adresse. Pour
 consulter les mêmes données sans serveur, ouvrir `bilan.html` dans le dossier
-extrait de l’archive. Garder les douze ZIP à côté du fichier HTML pour pouvoir
+extrait de l’archive. Garder les treize ZIP à côté du fichier HTML pour pouvoir
 télécharger les données.
 
-## Quatre questions à explorer
+## Cinq questions à explorer
+
+### Où le climat, le sol, le relief et l’eau sont-ils compatibles ?
+
+[Explorer le potentiel agricole](http://127.0.0.1:8000/map/?view=observatoire&tab=potentiel&profile=potato&cell=3688&cap=300&period=2025).
+Les [phases 62 à 66](LAND_POTENTIAL.md) croisent les conditions sur
+2 424 mailles, comparent les cultures herbacées observées par Landsat et
+testent des modèles sur 1 537 rendements départementaux français.
+Faire varier le plafond de déficit moyen pour mesurer la sensibilité de la
+carte. Les comparaisons de rendements restent indépendantes de ce seuil.
 
 ### Où les changements se maintiennent-ils sur deux décennies ?
 
@@ -68,8 +77,8 @@ installées, exécuter depuis la racine du dépôt les commandes suivantes.
 python -m orbitrisk.catalog.climate_shift_build
 python -m orbitrisk.catalog.parcel_change_build --verify
 python -m pytest -q tests/unit/test_{climate_shift,parcel_change,crop_robustness,observatory}.py
-python -m pytest -q tests/unit/test_earth*.py
-python scripts/observatory_benchmark.py --output reports/phases57-61
+python -m pytest -q tests/unit/test_earth*.py tests/unit/test_land.py
+python scripts/observatory_benchmark.py --output reports/phases62-66
 ```
 
 Le rapport embarque les données et les images. Les téléchargements associés

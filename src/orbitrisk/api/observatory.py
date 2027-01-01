@@ -8,13 +8,13 @@ from fastapi import APIRouter, Depends, Header, Response
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
-from orbitrisk.catalog import climate_shift, crop_robustness, earth, harvest, parcel_change
+from orbitrisk.catalog import climate_shift, crop_robustness, earth, harvest, land, parcel_change
 from orbitrisk.timeseries import forecast
 
 router = APIRouter(
     prefix="/v2/observatory", dependencies=[Depends(require_api_key), Depends(local)]
 )
-Single = Literal["climate", "earth"]
+Single = Literal["climate", "earth", "land"]
 Study = Literal["parcels", "reliability"]
 
 
@@ -24,9 +24,11 @@ def _data(study: Study, crop: harvest.Crop) -> dict[str, Any]:
     return crop_robustness.report(crop)
 
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=13)
 def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
-    if study == "earth":
+    if study == "land":
+        data = land.report()
+    elif study == "earth":
         data = earth.report()
     elif study == "climate":
         data = climate_shift.report()
@@ -36,7 +38,7 @@ def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> byt
     return forecast._json(data)
 
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=13)
 def _compressed(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
     return gzip.compress(_body(study, crop, version), compresslevel=3, mtime=0)
 
@@ -82,6 +84,16 @@ def territories(accept_encoding: str = Header(default="")) -> Response:
 @router.get("/earth/export")
 def territories_archive() -> Response:
     return _zip("earth", earth.report()["version"], earth.bundle())
+
+
+@router.get("/land")
+def land_report(accept_encoding: str = Header(default="")) -> Response:
+    return _response("land", None, land.report()["version"], accept_encoding)
+
+
+@router.get("/land/export")
+def land_archive() -> Response:
+    return _zip("land", land.report()["version"], land.bundle())
 
 
 @router.get("/{study}/{crop}")

@@ -5,6 +5,7 @@ import {
   Earth,
   Grid2X2,
   Scan,
+  Sprout,
 } from "lucide-react";
 import { crops, type Crop } from "./harvestData";
 import { api } from "./worldData";
@@ -18,6 +19,7 @@ import {
 } from "./observatoryData";
 import { ClimateShift } from "./ClimateShift";
 import { EarthShift } from "./EarthShift";
+import { LandPotential } from "./LandPotential";
 import { ParcelChange } from "./ParcelChange";
 import { CropRobustness } from "./CropRobustness";
 import "./observatory.css";
@@ -25,6 +27,7 @@ import "./observatory.css";
 const icons = {
   climat: Earth,
   territoires: Grid2X2,
+  potentiel: Sprout,
   parcelles: Scan,
   fiabilite: ChartNoAxesCombined,
 };
@@ -133,7 +136,7 @@ function StudyView({
       </div>
     );
   const controls =
-    tab === "climat" || tab === "territoires" ? null : (
+    tab === "climat" || tab === "territoires" || tab === "potentiel" ? null : (
       <label>
         Culture {tab === "parcelles" ? "de référence · 2025" : ""}
         <select
@@ -162,7 +165,9 @@ function StudyView({
     controls,
     download: <DownloadReport {...{ data, path, token, offline }} />,
   };
-  return "grid" in data ? (
+  return "caps" in data ? (
+    <LandPotential data={data} {...props} />
+  ) : "grid" in data ? (
     <EarthShift data={data} {...props} />
   ) : "profiles" in data ? (
     <ClimateShift data={data} {...props} />
@@ -190,11 +195,20 @@ export function Observatory({
     ),
   );
   const [tab, open] = useState<Tab>(() =>
-    keyOf(keys, initial.tab, offline?.reports.earth ? "territoires" : "climat"),
+    keyOf(
+      keys,
+      initial.tab,
+      offline?.reports.land
+        ? "potentiel"
+        : offline?.reports.earth
+          ? "territoires"
+          : "climat",
+    ),
   );
   const [selections, set] = useState<Record<Tab, Query>>(() => ({
     climat: {},
     territoires: {},
+    potentiel: {},
     parcelles: {},
     fiabilite: {},
     [tab]: initial,
@@ -210,7 +224,9 @@ export function Observatory({
       ? "climate"
       : tab === "territoires"
         ? "earth"
-        : paths[tab] + "/" + crop;
+        : tab === "potentiel"
+          ? "land"
+          : paths[tab] + "/" + crop;
   function update(values: Query) {
     set((prev) => ({ ...prev, [tab]: { ...prev[tab], ...values } }));
   }

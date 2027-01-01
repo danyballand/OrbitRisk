@@ -12,6 +12,7 @@ from orbitrisk.catalog import (
     crop_robustness,
     earth,
     harvest,
+    land,
     parcel_change,
     parcel_scenes,
 )
@@ -93,6 +94,7 @@ def _data(out: Path) -> Data:
         archives[key] = filename
 
     add("climate", climate_shift.report(), climate_shift.bundle())
+    add("land", land.report(), land.bundle())
     add("earth", earth.report(), earth.bundle())
     seen: dict[str, str] = {}
     for crop in get_args(harvest.Crop):
@@ -138,7 +140,7 @@ def build(out: Path, web: Path = WEB) -> None:
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--output", type=Path, default=Path("reports/phases57-61"))
+    cli.add_argument("--output", type=Path, default=Path("reports/phases62-66"))
     cli.add_argument("--web", type=Path, default=WEB, help="Dossier web avec Vite installé.")
     args = cli.parse_args()
     build(args.output, args.web)

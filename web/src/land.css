@@ -1,0 +1,123 @@
+.obGrid.lpGrid {
+  align-items: start;
+}
+.lpChoice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.lpBars {
+  display: grid;
+  gap: 14px;
+}
+.lpBar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.lpBar b {
+  color: #006458;
+}
+.lpBar > div,
+.lpEpochs button > i {
+  background: #e8eff3;
+  border-radius: 4px;
+  height: 7px;
+  grid-column: 1/-1;
+  overflow: hidden;
+}
+.lpBar i,
+.lpEpochs i i {
+  height: 100%;
+  display: block;
+  background: var(--sea);
+  border-radius: 4px;
+}
+.lpBar:nth-child(1) i {
+  background: #6f96bf;
+}
+.lpBar:nth-child(2) i {
+  background: #438da1;
+}
+.lpBar:nth-child(3) i {
+  background: #268885;
+}
+.lpEpochs {
+  display: grid;
+  gap: 2px;
+}
+.phDialog .lpEpochs button:not(.maplibregl-ctrl button) {
+  display: grid;
+  grid-template-columns: 72px 1fr 62px;
+  gap: 6px;
+  align-items: center;
+  background: #f4f7fa;
+  color: var(--ink);
+  font-size: 12px;
+  padding: 8px;
+  text-align: left;
+}
+.phDialog
+  .lpEpochs
+  button:is([aria-pressed="true"], :hover):not(.maplibregl-ctrl button) {
+  background: #e4f6ed;
+  color: #006458;
+}
+.lpEpochs button > i {
+  grid-column: auto;
+  background: #dae6e9;
+}
+.lpEpochs b {
+  text-align: right;
+}
+.lpGrid .lpWater {
+  width: 100%;
+  max-height: 205px;
+}
+@media (max-width: 875px) {
+  .obGrid.lpGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .lpBar {
+    font-size: 11px;
+  }
+  .lpGrid .lpWater text {
+    font-size: 13px;
+  }
+}
+.lpGrid h3 {
+  flex-wrap: wrap;
+}
+.lpGrid h3 .obBadge {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.lpSoil {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  background: #f4f7fa;
+  padding: 12px 9px;
+  border-radius: 8px;
+}
+.lpSoil dt {
+  font-size: 11px;
+  color: var(--faint);
+  font-weight: 550;
+}
+.lpSoil dd {
+  font-size: 13px;
+  font-weight: 650;
+  margin: 5px 0 0;
+}
+@media (max-width: 480px) {
+  .lpSoil {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+}

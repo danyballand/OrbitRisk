@@ -44,11 +44,11 @@ const area = (value: number) => number(value, 0) + " km²";
 const period = (year: number) => String(year - 9) + "–" + year;
 const recent = (s: Series) => s.windows.at(-1)! - s.windows[0];
 
-function WorldGrid({
+export function WorldGrid({
   data,
-  result,
-  index,
-  layer,
+  values,
+  title,
+  legend,
   selected,
   chosen,
   view,
@@ -56,10 +56,10 @@ function WorldGrid({
   select,
   byId,
 }: {
-  data: Earth;
-  result: Result;
-  index: number;
-  layer: Layer;
+  data: Pick<Earth, "grid" | "excluded">;
+  values: Map<number, { color: string; text: string }>;
+  title: string;
+  legend: readonly (readonly [string, string])[];
   selected: Location;
   chosen?: Zone;
   view: View;
@@ -87,10 +87,6 @@ function WorldGrid({
     observer.observe(canvas.current!);
     return () => observer.disconnect();
   }, []);
-  const values = useMemo(
-    () => new Map(result.cells.map((c) => [c.id, c])),
-    [result],
-  );
   // One logical pixel per grid cell. Never interpolate a score over the sea
   // or turn an excluded cell into an observation when magnifying the map.
   const layerImage = useMemo(() => {
@@ -103,18 +99,18 @@ function WorldGrid({
     }
     ctx.fillStyle = excludedColor;
     data.excluded.forEach(paint);
-    for (const cell of result.cells) {
-      ctx.fillStyle = shade(cell, layer, index);
-      paint(cell.id);
+    for (const [id, entry] of values) {
+      ctx.fillStyle = entry.color;
+      paint(id);
     }
     return image;
-  }, [data, cols, rows, layer, index, result]);
+  }, [data, cols, rows, values]);
   const outlines = useMemo(() => new Path2D(countries), []);
   const sx = (width * view.zoom) / cols;
   const sy = (height * view.zoom) / rows;
   const west = view.x - cols / 2 / view.zoom;
   const north = view.y - rows / 2 / view.zoom;
-  const zone = layer === "persistent" ? chosen : undefined;
+  const zone = chosen;
   useEffect(() => {
     if (!width || !height) return;
     const el = canvas.current!;
@@ -248,7 +244,7 @@ function WorldGrid({
       <div className="esChart">
         <canvas
           ref={canvas}
-          aria-label={"Carte mondiale · " + layers[layer]}
+          aria-label={"Carte mondiale · " + title}
           aria-description="Cliquez sur une maille ou utilisez les flèches pour sélectionner une autre maille. Faites glisser la carte pour la déplacer."
           tabIndex={0}
           onPointerDown={(e) => {
@@ -324,14 +320,14 @@ function WorldGrid({
             }}
           >
             {point && preview
-              ? point.name + " · " + valueAt(preview, layer, index)
+              ? point.name + " · " + preview.text
               : "Données insuffisantes"}
           </div>
         )}
         <span className="esCredit">Natural Earth</span>
       </div>
       <div className="esLegend">
-        {legends[layer].map(([color, label]) => (
+        {legend.map(([color, label]) => (
           <span key={color}>
             <i style={{ background: color }} />
             {label}
@@ -502,6 +498,16 @@ export function EarthShift({ data, query, update, download }: Props<Earth>) {
   const end = periods.at(-1)!;
   const year = fixed ? end : lookup(periods, (y) => y, query.year, end);
   const index = chartYears.indexOf(year);
+  const values = useMemo(
+    () =>
+      new Map(
+        result.cells.map((c) => [
+          c.id,
+          { color: shade(c, layer, index), text: valueAt(c, layer, index) },
+        ]),
+      ),
+    [result, layer, index],
+  );
   const first = period(chartYears[0]),
     current = period(year),
     last = period(end);
@@ -617,8 +623,10 @@ export function EarthShift({ data, query, update, download }: Props<Earth>) {
               </span>
             </header>
             <WorldGrid
-              {...{ data, result, view, move, index, selected, byId, layer }}
-              chosen={zone}
+              {...{ data, values, view, move, selected, byId }}
+              title={layers[layer]}
+              legend={legends[layer]}
+              chosen={fixed ? zone : undefined}
               select={(id) => update({ cell: String(id) })}
             />
             {fixed ? (

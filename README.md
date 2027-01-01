@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Explore agricultural potential](docs/LAND_POTENTIAL.md) by combining climate, soil, slope and seasonal water deficits across 2,424 cells. Compare the results with satellite observations of cropland and test the models on French yields from 2020 to 2025.
+
 [Map persistent shifts in climate suitability](docs/CLIMATE_TERRITORIES.md) across 2,598 land cells over 44 growing seasons. Compare four crop profiles with regional studies and 28 international reference points.
 
 [Open the agricultural observatory](docs/OBSERVATORY.md) to follow 1,854 French field footprints in Sentinel-2 imagery and test the stability of yield forecasts across years and regions.
