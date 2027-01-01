@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>OrbitRisk · Seuils d’alerte et rendement viticole</title>
+    <style>
+      :root {
+        --ink: #153c34;
+        --faint: #526b63;
+        --line: #dce4dc;
+        --green: #00755e;
+        --rust: #ad4a1f;
+        --pale: #edf6f1;
+        --gold: #dabd80;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f4f4ed;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #103e34;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--gold);
+      }
+      header svg {
+        position: absolute;
+        height: 100%;
+        right: 0;
+        top: 0;
+        opacity: 0.34;
+      }
+      main,
+      header > div {
+        max-width: 1180px;
+        margin: auto;
+        padding: 28px 32px;
+        position: relative;
+      }
+      .mast {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mast,
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.78rem;
+        font-weight: 650;
+      }
+      .eyebrow {
+        color: var(--green);
+      }
+      h1,
+      h2 {
+        font:
+          normal 1.8rem/1.14 Georgia,
+          serif;
+        text-wrap: balance;
+        margin: 0 0 0.45em;
+      }
+      h1 {
+        font-size: clamp(2rem, 4.2vw, 3rem);
+        margin: 0.65em 0 0.25em;
+      }
+      h3 {
+        font-size: 1.04rem;
+        line-height: 1.3;
+        margin: 0;
+      }
+      p {
+        margin: 0.5em 0 0;
+      }
+      header p {
+        max-width: 820px;
+        color: #e3efe9;
+      }
+      small,
+      .note,
+      footer {
+        font-size: 0.91rem;
+        color: var(--faint);
+      }
+      footer {
+        margin: 22px 0;
+      }
+      #filters {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+      label {
+        font-size: 0.88rem;
+        font-weight: 650;
+        min-width: 0;
+      }
+      select,
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      select,
+      button {
+        border: 1px solid #b2c6bb;
+        background: white;
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      select {
+        display: block;
+        width: 100%;
+        font-weight: 500;
+        margin-top: 6px;
+        min-height: 44px;
+      }
+      button:hover {
+        background: var(--pale);
+      }
+      :focus-visible {
+        outline: 3px solid #30847a;
+        outline-offset: 3px;
+      }
+      section {
+        border-radius: 14px;
+        padding: 26px 28px;
+        background: #fff;
+        border: 1px solid var(--line);
+        margin: 0 0 18px;
+      }
+      .split {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .notice {
+        background: #f8f2e4;
+        color: #69512d;
+        padding: 11px 14px;
+        border-radius: 8px;
+        margin: 12px 0 0;
+        font-size: 0.92rem;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 0.87rem;
+        font-weight: 600;
+      }
+      .hit {
+        color: var(--green);
+      }
+      .miss {
+        color: var(--rust);
+      }
+      .legend span:before {
+        display: inline-block;
+        content: "";
+        width: 20px;
+        border-top: 3px solid;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      .legend .miss:before {
+        border-top-style: dashed;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr);
+        gap: 30px;
+      }
+      .counts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 20px;
+        background: #f4f7f2;
+        border-radius: 10px;
+        align-content: center;
+      }
+      .counts div {
+        font-size: 0.89rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .counts strong {
+        display: block;
+        font-size: clamp(1.45rem, 2.4vw, 2rem);
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      .counts p {
+        grid-column: 1/-1;
+        font-size: 0.94rem;
+        border-top: 1px solid #d5e0d5;
+        padding-top: 12px;
+      }
+      #chart {
+        display: block;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 5px;
+      }
+      .control {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 10px;
+      }
+      .control label {
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      output {
+        font-size: 1.35rem;
+        font-weight: 700;
+        white-space: nowrap;
+        min-width: 3em;
+        text-align: right;
+      }
+      input[type="range"] {
+        flex: auto;
+        min-width: 0;
+        width: 120px;
+        height: 30px;
+        margin: 0;
+        accent-color: var(--green);
+      }
+      .presets {
+        display: flex;
+        gap: 4px;
+      }
+      .control button {
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 9px 10px;
+      }
+      .control button[aria-pressed="true"] {
+        color: white;
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 0.94rem;
+      }
+      th,
+      td {
+        padding: 11px 10px;
+        text-align: right;
+        border-bottom: 1px solid var(--line);
+      }
+      th:first-child {
+        text-align: left;
+      }
+      thead th {
+        font-size: 0.84rem;
+        color: var(--faint);
+      }
+      tbody th {
+        font-weight: 550;
+      }
+      tr.selected {
+        background: var(--pale);
+        color: #006452;
+      }
+      tr.selected th {
+        box-shadow: inset 3px 0 var(--green);
+      }
+      .effect {
+        display: grid;
+        grid-template-columns: 200px 1fr 108px;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 0;
+        font-size: 0.92rem;
+      }
+      .effect b {
+        text-align: right;
+      }
+      .track {
+        height: 16px;
+        position: relative;
+        background: #eff3ef;
+      }
+      .track:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -4px;
+        bottom: -4px;
+        border-left: 1px solid #678479;
+      }
+      .track i {
+        display: block;
+        position: absolute;
+        top: 0;
+        height: 100%;
+        background: currentColor;
+      }
+      details {
+        font-size: 0.95rem;
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 880px) {
+        .summary {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .counts {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #filters {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .effect {
+          grid-template-columns: 165px 1fr 100px;
+        }
+      }
+      @media (max-width: 620px) {
+        main,
+        header > div {
+          padding: 18px 14px;
+        }
+        header svg {
+          opacity: 0.11;
+        }
+        body {
+          font-size: 15px;
+        }
+        .mast {
+          font-size: 0.68rem;
+        }
+        .mast span:last-child {
+          letter-spacing: 0.06em;
+        }
+        h2 {
+          font-size: 1.5rem;
+        }
+        .split {
+          flex-wrap: wrap;
+        }
+        section {
+          padding: 18px 14px;
+        }
+        .counts {
+          grid-template-columns: 1fr 1fr;
+          padding: 12px;
+          gap: 12px;
+        }
+        .counts strong {
+          font-size: clamp(1.15rem, 5.6vw, 1.55rem);
+        }
+        .legend {
+          gap: 6px 14px;
+          font-size: 0.82rem;
+        }
+        .legend span:before {
+          width: 15px;
+          margin-right: 4px;
+        }
+        .control {
+          flex-wrap: wrap;
+          justify-content: space-between;
+        }
+        .control input {
+          order: 1;
+          width: 100%;
+        }
+        .effect {
+          grid-template-columns: 1fr auto;
+          gap: 4px;
+        }
+        .track {
+          grid-column: 1/-1;
+          grid-row: 2;
+          height: 10px;
+        }
+        th,
+        td {
+          padding: 9px 7px;
+          font-size: 0.85rem;
+        }
+        .scroll tbody th,
+        .scroll thead th:first-child {
+          position: sticky;
+          left: 0;
+          background: #fff;
+        }
+        .scroll .selected th {
+          background: var(--pale);
+        }
+        select {
+          font-size: 16px;
+          padding: 8px 6px;
+        }
+        #filters {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+      }
+      @media (max-width: 410px) {
+        .control label {
+          flex: 1;
+          justify-content: space-between;
+        }
+        .presets {
+          width: 100%;
+          order: 2;
+        }
+        .presets button {
+          flex: 1;
+        }
+        #filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        #filters select {
+          font-size: 0.87rem;
+        }
+        .mast {
+          letter-spacing: 0.06em;
+        }
+      }
+      @media (max-width: 365px) {
+        #filters {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        body {
+          font-size: 12px;
+          background: white;
+        }
+        main,
+        header > div {
+          padding: 12px;
+        }
+        header,
+        header p {
+          background: white;
+          color: var(--ink);
+        }
+        header svg,
+        input,
+        button {
+          display: none;
+        }
+        section {
+          break-inside: avoid;
+        }
+        .scroll {
+          overflow: visible;
+        }
+        th,
+        td {
+          font-size: 11px;
+          padding: 7px;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+      .map-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 32px;
+        align-items: center;
+        margin-top: 12px;
+      }
+      #map {
+        width: 100%;
+        max-width: 480px;
+        display: block;
+        margin: auto;
+      }
+      #map path {
+        stroke: white;
+        stroke-width: 1;
+        stroke-linejoin: round;
+        cursor: pointer;
+        vector-effect: non-scaling-stroke;
+      }
+      #map path.active,
+      #map path:focus {
+        stroke: #0e3430;
+        stroke-width: 2.5;
+        outline: none;
+      }
+      #mapKey {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 18px;
+        font-size: 0.9rem;
+      }
+      #mapKey span {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        line-height: 1.28;
+      }
+      #mapKey span:before {
+        content: "";
+        flex: none;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: var(--swatch);
+        align-self: center;
+        border: 1px solid #0001;
+      }
+      #mapKey b {
+        margin-left: auto;
+      }
+      #mapLabels {
+        background: #f4f7f2;
+        border-radius: 10px;
+        padding: 18px;
+        margin-top: 18px;
+      }
+      #mapLabels label {
+        display: block;
+      }
+      #mapLabels h3 {
+        margin-top: 16px;
+      }
+      #mapRisk {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 14px 0 0;
+        gap: 7px;
+      }
+      #mapRisk div {
+        text-align: center;
+        line-height: 1.6;
+        font-size: 0.84rem;
+        padding: 5px 0;
+        border-radius: 5px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+      #mapRisk b {
+        display: block;
+        font-size: 1.05rem;
+      }
+      #mapRisk .marked {
+        border-color: var(--green);
+      }
+      #mapRisk .alarm {
+        color: #963d19;
+        background: #fff2de;
+      }
+      @media (max-width: 880px) {
+        .map-layout {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        #map {
+          max-width: 380px;
+        }
+        #mapLabels {
+          padding: 12px;
+        }
+      }
+      @media (max-width: 520px) {
+        #mapRisk {
+          gap: 3px;
+        }
+        #mapRisk b {
+          font-size: 0.87rem;
+        }
+        #mapKey {
+          gap: 7px 10px;
+          font-size: 0.8rem;
+        }
+        #mapKey span {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 410 220"
+        fill="none"
+        stroke="#92bb96"
+      >
+        <defs>
+          <path id="vine" d="M0 235 Q220 180 260 48 T440 -70" />
+        </defs>
+        <g transform="skewX(-11)">
+          <use href="#vine" x="-80" />
+          <use href="#vine" x="-61" />
+          <use href="#vine" x="-42" />
+          <use href="#vine" x="-23" />
+          <use href="#vine" x="-4" />
+          <use href="#vine" x="15" />
+          <use href="#vine" x="34" />
+          <use href="#vine" x="53" />
+          <use href="#vine" x="72" />
+          <use href="#vine" x="91" />
+          <use href="#vine" x="110" />
+          <use href="#vine" x="129" />
+          <use href="#vine" x="148" />
+          <use href="#vine" x="167" />
+          <use href="#vine" x="186" />
+          <use href="#vine" x="205" />
+          <use href="#vine" x="224" />
+          <use href="#vine" x="243" />
+        </g>
+      </svg>
+      <div>
+        <div class="mast">
+          <span>OrbitRisk &nbsp; / &nbsp; Viticulture</span
+          ><span>2021 – 2025</span>
+        </div>
+        <h1>À quel seuil signaler une baisse de rendement ?</h1>
+        <p>
+          Pour chaque département, on cherche à repérer une baisse d’au moins 10
+          % du rendement par hectare par rapport à la moyenne des cinq récoltes
+          précédentes.
+        </p>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >Activer JavaScript pour explorer les données intégrées à ce
+        rapport.</noscript
+      >
+      <div id="filters">
+        <label
+          >Données<select id="panel">
+            <option value="weather">Météo seule</option>
+            <option value="satellite">Météo et vignes</option>
+          </select></label
+        >
+        <label
+          >Campagne<select id="year">
+            <option value="all">2021 – 2025</option>
+          </select></label
+        >
+        <label
+          >Prévision<select id="date">
+            <option value="5">1er mai</option>
+            <option value="6">1er juin</option>
+            <option value="7">1er juillet</option>
+            <option value="8">1er août</option>
+            <option value="season" selected>Saison entière</option>
+          </select></label
+        >
+        <label
+          >Modèle<select id="model">
+            <option value="forest">Forêt aléatoire</option>
+            <option value="boost">Boosting</option>
+            <option value="logit" selected>Régression logistique</option>
+            <option value="frequency">Fréquence historique</option>
+          </select></label
+        >
+      </div>
+      <section>
+        <div class="split">
+          <div>
+            <p class="eyebrow" id="heading"></p>
+            <h2>Quel compromis entre détections et fausses alertes ?</h2>
+          </div>
+          <label
+            >Récoltes étudiées<select id="scope">
+              <option value="common">Communes aux 4 dates</option>
+              <option value="all">Toutes disponibles</option>
+            </select></label
+          >
+        </div>
+        <p id="coverage"></p>
+        <p class="notice" id="limit" hidden></p>
+        <div class="summary" style="margin-top: 22px">
+          <div style="min-width: 0">
+            <div class="legend">
+              <span class="hit">Baisses repérées</span
+              ><span class="miss">Fausses alertes</span>
+            </div>
+            <svg id="chart" role="img"></svg>
+            <div class="control">
+              <label for="threshold"
+                >Seuil d’alerte <output for="threshold" id="selection"></output
+              ></label>
+              <input
+                id="threshold"
+                type="range"
+                min="10"
+                max="80"
+                step="5"
+                value="35"
+              />
+              <div
+                class="presets"
+                role="group"
+                aria-label="Comparer trois seuils"
+              >
+                <button type="button" value="30">30 %</button>
+                <button type="button" value="35">35 %</button>
+                <button type="button" value="50">50 %</button>
+              </div>
+            </div>
+          </div>
+          <div class="counts" aria-live="polite">
+            <div>Baisses repérées<strong class="hit" id="tp"></strong></div>
+            <div>Fausses alertes<strong class="miss" id="fp"></strong></div>
+            <div>Part des baisses repérées<strong id="recall"></strong></div>
+            <div>Part des alertes justes<strong id="precision"></strong></div>
+            <p id="difference"></p>
+          </div>
+        </div>
+        <p class="note" id="explain"></p>
+      </section>
+      <section>
+        <div class="split">
+          <h2>Les quatre modèles au même seuil</h2>
+          <b class="eyebrow" id="cutoff"></b>
+        </div>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Résultats des modèles"
+          id="models"
+        ></div>
+        <p class="note" id="quality"></p>
+        <p class="note" id="unknown"></p>
+      </section>
+      <section id="geography">
+        <div class="split">
+          <h2 id="mapHeading">Où sont les baisses manquées ?</h2>
+          <label id="mapYearLabel"
+            >Année de la carte<select id="mapYear"></select
+          ></label>
+        </div>
+        <p id="mapContext"></p>
+        <div class="map-layout">
+          <svg
+            id="map"
+            viewBox="0 0 640 640"
+            fill-rule="evenodd"
+            role="group"
+            aria-labelledby="mapHeading"
+          ></svg>
+          <div>
+            <div id="mapKey"></div>
+            <div id="mapLabels">
+              <label>Département<select id="department"></select></label>
+              <div aria-live="polite">
+                <h3 id="mapResult"></h3>
+                <p id="mapExplanation"></p>
+                <div id="mapRisk"></div>
+                <p id="mapOutcome" class="note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Survolez ou sélectionnez un département pour lire ses quatre
+          prévisions. Les cases orangées signalent une alerte. La décision
+          utilise la probabilité avant arrondi.
+        </p>
+      </section>
+      <section>
+        <h2>Une même récolte peut déclencher plusieurs alertes</h2>
+        <p id="calendarNote"></p>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Comparaison des échéances"
+          id="calendar"
+        ></div>
+        <p class="note" id="season"></p>
+      </section>
+      <section>
+        <h2>Les résultats se répètent-ils d’une année à l’autre ?</h2>
+        <p id="yearNote"></p>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Comparaison des campagnes"
+          id="years"
+        ></div>
+        <p class="note">
+          Une récolte correspond à un département pour une campagne. Les
+          départements qui utilisent la même station peuvent partager les mêmes
+          conditions météo.
+        </p>
+      </section>
+      <section id="variables">
+        <div class="split">
+          <h2>Quelles mesures réduisent l’erreur ?</h2>
+          <label id="effectDateLabel"
+            >Date du diagnostic<select id="effectDate">
+              <option value="5">1er mai</option>
+              <option value="6">1er juin</option>
+              <option value="7">1er juillet</option>
+              <option value="8">1er août</option>
+            </select></label
+          >
+        </div>
+        <p id="variableNote"></p>
+        <div id="effects"></div>
+        <p class="note" id="method"></p>
+      </section>
+      <section>
+        <details>
+          <summary>Méthode et limites</summary>
+          <p>
+            Les quatre prévisions utilisent les mesures cumulées depuis mars.
+            Celle du 1er mai s’arrête à la fin de mars, celle du 1er juin à la
+            fin d’avril, celle du 1er juillet à la fin de mai et celle du 1er
+            août à la fin de juin. À chaque date simulée, la région étudiée est
+            exclue de l’apprentissage. Les rendements servant à l’apprentissage
+            doivent avoir été publiés avant cette date et remonter au moins à
+            deux ans.
+          </p>
+          <p>
+            La fréquence historique mesure la part des baisses dans
+            l’échantillon d’apprentissage. Elle sert de référence aux trois
+            modèles. La régression logistique pondère les variables. La forêt
+            combine les estimations de plusieurs arbres de décision. Le boosting
+            construit ses arbres successivement pour corriger les erreurs des
+            précédents.
+          </p>
+          <p>
+            Les essais avec images Sentinel-2 utilisent le registre des vignes
+            de deux ans auparavant. La date de diffusion des copies exactes du
+            registre reste inconnue. Ce volet est rétrospectif. La disponibilité
+            des observations et des récoltes vérifiables varie selon les années
+            et les sites.
+          </p>
+          <p>
+            Un signal est émis quand la probabilité atteint ou dépasse le seuil.
+            Les seuils sont explorés sur des récoltes dont on connaît déjà les
+            résultats. Pour choisir une règle d’alerte, il reste à définir le
+            coût respectif des erreurs et à confirmer la règle sur d’autres
+            campagnes.
+          </p>
+        </details>
+      </section>
+      <footer>
+        OrbitRisk · Étude locale hors ligne · Données Copernicus Sentinel
+        modifiées, RPG IGN / ASP, Météo-France, NOAA, Etalab et Douanes.
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __REPORT_DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const data = JSON.parse($("data").textContent);
+      const names = {
+        frequency: "Fréquence historique",
+        logit: "Régression logistique",
+        forest: "Forêt aléatoire",
+        boost: "Boosting",
+      };
+      const dates = {
+        5: "1er mai",
+        6: "1er juin",
+        7: "1er juillet",
+        8: "1er août",
+        season: "Saison entière",
+      };
+      const groups = {
+        temperature: "Température",
+        rain: "Pluie",
+        frost: "Gel",
+        heat: "Chaleur",
+        vegetation: "Végétation · NDVI",
+        moisture: "Humidité · NDMI",
+      };
+      const number = (n, d = 0) =>
+        n == null
+          ? "—"
+          : n.toLocaleString("fr-FR", {
+              minimumFractionDigits: d,
+              maximumFractionDigits: d,
+            });
+      const pct = (n) => (n == null ? "—" : number(n * 100, 1) + " %");
+      const signed = (n, d) =>
+        n === 0 ? number(n, d) : (n > 0 ? "+" : "−") + number(Math.abs(n), d);
+      const count = (n, label, plural = label + "s") =>
+        number(n) + " " + (n > 1 ? plural : label);
+      function comparison(p, base) {
+        const hits = p.tp - base.tp,
+          falseAlarms = p.fp - base.fp;
+        if (p.threshold === base.threshold)
+          return "Le seuil de référence est de 50 %. Déplacez le curseur pour explorer d’autres scénarios.";
+        if (!hits && !falseAlarms)
+          return "Les nombres de détections et de fausses alertes restent identiques à ceux du seuil de 50 %.";
+        const noun = (diff, singular, plural) =>
+          diff === 0
+            ? "autant de " + plural
+            : count(Math.abs(diff), singular, plural) +
+              (diff > 0 ? " de plus" : " de moins");
+        return (
+          "Par rapport à 50 %, on obtient " +
+          noun(hits, "détection", "détections") +
+          " et " +
+          noun(falseAlarms, "fausse alerte", "fausses alertes") +
+          "."
+        );
+      }
+      const period = () => dates[$("date").value];
+      const yearLabel = () =>
+        $("year").value === "all" ? "2021 – 2025" : $("year").value;
+      const group = (year) =>
+        (year === "all" ? data.summary : data.annual[year])[$("panel").value][
+          $("scope").value
+        ];
+      const current = (g) =>
+        $("date").value === "season"
+          ? g.season
+          : g.dates.find((s) => s.horizon === Number($("date").value));
+      const method = (s) => s.methods[$("model").value];
+      const at = (m, cutoff = +$("threshold").value) =>
+        m.curve.find((p) => p.threshold === cutoff);
+      const presets = document.querySelectorAll(".presets button");
+      for (const year of data.years)
+        $("year").add(new Option(String(year), String(year)));
+
+      function table(id, head, rows) {
+        const el = $(id);
+        const t = document.createElement("table");
+        const titles = t.createTHead().insertRow();
+        for (const label of head) {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.textContent = label;
+          titles.append(th);
+        }
+        const body = t.createTBody();
+        for (const [active, ...cells] of rows) {
+          const row = body.insertRow();
+          if (active) row.className = "selected";
+          for (const [j, text] of cells.entries()) {
+            const cell = document.createElement(j ? "td" : "th");
+            if (!j) cell.scope = "row";
+            cell.textContent = text;
+            row.append(cell);
+          }
+        }
+        el.replaceChildren(t);
+      }
+
+      function draw(stats) {
+        const chart = $("chart"),
+          curve = method(stats).curve,
+          threshold = +$("threshold").value;
+        const width = Math.max(230, chart.parentElement.clientWidth),
+          height = 212;
+        const left = 34,
+          right = 20,
+          top = 16,
+          bottom = height - 28;
+        const low = curve[0].threshold,
+          high = curve[curve.length - 1].threshold;
+        const rawMax = Math.max(1, ...curve.flatMap((p) => [p.tp, p.fp]));
+        const step = Math.max(
+          1,
+          Math.ceil(rawMax / 4 / (rawMax > 40 ? 5 : 1)) * (rawMax > 40 ? 5 : 1),
+        );
+        const max = Math.min(4, Math.ceil(rawMax / step)) * step;
+        const x = (value) =>
+          left + ((width - left - right) * (value - low)) / (high - low);
+        const y = (value) => bottom - ((bottom - top) * value) / max;
+        chart.onclick = (event) => {
+          const point =
+            ((event.clientX - chart.getBoundingClientRect().left) * width) /
+            chart.clientWidth;
+          const nearest = curve.reduce((best, p) =>
+            Math.abs(x(p.threshold) - point) <
+            Math.abs(x(best.threshold) - point)
+              ? p
+              : best,
+          );
+          $("threshold").value = String(nearest.threshold);
+          report();
+        };
+        const text = (x, y, n, align = "middle") =>
+          '<text x="' +
+          x +
+          '" y="' +
+          y +
+          '" text-anchor="' +
+          align +
+          '" fill="#546b62" font-size="12">' +
+          n +
+          "</text>";
+        chart.setAttribute("viewBox", "0 0 " + width + " " + height);
+        chart.setAttribute(
+          "aria-label",
+          stats.n
+            ? "Nombre de baisses repérées et de fausses alertes du seuil de " +
+                low +
+                " % à " +
+                high +
+                " %. À " +
+                threshold +
+                " %, " +
+                at(method(stats)).tp +
+                " détections et " +
+                at(method(stats)).fp +
+                " fausses alertes."
+            : "Aucun résultat vérifiable.",
+        );
+        if (!stats.n) {
+          chart.innerHTML = text(
+            width / 2,
+            height / 2,
+            "Aucun résultat vérifiable",
+          );
+          return;
+        }
+        let content = "";
+        for (let n = 0; n <= max; n += step) {
+          content +=
+            '<path stroke="#dce4dc" d="M' +
+            left +
+            " " +
+            y(n) +
+            "H" +
+            (width - right) +
+            '"/>' +
+            text(left - 8, y(n) + 4, n, "end");
+        }
+        for (const p of curve) {
+          const value = p.threshold;
+          if (
+            value % 10 === 0 &&
+            (width >= 370 || value % 20 === 0 || value === low)
+          )
+            content += text(x(value), height - 6, value + " %");
+        }
+        content +=
+          '<path stroke="#738e86" stroke-width="1.5" d="M' +
+          x(threshold) +
+          " " +
+          top +
+          "V" +
+          bottom +
+          '"/>';
+        for (const [key, color] of [
+          ["tp", "#00755e"],
+          ["fp", "#ad4a1f"],
+        ]) {
+          const points = curve
+            .map((p) => x(p.threshold) + "," + y(p[key]))
+            .join(" ");
+          content +=
+            '<polyline stroke="' +
+            color +
+            '" points="' +
+            points +
+            '" stroke-width="2.7" fill="none" stroke-linejoin="round" ' +
+            (key === "fp" ? 'stroke-dasharray="6 4"' : "") +
+            "/>";
+          for (const p of curve) {
+            const on = p.threshold === threshold;
+            content +=
+              '<circle cx="' +
+              x(p.threshold) +
+              '" cy="' +
+              y(p[key]) +
+              '" r="' +
+              (on ? (key === "tp" ? 6 : 4) : 2.2) +
+              '" fill="' +
+              color +
+              '" stroke="white" stroke-width="' +
+              (on ? 1.6 : 0) +
+              '"/>';
+          }
+        }
+        chart.innerHTML = content;
+      }
+
+      const categories = {
+        tp: ["Baisse repérée", "#00765e"],
+        fn: ["Baisse manquée", "#9d3c60"],
+        fp: ["Fausse alerte", "#e99333"],
+        tn: ["Ni baisse ni alerte", "#afd7bf"],
+        unknown: ["Récolte invérifiable", "#798caa"],
+        outside: ["Hors sélection ou sans prévision", "#e2e8e5"],
+      };
+      const entries = new Map();
+      for (const y of data.years)
+        $("mapYear").add(new Option(String(y), String(y)));
+      $("mapYear").value = String(data.years.at(-1));
+      for (const site of data.sites) {
+        const code = site.code;
+        $("department").add(new Option(code + " · " + site.name, code));
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        path.setAttribute("d", data.paths[code]);
+        path.setAttribute("role", "button");
+        path.setAttribute("data-code", code);
+        for (const event of ["pointerenter", "focus", "click"])
+          path.addEventListener(event, () => selectSite(code));
+        path.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectSite(code);
+          }
+          const next = {
+            ArrowDown: 1,
+            ArrowRight: 1,
+            ArrowUp: -1,
+            ArrowLeft: -1,
+          }[event.key];
+          if (next) {
+            event.preventDefault();
+            const sites = data.sites;
+            const i = sites.findIndex((s) => s.code === code);
+            entries
+              .get(sites[(i + next + sites.length) % sites.length].code)
+              .path.focus();
+          }
+        });
+        $("map").append(path);
+        entries.set(code, { site, path });
+      }
+      $("department").value = "33";
+
+      function classify(site, year, panel, model, threshold, horizon, common) {
+        const row = site.seasons.find((s) => s.year === year);
+        const values = row.issues.map((i) => ({
+          date: dates[i.horizon],
+          h: i.horizon,
+          prob: i[panel].probabilities?.[model],
+          reason: i[panel].reason,
+        }));
+        const datesUsed = values.filter(
+          (v) => horizon == null || v.h === horizon,
+        );
+        const issued = datesUsed.filter((v) => v.prob != null);
+        const first = issued.find((v) => v.prob >= threshold / 100);
+        let group, reason;
+        if (panel === "satellite" && !site.vineyard) {
+          group = "outside";
+          reason =
+            "Le département ne fait pas partie des dix sites pilotes avec images.";
+        } else if (!issued.length) {
+          group = "outside";
+          reason =
+            horizon == null
+              ? "Aucune des quatre dates ne fournit de prévision."
+              : datesUsed[0].reason;
+        } else if (
+          common &&
+          (row.actual == null || values.some((v) => v.prob == null))
+        ) {
+          group = "outside";
+          reason =
+            "La comparaison exige quatre prévisions et un résultat de récolte vérifiable.";
+        } else {
+          group =
+            row.actual == null
+              ? "unknown"
+              : row.actual
+                ? first
+                  ? "tp"
+                  : "fn"
+                : first
+                  ? "fp"
+                  : "tn";
+          reason = first
+            ? (horizon == null ? "Première alerte le " : "Alerte le ") +
+              first.date +
+              " à " +
+              pct(first.prob) +
+              "."
+            : horizon == null
+              ? "Aucune alerte aux dates disponibles."
+              : "Prévision sous le seuil le " + issued[0].date + ".";
+        }
+        return { values, row, group, reason };
+      }
+
+      function selectSite(code) {
+        const { row, values, reason, group } = entries.get(code).detail;
+        const threshold = +$("threshold").value;
+        $("department").value = code;
+        for (const [id, entry] of entries) {
+          entry.path.classList.toggle("active", id === code);
+          entry.path.setAttribute("tabindex", id === code ? "0" : "-1");
+          entry.path.setAttribute("aria-pressed", id === code);
+        }
+        $("mapResult").textContent =
+          group === "outside"
+            ? "Hors sélection ou sans prévision"
+            : categories[group][0];
+        $("mapExplanation").textContent = reason;
+        $("mapOutcome").textContent =
+          row.change_pct == null
+            ? "Rendement invérifiable après la récolte."
+            : "Écart observé de " +
+              signed(row.change_pct, 1) +
+              " % par rapport à la moyenne des cinq récoltes précédentes.";
+        $("mapRisk").replaceChildren(
+          ...values.map((v) => {
+            const item = document.createElement("div");
+            item.textContent = v.date;
+            const b = document.createElement("b");
+            b.textContent = pct(v.prob);
+            item.append(b);
+            if (v.prob != null && v.prob >= threshold / 100)
+              item.classList.add("alarm");
+            if (String(v.h) === $("date").value) item.classList.add("marked");
+            if (v.reason) item.title = v.reason;
+            return item;
+          }),
+        );
+      }
+
+      function drawMap(panel, model, threshold, horizon, common) {
+        const all = $("year").value === "all";
+        $("mapYearLabel").hidden = !all;
+        const year = all ? +$("mapYear").value : +$("year").value;
+        const counts = {};
+        for (const { site, path } of entries.values()) {
+          const detail = classify(
+            site,
+            year,
+            panel,
+            model,
+            threshold,
+            horizon,
+            common,
+          );
+          entries.get(site.code).detail = detail;
+          const group = detail.group;
+          counts[group] = (counts[group] || 0) + 1;
+          path.setAttribute("fill", categories[group][1]);
+          path.setAttribute("data-result", group);
+          path.setAttribute(
+            "aria-label",
+            site.name + " · " + categories[group][0],
+          );
+        }
+        $("mapContext").textContent =
+          year +
+          " · " +
+          names[model] +
+          " · " +
+          period() +
+          " · seuil de " +
+          threshold +
+          " % · " +
+          count(
+            current(group(year)).n,
+            "récolte vérifiable",
+            "récoltes vérifiables",
+          ) +
+          ".";
+        $("mapKey").replaceChildren(
+          ...Object.entries(categories).map(([k, [name, color]]) => {
+            const item = document.createElement("span");
+            item.style.setProperty("--swatch", color);
+            item.textContent = name;
+            const n = document.createElement("b");
+            n.textContent = String(counts[k] || 0);
+            item.append(n);
+            return item;
+          }),
+        );
+        selectSite($("department").value);
+      }
+
+      function report() {
+        const panel = $("panel").value,
+          model = $("model").value,
+          threshold = +$("threshold").value;
+        const series = group($("year").value),
+          stats = current(series),
+          m = method(stats),
+          atSeason = stats.horizon == null;
+        const p = at(m),
+          baseline = at(m, 50),
+          common = $("scope").value === "common";
+        const scope = common
+          ? stats.n > 1
+            ? "vérifiées aux quatre dates"
+            : "vérifiée aux quatre dates"
+          : stats.n > 1
+            ? "vérifiables disponibles"
+            : "vérifiable disponible";
+        const title = names[model] + " · " + period() + " · " + yearLabel();
+        $("heading").textContent = title;
+        $("coverage").textContent = stats.n
+          ? count(stats.n, "récolte") +
+            " " +
+            scope +
+            ", dont " +
+            count(stats.positives, "baisse") +
+            "."
+          : "Aucune récolte vérifiable dans cette sélection.";
+        $("limit").hidden = panel !== "satellite" && stats.n !== 0;
+        $("limit").textContent =
+          stats.n === 0
+            ? "Essayez une autre campagne ou élargissez la sélection à toutes les récoltes disponibles."
+            : "Les images ne couvrent que quelques sites viticoles. La taille de l’échantillon et la date de diffusion incertaine des déclarations limitent la portée de cette comparaison.";
+        for (const btn of presets)
+          btn.setAttribute("aria-pressed", Number(btn.value) === threshold);
+        $("selection").textContent = threshold + " %";
+        $("threshold").setAttribute("aria-valuetext", threshold + " pour cent");
+        $("cutoff").textContent = "Seuil de " + threshold + " %";
+        $("tp").textContent = stats.positives
+          ? number(p.tp) + " / " + number(stats.positives)
+          : stats.n
+            ? "0"
+            : "—";
+        $("fp").textContent = stats.n ? number(p.fp) : "—";
+        $("precision").textContent = pct(p.precision);
+        $("recall").textContent = pct(p.recall);
+        $("difference").textContent = stats.n
+          ? comparison(p, baseline)
+          : "Aucun bilan calculable à ce seuil.";
+        $("explain").textContent =
+          (atSeason
+            ? "Une récolte est signalée dès qu’au moins une prévision atteint le seuil de mai à août. "
+            : "Le seuil modifie le déclenchement de l’alerte. Les probabilités restent identiques. ") +
+          "Les tirets indiquent les résultats indisponibles. Ce test rétrospectif ne valide aucun seuil à lui seul.";
+        draw(stats);
+        drawMap(panel, model, threshold, stats.horizon, common);
+        const quality = atSeason ? [] : ["Brier", "AUC", "AUC par campagne"];
+        table(
+          "models",
+          [
+            "Modèle",
+            "Détections",
+            "Baisses manquées",
+            "Fausses alertes",
+            "Alertes justes",
+            ...quality,
+          ],
+          Object.entries(names).map(([k, name]) => {
+            const method = stats.methods[k],
+              row = at(method);
+            return [
+              k === model,
+              name,
+              stats.n ? number(row.tp) : "—",
+              stats.n ? number(row.fn) : "—",
+              stats.n ? number(row.fp) : "—",
+              pct(row.precision),
+              ...(atSeason
+                ? []
+                : [
+                    number(method.brier, 4),
+                    number(method.auc, 3),
+                    number(method.within_year_auc, 3),
+                  ]),
+            ];
+          }),
+        );
+        $("quality").textContent = atSeason
+          ? "Le bilan de saison compte chaque récolte une fois. Choisissez un mois pour examiner la précision des probabilités."
+          : "Le score de Brier mesure la moyenne des erreurs de probabilité au carré. Plus il est bas, mieux c’est. L’AUC mesure la capacité à classer les récoltes en baisse au-dessus des autres, de 0 à 1. Elle vaut 0,5 pour un classement au hasard. La dernière colonne compare uniquement des départements de la même campagne.";
+        $("unknown").textContent = common
+          ? "La sélection exclut les récoltes invérifiables et celles sans prévision à l’une des quatre dates."
+          : count(
+              stats.predicted,
+              "récolte avec prévision",
+              "récoltes avec prévision",
+            ) +
+            " sur " +
+            number(stats.total) +
+            " cas. Pour le modèle sélectionné, " +
+            count(
+              p.unverified_alerts,
+              "alerte invérifiable",
+              "alertes invérifiables",
+            ) +
+            ". Ces alertes sont exclues des taux.";
+        const rowCells = (s, label, active) => {
+          const m = method(s),
+            c = at(m);
+          return [
+            active,
+            label,
+            number(s.n),
+            s.n ? number(s.positives) : "—",
+            s.n ? number(c.tp) : "—",
+            s.n ? number(c.fp) : "—",
+            pct(c.recall),
+            pct(c.precision),
+            ...(s.horizon == null ? [] : [number(m.brier, 4)]),
+          ];
+        };
+        const columns = [
+          "Récoltes",
+          "Baisses",
+          "Détections",
+          "Fausses alertes",
+          "Baisses repérées",
+          "Alertes justes",
+        ];
+        $("calendarNote").textContent =
+          names[model] +
+          " · " +
+          yearLabel() +
+          " · seuil de " +
+          threshold +
+          " %." +
+          (!common
+            ? " Les récoltes disponibles peuvent changer d’une date à l’autre."
+            : "");
+        table(
+          "calendar",
+          ["Échéance", ...columns, "Brier"],
+          series.dates.map((s) =>
+            rowCells(s, dates[s.horizon], s.horizon === stats.horizon),
+          ),
+        );
+        const season = series.season,
+          seasonAlert = at(method(season));
+        $("season").textContent = season.n
+          ? "En comptant chaque récolte une fois sur toute la saison, on obtient " +
+            count(seasonAlert.tp, "détection") +
+            " pour " +
+            count(season.positives, "baisse") +
+            " et " +
+            count(seasonAlert.fp, "fausse alerte", "fausses alertes") +
+            "."
+          : "Aucun résultat vérifiable sur la saison.";
+        $("yearNote").textContent =
+          names[model] +
+          " · " +
+          period() +
+          " · seuil de " +
+          threshold +
+          " %. Le tableau conserve toutes les campagnes.";
+        table(
+          "years",
+          ["Campagne", ...columns, ...(atSeason ? [] : ["Brier"])],
+          data.years.map((y) =>
+            rowCells(
+              current(group(y)),
+              String(y),
+              String(y) === $("year").value,
+            ),
+          ),
+        );
+        const selectedDate = atSeason
+          ? Number($("effectDate").value)
+          : stats.horizon;
+        $("effectDateLabel").hidden = !atSeason;
+        const diagnosed = series.dates.find((s) => s.horizon === selectedDate);
+        $("variables").hidden =
+          model === "frequency" || !series.dates.some((s) => s.n);
+        if (!$("variables").hidden) {
+          const effects = Object.entries(method(diagnosed).importance).sort(
+            (a, b) => b[1].brier_gain - a[1].brier_gain,
+          );
+          const max = Math.max(
+            1e-10,
+            ...effects.map(([, e]) => Math.abs(e.brier_gain)),
+          );
+          $("variableNote").textContent =
+            names[model] +
+            " · " +
+            dates[selectedDate] +
+            " · " +
+            yearLabel() +
+            ". " +
+            (diagnosed.n
+              ? "On remplace chaque groupe de mesures par ses valeurs médianes dans l’apprentissage. Le gain de Brier est positif si les mesures d’origine réduisent l’erreur."
+              : "Aucun résultat vérifiable pour cette date.");
+          $("effects").innerHTML = effects
+            .map(([k, e]) => {
+              const v = e.brier_gain;
+              return (
+                '<div class="effect"><span>' +
+                groups[k] +
+                '</span><div class="track" aria-hidden="true"><i class="' +
+                (v >= 0 ? "hit" : "miss") +
+                '" style="' +
+                (v >= 0 ? "left" : "right") +
+                ":50%;width:" +
+                (50 * Math.abs(v)) / max +
+                '%"></i></div><b class="' +
+                (v >= 0 ? "hit" : "miss") +
+                '">' +
+                signed(v, 5) +
+                "</b></div>"
+              );
+            })
+            .join("");
+          const strongest = effects[0];
+          const range =
+            strongest &&
+            strongest[1].gain_min != null &&
+            strongest[1].gain_max != null
+              ? "Pour le groupe « " +
+                groups[strongest[0]] +
+                " », le gain va de " +
+                signed(strongest[1].gain_min, 5) +
+                " à " +
+                signed(strongest[1].gain_max, 5) +
+                " en retirant une campagne à tour de rôle. "
+              : "";
+          $("method").textContent =
+            range +
+            "Chaque groupe est remplacé séparément, sans réentraîner le modèle. Les effets peuvent se recouvrir. Ils ne s’additionnent pas et ne démontrent pas un lien causal.";
+        }
+      }
+      for (const el of document.querySelectorAll("select"))
+        el.addEventListener("change", report);
+      $("threshold").addEventListener("input", report);
+      for (const btn of presets)
+        btn.onclick = () => {
+          $("threshold").value = btn.value;
+          report();
+        };
+      window.addEventListener("resize", () =>
+        draw(current(group($("year").value))),
+      );
+      report();
+    </script>
+  </body>
+</html>

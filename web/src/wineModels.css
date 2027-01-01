@@ -1,0 +1,362 @@
+.wmWorkspace .csControls {
+  grid-template-columns:
+    minmax(0, 1.3fr) minmax(100px, 0.5fr) minmax(148px, 0.9fr)
+    minmax(190px, 1fr) auto;
+}
+.wmWorkspace .fdBody {
+  grid-template-columns: minmax(0, 1fr) minmax(437px, 1fr);
+}
+.wmWorkspace .wcGauge::after {
+  bottom: var(--threshold);
+}
+.wmWorkspace .wmThreshold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 18px;
+  font-size: 12px;
+  background: #f0f7f6;
+  color: var(--faint);
+  border-bottom: 1px solid var(--divider);
+}
+.wmWorkspace .wmThreshold label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sea);
+  font-size: 13px;
+}
+.wmThreshold strong {
+  font-size: 18px;
+  min-width: 52px;
+  color: var(--ink);
+}
+.wmThreshold input[type="range"] {
+  min-width: 0;
+  flex: 1;
+  max-width: 560px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--sea);
+  cursor: pointer;
+  box-shadow: none;
+}
+.phDialog .wmWorkspace .wmThreshold button {
+  background: transparent;
+  font-size: 12px;
+  color: var(--sea);
+  padding: 4px;
+}
+.wmThreshold button:disabled {
+  opacity: 0.55;
+}
+.wmWorkspace .wmLink {
+  margin-top: 7px;
+}
+.wmWorkspace .wmEffects {
+  margin-top: 12px;
+  border-top: 1px solid var(--divider);
+  padding-top: 12px;
+}
+.wmWorkspace details.fdNotes {
+  margin-top: 10px;
+}
+.wmLocal {
+  margin: 8px 0;
+}
+.wmLocal > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 80px;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 0;
+}
+.wmLocal > div > div {
+  border-radius: 3px;
+  position: relative;
+  background: #eff3f8;
+  height: 9px;
+}
+.wmLocal > div > div:after {
+  content: "";
+  width: 1px;
+  left: 50%;
+  position: absolute;
+  background: var(--faint);
+  top: -4px;
+  bottom: -4px;
+}
+.wmLocal i {
+  position: absolute;
+  height: 100%;
+  border-radius: 3px 0 0 3px;
+  background: var(--sea);
+}
+.wmLocal b {
+  text-align: right;
+  color: var(--sea);
+}
+.wmLocal [data-up="true"] i {
+  background: #ca762a;
+  border-radius: 0 3px 3px 0;
+}
+.wmLocal [data-up="true"] b {
+  color: var(--heat);
+}
+.wmWorkspace .wmScores select {
+  font-size: 12px;
+  padding: 5px 8px;
+  max-width: 165px;
+}
+.wmScope {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.wmScope .atSwitch {
+  flex: 1 0 auto;
+}
+.phDialog .wmWorkspace .wmScope .atSwitch button {
+  flex: 1;
+  padding-inline: 5px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.wmMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 11px 0 8px;
+}
+.wmMetrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 3px;
+  background: #f3f6fb;
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.wmMetrics b {
+  color: var(--ink);
+  font-size: 19px;
+}
+.wmMetrics > div:first-child {
+  background: #e8f6f2;
+}
+.wmMetrics > div:first-child b {
+  color: var(--sea);
+}
+.wmMetrics > div:nth-child(2) {
+  background: var(--warm);
+}
+.wmMetrics > div:nth-child(2) b {
+  color: var(--heat);
+}
+.wmPlot {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 2px;
+}
+.phDialog .wmWorkspace .wmPlot button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  padding: 4px 1px 5px;
+  color: var(--faint);
+  font-weight: 500;
+  border-radius: 5px;
+}
+.wmPlot span {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  background: #f1f5f9;
+  border-bottom: 1px solid #c8d7e5;
+  border-radius: 3px 3px 0 0;
+  height: 88px;
+  width: 68%;
+  overflow: hidden;
+}
+.wmPlot i:last-child {
+  background: #078574;
+}
+.wmPlot i:first-child {
+  background: #d78235;
+}
+.phDialog .wmWorkspace .wmPlot button:hover {
+  background: #edf4fa;
+}
+.phDialog .wmWorkspace .wmPlot button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 750;
+  background: #e4edf9;
+  box-shadow: inset 0 0 0 1px #6386be;
+}
+.wmLegend {
+  display: flex;
+  align-items: center;
+  gap: 5px 15px;
+  flex-wrap: wrap;
+  color: var(--faint);
+  font-size: 11px;
+  margin-top: 7px;
+}
+.wmLegend span:first-child {
+  margin-right: auto;
+}
+.wmLegend span + span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+  background: #078574;
+}
+.wmLegend span:last-child::before {
+  background: #d78235;
+}
+.wmCompare thead th {
+  vertical-align: bottom;
+}
+.phDialog .wmWorkspace .wmCompare th button {
+  font-size: 12px;
+  background: none;
+  color: var(--sea);
+  padding: 3px 0;
+}
+.wmCompare tr[data-focus="true"] {
+  color: var(--sea);
+  background: #edf9f5;
+  font-weight: 650;
+}
+.wmImportance td[data-positive="true"] {
+  color: var(--sea);
+  font-weight: 600;
+}
+.wmImportance td[data-positive="false"] {
+  color: var(--heat);
+}
+@media (max-width: 820px) {
+  .wmWorkspace .csControls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+  .wmWorkspace .csControls label:first-child {
+    grid-column: span 2;
+  }
+  .wmWorkspace .csControls label:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 680px) {
+  .wmWorkspace .wmThreshold {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 5px 9px;
+    padding: 6px 12px;
+  }
+  .wmWorkspace .wmThreshold label {
+    grid-column: span 2;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .wmThreshold strong {
+    font-size: 15px;
+  }
+  .wmThreshold input[type="range"] {
+    width: 100%;
+    height: 26px;
+  }
+  .phDialog .wmWorkspace .wmThreshold button {
+    grid-row: 1;
+    grid-column: 3;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .wmThreshold span:last-of-type {
+    text-align: right;
+  }
+}
+@media (max-width: 575px) {
+  .wmWorkspace .csControls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+  .wmWorkspace .csControls label:first-child {
+    grid-column: span 1;
+  }
+  .wmWorkspace .csControls label:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .wmWorkspace .csControls label:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .wmWorkspace .csControls button {
+    grid-column: span 2;
+    grid-row: 3;
+  }
+  .phDialog .wmWorkspace .wmCompare th button {
+    font-size: 11px;
+  }
+  .wmMetrics > div {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .wmMetrics b {
+    font-size: 16px;
+  }
+  .wmPlot small {
+    font-size: 10px;
+  }
+  .wmPlot {
+    gap: 1px;
+  }
+  .wmLegend {
+    gap: 4px 9px;
+  }
+  .wmLocal > div {
+    grid-template-columns: 85px minmax(0, 1fr) 68px;
+    gap: 5px;
+  }
+  .wmLocal b {
+    font-size: 11px;
+  }
+  .wmWorkspace .wmScores select {
+    max-width: 135px;
+  }
+}
+.wmAuc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+.wmAuc > div {
+  padding: 8px 11px;
+  color: var(--faint);
+  font-size: 11.5px;
+  background: #f3f6fb;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.wmAuc b {
+  font-size: 16px;
+  color: var(--ink);
+}

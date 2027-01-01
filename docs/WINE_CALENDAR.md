@@ -7,6 +7,10 @@ essai sur 12 récoltes disposant aussi d’images, la météo enrichie par
 Sentinel-2 en signale 2 sur 7. Sur ces deux échantillons, aucune récolte ne déclenche deux alertes
 consécutives. Les deux essais couvrent des récoltes différentes.
 
+La [comparaison des modèles et des seuils](WINE_MODELS.md) reprend ces
+mêmes prévisions pour mesurer le coût des détections supplémentaires
+en fausses alertes.
+
 Ouvrir **Entraînement → Échéances**. Choisir une campagne, un département
 et un modèle. Chaque bouton représente le premier jour du mois. La sélection
 indique les mesures admises, les dates des illustrations et le résultat connu

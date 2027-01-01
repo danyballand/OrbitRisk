@@ -107,7 +107,8 @@ export async function archive(
     | "printemps"
     | "reseau"
     | "vignes"
-    | "echeances" = "parcelles",
+    | "echeances"
+    | "seuils" = "parcelles",
 ) {
   const endpoint = {
     cultures: "fields",
@@ -116,6 +117,7 @@ export async function archive(
     reseau: "coverage",
     vignes: "vineyards",
     echeances: "wine-calendar",
+    seuils: "wine-models",
   } as const;
   const url =
     view === "parcelles"
@@ -145,7 +147,8 @@ export async function archive(
     view === "printemps" ||
     view === "reseau" ||
     view === "vignes" ||
-    view === "echeances"
+    view === "echeances" ||
+    view === "seuils"
       ? endpoint[view]
       : view) +
     "-" +

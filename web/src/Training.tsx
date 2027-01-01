@@ -34,6 +34,7 @@ import { Spring } from "./Spring";
 import { Coverage } from "./Coverage";
 import { Vineyards } from "./Vineyards";
 import { WineCalendar } from "./WineCalendar";
+import { WineModels } from "./WineModels";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -52,10 +53,14 @@ const modes = [
   ["reseau", "Réseau", "Rendement viticole"],
   ["vignes", "Vignes", "Parcelles et météo"],
   ["echeances", "Échéances", "Prévisions viticoles"],
+  ["seuils", "Seuils", "Alertes viticoles"],
 ] as const;
 
 const wineView = (mode: string) =>
-  mode === "reseau" || mode === "vignes" || mode === "echeances";
+  mode === "reseau" ||
+  mode === "vignes" ||
+  mode === "echeances" ||
+  mode === "seuils";
 
 function Choice<T extends string>({
   label,
@@ -542,6 +547,7 @@ export function Training({ token }: { token: string }) {
     reseau: Coverage,
     vignes: Vineyards,
     echeances: WineCalendar,
+    seuils: WineModels,
   }[mode];
   const specialized = Analysis != null;
   const wineOnly = wineView(mode);

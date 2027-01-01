@@ -24,6 +24,7 @@ from orbitrisk.api.spring import router as spring_router
 from orbitrisk.api.surveys import router as surveys_router
 from orbitrisk.api.vineyards import router as vineyards_router
 from orbitrisk.api.wine_calendar import router as wine_calendar_router
+from orbitrisk.api.wine_models import router as wine_models_router
 from orbitrisk.api.world import router as world_router
 
 app = FastAPI(
@@ -48,6 +49,7 @@ app.include_router(spring_router)
 app.include_router(coverage_router)
 app.include_router(vineyards_router)
 app.include_router(wine_calendar_router)
+app.include_router(wine_models_router)
 app.include_router(cadastre_router)
 app.include_router(surveys_router)
 app.include_router(phenomena_router)
