@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Inspect spring weather anomalies and vineyard pixels](docs/VINEYARDS.md) side by side with whole-site Sentinel-2 measurements. Compare forecasts on matched harvests and inspect changes in vineyard declarations since 2018.
+
 [Explore July vineyard forecasts across metropolitan France](docs/COVERAGE.md) and check whether four more years and 66 additional departments improve the predictions. Compare models on the same harvests and export the annual results as GeoJSON.
 
 [Test whether spring weather and vegetation improve July forecasts](docs/SPRING.md) across 30 sites. Inspect Sentinel-2 images alongside rainfall, frost and heat, then compare the results with actual vineyard yields.

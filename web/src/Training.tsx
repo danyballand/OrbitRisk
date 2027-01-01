@@ -32,6 +32,7 @@ import { Fields } from "./Fields";
 import { Dated } from "./Dated";
 import { Spring } from "./Spring";
 import { Coverage } from "./Coverage";
+import { Vineyards } from "./Vineyards";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -48,6 +49,7 @@ const modes = [
   ["adate", "À date", "Vigilance au 1er juillet"],
   ["printemps", "Printemps", "Prévision au 1er juillet"],
   ["reseau", "Réseau", "Rendement viticole"],
+  ["vignes", "Vignes", "Parcelles et météo"],
 ] as const;
 
 function Choice<T extends string>({
@@ -533,12 +535,14 @@ export function Training({ token }: { token: string }) {
     adate: Dated,
     printemps: Spring,
     reseau: Coverage,
+    vignes: Vineyards,
   }[mode];
   const specialized = Analysis != null;
+  const wineOnly = mode === "reseau" || mode === "vignes";
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
     if (replay || specialized) {
-      if (mode === "reseau") initial.crop = "wine";
+      if (wineOnly) initial.crop = "wine";
       else if (!params.has("crop") && mode !== "printemps")
         initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
@@ -551,7 +555,7 @@ export function Training({ token }: { token: string }) {
   );
   const code =
     selected ??
-    (specialized && mode !== "reseau" && options.crop !== "wine" ? "28" : "33");
+    (specialized && !wineOnly && options.crop !== "wine" ? "28" : "33");
   const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
@@ -609,7 +613,7 @@ export function Training({ token }: { token: string }) {
               key={tab[0]}
               aria-pressed={mode === tab[0]}
               onClick={() => {
-                if (tab[0] === "reseau") {
+                if (tab[0] === "reseau" || tab[0] === "vignes") {
                   select(code);
                   set({ ...options, crop: "wine" });
                 }

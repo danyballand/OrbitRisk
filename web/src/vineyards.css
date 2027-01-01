@@ -1,0 +1,228 @@
+.vyWorkspace .csControls {
+  grid-template-columns: minmax(0, 2fr) minmax(100px, 0.85fr) auto;
+}
+.vyWorkspace .fdBody {
+  grid-template-columns: minmax(0, 1.08fr) minmax(430px, 1fr);
+}
+.vyWorkspace .dtYears {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.vyScenes .fdMonths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.vyScenes .fdDates {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+.vyScenes .fdPair {
+  margin: 4px 0;
+}
+.vyScenes .fdImage {
+  margin-top: 2px;
+}
+.vyScenes .fdCaption {
+  margin: 7px 0;
+}
+.vyScenes .fdMonths small {
+  font-size: 11px;
+  font-weight: 450;
+}
+.vyScenes .fdMonths b {
+  font-weight: 620;
+}
+.vyScenes .fdPair figure + figure .fdImage {
+  background: #e8eef1;
+}
+.vyScenes .fdCount {
+  color: var(--faint);
+}
+.vyOverlap,
+.vyNone {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f2f6fa;
+  border-radius: 8px;
+}
+.vyNone {
+  margin-top: 0;
+}
+.vyWorkspace .vyOverlap p {
+  margin-top: 2px;
+}
+.phDialog .vyNone button,
+.phDialog .vyHistory button {
+  padding: 0;
+  background: none;
+  color: var(--sea);
+  font-size: 12px;
+}
+.phDialog .vyNone button {
+  margin: 8px 0 0;
+}
+.vyClimate,
+.vyHistory {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.vyResults p.vyNotice {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #fff3e4;
+  color: #84400f;
+}
+.vyResults .dtProb {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vyResults .dtProb span {
+  display: grid;
+  gap: 4px;
+}
+.vyResults .dtProb b {
+  font-size: 21px;
+}
+.vyResults .dtProb span + span {
+  background: #f2f6fa;
+  color: #345376;
+}
+.vyResults .dtProb [data-observed="true"] {
+  background: var(--warm);
+  color: var(--heat);
+}
+.vyResults .dtProb span {
+  align-content: space-between;
+}
+.vyResults .vyScope {
+  margin-top: 14px;
+}
+.vyResults table :is(th, td) {
+  padding: 7px 4px;
+}
+.vyResults table tr[data-focus="true"],
+.vyHistory tr[data-current="true"],
+.vyTrend tbody tr + tr {
+  color: var(--sea);
+  font-weight: 600;
+  background: #edf9f5;
+}
+.vyClimate td:last-child {
+  font-weight: 600;
+  background: #f4f7fb;
+}
+.vyResults tbody tr[data-model="zone"] {
+  background: #f2f6fa;
+}
+.vyResults .atSwitch {
+  flex-wrap: wrap;
+}
+.vyWorkspace .fdViewer {
+  scrollbar-gutter: stable;
+}
+@media (max-width: 740px) {
+  .vyWorkspace .csControls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .vyWorkspace .csControls label:nth-child(2) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (max-width: 530px) {
+  .vyWorkspace .fdMonths b {
+    font-size: 11px;
+  }
+  .vyResults table :is(th, td) {
+    padding: 7px 2px;
+    font-size: 10.5px;
+  }
+  .vyResults table thead th {
+    font-size: 10px;
+  }
+  .vyResults .dtProb {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vyResults .dtProb [data-observed] {
+    display: flex;
+    justify-content: space-between;
+    grid-column: span 2;
+  }
+  .vyResults .dtProb b {
+    font-size: 18px;
+  }
+  .vyWorkspace .dtYears {
+    gap: 3px;
+  }
+  .vyWorkspace .dtYears b {
+    font-size: 10px;
+  }
+  .vyWorkspace .dtSignals table {
+    font-size: 10.5px;
+  }
+  .vyWorkspace .dtSignals table :is(th, td) {
+    padding-inline: 3px;
+  }
+  .vyWorkspace .fdViewer {
+    scrollbar-gutter: auto;
+  }
+  .phDialog .vyWorkspace .fdMonths button {
+    padding: 5px 1px;
+  }
+  .vyScenes .fdMonths small {
+    font-size: 10px;
+  }
+}
+.vyOverlap summary {
+  margin-top: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sea);
+}
+.vyParcels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 15px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.vyParcels .fdImage {
+  margin: 0;
+  background: #e2e8ee;
+}
+.vyParcels ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  margin: 9px 0;
+}
+.vyParcels li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.vyParcels i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+.vyParcels small {
+  display: block;
+  color: var(--faint);
+  font-size: 11px;
+  margin-top: 2px;
+}
+@media (max-width: 540px) {
+  .vyParcels {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .vyParcels .fdImage {
+    max-width: 256px;
+    width: 100%;
+    margin: auto;
+  }
+}

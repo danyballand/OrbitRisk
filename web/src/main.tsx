@@ -154,7 +154,8 @@ function App() {
       view === "cultures" ||
       view === "adate" ||
       view === "printemps" ||
-      view === "reseau"
+      view === "reseau" ||
+      view === "vignes"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")

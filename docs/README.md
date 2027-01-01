@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Vineyards and local spring anomalies](VINEYARDS.md) compares historical vineyard footprints with full Sentinel-2 windows and checks local weather departures against past harvests.
 - [Metropolitan weather network](COVERAGE.md) tests vineyard yield forecasts on 289 harvests and checks the effect of departments sharing weather stations.
 - [Spring weather and satellite trajectories](SPRING.md) compares July forecasts for vineyard yield declines with historical frequencies on matched harvests.
 - [Forecasts with version cutoffs](DATED.md) replays July 1 from 2022 to 2025 using dated Sentinel-2 and SYNOP observations, with an independent check of crop rotation.

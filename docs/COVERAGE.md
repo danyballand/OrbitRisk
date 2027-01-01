@@ -7,6 +7,8 @@ Le modèle formé sur les 30 sites d’origine depuis 2018 en repère 8,
 avec 5 fausses alertes. Tous deux manquent les 44 baisses de 2021
 et les 28 de 2025. Les résultats restent insuffisants pour un service d’alerte.
 
+La [phase 37](VINEYARDS.md) mesure les écarts aux printemps précédents à chaque station et compare les images de dix sites avec les déclarations de vigne de 2018.
+
 ## Explorer la carte
 
 Ouvrir **Entraînement → Réseau** et choisir une campagne et un modèle.
