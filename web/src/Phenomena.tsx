@@ -1,3 +1,4 @@
+import { Observatory } from "./Observatory";
 import { Analogues } from "./Analogues";
 import { Harvest } from "./Harvest";
 import { Training } from "./Training";
@@ -469,7 +470,13 @@ export function Phenomena({
   plan,
   initial,
 }: {
-  initialView: "local" | "analogues" | "atlas" | "recoltes" | "entrainement";
+  initialView:
+    | "local"
+    | "analogues"
+    | "atlas"
+    | "recoltes"
+    | "entrainement"
+    | "observatoire";
   token: string;
   close: () => void;
   area?: Area;
@@ -486,6 +493,7 @@ export function Phenomena({
     | "atlas"
     | "recoltes"
     | "entrainement"
+    | "observatoire"
   >(initialView);
   const [options, setOptions] = useState<Options>();
   const [topic, setTopic] = useState<Topic>("vegetation");
@@ -621,9 +629,17 @@ export function Phenomena({
           >
             Entraînement
           </button>
+          <button
+            aria-pressed={view === "observatoire"}
+            onClick={() => setView("observatoire")}
+          >
+            Observatoire
+          </button>
         </nav>
       </div>
-      {view === "entrainement" ? (
+      {view === "observatoire" ? (
+        <Observatory token={token} />
+      ) : view === "entrainement" ? (
         <Training token={token} />
       ) : view === "recoltes" ? (
         <Harvest token={token} />

@@ -10,6 +10,7 @@ type Station = {
   score: number | null;
 };
 type Props = {
+  changes?: boolean;
   points: Station[];
   reference: string;
   selected: string;
@@ -83,14 +84,26 @@ function layout(points: Station[], width: number, height: number) {
   return { markers, tx, ty, sx, sy };
 }
 
-function description(p: Station, reference: string) {
+function description(p: Station, reference: string, changes?: boolean) {
+  if (changes && p.score !== null)
+    return (
+      (p.score > 0 ? "+" : "") +
+      p.score.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) +
+      " pt"
+    );
   if (p.id === reference) return "Référence";
   return p.score === null
     ? "Non classée"
     : p.score.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " / 100";
 }
 
-export function AnalogMap({ points, reference, selected, onSelect }: Props) {
+export function AnalogMap({
+  points,
+  reference,
+  selected,
+  onSelect,
+  changes,
+}: Props) {
   const container = useRef<HTMLDivElement>(null);
   const [{ width, height }, resize] = useState({ width: 0, height: 0 });
   const [inspect, preview] = useState("");
@@ -178,9 +191,15 @@ export function AnalogMap({ points, reference, selected, onSelect }: Props) {
             ? "ref"
             : m.score === null
               ? "off"
-              : m.score >= 80
-                ? "good"
-                : "fair";
+              : changes
+                ? m.score >= 5
+                  ? "good"
+                  : m.score <= -5
+                    ? "fair"
+                    : "off"
+                : m.score >= 80
+                  ? "good"
+                  : "fair";
           return (
             <button
               type="button"
@@ -188,7 +207,7 @@ export function AnalogMap({ points, reference, selected, onSelect }: Props) {
               key={m.id}
               style={{ left: m.x, top: m.y }}
               data-tone={tone}
-              aria-label={m.name + " · " + description(m, reference)}
+              aria-label={m.name + " · " + description(m, reference, changes)}
               aria-pressed={m.id === selected}
               onMouseEnter={() => preview(m.id)}
               onMouseLeave={() => preview("")}
@@ -211,15 +230,16 @@ export function AnalogMap({ points, reference, selected, onSelect }: Props) {
             }}
           >
             <span>{active.name}</span>
-            <b>{description(active, reference)}</b>
+            <b>{description(active, reference, changes)}</b>
           </div>
         )}
         <span className="amCredit">Natural Earth</span>
       </div>
       <div className="amKey">
         {reference && <span data-tone="ref">Référence</span>}
-        <span data-tone="good">≥ 80</span>
-        <span data-tone="fair">&lt; 80</span>
+        <span data-tone="good">{changes ? "≥ +5 pt" : "≥ 80"}</span>
+        {changes && <span data-tone="off">Entre −5 et +5 pt</span>}
+        <span data-tone="fair">{changes ? "≤ −5 pt" : "< 80"}</span>
         {points.some((p) => p.score === null && p.id !== reference) && (
           <span data-tone="off">Non classée</span>
         )}

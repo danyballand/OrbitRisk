@@ -1,0 +1,635 @@
+/* A ninth destination in the territory dialog. */
+.phDialog[open] .phHead .phViews button:not(.maplibregl-ctrl button) {
+  padding-inline: 9px;
+}
+@media (max-width: 1260px) {
+  .phDialog[open] .phHead h2 {
+    display: none;
+  }
+}
+@media (max-width: 985px) {
+  .phDialog[open] .phHead .phViews button:not(.maplibregl-ctrl button) {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .phDialog[open] .phHead {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+@media (max-width: 830px) {
+  .phDialog[open] .phHead {
+    flex-wrap: wrap;
+  }
+  .phDialog[open] .phHead .phViews {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .phDialog[open] .phHead .phViews button:not(.maplibregl-ctrl button) {
+    font-size: 11px;
+    padding: 5px 1px;
+  }
+}
+@media (max-width: 525px) {
+  .phDialog[open] .phHead .phViews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .phDialog[open] .phHead .phViews button:not(.maplibregl-ctrl button) {
+    font-size: clamp(10px, 2.7vw, 12px);
+    padding: 4px 1px;
+  }
+}
+.obRoot {
+  font-variant-numeric: tabular-nums;
+  background: #f3f6f9;
+  overflow: hidden;
+}
+.obRoot .obScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.obRoot .obNav {
+  display: flex;
+  gap: 5px;
+  padding: 10px 18px 0;
+  background: white;
+  box-shadow: inset 0 -1px var(--divider);
+}
+.phDialog .obNav button:not(.maplibregl-ctrl button) {
+  background: transparent;
+  color: var(--faint);
+  border-radius: 0;
+  padding: 9px 13px 12px;
+  line-height: 1.35;
+}
+.phDialog .obNav button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  box-shadow: inset 0 -3px var(--sea);
+  color: var(--sea);
+  font-weight: 700;
+}
+.obNav svg,
+.obDownload svg,
+.obRoot header svg,
+.obPeriod svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.obRoot .obTools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+  background: #fff;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--divider);
+}
+.obRoot label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 600;
+}
+.obRoot select {
+  min-width: 0;
+  height: 36px;
+  width: 100%;
+  font-size: 12px;
+  font-family: inherit;
+}
+.obRoot .obAuditTools {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+.obRoot .obAuditTools:has(label:nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+}
+.obRoot .obDownload,
+.phDialog .obTools button.obDownload:not(.maplibregl-ctrl button) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--sea);
+  color: white;
+  text-decoration: none;
+  padding: 8px 13px;
+  border-radius: 8px;
+}
+.obRoot .obMessage {
+  padding: 32px;
+  text-align: center;
+}
+.obMessage button {
+  margin-left: 10px;
+}
+.obGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 18px 20px;
+}
+.obCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.obGrid article {
+  background: #fff;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.obGrid header,
+.obGrid h3,
+.obLegend,
+.obPeriod,
+.obScale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.obGrid header {
+  height: auto;
+  padding: 0;
+  border-bottom: 0;
+  z-index: auto;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.obGrid header span,
+.obLegend,
+.obScale {
+  font-size: 11px;
+  color: var(--faint);
+  font-weight: 600;
+}
+.obGrid h3 {
+  line-height: 1.3;
+}
+.obGrid h3 svg {
+  color: var(--sea);
+}
+.obGrid p {
+  margin: 0;
+  color: var(--faint);
+  line-height: 1.48;
+}
+.obGrid summary {
+  font-weight: 650;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--sea);
+}
+.obGrid details p {
+  margin: 8px 0;
+}
+.obGrid .obMetrics {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.obMetrics > div {
+  flex: 1;
+  background: #f0f5fa;
+  padding: 10px;
+  border-radius: 8px;
+  color: #425870;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 100px;
+  display: grid;
+  align-content: space-between;
+  gap: 5px;
+}
+.obMetrics > div:last-child,
+.obGrid .obBadge {
+  background: #e2f5ee;
+  color: #006458;
+}
+.obMetrics strong {
+  font-size: clamp(16px, 1.46vw, 21px);
+  line-height: 1.1;
+  letter-spacing: -0.7px;
+}
+.obGrid table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 12px;
+  text-align: right;
+}
+.obGrid td,
+.obGrid th {
+  border-bottom: 1px solid #e4eaf0;
+  padding: 8px 5px;
+}
+.obGrid th {
+  font-weight: 550;
+}
+.obGrid thead th {
+  background: #f3f6fa;
+  font-size: 11px;
+  color: var(--faint);
+}
+.obGrid caption {
+  font-size: 12px;
+  color: var(--ink);
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 650;
+}
+.obGrid th:first-child {
+  text-align: left;
+}
+.obGrid .obBadge,
+.obGrid .obNote {
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.obGrid [data-status="fragile"],
+.obGrid .obNote {
+  background: #fff2dc;
+  color: #814507;
+}
+.obGrid [data-status="behind"] {
+  background: #fcebf0;
+  color: #8f2f47;
+}
+.obGrid [data-status="drop"] {
+  color: #a63634;
+}
+.obGrid [data-status="rise"] {
+  color: #00794d;
+}
+.obGrid tr[data-active="true"] {
+  background: #e7f7f2;
+  color: #006858;
+}
+.phDialog .obGrid .obMethods button:not(.maplibregl-ctrl button) {
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  background: none;
+  color: #214daa;
+  text-decoration: underline;
+  text-decoration-color: #cbd9ed;
+  text-underline-offset: 3px;
+}
+.phDialog
+  .obGrid
+  .obMethods
+  button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  color: #006458;
+  font-weight: 700;
+}
+.obList {
+  max-height: 240px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.phDialog .obGrid .obList button:not(.maplibregl-ctrl button) {
+  color: var(--ink);
+  background: transparent;
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 0;
+  padding: 10px 6px;
+  font-size: 12px;
+  border-top: 1px solid var(--divider);
+}
+.obList b {
+  text-align: right;
+  font-size: 11px;
+}
+.phDialog
+  .obGrid
+  .obList
+  button:is([aria-pressed="true"], :hover):not(.maplibregl-ctrl button) {
+  color: var(--sea);
+  background: #e4f6f1;
+}
+.obGrid .obWorld {
+  position: relative;
+  height: clamp(280px, 35vh, 352px);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.obWorld .analogMap .amCanvas {
+  background: #e4eff7;
+}
+.obWorld .analogMap [data-tone="fair"] {
+  --am-tone: #cb5935;
+}
+.obWorld .analogMap [data-tone="good"] {
+  --am-tone: #007969;
+}
+.obWorld .analogMap [data-tone="off"] {
+  --am-tone: #657c9b;
+}
+.obRoot .obWorld .analogMap button.amDot {
+  background: transparent;
+  padding: 0;
+}
+.obPeriod label {
+  flex: 1;
+}
+.obPeriod label span {
+  display: flex;
+  justify-content: space-between;
+}
+.obPeriod b,
+.obLegend b:first-child {
+  color: var(--sea);
+}
+.obPeriod input {
+  accent-color: var(--sea);
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.obLegend {
+  flex-wrap: wrap;
+  color: #6548b2;
+}
+.obLegend b::before {
+  display: inline-block;
+  content: "";
+  width: 13px;
+  border-top: 3px solid;
+  margin: 0 6px 3px 0;
+}
+.obLines {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+}
+.obLines text {
+  font-size: 12px;
+  fill: #445c77;
+}
+.obLines line {
+  stroke: #dbe4ec;
+}
+.obLines polyline {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.obLines .obGuide {
+  stroke-dasharray: 3 3;
+  stroke: #596f87;
+}
+.obPictures {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+}
+.obPictures figure {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 8px;
+  margin: 0 auto;
+  max-width: 380px;
+}
+.obScene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: #dfe8ef;
+}
+.obScene > div,
+.obScene img,
+.obScene svg {
+  position: absolute;
+}
+.obScene img,
+.obScene svg {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.obScene :is([role="status"], [role="alert"]) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  font-size: 12px;
+  width: 125px;
+  height: 40px;
+  z-index: 1;
+}
+.obField {
+  cursor: pointer;
+  fill: transparent;
+  stroke: #ffffffad;
+  stroke-width: 1;
+}
+.obField:hover {
+  fill: #fff4;
+  stroke: white;
+}
+.obOutline {
+  stroke: #fff367;
+  stroke-width: 3;
+  fill: none;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #0f341b);
+}
+.obPictures figcaption {
+  color: var(--faint);
+  font-size: 12px;
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+.obPictures figcaption b {
+  color: var(--ink);
+}
+.obScale {
+  justify-content: center;
+}
+.obScale b {
+  height: 10px;
+  width: 10px;
+  background: #c6d0dc;
+}
+.obScale i {
+  height: 9px;
+  max-width: 220px;
+  border-radius: 3px;
+  flex: 1;
+}
+.obTimeline {
+  display: flex;
+  gap: 4px;
+}
+.phDialog .obTimeline button:not(.maplibregl-ctrl button) {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 8px 1px;
+  font-size: 11px;
+  color: var(--ink);
+  background: #f0f4f9;
+}
+.phDialog .obTimeline button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
+  color: #006453;
+  background: #e4f6f1;
+  box-shadow: inset 0 0 0 2px var(--sea);
+}
+.obTimeline span {
+  height: 58px;
+  position: relative;
+}
+.obTimeline i {
+  position: absolute;
+  left: 25%;
+  width: 50%;
+  bottom: 0;
+  background: #078579;
+  border-radius: 3px;
+}
+.obGains span {
+  background: linear-gradient(
+    transparent 49%,
+    #bccbd7 49%,
+    #bccbd7 51%,
+    transparent 51%
+  );
+}
+@media (max-width: 1050px) {
+  .obGrid {
+    padding: 10px;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obGrid article {
+    padding: 11px;
+  }
+  .obGrid table,
+  .obGrid .obMethods button {
+    font-size: 11px;
+  }
+  .obRoot .obTools {
+    padding: 10px;
+    gap: 8px;
+  }
+  .obRoot label {
+    font-size: 11px;
+  }
+  .obMetrics > div {
+    min-width: 84px;
+  }
+}
+@media (max-width: 875px) {
+  .obRoot .obGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .obRoot .obTools,
+  .obRoot .obAuditTools:has(label:nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obRoot .obTools .obDownload:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .obRoot .obNav {
+    padding: 5px 6px 0;
+  }
+  .phDialog .obNav button:not(.maplibregl-ctrl button) {
+    padding: 8px;
+    flex: 1;
+    font-size: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .obNav svg {
+    display: none;
+  }
+  .obGrid h3 {
+    font-size: 15px;
+  }
+  .obGrid .obWorld {
+    height: 265px;
+  }
+  .obGrid table,
+  .obGrid thead th {
+    font-size: 10px;
+  }
+  .obGrid :is(td, th) {
+    padding: 7px 3px;
+  }
+  .obGrid .obMethods thead th:last-child {
+    width: 55px;
+  }
+  .obTimeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .obMetrics > div {
+    padding: 7px;
+    font-size: 10px;
+    min-width: 78px;
+  }
+  .obMetrics strong {
+    font-size: 15px;
+  }
+  .obLegend,
+  .obScale,
+  .obPictures figcaption {
+    font-size: 10px;
+  }
+  .obLines text {
+    font-size: 16px;
+  }
+  .obRoot .obNav {
+    gap: 0;
+  }
+  .phDialog .obNav button:not(.maplibregl-ctrl button) {
+    padding: 6px 2px 9px;
+    font-size: 11px;
+  }
+  .obRoot .obTools {
+    padding: 9px;
+    gap: 7px;
+  }
+  .obRoot .obTools select {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .obGrid {
+    padding: 6px;
+  }
+  .obGrid article {
+    padding: 8px;
+  }
+  .obGrid :is(td, th) {
+    padding: 6px 1px;
+  }
+  .obMetrics > div {
+    min-width: 69px;
+  }
+  .obMetrics strong {
+    font-size: 14px;
+  }
+  .obGrid .obMethods thead th:last-child {
+    width: 46px;
+  }
+}

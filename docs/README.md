@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Agricultural observatory](OBSERVATORY.md) brings together [climate suitability](CLIMATE_SHIFT.md), [field changes](PARCEL_CHANGE.md) and [forecast stability](CROP_ROBUSTNESS.md) in one dashboard with an offline edition.
 - [Crop comparison](CROP_COMPARISON.md) maps July yield risks for five crops over seven seasons, with [model calibration and tree ensembles](CROP_MODELS.md) and [weather, vegetation and soil observations](CROP_OBSERVATIONS.md).
 - [Expanded vineyard network](WINE_NETWORK.md) tests July forecasts on 35 departments and compares them with the original ten-site network on the same harvests.
 - [Vineyard imagery and soil water](WINE_FUSION.md) compares dated Sentinel-2 images, regional vegetation and soil indicators on matched weather backtests.

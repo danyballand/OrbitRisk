@@ -14,6 +14,7 @@ from orbitrisk.api.crop_comparison import router as crop_comparison_router
 from orbitrisk.api.dated import router as dated_router
 from orbitrisk.api.fields import router as fields_router
 from orbitrisk.api.france import router as france_router
+from orbitrisk.api.observatory import router as observatory_router
 from orbitrisk.api.phenology import router as phenology_router
 from orbitrisk.api.phenomena import router as phenomena_router
 from orbitrisk.api.reliability import router as reliability_router
@@ -50,6 +51,7 @@ app.include_router(alerts_router)
 app.include_router(reliability_router)
 app.include_router(signals_router)
 app.include_router(selection_router)
+app.include_router(observatory_router)
 app.include_router(phenology_router)
 app.include_router(fields_router)
 app.include_router(crop_comparison_router)

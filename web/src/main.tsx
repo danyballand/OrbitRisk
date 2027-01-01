@@ -138,7 +138,13 @@ function App() {
     );
   }
   const [phenomena, setPhenomena] = useState<
-    "local" | "analogues" | "atlas" | "recoltes" | "entrainement" | null
+    | "local"
+    | "analogues"
+    | "atlas"
+    | "recoltes"
+    | "entrainement"
+    | "observatoire"
+    | null
   >(() => {
     const view = new URLSearchParams(location.search).get("view");
     if (
@@ -168,7 +174,12 @@ function App() {
       view === "multirisque"
     )
       return "entrainement";
-    if (view === "atlas" || view === "recoltes" || view === "entrainement")
+    if (
+      view === "observatoire" ||
+      view === "atlas" ||
+      view === "recoltes" ||
+      view === "entrainement"
+    )
       return view;
     return view === "analogues" || view === "monde" ? "analogues" : null;
   });
