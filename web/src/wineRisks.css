@@ -172,6 +172,14 @@
   margin-top: 6px;
   text-decoration: none;
 }
+.wrRight .wrFusion {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  padding: 9px 10px;
+  background: #e6f5f2;
+  border-radius: 7px;
+  font-size: 13px;
+}
 .wrWorkspace summary:hover,
 .wrRight a:hover {
   text-decoration: underline;

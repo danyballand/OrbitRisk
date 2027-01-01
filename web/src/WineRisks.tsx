@@ -6,6 +6,7 @@ import {
   Download,
   Droplets,
   MapPin,
+  Satellite,
   Snowflake,
   Sun,
 } from "lucide-react";
@@ -731,6 +732,13 @@ function Study({
               {site.station_name} · station SYNOP à{" "}
               {number(site.distance_km, 1)} km du point de référence.
             </p>
+            <a
+              className="wrFusion"
+              href={`?view=fusion&crop=wine&zone=${site.code}&year=${row.year}&month=${month}&panel=regional`}
+            >
+              <Satellite /> Comparer avec le sol et les images satellites{" "}
+              <ArrowUpRight />
+            </a>
             <details>
               <summary>Données de la prévision</summary>
               <p>
@@ -756,7 +764,7 @@ function Study({
               <p>
                 Seules les observations disponibles avant l’échéance peuvent
                 être utilisées. Ce modèle combine les relevés météorologiques.
-                Les images satellite sont étudiées séparément.
+                La vue de comparaison ajoute le sol et les images satellites.
               </p>
               {site.vineyard && (
                 <a

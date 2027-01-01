@@ -11,6 +11,9 @@ cinq récoltes précédentes. Les simulations vont de 2021 à 2025. Les quatre
 prévisions d’une campagne visent le même événement. Il n’y a pas de
 prévision pour une campagne future dans ce rapport.
 
+La [phase 45](WINE_FUSION.md) reprend les quatre risques pour mesurer l’apport
+des images Sentinel‑2, des anomalies de végétation et des estimations d’eau du sol.
+
 ## Ce que montrent les tests
 
 [Comparer les mêmes récoltes aux quatre dates](http://127.0.0.1:8000/map/?view=multirisque&crop=wine&zone=33&year=2021&month=7&scope=common).

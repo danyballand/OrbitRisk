@@ -40,6 +40,7 @@ import { WineLocal } from "./WineLocal";
 import { WineFrost } from "./WineFrost";
 import { WineStations } from "./WineStations";
 import { WineRisks } from "./WineRisks";
+import { WineFusion } from "./WineFusion";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -538,10 +539,14 @@ function Explorer({
 export function Training({ token }: { token: string }) {
   const params = new URLSearchParams(location.search);
   const stations = params.get("view") === "stations";
+  const fusion = params.get("view") === "fusion";
+  const initialMode = stations
+    ? "gel"
+    : fusion
+      ? "multirisque"
+      : params.get("view");
   const [active, changeMode] = useState(
-    () =>
-      modes.find(([id]) => id === (stations ? "gel" : params.get("view"))) ??
-      modes[0],
+    () => modes.find(([id]) => id === initialMode) ?? modes[0],
   );
   const [mode, , description] = active;
   const modeling = mode === "modeles",
@@ -567,7 +572,7 @@ export function Training({ token }: { token: string }) {
     calibration: WineCalibration,
     voisins: WineLocal,
     gel: stations ? WineStations : WineFrost,
-    multirisque: WineRisks,
+    multirisque: fusion ? WineFusion : WineRisks,
   }[mode];
   const specialized = Analysis != null;
   const wineOnly = wineView(mode);

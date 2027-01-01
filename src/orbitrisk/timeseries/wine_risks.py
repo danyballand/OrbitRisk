@@ -1,5 +1,6 @@
 """Refit the eight matched wine forecasts, then score each issue date separately."""
 
+from collections.abc import Iterable
 from datetime import date
 from math import isfinite
 from statistics import fmean
@@ -20,7 +21,9 @@ Lookup = dict[tuple[str, int, int], Data]
 Trial = tuple[str, int, int]
 
 
-def fit(fold: Data, samples: Lookup, stations: dict[str, str]) -> tuple[dict[Trial, Data], Data]:
+def prepare(
+    fold: Data, samples: Lookup, stations: dict[str, str]
+) -> tuple[dict[str, list[Data]], dict[str, list[Data]], dict[Trial, Data], set[str]]:
     """Use only the original vintage's training labels. All methods use the same cases."""
     horizon, region = fold["horizon"], fold["region"]
     wine_models._validate(fold, "weather", wine_models._features("weather", horizon))
@@ -52,6 +55,12 @@ def fit(fold: Data, samples: Lookup, stations: dict[str, str]) -> tuple[dict[Tri
                 continue
             x = {"raw_" + k: v for k, v in row["x"].items()} | sample["observed"]["x"]
             accepted[part].append(dict(row, index=i, x=x))
+    return accepted, skipped, results, excluded
+
+
+def fit(fold: Data, samples: Lookup, stations: dict[str, str]) -> tuple[dict[Trial, Data], Data]:
+    accepted, skipped, results, excluded = prepare(fold, samples, stations)
+    region, horizon = fold["region"], fold["horizon"]
     train, test = accepted["train"], accepted["test"]
     years = sorted({r["year"] for r in train})
     labels = [r["y"] for r in train]
@@ -192,7 +201,7 @@ def rows(sites: list[Data]) -> list[Data]:
     ]
 
 
-def score(roster: list[Data]) -> Data:
+def score(roster: list[Data], models: Iterable[str] = wine_hazards.MODELS) -> Data:
     if len({r["horizon"] for r in roster}) > 1:
         raise ValueError("Ne pas compter plusieurs fois la même récolte à différentes échéances.")
     if len({(r["department"], r["year"]) for r in roster}) != len(roster):
@@ -200,7 +209,7 @@ def score(roster: list[Data]) -> Data:
     issued = [r for r in roster if r["probabilities"] is not None]
     verified = [r for r in issued if r["actual"] is not None]
     scores: Data = {}
-    for name in wine_hazards.MODELS:
+    for name in models:
         losses = [(r["probabilities"][name] - r["actual"]) ** 2 for r in verified]
         if not all(isfinite(v) and 0 <= v <= 1 for v in losses):
             raise ValueError("Erreur quadratique invalide.")

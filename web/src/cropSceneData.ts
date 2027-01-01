@@ -113,6 +113,7 @@ export async function archive(
     | "voisins"
     | "gel"
     | "stations"
+    | "fusion"
     | "multirisque" = "parcelles",
 ) {
   const endpoint = {
@@ -127,6 +128,7 @@ export async function archive(
     voisins: "wine-local",
     gel: "wine-frost",
     stations: "wine-stations",
+    fusion: "wine-fusion",
     multirisque: "wine-risks",
   } as const;
   const url =
@@ -163,6 +165,7 @@ export async function archive(
     view === "voisins" ||
     view === "gel" ||
     view === "stations" ||
+    view === "fusion" ||
     view === "multirisque"
       ? endpoint[view]
       : view) +
@@ -170,6 +173,7 @@ export async function archive(
     view === "voisins" ||
     view === "gel" ||
     view === "stations" ||
+    view === "fusion" ||
     view === "multirisque"
       ? ""
       : "-" + data.crop) +

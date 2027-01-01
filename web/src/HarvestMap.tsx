@@ -9,7 +9,7 @@ type Props = {
   unit: string;
   year: number;
   delta: boolean;
-  mode?: "risk" | "event" | "error";
+  mode?: "risk" | "event" | "error" | "gap" | "anomaly";
   fixedCuts?: readonly [number, number, number, number];
   categories?: readonly { label: string; color: string; dark: boolean }[];
   abstention?: { label: string; color: string };
@@ -30,6 +30,7 @@ const diverging = [
   "#258d80",
   "#00665f",
 ];
+const anomalies = ["#a63e2a", "#f8b77c", "#fcf1da", "#9bd5c5", "#00665f"];
 const missing = "#c0cad8";
 const risk = ["#fff0cc", "#ffc270", "#f78942", "#bd4020", "#861538"];
 const events = ["#a9dece", "#a82640"];
@@ -44,6 +45,9 @@ const residual = [
   "#91273e",
 ];
 const number = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+const indexNumber = new Intl.NumberFormat("fr-FR", {
+  maximumFractionDigits: 3,
+});
 const short = new Intl.NumberFormat("fr-FR", {
   maximumSignificantDigits: 3,
   notation: "compact",
@@ -61,6 +65,8 @@ function scale(
 } {
   if (mode === "risk") return { cuts: [10, 25, 50, 75], colors: risk };
   if (mode === "event") return { cuts: [1], colors: events };
+  if (mode === "gap")
+    return { cuts: [-10, -5, -1, 1, 5, 10], colors: residual };
   if (mode === "error") {
     // Keep the same error bands when comparing years or models.
     const [a, b, c] =
@@ -117,12 +123,23 @@ export function HarvestMap({
   const { cuts, colors, single } = categories
     ? { cuts: [], colors: categories.map((c) => c.color), single: undefined }
     : fixedCuts
-      ? { cuts: fixedCuts, colors: sequential, single: undefined }
+      ? {
+          cuts: fixedCuts,
+          colors: mode === "anomaly" ? anomalies : sequential,
+          single: undefined,
+        }
       : scale(values, delta, mode, unit);
-  const signed = mode === "error" || (!mode && delta);
+  const centered = mode === "error" || mode === "gap" || mode === "anomaly";
+  const signed = centered || (!mode && delta);
   const suffix = mode === "risk" || (!mode && delta) ? "%" : unit;
   const description =
-    mode === "error" ? "Estimation − observation" : "Baisse d’au moins 10 %";
+    mode === "anomaly"
+      ? "Écart à la moyenne"
+      : mode === "gap"
+        ? "Risque − multirisque"
+        : mode === "error"
+          ? "Estimation − observation"
+          : "Baisse d’au moins 10 %";
   const active = departments.find((d) => d.code === selected);
   const region = departments.find((d) => "r" + d.region === selected);
   const entry = active ?? region ?? departments[0];
@@ -140,8 +157,15 @@ export function HarvestMap({
     if (n == null) return "Sans données";
     if (categories) return categories[n].label;
     if (mode === "event") return eventLabels[n];
-    if (mode === "error" && Math.abs(n) < 0.005) return "0 " + suffix;
-    return (signed && n > 0 ? "+" : "") + number.format(n) + " " + suffix;
+    const index = suffix === "NDVI" || suffix === "NDMI";
+    if (centered && Math.abs(n) < (index ? 0.0005 : 0.005))
+      return "0 " + suffix;
+    return (
+      (signed && n > 0 ? "+" : "") +
+      (index ? indexNumber : number).format(n) +
+      " " +
+      suffix
+    );
   }
   function preview(d: Department, node: SVGPathElement) {
     const box = node.getBoundingClientRect();
@@ -161,14 +185,15 @@ export function HarvestMap({
         ? -1
         : categories
           ? v
-          : cuts.filter((c) => (mode === "error" && c < 0 ? v > c : v >= c))
-              .length;
+          : cuts.filter((c) => (centered && c < 0 ? v > c : v >= c)).length;
     const dark = categories
       ? categories[bin]?.dark
-      : bin >= 0 &&
-        colors.length > 1 &&
-        (bin / (colors.length - 1) >= 0.75 ||
-          (mode === "error" ? bin < 2 : !mode && delta && bin === 0));
+      : mode === "anomaly"
+        ? bin === 0 || bin === colors.length - 1
+        : bin >= 0 &&
+          colors.length > 1 &&
+          (bin / (colors.length - 1) >= 0.75 ||
+            (centered ? bin < 2 : !mode && delta && bin === 0));
     const control = inset || !paris.includes(d);
     return (
       <g key={d.code}>

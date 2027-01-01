@@ -162,6 +162,7 @@ function App() {
       view === "voisins" ||
       view === "gel" ||
       view === "stations" ||
+      view === "fusion" ||
       view === "multirisque"
     )
       return "entrainement";

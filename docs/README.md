@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Vineyard imagery and soil water](WINE_FUSION.md) compares dated Sentinel-2 images, regional vegetation and soil indicators on matched weather backtests.
 - [Multirisk vineyard forecasts](WINE_RISKS.md) compares frost, dry spells, heat and heavy rain on matched harvests at four issue dates.
 - [Local stations and satellite coverage](WINE_STATIONS.md) compares frost observations and paired vineyard images across four data combinations.
 - [Vineyards before and after frost](WINE_FROST.md) pairs Sentinel-2 images, annual parcel interiors and frost reports with seasonal comparisons and dated harvest tests.

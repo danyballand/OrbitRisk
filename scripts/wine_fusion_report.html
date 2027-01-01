@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitRisk · Vigne, sol et satellites</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #133a36;
+        --muted: #4e6663;
+        --pine: #0c413b;
+        --line: #d6e0d9;
+        --pale: #eaf3ed;
+        --green: #006654;
+        --rust: #a3471e;
+        --gap: clamp(14px, 2vw, 24px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f5f5ee;
+        font:
+          15px/1.48 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header > div {
+        max-width: 1180px;
+        margin: auto;
+        padding: var(--gap) clamp(12px, 3vw, 34px);
+      }
+      header {
+        background: var(--pine);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      header > div {
+        position: relative;
+        padding-block: 29px;
+      }
+      .orbit {
+        position: absolute;
+        right: -40px;
+        top: -25px;
+        height: 340px;
+        opacity: 0.38;
+      }
+      .brand,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand,
+      .eyebrow {
+        color: #b3e6c6;
+        font-weight: 720;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      .eyebrow {
+        color: var(--green);
+        display: block;
+        margin-bottom: 5px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        letter-spacing: -0.02em;
+        line-height: 1.16;
+        font-weight: 500;
+      }
+      h1 {
+        font-size: clamp(32px, 4.2vw, 48px);
+        margin: 14px 0 10px;
+      }
+      h2 {
+        font-size: clamp(23px, 2.4vw, 29px);
+      }
+      h3 {
+        font-size: 16px;
+      }
+      header p {
+        max-width: 760px;
+        color: #e0ede5;
+        font-size: 16px;
+      }
+      main > * + * {
+        margin-top: var(--gap);
+      }
+      section {
+        min-width: 0;
+        background: white;
+        padding: var(--gap);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      section > * + * {
+        margin-top: 14px;
+      }
+      small,
+      .note,
+      footer,
+      details {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      summary {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button,
+      select {
+        border: 1px solid #b1c6be;
+        background: white;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        min-width: 0;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+      }
+      label {
+        font-size: 13px;
+        color: #395650;
+        font-weight: 650;
+      }
+      button:hover {
+        background: #f4f8f6;
+        border-color: var(--green);
+      }
+      button[aria-pressed="true"] {
+        background: var(--pine);
+        color: white;
+        border-color: var(--pine);
+      }
+      :focus-visible {
+        outline: 3px solid #236fbb;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #panels,
+      .grid,
+      .controls,
+      .kpis,
+      .pair {
+        display: grid;
+        gap: var(--gap);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #panels,
+      .controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      #panels {
+        margin-top: 0;
+      }
+      .evaluation p {
+        margin-top: 10px;
+      }
+      .local label {
+        display: block;
+      }
+      #panels button {
+        text-align: left;
+        padding: 14px 16px;
+      }
+      #panels b {
+        font-size: 16px;
+        display: block;
+      }
+      #panels span {
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #panels [aria-pressed="true"] span {
+        color: #bde6d1;
+      }
+      .notice {
+        background: #fff2da;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #704415;
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .controls {
+        grid-template-columns: 1.25fr 0.85fr 1.25fr;
+      }
+      .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpis > div {
+        background: #f1f4ef;
+        padding: 13px 15px;
+        border-radius: 9px;
+      }
+      .kpis span,
+      .kpis strong,
+      .kpis small {
+        display: block;
+      }
+      .kpis span {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .kpis strong {
+        font-size: clamp(24px, 2.7vw, 32px);
+        line-height: 1.35;
+        letter-spacing: -0.03em;
+      }
+      .kpis .emphasis {
+        background: var(--pale);
+      }
+      .good {
+        color: var(--green);
+      }
+      .bad {
+        color: var(--rust);
+      }
+      .kpis .emphasis.bad {
+        background: #fcf1e7;
+      }
+      .evaluation {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        margin-block: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      th,
+      td {
+        padding: 8px 4px;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+      }
+      th {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td {
+        white-space: nowrap;
+      }
+      table button {
+        width: 100%;
+        border-color: transparent;
+        background: #f2f5f1;
+        color: var(--green);
+        padding: 7px 8px;
+        font-size: 13px;
+      }
+      th button {
+        text-align: left;
+      }
+      #compare tr.active {
+        background: #f1f7f2;
+      }
+      .gain {
+        font-weight: 700;
+      }
+      .range {
+        position: relative;
+        width: 38%;
+        background: linear-gradient(
+          to right,
+          transparent 49.6%,
+          #b1bdb7 49.6%,
+          #b1bdb7 50.4%,
+          transparent 50.4%
+        );
+      }
+      .range span {
+        height: 13px;
+        position: absolute;
+        top: calc(50% - 6.5px);
+        background: currentColor;
+        border-radius: 3px;
+      }
+      summary {
+        font-weight: 680;
+        color: var(--green);
+      }
+      details > p {
+        margin-top: 8px;
+      }
+      #zone {
+        max-width: 320px;
+      }
+      .local-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: 10px;
+      }
+      #map {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 460px;
+      }
+      #map path {
+        stroke: #fff;
+        stroke-width: 1.5;
+        cursor: pointer;
+        fill-rule: evenodd;
+      }
+      #map path.on,
+      #map path:hover {
+        stroke: #122c2d;
+        stroke-width: 4;
+      }
+      #map path:hover {
+        fill-opacity: 0.6;
+      }
+      #legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px 12px;
+      }
+      #legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .dot {
+        width: 11px;
+        height: 11px;
+        display: inline-block;
+        border-radius: 3px;
+      }
+      #hover {
+        text-align: center;
+        min-height: 36px;
+        background: #f1f4ef;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 14px;
+      }
+      .pair {
+        gap: 10px;
+      }
+      .local .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .local .kpis strong {
+        font-size: 25px;
+      }
+      #signals,
+      .results {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .results {
+        display: flex;
+        gap: 9px;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .results b {
+        font-size: 19px;
+      }
+      #signals > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      #signals b {
+        white-space: nowrap;
+      }
+      #history {
+        table-layout: fixed;
+      }
+      #history th:first-child {
+        width: 20%;
+      }
+      #history th,
+      #history td {
+        text-align: center;
+        padding: 6px 2px;
+      }
+      #history button {
+        font-size: 13px;
+        padding: 8px 1px;
+      }
+      #imagery {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        align-items: center;
+      }
+      #imagery p {
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+      }
+      #imagery img {
+        display: block;
+        width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        background: #f2f4ef;
+        border: 1px solid var(--line);
+        margin: 9px 0;
+      }
+      .gradient {
+        display: block;
+        height: 8px;
+        border-radius: 6px;
+        margin-bottom: 4px;
+      }
+      figcaption {
+        font-size: 14px;
+        font-weight: 650;
+      }
+      @media (max-width: 940px) {
+        .evaluation,
+        .local,
+        #imagery {
+          grid-template-columns: 1fr;
+        }
+        #imagery .pair {
+          max-width: 580px;
+          width: 100%;
+          margin-inline: auto;
+        }
+        #map {
+          max-height: 320px;
+        }
+        .orbit {
+          opacity: 0.2;
+        }
+        #panels button {
+          padding: 12px;
+        }
+        #panels b {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 620px) {
+        #panels {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        #panels button {
+          padding: 9px 12px;
+        }
+        #panels button span {
+          display: block;
+          font-size: 12px;
+        }
+        .controls {
+          grid-template-columns: 1fr 1fr;
+        }
+        .controls label:first-child {
+          grid-column: span 2;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+        #review .kpis > :last-child {
+          grid-column: span 2;
+        }
+        .kpis strong,
+        .local .kpis strong {
+          font-size: 22px;
+        }
+        .kpis > div {
+          padding: 10px;
+        }
+        .kpis span,
+        .kpis small,
+        .brand {
+          font-size: 12px;
+        }
+        th,
+        td,
+        table button {
+          padding: 7px 2px;
+          font-size: 12px;
+        }
+        #history th,
+        #history button,
+        #history td {
+          font-size: clamp(10px, 2.9vw, 13px);
+        }
+        .range {
+          width: 27%;
+        }
+        select {
+          font-size: 14px;
+          padding-inline: 5px;
+        }
+        h3 {
+          font-size: 15px;
+        }
+        #signals > div,
+        figcaption {
+          font-size: 13px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        body,
+        select,
+        button {
+          font-size: 10pt;
+        }
+        main,
+        header > div,
+        section {
+          padding: 10px;
+        }
+        section {
+          break-inside: avoid;
+        }
+        .evaluation,
+        .local,
+        #imagery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        * {
+          print-color-adjust: exact;
+        }
+        .range {
+          display: none;
+        }
+        #panels button[aria-pressed="false"] {
+          display: none;
+        }
+        #panels {
+          display: block;
+        }
+        th,
+        td,
+        table button {
+          font-size: 10px;
+          padding: 4px 1px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg
+        class="orbit"
+        aria-hidden="true"
+        viewBox="0 0 500 360"
+        fill="none"
+        stroke="#9cd2b1"
+      >
+        <g transform="rotate(-26,265,180)">
+          <ellipse cx="265" cy="180" rx="108" ry="64" />
+          <ellipse cx="265" cy="180" rx="126" ry="79" />
+          <ellipse cx="265" cy="180" rx="144" ry="94" />
+          <ellipse cx="265" cy="180" rx="162" ry="109" />
+          <ellipse cx="265" cy="180" rx="180" ry="124" />
+          <ellipse cx="265" cy="180" rx="198" ry="139" />
+          <ellipse cx="265" cy="180" rx="216" ry="154" />
+          <circle cx="265" cy="71" r="6" fill="#c1ead6" />
+        </g>
+      </svg>
+      <div>
+        <div class="brand">
+          <span>OrbitRisk · Vigne</span><span id="period"></span>
+        </div>
+        <h1>Que voit-on de plus depuis l’espace&nbsp;?</h1>
+        <p>
+          Les images satellites et l’eau du sol aident-elles à prévoir une
+          baisse du rendement viticole d’au moins 10&nbsp;% par rapport à la
+          moyenne des cinq récoltes précédentes&nbsp;?
+        </p>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >Activer JavaScript pour consulter les données intégrées à ce
+        rapport.</noscript
+      >
+      <div>
+        <div id="panels" role="group" aria-label="Expérience">
+          <button data-panel="regional">
+            <b>Sol et végétation</b><span>96 départements · Rétrospectif</span>
+          </button>
+          <button data-panel="dated">
+            <b>Sentinel‑2 sur les vignes</b
+            ><span>10 pilotes · Éditions datées</span>
+          </button>
+          <button data-panel="combined">
+            <b>Toutes les sources</b><span>10 pilotes · Rétrospectif</span>
+          </button>
+        </div>
+        <p id="caution" class="notice"></p>
+      </div>
+      <section id="review" aria-labelledby="headline">
+        <div class="controls">
+          <label>Ajout au modèle météo<select id="method"></select></label>
+          <label>Prévision au<select id="month"></select></label>
+          <label
+            >Récoltes du bilan<select id="scope">
+              <option value="summary">À cette échéance</option>
+              <option value="common">Aux quatre dates</option>
+            </select></label
+          >
+        </div>
+        <div aria-live="polite">
+          <span class="eyebrow" id="scope-note"></span>
+          <h2 id="headline"></h2>
+        </div>
+        <div class="kpis">
+          <div>
+            <span>Météo seule</span><strong id="baseline"></strong
+            ><small>Score de Brier</small>
+          </div>
+          <div>
+            <span>Avec l’ajout</span><strong id="augmented"></strong
+            ><small>Score de Brier</small>
+          </div>
+          <div class="emphasis" id="impact">
+            <span>Gain de Brier</span><strong id="gain"></strong
+            ><small id="sample"></small>
+          </div>
+        </div>
+        <p class="note" id="coverage"></p>
+        <div class="grid evaluation">
+          <div>
+            <h3>Quelles données améliorent la prévision&nbsp;?</h3>
+            <table id="compare">
+              <thead>
+                <tr>
+                  <th scope="col">Modèle</th>
+                  <th scope="col">Brier</th>
+                  <th scope="col">Gain sur la météo</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note" id="frequency"></p>
+            <p class="note" id="contrast"></p>
+          </div>
+          <div>
+            <h3>Le gain varie-t-il selon l’année&nbsp;?</h3>
+            <table id="annual">
+              <thead>
+                <tr>
+                  <th scope="col">Année</th>
+                  <th scope="col">Cas</th>
+                  <th
+                    class="range"
+                    scope="col"
+                    aria-label="Écart de part et d’autre de zéro"
+                  ></th>
+                  <th scope="col">Gain</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note" id="stability"></p>
+          </div>
+        </div>
+        <h3>À quelle date l’ajout est-il utile&nbsp;?</h3>
+        <table id="dates">
+          <thead>
+            <tr>
+              <th scope="col">Prévision</th>
+              <th scope="col">Cas</th>
+              <th scope="col">Météo</th>
+              <th scope="col">Avec ajout</th>
+              <th scope="col">Gain</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">
+          Le Brier mesure la moyenne des erreurs de probabilité au carré. Plus
+          il est bas, mieux c’est. Un gain positif indique une réduction de
+          cette erreur. Les écarts sont calculés avant arrondi.
+        </p>
+        <details>
+          <summary>Comment les modèles sont-ils comparés&nbsp;?</summary>
+          <p>
+            Le modèle météo décrit le gel, les séquences sèches, la chaleur et
+            les pluies intenses. Chaque variante ajoute les indicateurs
+            sélectionnés. Les modèles d’un même volet utilisent les mêmes
+            exemples d’apprentissage et d’évaluation. La référence météo est
+            réentraînée pour chaque volet, ce qui empêche une comparaison
+            directe des scores entre volets.
+          </p>
+          <p>
+            La région testée et ses stations sont exclues de l’apprentissage,
+            qui s’arrête au plus tard deux ans avant la récolte. Le rendement
+            final sert à vérifier les probabilités après calcul. Un cas
+            correspond à une récolte départementale vérifiée à une échéance.
+          </p>
+          <p>
+            Par défaut, les récoltes disponibles peuvent changer entre les
+            dates. Choisir «&nbsp;Aux quatre dates&nbsp;» limite le bilan aux
+            récoltes vérifiables avec une estimation à chaque échéance. Ce
+            filtre rétrospectif ne modifie aucun modèle. Une même récolte peut
+            apparaître à plusieurs dates et plusieurs départements peuvent
+            partager une station.
+          </p>
+        </details>
+      </section>
+      <div class="grid local">
+        <section aria-labelledby="map-title">
+          <span class="eyebrow" id="experience"></span>
+          <h2 id="map-title"></h2>
+          <div class="local-controls">
+            <label>Département<select id="zone"></select></label>
+            <label>Campagne<select id="year"></select></label>
+          </div>
+          <label
+            >Indicateur cartographié<select id="layer">
+              <option value="delta">Écart de probabilité avec la météo</option>
+              <option value="prob">Probabilité avec l’ajout</option>
+              <option value="base">Probabilité météo seule</option>
+            </select></label
+          >
+          <svg
+            id="map"
+            viewBox="0 0 640 640"
+            role="img"
+            aria-label="France métropolitaine. Cliquer sur un département ou le choisir dans la liste."
+          ></svg>
+          <div class="note" id="legend"></div>
+          <p id="hover"></p>
+          <p class="note" id="explain-map"></p>
+          <div class="results">
+            <h3>Couverture de la carte</h3>
+            <span id="map-count"></span>
+          </div>
+          <p class="note" id="map-text"></p>
+          <button id="example">Voir une estimation disponible</button>
+        </section>
+        <section aria-labelledby="local-title">
+          <div aria-live="polite">
+            <span class="eyebrow" id="stamp"></span>
+            <h2 id="local-title"></h2>
+            <p class="note" id="station"></p>
+          </div>
+          <div class="kpis">
+            <div>
+              <span>Météo seule</span><strong id="local-base"></strong
+              ><small>Risque de baisse</small>
+            </div>
+            <div class="emphasis">
+              <span>Avec l’ajout</span><strong id="local-prob"></strong
+              ><small id="difference"></small>
+            </div>
+          </div>
+          <p class="notice" id="reason" hidden></p>
+          <div class="results">
+            <span>Variation du rendement</span><b id="yield-change"></b>
+          </div>
+          <p class="note" id="observed"></p>
+          <div id="signals"></div>
+          <p class="note" id="training"></p>
+          <h3>Probabilités avec l’ajout</h3>
+          <table
+            id="history"
+            aria-label="Risques par campagne et date de prévision"
+          ></table>
+          <p class="note">
+            Sélectionner une case pour explorer la date. La carte et ce tableau
+            montrent toutes les estimations locales, quel que soit le filtre de
+            récoltes du bilan. Un tiret indique une valeur indisponible.
+          </p>
+        </section>
+      </div>
+      <section class="grid" id="imagery" aria-labelledby="image-title" hidden>
+        <div>
+          <span class="eyebrow">Sentinel‑2 · 20 m par pixel</span>
+          <h2 id="image-title"></h2>
+          <p id="image-info"></p>
+          <p class="note" id="image-stats"></p>
+          <p class="note">
+            Les deux images montrent la même zone. Le NDVI renseigne sur la
+            verdure et le NDMI sur l’humidité du couvert végétal. L’eau du sol
+            est estimée séparément. Le gris indique les pixels écartés. Le fond
+            clair est hors du masque de vigne.
+          </p>
+          <p class="note" id="scene"></p>
+        </div>
+        <div class="pair">
+          <figure>
+            <figcaption>Végétation · NDVI</figcaption>
+            <img id="ndvi" width="128" height="128" />
+            <div id="ndvi-scale"></div>
+          </figure>
+          <figure>
+            <figcaption>Humidité · NDMI</figcaption>
+            <img id="ndmi" width="128" height="128" />
+            <div id="ndmi-scale"></div>
+          </figure>
+        </div>
+      </section>
+      <footer>
+        <p>
+          Les résultats évaluent un risque départemental. Ils n’établissent pas
+          la cause d’une perte ni le rendement d’une parcelle. Les petits
+          effectifs des sites pilotes limitent la portée des conclusions.
+        </p>
+        <p id="edition"></p>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __REPORT_DATA__
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const data = JSON.parse($("data").textContent);
+      const { sites, years, horizons } = data;
+      const span = years[0] + "–" + years.at(-1);
+      const panels = {
+        regional: {
+          methods: ["soil", "vegetation", "environment"],
+          caveat:
+            "L’eau du sol et MODIS proviennent de séries reconstituées. On ne sait pas si ces versions étaient disponibles à la date simulée.",
+        },
+        dated: {
+          methods: ["sentinel"],
+          caveat:
+            "Seules les éditions météo et Sentinel‑2 antérieures à l’échéance sont admises. Le calendrier des images a été reconstitué après coup et la date de publication du masque de vigne reste incertaine.",
+        },
+        combined: {
+          methods: ["sentinel", "environment", "fusion"],
+          caveat:
+            "Ce volet accepte les images retraitées, les prises de vue complémentaires autour des gels et les séries reconstituées de sol et de végétation. L’analyse se fait après coup.",
+        },
+      };
+      const labels = {
+        multi: "Météo seule",
+        soil: "Eau du sol",
+        vegetation: "MODIS",
+        environment: "Sol et MODIS",
+        sentinel: "Sentinel‑2",
+        fusion: "Sol, MODIS et Sentinel‑2",
+      };
+      const choice = {};
+      let panel = "regional";
+      const site = () => sites.find((s) => s.code === $("zone").value);
+      const season = (s, y = +$("year").value) =>
+        s.seasons.find((r) => r.year === y);
+      const issue = (r, h = +$("month").value) =>
+        r.issues.find((i) => i.horizon === h);
+      const result = (i) => i.panels[panel];
+      const method = () => $("method").value;
+      const month = (m) =>
+        ["", "", "", "mars", "avril", "mai", "juin", "juillet", "août"][m];
+      const when = (h) => "1er " + month(h);
+      const day = (iso) =>
+        new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      const fmt = (n, d = 1) =>
+        Number.isFinite(n)
+          ? n.toLocaleString("fr-FR", {
+              minimumFractionDigits: d,
+              maximumFractionDigits: d,
+            })
+          : "—";
+      const value = (n, unit = "", d = 1, sign = false) =>
+        n == null ? "—" : (sign && n > 0 ? "+" : "") + fmt(n, d) + unit;
+      const pct = (p) => (p == null ? "—" : value(p * 100, " %"));
+      const count = (n, label) => fmt(n, 0) + " " + label + (n > 1 ? "s" : "");
+      const color = (n) => (n > 0 ? "good" : n < 0 ? "bad" : "");
+      const gain = (n) => value(n, "", 5, true);
+      const difference = (s, k = method(), ref = "multi") =>
+        s.n ? s.brier[ref] - s.brier[k] : null;
+      function put(id, txt) {
+        $(id).textContent = txt;
+      }
+      function options(id, items, selected) {
+        $(id).replaceChildren(
+          ...items.map(([v, label]) => new Option(label, v)),
+        );
+        $(id).value = selected;
+      }
+      function node(tag, text = null, cls = "") {
+        const el = document.createElement(tag);
+        el.className = cls;
+        if (text != null) el.textContent = text;
+        return el;
+      }
+      function button(text, pressed, onClick) {
+        const b = node("button", text);
+        b.type = "button";
+        b.setAttribute("aria-pressed", pressed);
+        b.onclick = onClick;
+        return b;
+      }
+      function tbody(id) {
+        const body = $(id).tBodies[0];
+        body.replaceChildren();
+        return body;
+      }
+      function row(body, label, values, delta) {
+        const tr = body.insertRow(),
+          th = node("th");
+        th.scope = "row";
+        th.append(label);
+        tr.append(th);
+        for (const v of values) tr.insertCell().append(v);
+        tr.append(node("td", gain(delta), "gain " + color(delta)));
+        return tr;
+      }
+      function scores() {
+        const h = +$("month").value,
+          scope = $("scope").value;
+        const stats = data[scope][panel],
+          s = stats[h],
+          d = difference(s);
+        put("scope-note", span + " · " + when(h) + " · " + labels[method()]);
+        put(
+          "headline",
+          !s.n
+            ? "Aucune récolte vérifiable dans cette sélection"
+            : Math.abs(d) < 0.0001
+              ? "Moins de 0,0001 d’écart entre les deux scores"
+              : d > 0
+                ? "L’ajout réduit l’erreur moyenne"
+                : "L’ajout augmente l’erreur moyenne",
+        );
+        put("baseline", fmt(s.brier.multi, 5));
+        put("augmented", fmt(s.brier[method()], 5));
+        put("gain", gain(d));
+        $("impact").className = "emphasis " + color(d);
+        put(
+          "sample",
+          fmt(s.n, 0) + " vérifiables sur " + count(s.issued, "estimation"),
+        );
+        put(
+          "coverage",
+          s.n
+            ? count(s.positives, "baisse") +
+                " d’au moins 10 % sur " +
+                count(s.n, "récolte") +
+                " dans " +
+                count(s.departments, "département") +
+                ". Les modèles ont été comparés sur les mêmes cas."
+            : scope === "common"
+              ? "Choisir « À cette échéance » pour inclure les récoltes qui manquent à une autre date."
+              : "Aucun score ne peut être calculé à cette échéance.",
+        );
+        const body = tbody("compare");
+        for (const k of ["multi", ...panels[panel].methods]) {
+          const b =
+            k === "multi"
+              ? labels[k]
+              : button("+ " + labels[k], method() === k, () => {
+                  $("method").value = k;
+                  render();
+                  $("compare")
+                    .querySelector('[aria-pressed="true"]')
+                    .focus({ preventScroll: true });
+                });
+          row(
+            body,
+            b,
+            [fmt(s.brier[k], 5)],
+            k === "multi" ? null : difference(s, k),
+          ).classList.toggle("active", k === method());
+        }
+        put(
+          "frequency",
+          s.n
+            ? "Avec la seule fréquence des baisses observées en apprentissage, sans météo, le Brier vaut " +
+                fmt(s.brier.frequency, 5) +
+                "."
+            : "",
+        );
+        put(
+          "contrast",
+          panel === "combined" && s.n
+            ? "Ajouter Sentinel‑2 au modèle qui inclut déjà le sol et MODIS donne un gain de " +
+                gain(difference(s, "fusion", "environment")) +
+                "."
+            : "Toutes les variantes incluent la météo. Sélectionner une ligne pour explorer son apport.",
+        );
+        const dateBody = tbody("dates");
+        for (const m of horizons) {
+          const score = stats[m];
+          const b = button(when(m), h === m, () => {
+            $("month").value = m;
+            render();
+            $("dates")
+              .querySelector('[aria-pressed="true"]')
+              .focus({ preventScroll: true });
+          });
+          row(
+            dateBody,
+            b,
+            [
+              fmt(score.n, 0),
+              fmt(score.brier.multi, 5),
+              fmt(score.brier[method()], 5),
+            ],
+            difference(score),
+          );
+        }
+        const series = years.map((y) => {
+          if (scope === "summary") {
+            const stats = data.annual[panel][y][h];
+            return { y, n: stats.n, d: difference(stats) };
+          }
+          // Keep annual counts and gains on exactly the same four-date cohort as the overview.
+          const paired = sites
+            .map((s) => season(s, y))
+            .filter(
+              (r) =>
+                r.actual != null &&
+                r.issues.every((i) => result(i).probabilities),
+            );
+          const total = paired.reduce((sum, r) => {
+            const p = result(issue(r)).probabilities;
+            return (
+              sum + ((p.multi - r.actual) ** 2 - (p[method()] - r.actual) ** 2)
+            );
+          }, 0);
+          return {
+            y,
+            n: paired.length,
+            d: paired.length ? total / paired.length : null,
+          };
+        });
+        const annual = tbody("annual"),
+          valid = series.filter((t) => t.n);
+        const max = Math.max(...valid.map((t) => Math.abs(t.d)), 0.0001);
+        for (const t of series) {
+          const bar = node("span", null, color(t.d));
+          if (t.d != null) {
+            const width = (Math.abs(t.d) / max) * 49;
+            bar.style.width = width + "%";
+            bar.style.left = (t.d < 0 ? 50 - width : 50) + "%";
+          }
+          const tr = row(annual, "" + t.y, [fmt(t.n, 0), bar], t.d);
+          tr.cells[2].className = "range";
+        }
+        const without =
+          valid.length > 1
+            ? valid.map((t) => (d * s.n - t.d * t.n) / (s.n - t.n))
+            : [];
+        put(
+          "stability",
+          valid.length > 1
+            ? "Gain positif pour " +
+                valid.filter((t) => t.d > 0).length +
+                " des " +
+                valid.length +
+                " campagnes vérifiables. En retirant une campagne à la fois du bilan, sans réentraîner, le gain va de " +
+                gain(Math.min(...without)) +
+                " à " +
+                gain(Math.max(...without)) +
+                "."
+            : "Trop peu de campagnes pour comparer les gains entre années.",
+        );
+      }
+      function hazard(p, layer) {
+        if (!p) return null;
+        if (layer === "base") return p.multi * 100;
+        if (layer === "prob") return p[method()] * 100;
+        return (p[method()] - p.multi) * 100;
+      }
+      function map() {
+        const layer = $("layer").value,
+          delta = layer === "delta";
+        const limits = delta ? [-10, -2, 2, 10] : [20, 40, 60, 80];
+        const colors = delta
+          ? ["#245786", "#84b7d1", "#eee6c9", "#ec9a67", "#a83926"]
+          : ["#d2ecde", "#7dc6ad", "#f3d37d", "#de884d", "#993427"];
+        const keys = delta
+          ? ["< −10", "−10 à −2", "−2 à +2", "+2 à +10", "≥ +10"]
+          : ["< 20", "20 à 40", "40 à 60", "60 à 80", "≥ 80"];
+        const empty = "#e0e5e3",
+          svg = $("map"),
+          legend = $("legend");
+        svg.replaceChildren();
+        legend.replaceChildren();
+        const svgEl = (tag) =>
+          document.createElementNS("http://www.w3.org/2000/svg", tag);
+        let active;
+        for (const s of sites) {
+          const v = hazard(result(issue(season(s))).probabilities, layer);
+          const title = svgEl("title"),
+            shape = svgEl("path");
+          const info =
+            s.name +
+            " · " +
+            (v == null
+              ? "Estimation indisponible"
+              : value(v, delta ? " pts" : " %", 1, delta));
+          title.textContent = info;
+          shape.append(title);
+          shape.setAttribute(
+            "fill",
+            v == null ? empty : colors[limits.filter((b) => v >= b).length],
+          );
+          shape.setAttribute("d", data.paths[s.code]);
+          shape.dataset.code = s.code;
+          shape.onmouseenter = () => put("hover", info);
+          shape.onclick = () => {
+            $("zone").value = s.code;
+            local();
+          };
+          if (s === site()) {
+            shape.classList.add("on");
+            active = shape;
+          }
+          svg.append(shape);
+        }
+        svg.append(active);
+        svg.onmouseleave = () => put("hover", active.textContent);
+        svg.onmouseleave();
+        [...keys, "Sans estimation"].forEach((label, i) => {
+          const dot = node("i", null, "dot"),
+            key = node("span");
+          dot.style.background = colors[i] || empty;
+          key.append(dot, label);
+          legend.append(key);
+        });
+        put(
+          "map-title",
+          when($("month").value) +
+            " " +
+            $("year").value +
+            " · " +
+            (layer === "base" ? labels.multi : labels[method()]),
+        );
+        const { issued, n } =
+          data.annual[panel][$("year").value][$("month").value];
+        put(
+          "map-count",
+          issued +
+            " sur " +
+            (panel === "regional"
+              ? sites.length
+              : sites.filter((s) => s.vineyard).length) +
+            " départements",
+        );
+        put(
+          "map-text",
+          (issued
+            ? "Estimations vérifiables · " + n + " sur " + issued + ". "
+            : "Aucune estimation pour cette campagne à cette date. ") +
+            "Sélectionner un département grisé pour connaître le motif d’abstention.",
+        );
+        put(
+          "explain-map",
+          delta
+            ? "Écart en points de probabilité. En bleu, l’ajout réduit le risque estimé. En orange, il l’augmente. Ce changement ne suffit pas à juger la qualité de la prévision."
+            : "Probabilité en % d’une diminution d’au moins 10 % du rendement viticole par hectare.",
+        );
+      }
+      function imagery(signal) {
+        $("imagery").hidden = !signal;
+        if (!signal) return;
+        const p = signal.preview;
+        const pics = data.images[p.key];
+        for (const k of ["ndvi", "ndmi"]) {
+          $(k).src = "data:image/png;base64," + pics[k];
+          $(k).alt =
+            k.toUpperCase() + " · " + site().name + " · " + day(p.date);
+        }
+        put("image-title", site().name + " · " + day(p.date));
+        put(
+          "image-info",
+          "Aperçu d’une fenêtre de vigne à la dernière date exploitable. Chaque fenêtre doit contenir au moins 25 pixels exploitables et 60 % de couverture. Le calcul du mois donne le même poids aux fenêtres d’une même date, puis à chaque date.",
+        );
+        put(
+          "image-stats",
+          "Masque de vigne du registre parcellaire graphique " +
+            signal.mask_year +
+            " · " +
+            fmt(p.valid_pixels, 0) +
+            " pixels exploitables (" +
+            fmt(p.coverage_pct) +
+            " %) · Édition du " +
+            day(p.available) +
+            ".",
+        );
+        put("scene", "Scène " + p.scene_id);
+      }
+      function signals(i, signal) {
+        const box = $("signals"),
+          x = i.environment.x;
+        box.replaceChildren(
+          node(
+            "h3",
+            "Observations · " + month(i.horizon - 2) + " " + $("year").value,
+          ),
+        );
+        if (panel !== "dated") {
+          const included = {
+            soil: "Seuls les quatre indicateurs d’eau du sol sont ajoutés à la météo.",
+            vegetation:
+              "Seules les deux anomalies MODIS sont ajoutées à la météo.",
+            sentinel:
+              "Seuls les deux indices Sentinel‑2 sont ajoutés à la météo.",
+            environment:
+              "La météo est complétée par les quatre indicateurs d’eau du sol et les deux anomalies MODIS.",
+            fusion:
+              "Le modèle combine la météo et tous les indicateurs ci-dessous.",
+          };
+          box.append(node("div", included[method()], "note"));
+        }
+        const info = (label, v) => {
+          const div = node("div");
+          div.append(label, node("b", v));
+          box.append(div);
+        };
+        if (panel !== "dated") {
+          info("Stock d’eau · TerraClimate", value(x.soil_mm, " mm"));
+          info("Écart du stock d’eau", value(x.soil_anomaly, " mm", 1, true));
+          info("Saturation racinaire · NASA POWER", value(x.root_pct, " %"));
+          info("Écart de saturation", value(x.root_anomaly, " pts", 1, true));
+          info("Anomalie de NDVI · MODIS", value(x.ndvi_anomaly, "", 3, true));
+          info(
+            "Anomalie de variation mensuelle",
+            value(x.growth_anomaly, "", 3, true),
+          );
+          box.append(
+            node(
+              "div",
+              "Les valeurs d’eau sont modélisées. Les écarts comparent les mêmes mois sur cinq ans, avec au moins trois ans pour MODIS. Cet indice couvre aussi les surfaces hors vigne.",
+              "note",
+            ),
+          );
+        }
+        if (panel !== "regional") {
+          if (signal) {
+            info("Végétation · NDVI Sentinel‑2", fmt(signal.x.s2_ndvi, 3));
+            info("Humidité du couvert · NDMI", fmt(signal.x.s2_ndmi, 3));
+            box.append(
+              node(
+                "div",
+                count(signal.windows, "fenêtre") +
+                  " sur " +
+                  count(signal.dates.length, "date") +
+                  " · Dernière édition le " +
+                  day(signal.available),
+                "note",
+              ),
+            );
+          } else
+            box.append(
+              node(
+                "div",
+                "Aucune observation Sentinel‑2 retenue pour cette sélection.",
+                "note",
+              ),
+            );
+        }
+      }
+      function historyTable(r, i) {
+        const table = $("history");
+        table.replaceChildren();
+        const head = table.createTHead().insertRow();
+        for (const label of ["Année", ...horizons.map(when)]) {
+          const th = node("th", label);
+          th.scope = "col";
+          head.append(th);
+        }
+        const body = table.createTBody();
+        for (const campaign of site().seasons) {
+          const tr = body.insertRow(),
+            th = node("th", campaign.year);
+          th.scope = "row";
+          tr.append(th);
+          for (const m of horizons) {
+            const issued = issue(campaign, m),
+              p = result(issued).probabilities;
+            const risk = pct(p?.[method()]);
+            const b = button(risk, campaign === r && i === issued, () => {
+              $("year").value = campaign.year;
+              $("month").value = m;
+              render();
+              $("history")
+                .querySelector('[aria-pressed="true"]')
+                .focus({ preventScroll: true });
+            });
+            b.setAttribute(
+              "aria-label",
+              when(m) +
+                " " +
+                campaign.year +
+                " · " +
+                (p ? risk : "Indisponible"),
+            );
+            tr.insertCell().append(b);
+          }
+        }
+      }
+      function local() {
+        const s = site(),
+          r = season(s),
+          i = issue(r),
+          f = result(i),
+          p = f.probabilities;
+        put("stamp", when(i.horizon) + " " + r.year + " · " + labels[method()]);
+        put("local-title", s.name + " (" + s.code + ")");
+        put(
+          "station",
+          s.station_name +
+            " · " +
+            fmt(s.distance_km) +
+            " km du point de référence",
+        );
+        put("local-base", pct(p?.multi));
+        put("local-prob", pct(p?.[method()]));
+        put(
+          "difference",
+          p
+            ? value(hazard(p, "delta"), " pts", 1, true) +
+                " par rapport à la météo"
+            : "Indisponible",
+        );
+        $("reason").hidden = !f.reason;
+        put("reason", f.reason || "");
+        put("yield-change", value(r.change_pct, " %", 1, true));
+        put(
+          "observed",
+          r.actual == null
+            ? "Rendement invérifiable pour cette campagne."
+            : (r.actual
+                ? "Baisse d’au moins 10 %. "
+                : "Seuil de baisse non atteint. ") +
+                "La variation mesurée compare le rendement par hectare à sa moyenne sur cinq ans.",
+        );
+        put(
+          "training",
+          f.last_year
+            ? "Apprentissage sur " +
+                count(f.train_n, "récolte") +
+                " jusqu’en " +
+                f.last_year +
+                ", hors de la région testée et de ses stations."
+            : "",
+        );
+        $("example").hidden = !!p || !example();
+        map();
+        signals(i, f.sentinel);
+        imagery(f.sentinel);
+        historyTable(r, i);
+      }
+      function example() {
+        // Find a local example from forecasts alone, never from their actual outcomes.
+        for (const s of [site(), ...sites]) {
+          for (const r of [season(s), ...s.seasons]) {
+            for (const i of [issue(r), ...r.issues])
+              if (result(i).probabilities) return { s, r, i };
+          }
+        }
+      }
+      function render() {
+        scores();
+        local();
+      }
+      function selectPanel(k) {
+        if (method()) choice[panel] = method();
+        panel = k;
+        for (const b of $("panels").children)
+          b.setAttribute("aria-pressed", b.dataset.panel === k);
+        const { methods, caveat } = panels[k];
+        put("caution", caveat);
+        put(
+          "experience",
+          panel === "regional"
+            ? "Sol et végétation · Rétrospectif"
+            : panel === "dated"
+              ? "Sentinel‑2 · Éditions datées"
+              : "Toutes les sources · Rétrospectif",
+        );
+        options(
+          "method",
+          methods.map((m) => [m, labels[m]]),
+          choice[k] || methods.at(-1),
+        );
+        const prior = site();
+        const ranked = sites
+          .slice()
+          .sort((a, b) =>
+            k === "regional" ? 0 : Number(b.vineyard) - Number(a.vineyard),
+          );
+        options(
+          "zone",
+          ranked.map((s) => [
+            s.code,
+            s.code +
+              " · " +
+              s.name +
+              (k !== "regional" && s.vineyard ? " · pilote" : ""),
+          ]),
+          prior?.code || "33",
+        );
+        render();
+      }
+      for (const [k, stops] of Object.entries(data.legends)) {
+        const range = $(k + "-scale"),
+          bar = node("div", null, "gradient");
+        const lo = stops[0].value,
+          hi = stops.at(-1).value;
+        bar.style.background =
+          "linear-gradient(to right," +
+          stops
+            .map(
+              (s) => s.color + " " + (100 * (s.value - lo)) / (hi - lo) + "%",
+            )
+            .join(",") +
+          ")";
+        const labels = node("div", null, "row note");
+        labels.append(
+          node("span", fmt(lo)),
+          node("span", "0"),
+          node("span", fmt(hi)),
+        );
+        range.append(bar, labels);
+      }
+      put("period", span + " · France métropolitaine");
+      put(
+        "edition",
+        "OrbitRisk · Phase 45 · Version " +
+          data.version.slice(0, 12) +
+          " · Rapport autonome",
+      );
+      options(
+        "year",
+        years.map((y) => [y, y]),
+        years.at(-1),
+      );
+      options(
+        "month",
+        horizons.map((h) => [h, when(h)]),
+        8,
+      );
+      for (const b of $("panels").children)
+        b.onclick = () => selectPanel(b.dataset.panel);
+      for (const id of ["month", "method"]) $(id).onchange = render;
+      $("scope").onchange = scores;
+      for (const id of ["year", "zone", "layer"]) $(id).onchange = local;
+      $("example").onclick = () => {
+        const { s, r, i } = example();
+        $("zone").value = s.code;
+        $("year").value = r.year;
+        $("month").value = i.horizon;
+        render();
+      };
+      selectPanel("regional");
+    </script>
+  </body>
+</html>
