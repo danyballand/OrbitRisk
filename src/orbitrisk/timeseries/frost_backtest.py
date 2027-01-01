@@ -13,10 +13,24 @@ WEATHER = ["frost_days", "late_frost", "last_frost"]
 MODELS = {"weather": WEATHER, "imagery": [*WEATHER, "ndvi_change", "ndmi_change"]}
 
 
+def spring_features(days: list[str], year: int) -> dict[str, int]:
+    spring = [date.fromisoformat(d) for d in days if date.fromisoformat(d).month <= 4]
+    return dict(
+        frost_days=len(spring),
+        late_frost=sum(day.month == 4 for day in spring),
+        last_frost=(spring[-1] - date(year, 3, 1)).days + 1 if spring else 0,
+    )
+
+
 def features(signal: Data, cutoff: date, panel: str) -> tuple[Data | None, str | None]:
     if panel not in PANELS or cutoff != date(cutoff.year, 8, 1) or signal["year"] > cutoff.year:
         raise ValueError("Échéance ou volet de comparaison inconnu.")
-    if signal["weather_available"] >= cutoff.isoformat():
+    local = "window_dates" in signal
+    if local and panel == "dated":
+        return None, "Les minima locaux révisés sont réservés au volet rétrospectif."
+    if not local and (
+        not signal["weather_available"] or signal["weather_available"] >= cutoff.isoformat()
+    ):
         return None, "Édition météo indisponible à cette date."
     if set(signal["missing"]) & {3, 4}:
         return None, "Températures de mars ou avril incomplètes."
@@ -25,17 +39,21 @@ def features(signal: Data, cutoff: date, panel: str) -> tuple[Data | None, str |
     pairs = frost_pairs.select(signal["groups"], cutoff.isoformat() if panel == "dated" else None)
     if not pairs:
         return None, "Éditions des images trop tardives pour cette échéance."
-    spring = [date.fromisoformat(d) for d in signal["dates"] if date.fromisoformat(d).month <= 4]
-    x = dict(
-        frost_days=len(spring),
-        late_frost=sum(day.month == 4 for day in spring),
-        last_frost=(spring[-1] - date(signal["year"], 3, 1)).days + 1 if spring else 0,
-        **{name + "_change": fmean(p[name]["delta"] for p in pairs) for name in frost_pairs.NAMES},
-    )
+    if local:
+        # Count each window once, irrespective of how many images surround a frost.
+        windows = [spring_features(days, signal["year"]) for days in signal["window_dates"]]
+        if not windows:
+            return None, "Aucune fenêtre avec températures locales complètes."
+        weather: Data = {k: fmean(w[k] for w in windows) for k in WEATHER}
+    else:
+        weather = spring_features(signal["dates"], signal["year"])
+    x = weather | {
+        name + "_change": fmean(p[name]["delta"] for p in pairs) for name in frost_pairs.NAMES
+    }
     return dict(
         **{k: signal[k] for k in ("year", "department", "region", "station", "weather_available")},
         x=x,
-        available=max(p["available"] for p in pairs),
+        available=None if local else max(p["available"] for p in pairs),
         pairs=[[p["before"]["key"], p["after"]["key"]] for p in pairs],
     ), None
 

@@ -371,3 +371,15 @@
     vertical-align: top;
   }
 }
+.wfStation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-weight: 650;
+  color: #155da7;
+  text-decoration: none;
+}
+.wfStation a:hover {
+  text-decoration: underline;
+}

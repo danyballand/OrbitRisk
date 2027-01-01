@@ -78,4 +78,4 @@ ignore_missing_imports = true
 
 [tool.setuptools.package-data]
 "orbitrisk.cadastre" = ["*.sql"]
-"orbitrisk.catalog" = ["*.sql", "meteo_france.json", "harvest.json", "training.json.gz", "parcel_scenes.zip", "season.zip", "alerts.zip", "reliability.zip", "signals.zip", "daily_signals.json.gz", "soil_water.json.gz", "selection.zip", "phenology.zip", "degree_days.json.gz", "fields.zip", "dated.zip", "dated_wine.json", "spring.zip", "coverage.zip", "vineyards.zip", "wine_calendar.zip", "wine_models.zip", "wine_calibration.zip", "wine_local.zip", "wine_frost.zip", "frost_parcels.zip"]
+"orbitrisk.catalog" = ["*.sql", "meteo_france.json", "harvest.json", "training.json.gz", "parcel_scenes.zip", "season.zip", "alerts.zip", "reliability.zip", "signals.zip", "daily_signals.json.gz", "soil_water.json.gz", "selection.zip", "phenology.zip", "degree_days.json.gz", "fields.zip", "dated.zip", "dated_wine.json", "spring.zip", "coverage.zip", "vineyards.zip", "wine_calendar.zip", "wine_models.zip", "wine_calibration.zip", "wine_local.zip", "wine_frost.zip", "frost_parcels.zip", "frost_stations.zip", "frost_extra.zip", "wine_stations.zip"]

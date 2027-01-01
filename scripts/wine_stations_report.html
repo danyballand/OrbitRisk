@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>OrbitRisk · Gel et vignes | 2018–2025</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #153335;
+      background: #f4f4ed;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #113f36;
+      color: white;
+    }
+    main,
+    header > div {
+      max-width: 1130px;
+      margin: auto;
+      padding: 28px 30px;
+    }
+    header > div {
+      padding-block: 27px 30px;
+    }
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: clamp(32px, 4.6vw, 51px);
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 27px;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    header p {
+      color: #d4ede4;
+      margin-bottom: 0;
+    }
+    small,
+    .small {
+      font-size: 13px;
+      color: #496563;
+    }
+    .upper {
+      font: 700 12px/1.3 system-ui;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #8ce7c4;
+    }
+    .upper span {
+      float: right;
+      color: #ebeee9;
+    }
+    .filters,
+    .cols,
+    .indicators {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cols,
+    .indicators {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    label {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    select,
+    input {
+      font: inherit;
+      width: 100%;
+      accent-color: #067365;
+    }
+    select {
+      appearance: auto;
+      color: inherit;
+      display: block;
+      margin-top: 5px;
+      border: 1px solid #becdc6;
+      border-radius: 8px;
+      padding: 10px;
+      background: white;
+      font-size: 15px;
+    }
+    section {
+      margin: 19px 0;
+      padding: 24px;
+      border: 1px solid #d5ded5;
+      background: white;
+      border-radius: 13px;
+    }
+    .indicators {
+      margin: 20px 0 4px;
+      gap: 12px;
+    }
+    .indicators > div {
+      background: #eef1f7;
+      border-radius: 9px;
+      padding: 13px 15px;
+    }
+    .indicators > div + div {
+      background: #e2f2e9;
+    }
+    .indicators strong {
+      display: block;
+      color: #175789;
+      font-size: 19px;
+    }
+    .indicators > div + div strong {
+      color: #11685b;
+    }
+    .chart {
+      margin-top: 15px;
+      position: relative;
+    }
+    .chart svg {
+      display: block;
+      width: 100%;
+      height: 173px;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    .axis {
+      display: flex;
+      justify-content: space-around;
+      font-size: 13px;
+      color: #617572;
+      border-top: 1px solid #c5d5ce;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      margin: 11px 0;
+      color: #435558;
+    }
+    .legend b {
+      margin-right: 5px;
+    }
+    #reading {
+      font-variant-numeric: tabular-nums;
+      padding: 11px 15px;
+      background: #eef5f2;
+      border-radius: 8px;
+      font-size: 15px;
+      display: block;
+    }
+    #range {
+      margin: 8px 0;
+    }
+    .focus {
+      font-weight: 650;
+      color: #0f6654;
+      background: #e8f6f0;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      text-align: right;
+      border-bottom: 1px solid #e3ebe5;
+      white-space: nowrap;
+      padding: 11px 10px;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+      padding-left: 2px;
+    }
+    th {
+      font-size: 13px;
+      color: #476361;
+    }
+    td:last-child {
+      font-weight: 620;
+      color: #086558;
+    }
+    footer {
+      padding: 0 0 20px;
+    }
+    @media (max-width: 670px) {
+      main,
+      header > div {
+        padding: 17px 13px;
+      }
+      .filters {
+        grid-template-columns: 1fr 1fr;
+      }
+      .filters label:first-child {
+        grid-column: span 2;
+      }
+      .cols,
+      .indicators {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 17px 13px;
+      }
+      .upper {
+        font-size: 10px;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      .legend {
+        gap: 7px;
+      }
+      .indicators strong {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <div class="upper">OrbitRisk · Vignes <span>2018 — 2025</span></div>
+      <h1>Le gel vu depuis deux stations</h1>
+      <p>
+        Compare les jours de gel, puis regarde comment les dates des prises de
+        vue changent la mesure de la végétation.
+      </p>
+    </div>
+  </header>
+  <main>
+    <div class="filters">
+      <label>Département<select id="zone"></select></label>
+      <label>Campagne<select id="year"></select></label>
+      <label>Fenêtre de vigne<select id="win"></select></label>
+    </div>
+    <section>
+      <h2 id="heading">Températures du printemps</h2>
+      <p class="small" id="meta"></p>
+      <div class="indicators" id="stations"></div>
+      <div class="chart">
+        <svg
+          id="plot"
+          role="img"
+          aria-label="Minima quotidiens de mars à juin et jours de gel des deux stations"
+          viewBox="0 0 976 180"
+          preserveAspectRatio="none"
+        ></svg>
+        <div class="axis">
+          <span>Mars</span><span>Avril</span><span>Mai</span><span>Juin</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span><b style="color: #0a7567">━</b>Minimum local</span
+        ><span><b style="color: #186db4">●</b>Gel SYNOP</span
+        ><span><b style="color: #007662">●</b>Gel local</span
+        ><span><b style="color: #a76a1b">┃</b>Image ajoutée</span
+        ><span><b style="color: #71818c">┃</b>Image initiale</span>
+      </div>
+      <label
+        >Jour observé<input id="range" type="range" min="0" max="121" step="1"
+      /></label>
+      <output id="reading" for="range"></output>
+      <p class="small">
+        Le gel correspond à une température sous 0 °C. SYNOP échantillonne
+        toutes les trois heures en UTC. Le minimum quotidien suit le calendrier
+        de Météo-France. Un écart peut tenir à l’emplacement, à la fréquence ou
+        à l’heure de mesure. La température des ceps reste inconnue.
+      </p>
+    </section>
+    <section>
+      <h2>Les dates des images changent-elles le résultat ?</h2>
+      <div class="cols">
+        <label>Épisode et station<select id="event"></select></label
+        ><label
+          >Indice satellite<select id="index">
+            <option value="ndvi">NDVI · végétation</option>
+            <option value="ndmi">NDMI · humidité du couvert</option>
+          </select></label
+        >
+      </div>
+      <div id="detail"></div>
+      <p class="small">
+        Les variations sont calculées sur les mêmes cellules claires de 20 m,
+        avec au moins 25 cellules et 60 % de couverture. Les périodes n’ont pas
+        nécessairement la même durée. Une baisse ne suffit pas à démontrer des
+        dégâts dus au gel.
+      </p>
+    </section>
+    <section>
+      <h2>Prévisions du rendement au 1er août</h2>
+      <p>
+        Sur dix départements, le modèle vise une baisse du rendement d’au moins
+        10 % par rapport aux cinq campagnes précédentes. Les chiffres ci-dessous
+        portent sur l’ensemble de l’étude.
+      </p>
+      <label
+        >Historique utilisé<select id="panel">
+          <option value="dated">Versions disponibles à la date du test</option>
+          <option value="retrospective">
+            Analyse rétrospective avec les versions révisées
+          </option>
+        </select></label
+      >
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Station et images</th>
+              <th>Paires</th>
+              <th>Campagnes avec images</th>
+              <th>Tests</th>
+              <th>Brier météo</th>
+              <th>Avec images</th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p id="note" class="focus"></p>
+      <p class="small">
+        Le score de Brier mesure l’erreur quadratique moyenne des probabilités.
+        Plus il est bas, mieux c’est. Comparer les deux modèles sur la même
+        ligne. Les récoltes testées varient entre les lignes et les effectifs
+        restent faibles. La date de publication du registre parcellaire exact
+        reste incertaine.
+      </p>
+    </section>
+    <footer class="small">
+      OrbitRisk · Phase 43 · Rapport autonome. Sources Météo-France, NOAA ISD,
+      IGN / ASP, Douanes, données Copernicus Sentinel-2 modifiées. Les zones de
+      2,56 km de côté ne représentent qu’une partie du vignoble.
+    </footer>
+  </main>
+  <script type="application/json" id="data">
+    __REPORT_DATA__
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const data = JSON.parse($("data").textContent);
+    const num = (n, k = 1) =>
+      n == null
+        ? "—"
+        : n.toLocaleString("fr-FR", {
+            minimumFractionDigits: k,
+            maximumFractionDigits: k,
+          });
+    const fmt = (d) =>
+      new Date(d + "T12:00:00Z").toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      });
+    const names = {
+      base: "SYNOP · initiales",
+      dense: "SYNOP · enrichies",
+      near: "Proximité · initiales",
+      combined: "Proximité · enrichies",
+    };
+    function options(id, values, preferred) {
+      const el = $(id);
+      el.replaceChildren(
+        ...values.map(([value, txt]) => new Option(txt, value)),
+      );
+      if (values.some(([key]) => String(key) === String(preferred)))
+        el.value = preferred;
+      el.disabled = values.length === 0;
+    }
+    function station(local) {
+      const t = local ? "Poste de proximité" : "Station SYNOP";
+      return (
+        "<div><small>" + t + "</small><strong></strong><span></span></div>"
+      );
+    }
+    let w, days, episodes;
+    function setYear() {
+      const s = data.sites.find((s) => s.code === $("zone").value);
+      const season = s.seasons.find((r) => r.year === +$("year").value);
+      options(
+        "win",
+        season.windows.map((v) => [
+          v.position,
+          ["Centre", "Voisine 1", "Voisine 2"][v.position],
+        ]),
+        $("win").value,
+      );
+      change();
+    }
+    function change() {
+      const s = data.sites.find((s) => s.code === $("zone").value),
+        y = +$("year").value;
+      w = s.seasons
+        .find((r) => r.year === y)
+        .windows.find((v) => v.position === +$("win").value);
+      $("heading").textContent = s.name + " · printemps " + y;
+      $("meta").textContent =
+        num(w.pixels, 0) +
+        " cellules de vigne de 20 m · " +
+        w.shots.filter((v) => !v.extra).length +
+        " images initiales et " +
+        w.shots.filter((v) => v.extra).length +
+        " supplémentaires";
+      $("stations").innerHTML = station(false) + station(true);
+      [w.synop, w.local].forEach((v, i) => {
+        const el = $("stations").children[i];
+        el.querySelector("strong").textContent = v
+          ? v.name + " · " + num(v.distance_km) + " km"
+          : "Poste indisponible";
+        el.querySelector("span").textContent = v
+          ? v.frost_dates.length +
+            (v.frost_dates.length > 1
+              ? " jours de gel relevés"
+              : " jour de gel relevé") +
+            (v.missing_months.length ? " · météo partielle" : "")
+          : "";
+      });
+      days = Array.from({ length: 122 }, (_, i) =>
+        new Date(Date.UTC(y, 2, 1 + i)).toISOString().slice(0, 10),
+      );
+      episodes = ["synop", "local"].flatMap((kind) =>
+        w.contrasts[kind].map((c) => ({ ...c, kind })),
+      );
+      const preference = episodes.findIndex(
+        (e) => e.start === y + "-04-07" && e.kind === "synop",
+      );
+      options(
+        "event",
+        episodes.map((e, i) => [
+          i,
+          (e.kind === "synop" ? "SYNOP" : "Proximité") +
+            " · " +
+            fmt(e.start) +
+            (e.end === e.start ? "" : " – " + fmt(e.end)),
+        ]),
+        preference >= 0
+          ? preference
+          : Math.max(
+              0,
+              episodes.findIndex((e) => e.enriched),
+            ),
+      );
+      draw();
+      show();
+    }
+    function draw() {
+      const t = days.map((d) => w.local?.minima[d]);
+      const lo = Math.min(-2, ...t.filter(Number.isFinite)) - 1,
+        hi = Math.max(2, ...t.filter(Number.isFinite)) + 1;
+      const x = (i) => 4 + i * 8,
+        y = (v) => 8 + (114 * (hi - v)) / (hi - lo);
+      let paths = "";
+      for (let mark = 10; mark < hi; mark += 10) {
+        paths +=
+          '<path stroke="#dbe9e5" stroke-dasharray="3 4" d="M0 ' +
+          y(mark) +
+          'h976"/><text x="0" y="' +
+          (y(mark) - 3) +
+          '" font-size="13" fill="#436963">' +
+          mark +
+          " °C</text>";
+      }
+      for (let i = 0; i < 122; i++) {
+        const a = x(i),
+          d = days[i],
+          shot = w.shots.find((s) => s.date === d);
+        if ([31, 61, 92].includes(i))
+          paths += '<path d="M' + (a - 4) + ' 0v180" stroke="#d3dddb"/>';
+        if (shot)
+          paths +=
+            '<path d="M' +
+            a +
+            ' 163v15" stroke="' +
+            (shot.extra ? "#b97412" : "#71818c") +
+            '" stroke-width="4"/>';
+        if (w.synop.frost_dates.includes(d))
+          paths += '<circle cx="' + a + '" cy="135" r="3.5" fill="#186db4"/>';
+        if (w.local?.frost_dates.includes(d))
+          paths += '<circle cx="' + a + '" cy="148" r="3.5" fill="#007662"/>';
+        if (Number.isFinite(t[i]) && Number.isFinite(t[i - 1]))
+          paths +=
+            '<path d="M' +
+            x(i - 1) +
+            " " +
+            y(t[i - 1]) +
+            " L" +
+            a +
+            " " +
+            y(t[i]) +
+            '" stroke="#0a7567" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+      $("plot").innerHTML =
+        '<rect width="976" y="' +
+        y(0) +
+        '" height="' +
+        (124 - y(0)) +
+        '" fill="#eaf3ff"/><path stroke="#6588a9" stroke-dasharray="4 4" d="M0 ' +
+        y(0) +
+        'h976"/><text x="0" y="' +
+        (y(0) - 3) +
+        '" font-size="13" fill="#26518a">0°C</text>' +
+        paths +
+        '<path id="pointer" d="M0 0v180" stroke="#27383b" stroke-width="1.7"/>';
+    }
+    function read() {
+      const i = +$("range").value,
+        d = days[i],
+        s = w.shots.find((v) => v.date === d),
+        m = w.local?.minima[d];
+      $("pointer").setAttribute("transform", "translate(" + (4 + i * 8) + ")");
+      const state = (v) =>
+        !v || v.missing_months.includes(+d.slice(5, 7))
+          ? "mois incomplet"
+          : v.frost_dates.includes(d)
+            ? "gel relevé"
+            : "aucun gel relevé";
+      const value =
+        fmt(d) +
+        " · Minimum local " +
+        (m > 0 ? "+" : "") +
+        num(m) +
+        " °C · SYNOP, " +
+        state(w.synop) +
+        " · Proximité, " +
+        state(w.local) +
+        (s ? " · Image " + (s.extra ? "ajoutée" : "initiale") : "");
+      $("reading").textContent = value;
+      $("range").setAttribute("aria-valuetext", value);
+    }
+    function show() {
+      const e = episodes[+$("event").value];
+      $("range").value = e ? days.indexOf(e.start) : 0;
+      read();
+      if (!e) {
+        $("detail").textContent =
+          "Aucun épisode de gel signalé sur les mois disponibles.";
+        return;
+      }
+      const sw = e.kind === "synop",
+        idx = $("index").value;
+      const p = w.pairs[sw ? "base" : "near"].find((p) => p.id === e.initial);
+      const q = w.pairs[sw ? "dense" : "combined"].find(
+        (p) => p.id === e.enriched,
+      );
+      const text = e[idx]
+        ? "Comparaison sur " +
+          num(e.common, 0) +
+          " cellules communes aux deux paires."
+        : q && !p
+          ? "Les images ajoutées permettent d’encadrer cet épisode pour la première fois."
+          : !q
+            ? "Aucune paire ne satisfait les critères de date et de couverture."
+            : "Couverture commune insuffisante entre les deux paires.";
+      $("detail").innerHTML =
+        '<p class="focus">' +
+        text +
+        '</p><div class="scroll"><table><thead><tr><th>Série</th><th>Avant</th><th>Après</th><th>Δ sur la paire</th><th>Δ à surface commune</th></tr></thead><tbody>' +
+        [
+          [p, "initial", "Initiale"],
+          [q, "enriched", "Enrichie"],
+        ]
+          .map(
+            ([r, v, label]) =>
+              "<tr><td>" +
+              label +
+              "</td><td>" +
+              (r ? fmt(r.before) : "—") +
+              "</td><td>" +
+              (r ? fmt(r.after) : "—") +
+              "</td><td>" +
+              num(r?.[idx].delta, 3) +
+              "</td><td>" +
+              num(e[idx]?.[v], 3) +
+              "</td></tr>",
+          )
+          .join("") +
+        "</tbody></table></div>";
+    }
+    function results() {
+      const mode = $("panel").value;
+      $("results").innerHTML = Object.entries(names)
+        .map(([v, label]) => {
+          const row = data.summary[v],
+            s = row[mode],
+            dated = mode === "dated";
+          if (!s) return "";
+          return (
+            "<tr><td>" +
+            label +
+            "</td><td>" +
+            (dated
+              ? data.sites
+                  .flatMap((site) => site.seasons)
+                  .flatMap((season) => season.windows)
+                  .reduce((n, obs) => n + obs.timely_ids[v].length, 0)
+              : row.pairs) +
+            "</td><td>" +
+            (dated ? row.timely_seasons : row.matched_seasons) +
+            " / " +
+            row.seasons +
+            "</td><td>" +
+            s.n +
+            "</td><td>" +
+            num(s.brier_weather, 4) +
+            "</td><td>" +
+            num(s.brier_imagery, 4) +
+            "</td></tr>"
+          );
+        })
+        .join("");
+      $("note").textContent =
+        mode === "dated"
+          ? "Les minima de proximité ont été révisés après les campagnes. Le test daté utilise uniquement les éditions météo et satellite disponibles avant le 1er août."
+          : "Les quatre variantes utilisent les archives actuelles. La station de proximité et les nouvelles dates peuvent changer les épisodes observables, les années d’apprentissage et les campagnes testées.";
+    }
+    options(
+      "zone",
+      data.sites.map((s) => [s.code, s.code + " · " + s.name]),
+      "33",
+    );
+    options(
+      "year",
+      data.years.map((y) => [y, y]),
+      2021,
+    );
+    $("zone").onchange = $("year").onchange = setYear;
+    $("win").onchange = change;
+    $("index").onchange = $("event").onchange = show;
+    $("range").oninput = read;
+    $("panel").onchange = results;
+    $("plot").onclick = (e) => {
+      const box = $("plot").getBoundingClientRect();
+      $("range").value = Math.floor(((e.clientX - box.left) * 122) / box.width);
+      read();
+    };
+    setYear();
+    results();
+  </script>
+</html>

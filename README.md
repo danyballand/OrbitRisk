@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare nearby weather stations and denser Sentinel-2 coverage](docs/WINE_STATIONS.md) on the same vineyard cells, with dated and retrospective harvest tests.
+
 [Inspect vineyards before and after frost](docs/WINE_FROST.md) on matched Sentinel-2 pixels. Explore individual parcels, contrast the same dates in other seasons and check the limits of yield forecasting.
 
 [Compare nearby vineyard forecasts](docs/WINE_LOCAL.md) across five harvest seasons. Test whether frost timing, local weather anomalies, soil water and satellite vegetation help identify which department is more exposed.

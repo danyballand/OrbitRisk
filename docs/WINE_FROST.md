@@ -8,6 +8,9 @@ pour rejouer la prévision de leur campagne. Une seule prévision passe toutes
 les conditions du test daté. Cet historique ne permet pas de conclure à un
 gain prédictif.
 
+La [phase 43](WINE_STATIONS.md) compare ces résultats à ceux de stations
+plus proches et d’une série Sentinel‑2 enrichie.
+
 [Explorer la Gironde en avril 2021](http://127.0.0.1:8000/map/?view=gel&crop=wine&zone=33&year=2021&month=8&index=ndvi&episode=2021-04-07&position=0)
 dans **Entraînement → Gel**. Cliquer sur une cellule de vigne ou choisir
 une parcelle dans la liste pour agrandir les trois cartes. Basculer entre

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -105,7 +105,7 @@ function Scale({ name, stops }: { name: string; stops: Stop[] }) {
   );
 }
 
-function Comparison({
+export function FrostComparison({
   data,
   pair,
   index,
@@ -113,14 +113,16 @@ function Comparison({
   parcel,
   choose,
   season,
+  edition,
 }: {
-  data: Report;
+  data: Pick<Report, "side" | "legends">;
   pair: Pair;
   index: Index;
   setIndex: (i: Index) => void;
   parcel?: Parcel;
   choose: (id: string) => void;
-  season: Season;
+  season: Pick<Season, "year" | "mask_year">;
+  edition?: ReactNode;
 }) {
   const raster = useMemo(
     () => decode(pair.grid, index, data.side),
@@ -256,64 +258,68 @@ function Comparison({
         Chaque moyenne utilise les mêmes cellules claires aux deux dates. La
         baisse de 0,05 est un repère descriptif.
       </p>
-      <div className="wfEdition" data-ready={pair.timely}>
-        <b>
-          {pair.timely
-            ? "Éditions connues avant le 1er août " + season.year
-            : "Édition trop tardive pour le 1er août " + season.year}
-        </b>
-        <span>
-          Dernière donnée requise le {dateLabel(pair.available)}, hors date de
-          publication du RPG.
-        </span>
-      </div>
-      <details className="fdNotes fdComparison wfControls">
-        <summary>
-          {pair.controls?.length
-            ? "Comparer la fenêtre aux années sans gel observé sur le même intervalle"
-            : "Pas d’année témoin comparable"}
-        </summary>
-        {!!pair.controls?.length && (
-          <table>
-            <thead>
-              <tr>
-                <th>Témoin</th>
-                <th>Cellules</th>
-                <th>Δ {season.year}</th>
-                <th>Δ témoin</th>
-                <th>Écart</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pair.controls.map((c) => (
-                <tr key={c.year}>
-                  <th>
-                    {c.year}
-                    <small>
-                      {days(c.before)} – {days(c.after)}
-                    </small>
-                  </th>
-                  <td>{number(c.matched, 0)}</td>
-                  <td>{delta(c[index].event)}</td>
-                  <td>{delta(c[index].reference)}</td>
-                  <td>{delta(c[index].contrast)}</td>
+      {edition ?? (
+        <div className="wfEdition" data-ready={pair.timely}>
+          <b>
+            {pair.timely
+              ? "Éditions connues avant le 1er août " + season.year
+              : "Édition trop tardive pour le 1er août " + season.year}
+          </b>
+          <span>
+            Dernière donnée requise le {dateLabel(pair.available)}, hors date de
+            publication du RPG.
+          </span>
+        </div>
+      )}
+      {pair.controls && (
+        <details className="fdNotes fdComparison wfControls">
+          <summary>
+            {pair.controls?.length
+              ? "Comparer la fenêtre aux années sans gel observé sur le même intervalle"
+              : "Pas d’année témoin comparable"}
+          </summary>
+          {!!pair.controls?.length && (
+            <table>
+              <thead>
+                <tr>
+                  <th>Témoin</th>
+                  <th>Cellules</th>
+                  <th>Δ {season.year}</th>
+                  <th>Δ témoin</th>
+                  <th>Écart</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        <p>
-          Pour la fenêtre entière, on compare les variations de {indices[index]}{" "}
-          à des dates proches (±7 jours) sur les mêmes cellules claires des
-          quatre images. Au moins 25 cellules et 60 % des vignes de la fenêtre
-          étudiée sont requises.
-        </p>
-        <p>
-          L’écart est la variation de {season.year} moins celle de l’année
-          témoin. Cette comparaison peut inclure des années ultérieures. Elle
-          reste hors du modèle et ne permet pas d’attribuer une perte au gel.
-        </p>
-      </details>
+              </thead>
+              <tbody>
+                {pair.controls.map((c) => (
+                  <tr key={c.year}>
+                    <th>
+                      {c.year}
+                      <small>
+                        {days(c.before)} – {days(c.after)}
+                      </small>
+                    </th>
+                    <td>{number(c.matched, 0)}</td>
+                    <td>{delta(c[index].event)}</td>
+                    <td>{delta(c[index].reference)}</td>
+                    <td>{delta(c[index].contrast)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <p>
+            Pour la fenêtre entière, on compare les variations de{" "}
+            {indices[index]} à des dates proches (±7 jours) sur les mêmes
+            cellules claires des quatre images. Au moins 25 cellules et 60 % des
+            vignes de la fenêtre étudiée sont requises.
+          </p>
+          <p>
+            L’écart est la variation de {season.year} moins celle de l’année
+            témoin. Cette comparaison peut inclure des années ultérieures. Elle
+            reste hors du modèle et ne permet pas d’attribuer une perte au gel.
+          </p>
+        </details>
+      )}
       <details className="fdNotes wfSources">
         <summary>Voir les acquisitions et le découpage parcellaire</summary>
         {[pair.before, pair.after].map((s) => (
@@ -802,6 +808,22 @@ function Study({
           Le gel à la station ne prouve ni le gel sur la parcelle, ni la cause
           d’une variation de végétation.
         </span>
+        <a
+          href={
+            "?" +
+            new URLSearchParams({
+              view: "stations",
+              crop: "wine",
+              zone: site.code,
+              year: String(season.year),
+              position: String(pair?.position ?? 0),
+              index,
+              ...(episode ? { variant: "dense", episode: episode.start } : {}),
+            })
+          }
+        >
+          Comparer les stations et les images <ArrowUpRight />
+        </a>
       </div>
       <div className="fdWorkspace fdBody dtBody">
         <div className="fdViewer">
@@ -814,7 +836,7 @@ function Study({
           )}
           {pair ? (
             <>
-              <Comparison
+              <FrostComparison
                 {...{ data, pair, index, setIndex, parcel, season }}
                 choose={inspect}
               />

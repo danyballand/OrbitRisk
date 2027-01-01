@@ -160,7 +160,8 @@ function App() {
       view === "seuils" ||
       view === "calibration" ||
       view === "voisins" ||
-      view === "gel"
+      view === "gel" ||
+      view === "stations"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")
