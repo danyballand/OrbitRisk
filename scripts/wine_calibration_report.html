@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>OrbitRisk · Calibration des prévisions viticoles</title>
+    <style>
+      :root {
+        --ink: #153c35;
+        --muted: #516960;
+        --green: #00755e;
+        --dark: #0f3f35;
+        --clay: #ad4b2d;
+        --line: #dae4dc;
+        --wash: #f1f6f1;
+        --gold: #d4ad65;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f5f4ed;
+        margin: 0;
+        color: var(--ink);
+        font:
+          16px/1.49 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: var(--dark);
+        color: white;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--gold);
+      }
+      header svg {
+        position: absolute;
+        height: 100%;
+        right: 0;
+        top: 0;
+        opacity: 0.34;
+      }
+      main,
+      header > div {
+        position: relative;
+        max-width: 1180px;
+        padding: 24px 32px;
+        margin: auto;
+      }
+      .mast,
+      .split {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .mast,
+      .eyebrow {
+        font-size: 0.77rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        font-weight: 650;
+      }
+      .eyebrow {
+        color: var(--green);
+        margin-bottom: 5px;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(1.65rem, 3vw, 2rem)/1.16 Georgia,
+          serif;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0.42em 0 0.19em;
+      }
+      h3 {
+        font-size: 1.04rem;
+        line-height: 1.25;
+        margin: 1.4em 0 0.6em;
+      }
+      p {
+        margin: 0.5em 0 0;
+      }
+      header p {
+        max-width: 790px;
+        color: #e3efe9;
+      }
+      .note,
+      small,
+      footer,
+      figcaption {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      section {
+        padding: 24px 28px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 650;
+        min-width: 0;
+      }
+      select,
+      button {
+        padding: 8px 10px;
+        font: inherit;
+        cursor: pointer;
+        font-weight: 500;
+        min-height: 44px;
+        background: white;
+        border: 1px solid #b1c6bb;
+        border-radius: 8px;
+        color: inherit;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+      }
+      :focus-visible {
+        outline: 3px solid #167662;
+        outline-offset: 3px;
+      }
+      #filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.65fr 2fr;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 0.94fr 1.06fr;
+        gap: 3.3%;
+        align-items: center;
+      }
+      .duo > * {
+        min-width: 0;
+      }
+      figure {
+        margin: 0;
+      }
+      #map {
+        display: block;
+        width: 100%;
+        max-width: 425px;
+        margin: 0 auto;
+      }
+      #map path {
+        stroke: white;
+        stroke-width: 1.3;
+        stroke-linejoin: round;
+        cursor: pointer;
+      }
+      #map path:hover,
+      #map path:focus,
+      #map path[aria-pressed="true"] {
+        stroke: var(--dark);
+        stroke-width: 4;
+        outline: none;
+      }
+      #map path:focus-visible {
+        stroke: #060d09;
+        stroke-dasharray: 6 2;
+      }
+      #legend {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 16px;
+        font-size: 0.87rem;
+        margin-top: 8px;
+      }
+      #legend span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #legend span:before,
+      .key i {
+        content: "";
+        height: 13px;
+        width: 13px;
+        background: var(--color);
+        display: inline-block;
+        flex: none;
+        border: 1px solid #0001;
+        border-radius: 3px;
+      }
+      #legend b {
+        margin-left: auto;
+      }
+      #local {
+        background: var(--wash);
+        padding: 20px;
+        border-radius: 12px;
+      }
+      #local .subtitle {
+        font-size: 1.48rem;
+        font-weight: normal;
+        font-family: Georgia, serif;
+        line-height: 1.2;
+      }
+      #forecast {
+        margin: 14px 0 6px;
+      }
+      #forecast > div {
+        display: grid;
+        grid-template-columns: 8.1rem 1fr 4rem;
+        gap: 10px;
+        font-size: 0.91rem;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      #forecast b {
+        text-align: right;
+      }
+      .track {
+        background: #dce7de;
+        border-radius: 3px;
+        overflow: hidden;
+        display: flex;
+        height: 10px;
+      }
+      .track i {
+        display: block;
+      }
+      #formula {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+        border-top: 1px solid #d5e0d7;
+        margin-top: 16px;
+        padding: 14px 0 2px;
+      }
+      #formula b {
+        font-size: clamp(1.17rem, 1.8vw, 1.48rem);
+        display: block;
+      }
+      #formula span {
+        font-size: 0.82rem;
+      }
+      #formula strong {
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+      #combined {
+        color: var(--green);
+      }
+      #outcome {
+        padding: 9px 12px;
+        border-left: 3px solid var(--gold);
+        background: #fff;
+        margin-top: 14px;
+        font-size: 0.95rem;
+      }
+      #reason,
+      .notice {
+        background: #f8f2e4;
+        color: #69512d;
+        padding: 11px 14px;
+        border-radius: 8px;
+        margin-top: 12px;
+        font-size: 0.92rem;
+      }
+      button {
+        font-size: 0.88rem;
+        margin-top: 10px;
+      }
+      button:hover {
+        background: var(--wash);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 18px 0 12px;
+        gap: 10px;
+      }
+      #metrics div {
+        background: var(--wash);
+        border-radius: 9px;
+        padding: 14px 16px;
+      }
+      #metrics b {
+        display: block;
+        font:
+          normal clamp(1.6rem, 2.4vw, 2rem)/1.2 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 3px;
+      }
+      #metrics span {
+        font-size: 0.88rem;
+      }
+      #headline {
+        font-weight: 550;
+        line-height: 1.4;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        font-size: 0.91rem;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 10px 9px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      thead th {
+        font-weight: 650;
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      th:first-child {
+        text-align: left;
+        padding-left: 4px;
+        font-weight: 650;
+      }
+      tbody tr.on {
+        background: var(--wash);
+      }
+      .bar {
+        min-width: 113px;
+        width: 21%;
+      }
+      .bar .track {
+        height: 14px;
+        background: #eef0ea;
+      }
+      .level {
+        --color: var(--gold);
+        background: var(--gold);
+      }
+      .local {
+        --color: #20806e;
+        background: #20806e;
+      }
+      .key {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+        margin: 10px 0 4px;
+      }
+      .key i:not(:first-child) {
+        margin-left: 8px;
+      }
+      #bands {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3%;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        margin-top: 22px;
+      }
+      #bands h3 {
+        margin: 0;
+      }
+      #bands label {
+        max-width: 260px;
+        margin-top: 12px;
+      }
+      #binChart {
+        display: block;
+        width: 100%;
+      }
+      details summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      details ol {
+        padding-left: 22px;
+        margin-bottom: 0;
+      }
+      details li {
+        margin-top: 10px;
+      }
+      footer {
+        padding-bottom: 18px;
+      }
+      @media (max-width: 940px) {
+        .duo {
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+        #legend {
+          grid-template-columns: 1fr;
+        }
+        #filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        main,
+        header > div {
+          padding: 22px 18px;
+        }
+        section,
+        #local {
+          padding: 18px;
+        }
+        #forecast > div {
+          grid-template-columns: 7.7rem 1fr 3.8rem;
+          gap: 6px;
+        }
+      }
+      @media (max-width: 760px) {
+        .duo,
+        #bands {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        #legend,
+        #metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        #metrics div {
+          padding: 12px;
+        }
+        #map {
+          max-width: 336px;
+        }
+        .mast,
+        .eyebrow {
+          font-size: 0.69rem;
+        }
+        #comparison .split label,
+        #bands label {
+          width: 100%;
+          max-width: none;
+        }
+        #local {
+          padding: 14px;
+        }
+        .scroll th:first-child {
+          position: sticky;
+          left: 0;
+          background: #fff;
+        }
+        .scroll tr.on th:first-child {
+          background: var(--wash);
+        }
+      }
+      @media (max-width: 520px) {
+        main,
+        header > div {
+          padding: 16px 10px;
+        }
+        header > div {
+          padding: 18px 15px;
+        }
+        header svg {
+          opacity: 0.15;
+        }
+        section {
+          padding: 15px 12px;
+        }
+        #filters {
+          gap: 10px;
+        }
+        #filters label:nth-child(n + 3) {
+          grid-column: span 2;
+        }
+        #legend {
+          gap: 4px 10px;
+          font-size: 0.78rem;
+        }
+        #legend span {
+          gap: 4px;
+        }
+        #forecast > div {
+          grid-template-columns: 6.9rem 1fr 3.5rem;
+          font-size: 0.83rem;
+        }
+        #formula {
+          gap: 1px;
+        }
+        #formula b {
+          font-size: 1rem;
+        }
+        #formula span {
+          font-size: 0.75rem;
+        }
+        #formula strong {
+          font-size: 1rem;
+        }
+        #metrics div {
+          padding: 9px;
+        }
+      }
+      @media (max-width: 365px) {
+        #legend {
+          grid-template-columns: 1fr;
+        }
+        #formula {
+          display: block;
+          text-align: left;
+        }
+        #formula span {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 0.88rem;
+          margin-top: 3px;
+        }
+        #formula strong {
+          display: none;
+        }
+      }
+      @media print {
+        main,
+        header > div {
+          max-width: none;
+          padding: 10px;
+        }
+        header,
+        body,
+        header p {
+          background: white;
+          color: var(--ink);
+        }
+        header svg {
+          display: none;
+        }
+        body {
+          font-size: 12px;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        section {
+          padding: 12px;
+        }
+        .duo,
+        #bands {
+          grid-template-columns: 1fr 1fr;
+        }
+        #legend {
+          grid-template-columns: 1fr;
+        }
+        .scroll {
+          overflow: visible;
+        }
+        thead th,
+        th,
+        td {
+          font-size: 10px;
+          padding: 5px;
+        }
+        .bar {
+          min-width: 60px;
+        }
+        table,
+        #geography,
+        #bands,
+        #metrics {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg
+        viewBox="0 0 480 210"
+        aria-hidden="true"
+        fill="none"
+        stroke="#a9ccb2"
+      >
+        <defs>
+          <path id="ridge" d="M5 234 C35 113 190 185 223 73 S367 4 469 -51" />
+        </defs>
+        <g transform="skewX(-11)">
+          <use href="#ridge" x="-54" />
+          <use href="#ridge" x="-36" />
+          <use href="#ridge" x="-18" />
+          <use href="#ridge" />
+          <use href="#ridge" x="18" />
+          <use href="#ridge" x="36" />
+          <use href="#ridge" x="54" />
+          <use href="#ridge" x="72" />
+          <use href="#ridge" x="90" />
+          <use href="#ridge" x="108" />
+          <use href="#ridge" x="126" />
+          <use href="#ridge" x="144" />
+          <use href="#ridge" x="162" />
+          <use href="#ridge" x="180" />
+          <use href="#ridge" x="198" />
+          <use href="#ridge" x="216" />
+          <use href="#ridge" x="234" />
+          <use href="#ridge" x="252" />
+          <use href="#ridge" x="270" />
+          <use href="#ridge" x="288" />
+          <use href="#ridge" x="306" />
+        </g>
+      </svg>
+      <div>
+        <div class="mast">
+          <span>OrbitRisk &nbsp; / &nbsp; Viticulture</span
+          ><span>2021 – 2025</span>
+        </div>
+        <h1>Où le risque de baisse est-il le plus élevé ?</h1>
+        <p>
+          On compare les prévisions viticoles de chaque département à celles du
+          reste du réseau météo. Une baisse correspond à une perte de rendement
+          par hectare d’au moins 10 % par rapport à la moyenne des cinq récoltes
+          précédentes.
+        </p>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >Activez JavaScript pour explorer les données intégrées à ce
+        rapport.</noscript
+      >
+      <div id="filters">
+        <label>Campagne de la carte<select id="year"></select></label>
+        <label>Prévision du<select id="horizon"></select></label>
+        <label
+          >Couleur de la carte<select id="layer">
+            <option value="gap">Écart local au réseau</option>
+            <option value="retained">Écart local retenu</option>
+            <option value="blended">Risque combiné</option>
+            <option value="calibrated">Risque recalibré</option>
+            <option value="raw">Risque météo brut</option>
+            <option value="actual">Récolte observée</option>
+          </select></label
+        >
+        <label>Département<select id="department"></select></label>
+      </div>
+      <section id="geography">
+        <div class="eyebrow" id="mapDate"></div>
+        <h2 id="mapHeading"></h2>
+        <p id="mapNote" class="note"></p>
+        <div id="fallback" hidden>
+          <button type="button" id="showRaw">Afficher la météo brute</button>
+        </div>
+        <div class="duo">
+          <figure>
+            <svg
+              viewBox="0 0 640 640"
+              fill-rule="evenodd"
+              id="map"
+              role="group"
+              aria-labelledby="mapHeading"
+              aria-describedby="hint"
+            ></svg>
+            <figcaption id="legend"></figcaption>
+          </figure>
+          <div id="local" aria-live="polite">
+            <div class="subtitle" id="site"></div>
+            <div class="note" id="station"></div>
+            <div id="forecast"></div>
+            <div id="reason" hidden></div>
+            <div id="details">
+              <div id="formula">
+                <span>Réseau<b id="common"></b></span
+                ><strong id="sign">+</strong>
+                <span>Écart retenu<b id="delta"></b></span><strong>=</strong>
+                <span>Combiné<b id="combined"></b></span>
+              </div>
+              <p class="note" id="blend"></p>
+            </div>
+            <div id="outcome"></div>
+            <p id="history" class="note"></p>
+          </div>
+        </div>
+        <p id="hint" class="note">
+          Cliquez sur un département, utilisez la liste ou parcourez la carte
+          avec les flèches du clavier. Le réseau de référence exclut la région
+          sélectionnée. Sa moyenne peut donc varier d’une région à l’autre.
+        </p>
+      </section>
+      <section id="comparison">
+        <div class="split">
+          <div>
+            <div class="eyebrow" id="scopeDate"></div>
+            <h2>La correction réduit-elle l’erreur ?</h2>
+          </div>
+          <label
+            >Campagnes du bilan<select id="scope">
+              <option value="all">Toutes les campagnes comparables</option>
+              <option value="selected">Campagne de la carte</option>
+            </select></label
+          >
+        </div>
+        <p class="note" id="coverage"></p>
+        <div id="empty" class="notice" hidden></div>
+        <div id="paired">
+          <div id="metrics" aria-live="polite">
+            <div><b id="observed"></b><span>Baisses observées</span></div>
+            <div><b id="raw"></b><span>Risque brut moyen</span></div>
+            <div><b id="calibrated"></b><span>Après calibration</span></div>
+            <div><b id="blended"></b><span>Après combinaison</span></div>
+          </div>
+          <p id="headline"></p>
+          <h3>D’où vient l’erreur de prévision ?</h3>
+          <p>
+            Un score de Brier plus bas indique des probabilités plus proches des
+            résultats. L’erreur sur le niveau moyen de chaque année s’ajoute à
+            l’erreur sur les écarts entre les départements de cette année.
+          </p>
+          <div class="key">
+            <i class="level"></i>Niveau annuel<i class="local"></i>Écarts locaux
+          </div>
+          <div
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Décomposition du score de Brier par méthode"
+          >
+            <table id="scores">
+              <thead>
+                <tr>
+                  <th scope="col">Méthode</th>
+                  <th scope="col">Brier</th>
+                  <th scope="col">Répartition</th>
+                  <th scope="col">Niveau</th>
+                  <th scope="col">Écarts</th>
+                  <th scope="col">Biais</th>
+                  <th scope="col">AUC à année égale</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Le biais est la différence entre le risque moyen et la fréquence des
+            baisses, en points. Une valeur négative traduit une sous-estimation.
+            L’AUC à année égale mesure le classement du risque entre
+            départements d’une même campagne. Un classement au hasard donne en
+            moyenne 0,5.
+            <span id="stations"></span>
+          </p>
+          <div id="bands">
+            <div>
+              <h3>Les probabilités annoncées se vérifient-elles ?</h3>
+              <p>
+                Chaque tranche regroupe les départements dont la probabilité
+                prévue tombe dans le même intervalle de 20 points. Comparez le
+                risque moyen à la part des récoltes en baisse.
+              </p>
+              <label>Méthode<select id="method"></select></label>
+              <div class="key">
+                <i class="local"></i>Risque moyen<i style="--color: #b85436"></i
+                >Baisses observées
+              </div>
+              <p id="binNote" class="note"></p>
+              <p id="thresholdNote" class="note"></p>
+            </div>
+            <svg id="binChart" role="img"></svg>
+          </div>
+          <details style="margin-top: 16px">
+            <summary>Détail des tranches de probabilité</summary>
+            <div
+              class="scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Probabilités moyennes et résultats constatés"
+            >
+              <table id="binValues">
+                <thead>
+                  <tr>
+                    <th scope="col">Tranche</th>
+                    <th scope="col">Récoltes</th>
+                    <th scope="col">Risque moyen</th>
+                    <th scope="col">Part en baisse</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note">
+              Chaque tranche inclut sa borne basse. La dernière inclut aussi 100
+              %.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section>
+        <div class="eyebrow" id="annualDate"></div>
+        <h2>Que savait-on chaque année ?</h2>
+        <p>
+          Le premier modèle météo produit des prévisions depuis la campagne
+          2021. La comparaison porte uniquement sur les récoltes qui ont à la
+          fois une prévision recalibrée et un résultat connu.
+        </p>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Couverture et prévisions par campagne"
+        >
+          <table id="annual">
+            <thead>
+              <tr>
+                <th scope="col">Année</th>
+                <th scope="col">Brutes</th>
+                <th scope="col">Recalibrées</th>
+                <th scope="col">Comparées</th>
+                <th scope="col">Observé</th>
+                <th scope="col">Brut</th>
+                <th scope="col">Recalibré</th>
+                <th scope="col">Réseau</th>
+                <th scope="col">Combiné</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">
+          Les pourcentages donnent la part des baisses observées et les risques
+          moyens sur les mêmes récoltes. Un tiret indique une valeur
+          indisponible.
+        </p>
+        <p class="notice">
+          Les éditions utilisées pour les récoltes 2021 et 2022 datent du 10 mai
+          2024. La première correction est donc possible au 1er juin 2024. Le
+          recul reste trop court pour valider des alertes automatiques.
+        </p>
+      </section>
+      <section>
+        <details>
+          <summary>Comment reproduire et interpréter les calculs ?</summary>
+          <ol>
+            <li>
+              <b>Météo brute.</b> La régression logistique utilise la
+              température, la pluie, le gel et la chaleur mesurés entre mars et
+              la fin du mois M−2. Au 1er juillet, elle utilise donc les relevés
+              jusqu’à fin mai. La région testée est entièrement exclue de
+              l’apprentissage. La fréquence historique correspond à la part des
+              baisses dans cet apprentissage.
+            </li>
+            <li>
+              <b>Calibration.</b> Pour corriger le décalage d’ensemble, on
+              rejoue les prévisions des campagnes passées au même mois. Chaque
+              prévision d’un autre département exclut à la fois sa région et la
+              région cible de l’apprentissage. Les résultats utilisés remontent
+              au plus tard à l’année N−2 et leur édition doit être disponible
+              avant la date simulée. La correction exige deux campagnes, 30 cas
+              et des exemples avec et sans baisse. Elle ajoute une constante au
+              logarithme du rapport entre la probabilité de baisse et son
+              complément.
+            </li>
+            <li>
+              <b>Réseau.</b> On fait la moyenne des probabilités recalibrées sur
+              les autres régions pour lesquelles on dispose d’une prévision,
+              sans attendre la récolte. Chaque département compte autant. Ce
+              repère ne mesure ni le volume national de vin produit ni le
+              rendement d’une parcelle.
+            </li>
+            <li>
+              <b>Combinaison.</b> On ajoute au repère du réseau une fraction de
+              l’écart entre le risque local recalibré et le réseau. Cette
+              fraction, entre 0 et 100 %, minimise le score de Brier sur les
+              campagnes passées admissibles. Les calculs utilisent les valeurs
+              avant arrondi.
+            </li>
+            <li>
+              <b>Vérification.</b> Les rendements définitifs servent à mesurer
+              les erreurs une fois les prévisions calculées. Chaque campagne est
+              pondérée par son nombre de récoltes comparées. Les départements
+              peuvent partager une station météo et les observations ne sont
+              donc pas toutes indépendantes.
+            </li>
+          </ol>
+        </details>
+      </section>
+      <footer>
+        OrbitRisk · Phase 40 · France métropolitaine · Météo-France, NOAA,
+        Douanes et Etalab · Rapport autonome hors ligne
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __REPORT_DATA__
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const data = JSON.parse($("data").textContent);
+      const names = {
+        frequency: "Fréquence",
+        raw: "Météo brute",
+        calibrated: "Recalibré",
+        network: "Réseau",
+        blended: "Combiné",
+      };
+      const dates = {
+        5: "1er mai",
+        6: "1er juin",
+        7: "1er juillet",
+        8: "1er août",
+      };
+      const colors = {
+        frequency: "#8c9b8c",
+        raw: "#7792af",
+        calibrated: "#a44c30",
+        network: "#bc903c",
+        blended: "#00755e",
+      };
+      const fmt = (n, d = 1) =>
+        n == null
+          ? "—"
+          : n.toLocaleString("fr-FR", {
+              minimumFractionDigits: d,
+              maximumFractionDigits: d,
+            });
+      const pct = (p, d = 1) => (p == null ? "—" : fmt(p * 100, d) + " %");
+      const signed = (v, d = 1) =>
+        v == null
+          ? "—"
+          : (v >= 0.5 * 10 ** -d ? "+" : "") +
+            fmt(Math.abs(v) < 0.5 * 10 ** -d ? 0 : v, d);
+      const pts = (p) => (p == null ? "—" : signed(100 * p) + " pt");
+      const labelDate = (iso) =>
+        new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      const text = (id, value) => {
+        $(id).textContent = value;
+      };
+      const add = (id, key, name) => $(id).add(new Option(name, String(key)));
+      for (const y of data.years) add("year", y, y);
+      for (const h of data.horizons) add("horizon", h, dates[h]);
+      for (const m of data.models) add("method", m, names[m]);
+      $("year").value = String(data.years.at(-1));
+      $("horizon").value = "7";
+      $("method").value = "calibrated";
+      const year = () => +$("year").value;
+      const horizon = () => +$("horizon").value;
+      const stats = (rows) => rows.find((r) => r.horizon === horizon());
+      const summary = () =>
+        stats($("scope").value === "all" ? data.summary : data.annual[year()]);
+      const selected = (site) => {
+        const season = site.seasons.find((s) => s.year === year());
+        return { season, issue: stats(season.issues) };
+      };
+      const svgNS = "http://www.w3.org/2000/svg";
+      const districts = new Map();
+      for (const [i, site] of data.sites.entries()) {
+        const code = site.code;
+        add("department", code, code + " · " + site.name);
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("role", "button");
+        path.setAttribute("d", data.paths[code]);
+        path.setAttribute("data-code", code);
+        const title = document.createElementNS(svgNS, "title");
+        path.append(title);
+        for (const event of ["click", "focus"])
+          path.addEventListener(event, () => {
+            $("department").value = code;
+            local();
+          });
+        path.addEventListener("keydown", (event) => {
+          const delta = {
+            ArrowDown: 1,
+            ArrowRight: 1,
+            ArrowUp: -1,
+            ArrowLeft: -1,
+          }[event.key];
+          if (delta) {
+            event.preventDefault();
+            const n = data.sites.length;
+            districts.get(data.sites[(i + delta + n) % n].code).path.focus();
+          } else if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            path.dispatchEvent(new Event("click"));
+          }
+        });
+        $("map").append(path);
+        districts.set(code, { path, site, title });
+      }
+      $("department").value = "33";
+
+      function local() {
+        const code = $("department").value;
+        for (const [key, { path }] of districts) {
+          path.setAttribute("tabindex", key === code ? "0" : "-1");
+          path.setAttribute("aria-pressed", String(key === code));
+        }
+        const { site } = districts.get(code);
+        const { season, issue: i } = selected(site);
+        text("site", code + " · " + site.name);
+        text(
+          "station",
+          dates[i.horizon] + " " + season.year + " · " + site.station_name,
+        );
+        $("forecast").replaceChildren();
+        for (const model of [
+          "frequency",
+          "raw",
+          "calibrated",
+          "network",
+          "blended",
+        ]) {
+          const v = i[model];
+          if (v == null) continue;
+          const line = document.createElement("div");
+          const label = document.createElement("span");
+          label.textContent = names[model];
+          const bar = document.createElement("span");
+          bar.className = "track";
+          const fill = document.createElement("i");
+          fill.style.width = v * 100 + "%";
+          fill.style.background = colors[model];
+          bar.append(fill);
+          const value = document.createElement("b");
+          value.textContent = pct(v);
+          line.append(label, bar, value);
+          $("forecast").append(line);
+        }
+        $("reason").hidden = !i.reason;
+        text("reason", i.reason || "");
+        $("details").hidden = i.blended == null;
+        if (i.blended != null) {
+          const gap = i.calibrated - i.network;
+          const retained = i.blended - i.network;
+          text("common", pct(i.network));
+          text("sign", retained < -0.0005 ? "−" : "+");
+          text("delta", fmt(100 * Math.abs(retained)) + " pt");
+          text("combined", pct(i.blended));
+          text(
+            "blend",
+            "L’écart au réseau avant pondération est de " +
+              pts(gap) +
+              ". " +
+              (i.weight === 0
+                ? "Le modèle retient 0 % de cet écart et utilise la moyenne des " +
+                  i.network_n +
+                  " départements du réseau hors région."
+                : "Le modèle retient " +
+                  pct(i.weight) +
+                  " de cet écart. Le réseau compte " +
+                  i.network_n +
+                  " départements hors région."),
+          );
+        }
+        text(
+          "outcome",
+          season.actual == null
+            ? "Rendement invérifiable pour cette campagne."
+            : (season.actual
+                ? "Baisse d’au moins 10 %"
+                : "Seuil de baisse non atteint") +
+                " · " +
+                signed(season.change_pct) +
+                " % par rapport à la moyenne des cinq récoltes précédentes.",
+        );
+        text(
+          "history",
+          i.history_n
+            ? "Historique de calibration · " +
+                i.history_n +
+                " récoltes de " +
+                new Intl.ListFormat("fr-FR").format(
+                  i.history_years.map(String),
+                ) +
+                ". Dernière édition connue le " +
+                labelDate(i.history_available) +
+                "."
+            : "",
+        );
+      }
+      const styles = {
+        gap: [
+          "Écart entre le risque recalibré et le reste du réseau",
+          "Le vert indique un risque plus faible que dans le réseau et le rouille un risque plus fort. L’écart est mesuré avant pondération, en points de pourcentage.",
+        ],
+        retained: [
+          "Écart qui subsiste après la combinaison",
+          "Le poids accordé à l’écart local est appris sur les récoltes passées. Un poids nul ramène le risque combiné à celui du réseau.",
+        ],
+        blended: [
+          "Risque après combinaison avec le réseau",
+          "La combinaison conserve une fraction de l’écart entre le risque recalibré local et la moyenne du réseau hors région.",
+        ],
+        calibrated: [
+          "Risque après correction du décalage historique",
+          "La correction tient compte des erreurs moyennes des prévisions des années passées à la même date.",
+        ],
+        raw: [
+          "Risque prévu à partir de la météo seule",
+          "La régression logistique utilise la température, la pluie, le gel et la chaleur disponibles à cette échéance.",
+        ],
+        actual: [
+          "Baisses observées après les vendanges",
+          "Le rendement est comparé aux cinq récoltes précédentes, y compris dans les départements qui ne disposaient pas de prévision.",
+        ],
+      };
+      function geography() {
+        const layer = $("layer").value,
+          y = year(),
+          h = horizon(),
+          s = stats(data.annual[y]);
+        const gap = layer === "gap" || layer === "retained";
+        const observed = layer === "actual";
+        const bins = observed
+          ? [
+              ["Baisse ≥ 10 %", "#a54733"],
+              ["Autre résultat", "#488579"],
+              ["Invérifiable", "#e3e7e4"],
+            ]
+          : gap
+            ? [
+                ["Moins de −10 pt", "#186753"],
+                ["De −10 à −2 pt", "#73b397"],
+                ["De −2 à +2 pt", "#e5d9b8"],
+                ["De +2 à +10 pt", "#df9365"],
+                ["À partir de +10 pt", "#a54733"],
+                ["Indisponible", "#e3e7e4"],
+              ]
+            : [
+                ["Moins de 20 %", "#f5e8bc"],
+                ["De 20 à 40 %", "#e9bc77"],
+                ["De 40 à 60 %", "#dc8350"],
+                ["De 60 à 80 %", "#af482e"],
+                ["À partir de 80 %", "#6d2e31"],
+                ["Indisponible", "#e3e7e4"],
+              ];
+        const counts = bins.map(() => 0);
+        const cuts = gap ? [-0.1, -0.02, 0.02, 0.1] : [0.2, 0.4, 0.6, 0.8];
+        const unavailable = !observed && layer !== "raw" && !s.predicted;
+        text("mapDate", "France métropolitaine · " + dates[h] + " " + y);
+        text("mapHeading", styles[layer][0]);
+        text(
+          "mapNote",
+          unavailable
+            ? "Aucun département ne disposait encore d’un historique suffisant pour la calibration. Les prévisions brutes restent consultables."
+            : styles[layer][1],
+        );
+        $("fallback").hidden = !unavailable;
+        for (const { path, site, title } of districts.values()) {
+          const { season, issue: i } = selected(site);
+          const value = observed
+            ? season.actual
+            : gap
+              ? i.network == null
+                ? null
+                : i[layer === "gap" ? "calibrated" : "blended"] - i.network
+              : i[layer];
+          const index =
+            value == null
+              ? bins.length - 1
+              : observed
+                ? 1 - value
+                : cuts.filter((t) => value >= t).length;
+          counts[index]++;
+          path.setAttribute("fill", bins[index][1]);
+          const description =
+            value == null || observed
+              ? bins[index][0]
+              : gap
+                ? pts(value)
+                : pct(value);
+          const caption = site.code + " · " + site.name + " · " + description;
+          title.textContent = caption;
+          path.setAttribute("aria-label", caption);
+        }
+        $("legend").replaceChildren();
+        bins.forEach(([label, color], index) => {
+          const item = document.createElement("span");
+          item.style.setProperty("--color", color);
+          const count = document.createElement("b");
+          count.textContent = counts[index];
+          item.append(label, count);
+          $("legend").append(item);
+        });
+        local();
+      }
+      function row(table, key, values, on = false) {
+        const tr = $(table).tBodies[0].insertRow();
+        if (on) tr.className = "on";
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = key;
+        tr.append(th);
+        for (const v of values) tr.insertCell().textContent = v;
+        return tr;
+      }
+      function annual() {
+        text("annualDate", "Toutes les campagnes · " + dates[horizon()]);
+        $("annual").tBodies[0].replaceChildren();
+        for (const y of data.years) {
+          const s = stats(data.annual[y]);
+          row(
+            "annual",
+            y,
+            [
+              s.issued,
+              s.predicted,
+              s.n,
+              pct(s.observed),
+              ...["raw", "calibrated", "network", "blended"].map((k) =>
+                pct(s.methods[k].mean_probability),
+              ),
+            ],
+            y === year(),
+          );
+        }
+      }
+      function bands() {
+        const s = summary();
+        if (!s.n) return;
+        const m = s.methods[$("method").value];
+        text(
+          "thresholdNote",
+          "Au seuil exploratoire de 50 % pour cette échéance, la méthode aurait repéré " +
+            (m.tp_50 === 0
+              ? "aucune baisse sur "
+              : m.tp_50 + (m.tp_50 === 1 ? " baisse sur " : " baisses sur ")) +
+            s.positives +
+            " et déclenché " +
+            (m.fp_50 === 0
+              ? "zéro fausse alerte."
+              : m.fp_50 +
+                (m.fp_50 === 1 ? " fausse alerte." : " fausses alertes.")),
+        );
+        const bins = m.bins;
+        const chart = $("binChart");
+        const w = Math.max(242, chart.clientWidth),
+          h = 224;
+        const x0 = 37,
+          barW = (w - x0 - 5) / bins.length,
+          base = h - 50,
+          top = 15;
+        const y = (p) => base - (base - top) * p;
+        chart.setAttribute("viewBox", "0 0 " + w + " " + h);
+        chart.replaceChildren();
+        const add = (name, attrs, content) => {
+          const el = document.createElementNS(svgNS, name);
+          for (const [attr, v] of Object.entries(attrs))
+            el.setAttribute(attr, v);
+          if (content != null) el.textContent = content;
+          chart.append(el);
+          return el;
+        };
+        const font = w < 350 ? 10 : 12;
+        const label = (x, y, t, anchor = "middle", color = "#526a61") =>
+          add(
+            "text",
+            { x, y, "font-size": font, fill: color, "text-anchor": anchor },
+            t,
+          );
+        for (const stop of [0, 0.25, 0.5, 0.75, 1]) {
+          add("line", {
+            x1: x0,
+            x2: w - 4,
+            y1: y(stop),
+            y2: y(stop),
+            stroke: "#dce4dc",
+          });
+          label(x0 - 4, y(stop) + 4, pct(stop, 0), "end");
+        }
+        const descriptions = [];
+        $("binValues").tBodies[0].replaceChildren();
+        for (const [j, b] of bins.entries()) {
+          const x = x0 + (j + 0.5) * barW;
+          const interval = fmt(100 * b.low, 0) + "–" + fmt(100 * b.high, 0);
+          label(x, base + 17, interval);
+          label(x, base + 36, "n = " + b.n);
+          const caption =
+            interval +
+            " % · " +
+            b.n +
+            " cas · prévu " +
+            pct(b.mean_probability) +
+            " · observé " +
+            pct(b.observed);
+          descriptions.push(caption);
+          row("binValues", interval + " %", [
+            b.n,
+            pct(b.mean_probability),
+            pct(b.observed),
+          ]);
+          if (!b.n) continue;
+          const bw = Math.min(24, 0.32 * barW);
+          for (const [value, start, color] of [
+            [b.mean_probability, x - bw - 1, "#20806e"],
+            [b.observed, x + 1, "#b85436"],
+          ]) {
+            const rect = add("rect", {
+              x: start,
+              y: y(value),
+              height: base - y(value),
+              width: bw,
+              rx: 2,
+              fill: color,
+            });
+            const title = document.createElementNS(svgNS, "title");
+            title.textContent = caption;
+            rect.append(title);
+            if (w > 410)
+              label(
+                start + bw / 2,
+                y(value) - 3,
+                fmt(value * 100, 0),
+                "middle",
+                color,
+              );
+          }
+        }
+        chart.setAttribute("aria-label", descriptions.join(". "));
+        const biggest = bins.reduce((a, b) => (a.n >= b.n ? a : b));
+        text(
+          "binNote",
+          "La tranche la plus représentée rassemble " +
+            biggest.n +
+            " récoltes. Risque moyen de " +
+            pct(biggest.mean_probability) +
+            " pour " +
+            pct(biggest.observed) +
+            " de baisses constatées. Les petits groupes sont très incertains.",
+        );
+      }
+      function comparison() {
+        const h = horizon(),
+          s = summary();
+        const all = $("scope").value === "all";
+        const years = (all ? data.years : [year()]).filter(
+          (y) => stats(data.annual[y]).n,
+        );
+        text(
+          "scopeDate",
+          dates[h] + " · " + (years.length ? years.join(" et ") : year()),
+        );
+        text(
+          "coverage",
+          (all
+            ? "De " + data.years[0] + " à " + data.years.at(-1) + ", "
+            : "En " + year() + ", ") +
+            s.issued +
+            " prévisions brutes, " +
+            s.predicted +
+            " recalibrées et " +
+            s.n +
+            " vérifiables après calibration. " +
+            (s.n
+              ? s.positives +
+                " baisses parmi les " +
+                s.n +
+                " récoltes comparées."
+              : ""),
+        );
+        $("empty").hidden = !!s.n;
+        $("paired").hidden = !s.n;
+        if (!s.n) {
+          text(
+            "empty",
+            "Aucune récolte comparable pour cette campagne à cette date. Sélectionnez toutes les campagnes comparables pour afficher les résultats disponibles.",
+          );
+          return;
+        }
+        const m = s.methods;
+        text("observed", pct(s.observed));
+        text(
+          "stations",
+          "En donnant le même poids à chaque station par campagne, le score de Brier passe de " +
+            fmt(m.raw.station_brier, 4) +
+            " avant calibration à " +
+            fmt(m.calibrated.station_brier, 4) +
+            " après calibration.",
+        );
+        for (const k of ["raw", "calibrated", "blended"])
+          text(k, pct(m[k].mean_probability));
+        const trend = (a, b) =>
+          b < a ? "diminue" : b > a ? "augmente" : "reste stable";
+        text(
+          "headline",
+          "Après calibration, le score de Brier " +
+            trend(m.raw.brier, m.calibrated.brier) +
+            " de " +
+            fmt(m.raw.brier, 4) +
+            " à " +
+            fmt(m.calibrated.brier, 4) +
+            ". L’erreur sur le niveau annuel " +
+            trend(m.raw.level_error, m.calibrated.level_error) +
+            " et celle sur les écarts locaux " +
+            trend(m.raw.local_error, m.calibrated.local_error) +
+            ".",
+        );
+        $("scores").tBodies[0].replaceChildren();
+        const max = Math.max(...data.models.map((k) => m[k].brier), 0.0001);
+        for (const k of data.models) {
+          const v = m[k];
+          const tr = row(
+            "scores",
+            names[k],
+            [
+              fmt(v.brier, 4),
+              "",
+              fmt(v.level_error, 4),
+              fmt(v.local_error, 4),
+              pts(v.bias),
+              fmt(v.within_year_auc, 3),
+            ],
+            k === $("method").value,
+          );
+          const cell = tr.cells[2];
+          cell.className = "bar";
+          const bar = document.createElement("span");
+          bar.className = "track";
+          for (const name of ["level", "local"]) {
+            const stop = document.createElement("i");
+            stop.className = name;
+            stop.style.width = (v[name + "_error"] / max) * 100 + "%";
+            bar.append(stop);
+          }
+          cell.append(bar);
+        }
+        bands();
+      }
+      function render() {
+        geography();
+        comparison();
+        annual();
+      }
+      for (const id of ["year", "horizon"])
+        $(id).addEventListener("change", render);
+      $("layer").addEventListener("change", geography);
+      $("showRaw").addEventListener("click", () => {
+        $("layer").value = "raw";
+        geography();
+        $("layer").focus();
+      });
+      $("department").addEventListener("change", local);
+      for (const id of ["method", "scope"])
+        $(id).addEventListener("change", comparison);
+      window.addEventListener("resize", bands);
+      render();
+    </script>
+  </body>
+</html>

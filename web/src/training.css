@@ -18,12 +18,12 @@
 }
 .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
   white-space: nowrap;
-  padding-inline: 5px;
+  padding-inline: 3px;
 }
 .trWorkspace .fcNav .atSwitch {
   flex-shrink: 0;
 }
-@media (min-width: 1031px) and (max-width: 1260px) {
+@media (min-width: 1111px) and (max-width: 1280px) {
   .trWorkspace .fcNav > span {
     display: none;
   }
@@ -32,11 +32,11 @@
   }
   .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
     flex: 1;
-    padding-inline: 4px;
+    padding-inline: 3px;
     font-size: 11.5px;
   }
 }
-@media (max-width: 1030px) {
+@media (max-width: 1110px) {
   .trWorkspace .fcNav > span {
     display: none;
   }

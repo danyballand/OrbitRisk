@@ -7,6 +7,10 @@ elle en détecte 73. Les 64 détections supplémentaires s’accompagnent de
 sur 23 à ce seuil. **Aucun seuil n’est validé pour déclencher une alerte
 en conditions réelles.**
 
+La [phase 40](WINE_CALIBRATION.md) teste la correction de ces probabilités
+à partir des seules récoltes déjà publiées. Elle distingue l’erreur sur
+le niveau annuel de risque et celle sur les écarts entre départements.
+
 Ouvrir [Entraînement → Seuils](http://127.0.0.1:8000/map/?view=seuils&crop=wine&zone=33&year=2025&month=7&panel=weather&model=logit&threshold=35&period=season)
 et sélectionner « Saison » et « Mêmes récoltes ». Le département choisi
 sert à examiner un exemple. Le bilan de droite concerne l’ensemble des

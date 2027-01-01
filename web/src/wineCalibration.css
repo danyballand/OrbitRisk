@@ -1,0 +1,151 @@
+.clWorkspace .fdBody {
+  grid-template-columns: minmax(0, 1fr) minmax(428px, 1fr);
+}
+.clWorkspace .wcGauge::after {
+  display: none;
+}
+.clWorkspace .wcGauge {
+  gap: 4px;
+  height: 70px;
+  background: linear-gradient(
+    transparent 49%,
+    #dce4ef 49%,
+    #dce4ef 50%,
+    transparent 50%
+  );
+}
+.phDialog .clWorkspace .wcDates button {
+  justify-items: center;
+  justify-content: stretch;
+}
+.clWorkspace .wcGauge i {
+  width: 23%;
+}
+.clLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  color: var(--faint);
+  font-size: 11.5px;
+  margin: 10px 0;
+}
+.clLegend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.clLegend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.clWorkspace .wcGauge i:first-child,
+.clLegend span:first-child::before,
+.clBreakdown i:first-child {
+  background: var(--area);
+}
+.clLegend span:last-child::before,
+.clBreakdown i:last-child {
+  background: var(--sea);
+}
+.clWorkspace .wcDates small,
+.clBreakdown b:first-of-type {
+  color: #435b9c;
+  font-weight: 600;
+}
+.clLocal {
+  margin: 15px 0;
+}
+.clLocal .fdValues > div {
+  padding: 10px;
+}
+.clWorkspace .clHistory {
+  border-inline-start: 3px solid var(--sea);
+  padding-left: 9px;
+  margin: 12px 0;
+}
+.clWorkspace .clObserved {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 7px;
+  border-radius: 8px;
+  background: #edf2ff;
+  color: #3553a4;
+  padding: 8px 11px;
+  margin-top: 10px;
+}
+.clObserved strong {
+  font-size: 17px;
+}
+.clScores tbody tr[data-selected="true"] {
+  background: #edf9f5;
+  color: var(--sea);
+  font-weight: 600;
+}
+.clScores tbody th {
+  padding-block: 0;
+}
+.phDialog .clWorkspace .clScores tbody button {
+  padding: 8px 0;
+  color: var(--sea);
+  background: transparent;
+  font-size: 12px;
+}
+.phDialog .clWorkspace .clScores tbody button:hover {
+  text-decoration: underline;
+}
+.clBreakdown {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) repeat(2, 48px);
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+}
+.clBreakdown > div {
+  display: flex;
+  border-radius: 3px;
+  overflow: hidden;
+  height: 11px;
+  background: #edf2f7;
+}
+.clBreakdown b {
+  text-align: right;
+  font-weight: 600;
+  color: var(--sea);
+}
+@media (max-width: 740px) {
+  .clWorkspace .csControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clWorkspace .csControls label:first-child {
+    grid-column: 1;
+  }
+  .clWorkspace .csControls label:nth-child(2) {
+    grid-column: 2;
+  }
+}
+@media (max-width: 530px) {
+  .clWorkspace .wcDates strong {
+    font-size: 14px;
+  }
+  .clLocal .fdValues > div {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .clLocal .fdValues strong {
+    font-size: 15px;
+  }
+  .phDialog .clWorkspace .clScores tbody button,
+  .clBreakdown {
+    font-size: 11px;
+  }
+  .clBreakdown {
+    grid-template-columns: 64px minmax(0, 1fr) repeat(2, 44px);
+    gap: 4px;
+  }
+}

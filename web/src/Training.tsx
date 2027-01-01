@@ -35,6 +35,7 @@ import { Coverage } from "./Coverage";
 import { Vineyards } from "./Vineyards";
 import { WineCalendar } from "./WineCalendar";
 import { WineModels } from "./WineModels";
+import { WineCalibration } from "./WineCalibration";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -54,13 +55,15 @@ const modes = [
   ["vignes", "Vignes", "Parcelles et météo"],
   ["echeances", "Échéances", "Prévisions viticoles"],
   ["seuils", "Seuils", "Alertes viticoles"],
+  ["calibration", "Calibration", "Risque viticole"],
 ] as const;
 
 const wineView = (mode: string) =>
   mode === "reseau" ||
   mode === "vignes" ||
   mode === "echeances" ||
-  mode === "seuils";
+  mode === "seuils" ||
+  mode === "calibration";
 
 function Choice<T extends string>({
   label,
@@ -548,6 +551,7 @@ export function Training({ token }: { token: string }) {
     vignes: Vineyards,
     echeances: WineCalendar,
     seuils: WineModels,
+    calibration: WineCalibration,
   }[mode];
   const specialized = Analysis != null;
   const wineOnly = wineView(mode);
