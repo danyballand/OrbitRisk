@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitRisk · Prévisions viticoles en France</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #173b39;
+        background: #eff3ef;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1140px, 94%);
+        margin: 24px auto;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      header,
+      section,
+      figure {
+        padding: 20px;
+        border-radius: 16px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: #edfaf1;
+        background: #123d3b;
+      }
+      header small {
+        font-weight: 700;
+        color: #abe2c5;
+        letter-spacing: 0.11em;
+      }
+      h1 {
+        font-size: clamp(23px, 3vw, 31px);
+        line-height: 1.15;
+        margin: 7px 0;
+      }
+      #totals {
+        flex: 0 0 292px;
+        border-left: 1px solid #5b807d;
+        padding-left: 22px;
+        font-size: 14px;
+      }
+      #totals b {
+        display: block;
+        color: #ffdd9e;
+        font-size: 19px;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.5fr 1.4fr;
+        gap: 12px;
+        margin: 16px 0;
+      }
+      label {
+        color: #3f5b59;
+        font-size: 13px;
+        font-weight: 650;
+        min-width: 0;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        background: white;
+        border: 1px solid #aac2b5;
+        border-radius: 8px;
+        padding: 10px 6px;
+        font: inherit;
+        color: #173b39;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.14fr;
+        gap: 14px;
+      }
+      section,
+      figure {
+        min-width: 0;
+        background: #fff;
+        border: 1px solid #d6e2d9;
+      }
+      aside {
+        display: grid;
+        min-width: 0;
+        gap: 14px;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      small,
+      footer,
+      .sub {
+        font-size: 13px;
+        color: #4a6863;
+      }
+      .sub {
+        margin: 3px 0 10px;
+      }
+      #legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 14px;
+        margin: 10px 0 0;
+        font-size: 12px;
+      }
+      #legend span {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      i {
+        border-radius: 3px;
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+      }
+      svg {
+        display: block;
+        margin: 10px auto;
+        width: 100%;
+        max-height: 430px;
+      }
+      #areas path {
+        stroke: white;
+        stroke-width: 4;
+        stroke-linejoin: round;
+        cursor: pointer;
+      }
+      #areas path:hover {
+        filter: brightness(0.85);
+      }
+      #outline {
+        fill: none;
+        stroke: #0a2e36;
+        stroke-width: 13;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+      #inspect {
+        padding: 9px 10px;
+        border-radius: 7px;
+        background: #eef5f0;
+        font-weight: 650;
+        font-size: 14px;
+        text-align: center;
+      }
+      .pair {
+        display: flex;
+        gap: 8px;
+        margin: 11px 0;
+      }
+      .pair div {
+        flex: 1;
+        background: #eff6f2;
+        border-radius: 9px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .pair b {
+        display: block;
+        font-size: 22px;
+      }
+      #outcome {
+        font-weight: 700;
+      }
+      #context {
+        margin-top: 6px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid #dce5df;
+        padding: 7px 6px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      th {
+        font-size: 12px;
+        color: #527066;
+      }
+      tr.focus {
+        background: #dff4e9;
+        color: #06463c;
+        font-weight: 650;
+      }
+      button {
+        color: #006557;
+        background: transparent;
+        border: 0;
+        padding: 2px 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #dependence {
+        margin: 18px 0 5px;
+        font-size: 16px;
+      }
+      #stations {
+        font-size: 14px;
+        color: #405d5a;
+      }
+      #note {
+        padding: 10px 12px;
+        background: #fff1d8;
+        color: #704514;
+        border-radius: 8px;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      .compare {
+        margin-top: 14px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      footer {
+        padding: 15px 3px;
+      }
+      @media (max-width: 940px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          grid-template-columns: 1fr 1fr;
+        }
+        header {
+          display: block;
+        }
+        #totals {
+          border: none;
+          margin-top: 10px;
+          padding: 0;
+        }
+        #totals b {
+          font-size: 18px;
+        }
+      }
+      @media (max-width: 560px) {
+        main {
+          margin: 10px auto;
+        }
+        .controls {
+          gap: 7px;
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          margin: 10px 0;
+        }
+        .controls label:first-child,
+        .controls label:nth-child(3) {
+          grid-column: span 2;
+        }
+        .controls label:nth-child(3) {
+          grid-row: 3;
+        }
+        .compare th:first-child {
+          width: 27%;
+        }
+        table:not(.compare table) th:nth-child(2) {
+          width: 10%;
+        }
+        table:not(.compare table) th:nth-child(3) {
+          width: 21%;
+        }
+        .compare th:nth-child(2) {
+          width: 17%;
+        }
+        #years td:nth-child(3) {
+          white-space: nowrap;
+        }
+        #totals b {
+          font-size: 17px;
+        }
+        th {
+          hyphens: auto;
+        }
+
+        section,
+        header,
+        figure {
+          padding: 12px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        select,
+        label,
+        .pair div {
+          font-size: 12px;
+        }
+        .pair div {
+          padding: 7px;
+        }
+        .pair b {
+          font-size: 18px;
+        }
+        .heading {
+          display: block;
+        }
+        .heading label {
+          display: block;
+          margin-top: 10px;
+        }
+        th,
+        td {
+          font-size: 11px;
+          padding: 7px 2px;
+          line-height: 1.25;
+        }
+        th {
+          font-size: 10px;
+          overflow-wrap: anywhere;
+        }
+        table {
+          table-layout: fixed;
+        }
+
+        .compare td:first-child {
+          overflow-wrap: anywhere;
+        }
+        #legend {
+          gap: 5px 9px;
+        }
+        #inspect {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>ORBITRISK / VIGNE / 2021–2025</small>
+          <h1>Quelles baisses de rendement pouvait-on anticiper ?</h1>
+          <p>
+            Au 1er juillet, le modèle estime le risque de perdre au moins 10 %
+            de rendement par hectare par rapport à la moyenne des cinq campagnes
+            précédentes.
+          </p>
+        </div>
+        <div id="totals" aria-live="polite"></div>
+      </header>
+      <div class="controls">
+        <label>Entraînement météo<select id="model"></select></label>
+        <label>Campagne<select id="year"></select></label>
+        <label>Département<select id="site"></select></label>
+        <label
+          >Carte<select id="layer">
+            <option value="check">Bilan des alertes</option>
+            <option value="risk">Risque estimé</option>
+            <option value="actual">Baisse observée</option>
+          </select></label
+        >
+      </div>
+      <div class="grid">
+        <figure>
+          <h2 id="title"></h2>
+          <div id="legend"></div>
+          <svg
+            viewBox="0 0 2360 2200"
+            aria-label="Départements de France métropolitaine. La liste Département permet aussi de sélectionner un territoire."
+          >
+            <g id="areas"></g>
+            <path id="outline" />
+          </svg>
+          <figcaption id="inspect"></figcaption>
+          <h2 id="dependence">
+            Plusieurs départements peuvent partager une station
+          </h2>
+          <p id="stations"></p>
+        </figure>
+        <aside>
+          <section aria-live="polite">
+            <h2 id="name"></h2>
+            <p class="sub" id="station"></p>
+            <div class="pair">
+              <div>Risque au 1er juillet<b id="risk"></b></div>
+              <div>Écart observé<b id="change"></b></div>
+            </div>
+            <p id="outcome"></p>
+            <p class="sub" id="context"></p>
+          </section>
+          <section>
+            <h2>France métropolitaine · cinq campagnes</h2>
+            <p class="sub" id="sample"></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Année</th>
+                  <th>Cas</th>
+                  <th>Baisses manquées</th>
+                  <th>Fausses alertes</th>
+                  <th>Brier modèle</th>
+                  <th>Brier réf.</th>
+                </tr>
+              </thead>
+              <tbody id="years"></tbody>
+            </table>
+            <p id="note"></p>
+            <small
+              >Les deux scores portent sur les mêmes récoltes vérifiables. Un
+              Brier plus bas indique des probabilités plus proches des
+              résultats. La référence est la fréquence des baisses dans
+              l’entraînement sur 96 départements depuis 2014.</small
+            >
+          </section>
+        </aside>
+      </div>
+      <section class="compare">
+        <div class="heading">
+          <div>
+            <h2>Comparer les modèles à récoltes identiques</h2>
+            <p class="sub" id="group"></p>
+          </div>
+          <label
+            >Échantillon du tableau<select id="scope">
+              <option value="national">France métropolitaine</option>
+              <option value="region">Région du département sélectionné</option>
+              <option value="new">66 départements ajoutés</option>
+              <option value="large">Au moins 1 000 ha de vigne</option>
+              <option value="pilot">30 sites pilotes · 2022–2025</option>
+              <option value="satellite">Avec images · 2022–2025</option>
+            </select></label
+          >
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Entraînement</th>
+              <th>Brier ↓</th>
+              <th>Détectées</th>
+              <th>Manquées</th>
+              <th>Fausses alertes</th>
+            </tr>
+          </thead>
+          <tbody id="comparison"></tbody>
+        </table>
+        <small id="limits"></small>
+      </section>
+      <footer>
+        Chaque test exclut sa région de l’apprentissage, qui s’arrête au plus
+        tard deux campagnes avant l’année étudiée. Le réseau utilise 42 stations
+        candidates fixes. Une seule station représente chaque département. La
+        température moyenne de mai est associée à la pluie, au gel et à la
+        chaleur de mars à mai. Les tirets indiquent une donnée absente. Étude
+        rétrospective, impropre à une alerte automatique. Sources Météo-France
+        SYNOP, NOAA ISD, Etalab, Douanes et données Copernicus Sentinel
+        modifiées.
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __COVERAGE_DATA__
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const db = JSON.parse(el("data").textContent);
+      const sites = new Map(db.sites.map((s) => [s.code, s]));
+      const names = {
+        frequency: "Fréquence de référence",
+        pilot: "30 sites depuis 2018",
+        history: "30 sites depuis 2014",
+        wide: "96 dép. depuis 2018",
+        full: "96 dép. depuis 2014",
+        isolated: "96 dép. sans stations communes",
+        trajectory: "Trajectoire satellite et météo",
+        blend: "Moyenne des deux modèles",
+      };
+      const keys = ["full", "wide", "history", "pilot", "isolated"];
+      const threshold = db.policy.threshold;
+      const missing = ["Sans prévision", "#d8dfdf"];
+      const unknown = ["Résultat inconnu", "#b7acca"];
+      const categories = {
+        check: [
+          ["Baisse repérée", "#007462"],
+          ["Baisse manquée", "#c9563e"],
+          ["Fausse alerte", "#e7ad39"],
+          ["Aucune baisse ni alerte", "#b6dacd"],
+          unknown,
+          missing,
+        ],
+        risk: [
+          ["Moins de 20 %", "#c7e5df"],
+          ["20 à moins de 35 %", "#72bdac"],
+          ["35 à moins de 50 %", "#eab353"],
+          ["Alerte dès 50 %", "#b64734"],
+          missing,
+        ],
+        actual: [
+          ["Baisse d’au moins 10 %", "#c9563e"],
+          ["Seuil non atteint", "#b6dacd"],
+          unknown,
+        ],
+      };
+      const fmt = (v, n = 1) =>
+        v == null
+          ? "—"
+          : v.toLocaleString("fr-FR", { maximumFractionDigits: n });
+      const pct = (v) => (v == null ? "—" : fmt(v) + " %");
+      const selected = (id) => el(id).value;
+      const paths = new Map();
+      for (const k of keys) el("model").add(new Option(names[k], k));
+      for (const year of db.years) el("year").add(new Option(year, year));
+      for (const d of db.geography) {
+        el("site").add(new Option(d.code + " · " + d.name, d.code));
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        path.setAttribute("d", d.path);
+        path.dataset.code = d.code;
+        path.onclick = () => {
+          el("site").value = d.code;
+          render();
+        };
+        path.onpointerenter = () =>
+          (el("inspect").textContent = path.dataset.description);
+        el("areas").append(path);
+        paths.set(d.code, path);
+      }
+      el("areas").onpointerleave = () =>
+        (el("inspect").textContent = paths.get(
+          selected("site"),
+        ).dataset.description);
+      el("model").value = "full";
+      el("year").value = "2024";
+      el("site").value = "16";
+
+      function category(layer, p, actual) {
+        if (layer === "actual") return actual == null ? 2 : actual ? 0 : 1;
+        if (layer === "risk")
+          return p == null
+            ? 4
+            : p < 0.2
+              ? 0
+              : p < 0.35
+                ? 1
+                : p < threshold
+                  ? 2
+                  : 3;
+        if (p == null) return 5;
+        if (actual == null) return 4;
+        return actual ? (p >= threshold ? 0 : 1) : p >= threshold ? 2 : 3;
+      }
+      function row(table, items, focus) {
+        const tr = el(table).insertRow();
+        if (focus) tr.className = "focus";
+        for (const value of items) tr.insertCell().append(value);
+      }
+      function drawMap(model, year, code) {
+        const layer = selected("layer");
+        el("title").textContent =
+          el("layer").selectedOptions[0].text + " · " + year;
+        el("legend").replaceChildren();
+        for (const [label, color] of categories[layer]) {
+          const item = document.createElement("span"),
+            swatch = document.createElement("i");
+          swatch.style.backgroundColor = color;
+          item.append(swatch, label);
+          el("legend").append(item);
+        }
+        for (const s of db.sites) {
+          const y = s.seasons.find((r) => r.year === year);
+          const p = y.forecasts[model].probability;
+          const [label, color] =
+            categories[layer][category(layer, p, y.actual)];
+          const path = paths.get(s.code);
+          path.setAttribute("fill", color);
+          path.dataset.description =
+            s.name +
+            " · " +
+            (layer === "risk" && p != null ? pct(p * 100) : label);
+        }
+        el("outline").setAttribute("d", paths.get(code).getAttribute("d"));
+        el("inspect").textContent = paths.get(code).dataset.description;
+      }
+      function displaySite(model, year, site, region) {
+        const r = site.seasons.find((r) => r.year === year);
+        const f = r.forecasts[model];
+        el("name").textContent = site.name + " · " + year;
+        el("station").textContent =
+          region +
+          " · " +
+          site.station_name +
+          " à " +
+          fmt(site.distance_km) +
+          " km du site";
+        el("risk").textContent =
+          f.probability == null ? "—" : pct(f.probability * 100);
+        el("change").textContent = pct(r.change_pct);
+        el("outcome").textContent =
+          f.reason ||
+          categories.check[category("check", f.probability, r.actual)][0];
+        el("outcome").style.color =
+          f.reason || r.actual == null
+            ? "#42605e"
+            : f.probability >= threshold === Boolean(r.actual)
+              ? "#006557"
+              : "#99432e";
+        el("context").textContent =
+          "Température de mai " +
+          (r.temp_c == null ? "—" : fmt(r.temp_c) + " °C") +
+          " · Pluie du printemps " +
+          (r.rain_mm == null ? "—" : fmt(r.rain_mm) + " mm") +
+          " · Jours de gel " +
+          fmt(r.frost_days) +
+          " · Jours à 25 °C ou plus " +
+          fmt(r.hot_days) +
+          (f.train_n
+            ? " · " +
+              f.train_n +
+              " récoltes d’apprentissage jusqu’en " +
+              f.last_year +
+              "."
+            : "");
+      }
+      function nationalResults(model, year) {
+        const national = db.summary.national;
+        const score = national.methods[model];
+        const headline = document.createElement("b");
+        headline.textContent =
+          score.tp + " baisses repérées sur " + national.positives;
+        el("totals").replaceChildren(
+          headline,
+          "Sur " +
+            national.n +
+            " récoltes vérifiables en cinq ans, au seuil d’alerte de 50 %.",
+        );
+        el("stations").textContent =
+          "Sur cinq ans, les " +
+          national.n +
+          " récoltes vérifiables correspondent à " +
+          national.station_years +
+          " couples station et année. En donnant le même poids à chaque couple, le score de Brier atteint " +
+          fmt(score.station_brier, 4) +
+          " contre " +
+          fmt(national.methods.frequency.station_brier, 4) +
+          " pour la référence." +
+          (model === "full"
+            ? " Les quatre baisses repérées en 2024 reposent sur deux stations. Une autre alerte en Creuse reste invérifiable."
+            : "");
+        el("sample").textContent =
+          national.predicted +
+          " prévisions sur " +
+          national.total +
+          " cas · " +
+          national.n +
+          " vérifiables";
+        el("years").replaceChildren();
+        for (const y of db.years) {
+          const data = db.annual[y].national,
+            m = data.methods[model];
+          const button = document.createElement("button");
+          button.textContent = y;
+          button.onclick = () => {
+            el("year").value = y;
+            render();
+          };
+          row(
+            "years",
+            [
+              button,
+              data.n,
+              m.fn + " / " + data.positives,
+              m.fp,
+              fmt(m.brier, 4),
+              fmt(data.methods.frequency.brier, 4),
+            ],
+            year === y,
+          );
+        }
+        row("years", [
+          "Total",
+          national.n,
+          score.fn + " / " + national.positives,
+          score.fp,
+          fmt(score.brier, 4),
+          fmt(national.methods.frequency.brier, 4),
+        ]);
+        el("note").textContent = [2021, 2024]
+          .map((y) => {
+            const data = db.annual[y].national;
+            return (
+              "En " +
+              y +
+              ", le modèle manque " +
+              (data.methods[model].fn === data.positives
+                ? "les " + data.positives + " baisses observées."
+                : data.methods[model].fn +
+                  " des " +
+                  data.positives +
+                  " baisses.")
+            );
+          })
+          .join(" ");
+      }
+      function compare(model, site, region) {
+        const scope = selected("scope");
+        const group =
+          scope === "region"
+            ? db.regions[site.region]
+            : db.summary[scope] || db.subsets[scope];
+        el("group").textContent =
+          (scope === "region" ? region + " · " : "") +
+          (group.n
+            ? group.n +
+              " récoltes vérifiables · " +
+              group.positives +
+              " baisses"
+            : "Aucune récolte vérifiable dans cet échantillon.");
+        el("comparison").replaceChildren();
+        for (const key of Object.keys(names)) {
+          const m = group.methods[key];
+          if (m)
+            row(
+              "comparison",
+              [
+                names[key],
+                fmt(m.brier, 4),
+                ...["tp", "fn", "fp"].map((k) => (group.n ? m[k] : "—")),
+              ],
+              key === model,
+            );
+        }
+        el("limits").textContent =
+          "Les 30 sites pilotes ou les 96 départements définissent le périmètre d’apprentissage. La variante sans stations communes retire aussi toutes les stations de la région évaluée." +
+          (scope === "satellite"
+            ? " La trajectoire associe la météo aux indices Sentinel-2 du printemps. La dernière ligne combine à parts égales sa probabilité et celle du modèle météo sur 96 départements depuis 2014."
+            : "");
+      }
+      function render() {
+        const model = selected("model"),
+          year = Number(selected("year")),
+          code = selected("site");
+        const site = sites.get(code);
+        const region = db.geography.find((d) => d.code === code).regionName;
+        drawMap(model, year, code);
+        displaySite(model, year, site, region);
+        nationalResults(model, year);
+        compare(model, site, region);
+      }
+      for (const input of document.querySelectorAll("select"))
+        input.onchange = render;
+      render();
+    </script>
+  </body>
+</html>

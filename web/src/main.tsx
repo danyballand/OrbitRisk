@@ -153,7 +153,8 @@ function App() {
       view === "calendrier" ||
       view === "cultures" ||
       view === "adate" ||
-      view === "printemps"
+      view === "printemps" ||
+      view === "reseau"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")

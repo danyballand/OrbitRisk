@@ -23,6 +23,8 @@ tous les départements retenus.
   0,605 en mars à 0,638 en mai. Le modèle estime le risque à 21,9 %.
   Le rendement baisse finalement de 10,5 %.
 
+La [phase 36](COVERAGE.md) étend la météo aux 96 départements métropolitains depuis 2014 et mesure l’effet de cette extension sur les mêmes récoltes.
+
 ## Comment lire les résultats
 
 Une baisse désigne un rendement départemental par hectare inférieur d’au

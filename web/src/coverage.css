@@ -1,0 +1,324 @@
+.cvWorkspace .csControls {
+  grid-template-columns:
+    minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(95px, 0.55fr)
+    auto;
+}
+.cvBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(440px, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.cvLeft {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.cvMap {
+  position: relative;
+  flex: 1;
+}
+.cvBar {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--divider);
+  flex-wrap: wrap;
+}
+.cvBar h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cvBar svg {
+  color: var(--sea);
+  width: 18px;
+}
+.cvWorkspace h3 {
+  font-size: 15px;
+}
+.cvTimeline {
+  padding: 12px 16px;
+  font-size: 12px;
+}
+.cvTimeline .atLine {
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.cvTimeline .atLine span {
+  color: var(--faint);
+}
+.cvTimeline [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.phDialog .cvWorkspace .cvTimeline button {
+  display: grid;
+  min-width: 0;
+  padding: 8px 7px;
+  font-size: 11px;
+  background: #f2f6fb;
+  color: var(--faint);
+  justify-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+}
+.phDialog .cvWorkspace .cvTimeline button[aria-pressed="true"] {
+  background: #ebf9f4;
+  color: var(--sea);
+  border-color: #4da893;
+}
+.cvTimeline strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.cvTrack {
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: #dce4ef;
+  position: relative;
+}
+.cvTrack::after {
+  content: "";
+  position: absolute;
+  height: 9px;
+  top: -2px;
+  left: 50%;
+  border-left: 1px solid var(--faint);
+}
+.cvTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #178a7d;
+}
+.cvTrack i[data-alert="true"] {
+  background: #bd4020;
+}
+.cvRight {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  border-left: 1px solid var(--divider);
+  scrollbar-width: thin;
+}
+.cvRight section {
+  padding: 14px 18px;
+}
+.cvRight section + section {
+  border-top: 1px solid var(--divider);
+}
+.cvRight .atLine {
+  flex-wrap: wrap;
+}
+.cvLinks,
+.cvLinks a {
+  display: flex;
+  align-items: center;
+}
+.cvLinks {
+  gap: 10px;
+}
+.cvLinks a {
+  color: var(--sea);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cvLinks a:hover {
+  text-decoration: underline;
+}
+.cvLinks a svg {
+  width: 14px;
+  height: 14px;
+}
+.cvStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.cvStats > div {
+  display: grid;
+  gap: 3px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  background: #f2f6fb;
+  color: #365373;
+}
+.cvStats > div[data-alert="true"] {
+  background: #fff0df;
+  color: #904313;
+}
+.cvStats strong {
+  font-size: 21px;
+}
+.cvReading dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 8px 0;
+  text-align: center;
+  margin: 7px 0 0;
+  border-block: 1px solid var(--divider);
+  font-size: 12px;
+}
+.cvReading dl div + div {
+  border-left: 1px solid var(--divider);
+}
+.cvReading dl dt {
+  color: var(--faint);
+}
+.cvReading dl dd {
+  margin: 4px 0 0;
+  font-weight: 650;
+}
+.cvRight p.cvStation {
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cvRight summary {
+  margin-top: 9px;
+  cursor: pointer;
+  font-weight: 620;
+  font-size: 12px;
+  color: var(--sea);
+}
+.cvRight p.cvMissing {
+  background: #fff3e4;
+  color: #854313;
+  padding: 8px 11px;
+  border-radius: 6px;
+}
+.cvFilters {
+  display: flex;
+  gap: 6px;
+}
+.cvFilters select {
+  font-size: 12px;
+  padding: 6px;
+}
+.cvResults table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: right;
+  margin: 9px 0;
+}
+.cvResults th,
+.cvResults td {
+  padding: 6px;
+  border-bottom: 1px solid var(--divider);
+}
+.cvResults th {
+  text-align: inherit;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 650;
+  background: #f2f6fb;
+}
+.cvResults th:first-child {
+  text-align: left;
+}
+.cvResults tbody th {
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  font-weight: 550;
+}
+.cvResults tr[data-selected="true"] {
+  color: var(--sea);
+  background: #e9f8f2;
+  font-weight: 680;
+}
+.cvFinding {
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  line-height: 1.45;
+  font-size: 12px;
+  border-radius: 8px;
+  color: #854313;
+  background: #fff3e4;
+}
+.cvFinding[data-warning="false"] {
+  background: #ebf9f4;
+  color: #005c52;
+}
+@media (max-width: 930px), (max-height: 700px) {
+  .cvBody {
+    display: block;
+  }
+  .cvMap {
+    flex: none;
+    height: clamp(355px, 79vw, 565px);
+  }
+  .cvRight {
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--divider);
+  }
+}
+@media (max-width: 680px) {
+  .cvWorkspace .csControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cvRight section,
+  .cvWorkspace .csControls,
+  .cvBar,
+  .cvTimeline {
+    padding-inline: 11px;
+  }
+  .cvTimeline [role="group"] {
+    gap: 3px;
+  }
+  .cvTimeline strong {
+    font-size: 11px;
+  }
+  .phDialog .cvWorkspace .cvTimeline button {
+    padding: 7px 2px;
+  }
+  .cvBar .atSwitch {
+    flex: auto;
+  }
+  .cvBar .atSwitch button {
+    flex: 1;
+  }
+  .cvReading dl {
+    font-size: 11px;
+  }
+  .cvResults th,
+  .cvResults td {
+    padding: 6px 3px;
+  }
+  .cvResults table {
+    font-size: 11px;
+  }
+  .cvStats > div {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .cvStats strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 390px) {
+  .cvReading dl {
+    grid-template-columns: 1fr 1fr 1fr;
+    row-gap: 9px;
+  }
+  .cvReading dl div:nth-child(4) {
+    border: none;
+  }
+  .cvResults th {
+    font-size: 10px;
+  }
+  .cvFilters {
+    width: 100%;
+  }
+  .cvFilters select {
+    flex: auto;
+    font-size: 11px;
+  }
+}

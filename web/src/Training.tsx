@@ -31,6 +31,7 @@ import { Phenology } from "./Phenology";
 import { Fields } from "./Fields";
 import { Dated } from "./Dated";
 import { Spring } from "./Spring";
+import { Coverage } from "./Coverage";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -46,6 +47,7 @@ const modes = [
   ["cultures", "Cultures", "Sentinel-2 par culture"],
   ["adate", "À date", "Vigilance au 1er juillet"],
   ["printemps", "Printemps", "Prévision au 1er juillet"],
+  ["reseau", "Réseau", "Rendement viticole"],
 ] as const;
 
 function Choice<T extends string>({
@@ -530,12 +532,15 @@ export function Training({ token }: { token: string }) {
     cultures: Fields,
     adate: Dated,
     printemps: Spring,
+    reseau: Coverage,
   }[mode];
   const specialized = Analysis != null;
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
     if (replay || specialized) {
-      if (!params.has("crop") && mode !== "printemps") initial.crop = "wheat";
+      if (mode === "reseau") initial.crop = "wine";
+      else if (!params.has("crop") && mode !== "printemps")
+        initial.crop = "wheat";
       if (!params.has("target")) initial.target = "drop_10";
     }
     return initial;
@@ -545,7 +550,8 @@ export function Training({ token }: { token: string }) {
     () => departments.find((d) => d.code === params.get("zone"))?.code,
   );
   const code =
-    selected ?? (specialized && options.crop !== "wine" ? "28" : "33");
+    selected ??
+    (specialized && mode !== "reseau" && options.crop !== "wine" ? "28" : "33");
   const [result, store] = useState<Dataset | Report>();
   const [error, warn] = useState("");
   const [busy, downloading] = useState(false);
@@ -602,7 +608,13 @@ export function Training({ token }: { token: string }) {
             <button
               key={tab[0]}
               aria-pressed={mode === tab[0]}
-              onClick={() => changeMode(tab)}
+              onClick={() => {
+                if (tab[0] === "reseau") {
+                  select(code);
+                  set({ ...options, crop: "wine" });
+                }
+                changeMode(tab);
+              }}
             >
               {tab[1]}
             </button>

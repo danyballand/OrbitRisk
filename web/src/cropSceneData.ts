@@ -104,12 +104,14 @@ export async function archive(
     | "calendrier"
     | "cultures"
     | "adate"
-    | "printemps" = "parcelles",
+    | "printemps"
+    | "reseau" = "parcelles",
 ) {
   const endpoint = {
     cultures: "fields",
     adate: "dated",
     printemps: "spring",
+    reseau: "coverage",
   } as const;
   const url =
     view === "parcelles"
@@ -134,7 +136,10 @@ export async function archive(
   a.href = URL.createObjectURL(await response.blob());
   a.download =
     "orbitrisk-" +
-    (view === "cultures" || view === "adate" || view === "printemps"
+    (view === "cultures" ||
+    view === "adate" ||
+    view === "printemps" ||
+    view === "reseau"
       ? endpoint[view]
       : view) +
     "-" +
