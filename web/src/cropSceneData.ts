@@ -109,7 +109,8 @@ export async function archive(
     | "vignes"
     | "echeances"
     | "seuils"
-    | "calibration" = "parcelles",
+    | "calibration"
+    | "voisins" = "parcelles",
 ) {
   const endpoint = {
     cultures: "fields",
@@ -120,6 +121,7 @@ export async function archive(
     echeances: "wine-calendar",
     seuils: "wine-models",
     calibration: "wine-calibration",
+    voisins: "wine-local",
   } as const;
   const url =
     view === "parcelles"
@@ -151,10 +153,11 @@ export async function archive(
     view === "vignes" ||
     view === "echeances" ||
     view === "seuils" ||
-    view === "calibration"
+    view === "calibration" ||
+    view === "voisins"
       ? endpoint[view]
       : view) +
-    (view === "calibration" ? "" : "-" + data.crop) +
+    (view === "calibration" || view === "voisins" ? "" : "-" + data.crop) +
     "-" +
     data.version.slice(0, 10) +
     ".zip";

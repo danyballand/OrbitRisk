@@ -158,7 +158,8 @@ function App() {
       view === "vignes" ||
       view === "echeances" ||
       view === "seuils" ||
-      view === "calibration"
+      view === "calibration" ||
+      view === "voisins"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")

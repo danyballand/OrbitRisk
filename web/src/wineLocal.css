@@ -1,0 +1,305 @@
+.wlWorkspace {
+  --loss: #bc661f;
+  --tie: #9cabc0;
+}
+.wlWorkspace .csControls {
+  grid-template-columns:
+    minmax(0, 1.15fr) minmax(0, 1.7fr) 92px 108px minmax(128px, 0.9fr)
+    auto;
+}
+.wlWorkspace .fdBody {
+  grid-template-columns: minmax(0, 1.05fr) minmax(415px, 1fr);
+}
+.wlMethod {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 6px 18px;
+  font-size: 12px;
+  line-height: 1.45;
+  background: #f1f8f6;
+  color: var(--sea);
+  border-bottom: 1px solid var(--divider);
+}
+.wlMethod label {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  color: inherit;
+}
+.wlMethod select {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.wlPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 11px;
+}
+.wlEstimate {
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  align-items: start;
+  gap: 6px;
+  padding: 12px;
+  background: #f3f6ff;
+  color: #3553a4;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  --bar: var(--area);
+}
+.wlEstimate:nth-child(2) {
+  background: #edf8f5;
+  color: var(--sea);
+  --bar: var(--sea);
+}
+.wlEstimate strong,
+.wlMetric strong {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.wlEstimate > div,
+.wlTrend i {
+  display: block;
+  background: #dfe6f2;
+  height: 7px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.wlEstimate i,
+.wlTrend i span {
+  display: block;
+  background: var(--bar, var(--sea));
+  height: 100%;
+}
+.wlEstimate > span {
+  color: var(--faint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+.wlEstimate > span b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.wlEstimate [data-drop="true"] {
+  color: var(--heat);
+}
+.wlVerdict {
+  padding: 9px 11px;
+  background: #f4f7fb;
+  color: var(--faint);
+  border-radius: 7px;
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  line-height: 1.45;
+}
+.wlVerdict[data-result="Classement correct"] {
+  background: #edf8f5;
+  color: var(--sea);
+}
+.wlVerdict[data-result="Classement inversé"] {
+  background: var(--warm);
+  color: var(--heat);
+}
+.wlMeasures {
+  margin: 15px 0;
+}
+.wlMeasures table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.wlMeasures th:first-child {
+  width: 37%;
+}
+.wlMeasures td,
+.wlMeasures tbody th {
+  padding-block: 5px;
+}
+.wlMeasures small {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+  color: var(--faint);
+}
+.wlMeasures thead th:nth-child(2) {
+  color: #3553a4;
+  background: #f3f6ff;
+}
+.wlMeasures thead th:nth-child(3) {
+  color: var(--sea);
+  background: #edf8f5;
+}
+.wlWorkspace details {
+  margin-bottom: 13px;
+}
+.wlWorkspace details div + div {
+  margin-top: 10px;
+  border-top: 1px solid var(--divider);
+}
+.wlMetric {
+  margin: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  color: var(--sea);
+}
+.wlMetric > span {
+  display: grid;
+  gap: 4px;
+}
+.wlMetric b {
+  font-size: 15px;
+}
+.wlMetric span span {
+  color: var(--faint);
+}
+.wlOutcomes,
+.wlKey {
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.wlOutcomes {
+  height: 13px;
+}
+.wlKey {
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  color: var(--faint);
+  margin: 7px 0;
+}
+.wlKey span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wlKey span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.wlKey span:first-child::before,
+.wlOutcomes i:first-child {
+  background: var(--sea);
+}
+.wlKey span:nth-child(2)::before,
+.wlOutcomes i:nth-child(2) {
+  background: var(--tie);
+}
+.wlKey span:last-child::before,
+.wlOutcomes i:last-child {
+  background: var(--loss);
+}
+.wlScore tbody tr[data-selected="true"] {
+  background: #edf8f5;
+  color: var(--sea);
+  font-weight: 600;
+}
+.wlScore tbody th {
+  padding-block: 0;
+}
+.phDialog .wlWorkspace .wlScore tbody button {
+  padding: 8px 0;
+  font-size: 12px;
+  background: transparent;
+  color: var(--sea);
+  text-align: left;
+}
+.phDialog .wlWorkspace .wlScore tbody button:hover {
+  text-decoration: underline;
+}
+.phDialog .wlWorkspace .wlTrend button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 37px 63px minmax(0, 1fr) 54px;
+  gap: 6px;
+  padding: 7px 6px;
+  text-align: left;
+  font-size: 12px;
+  background: transparent;
+  color: var(--faint);
+}
+.wlTrend p + button {
+  margin-top: 7px;
+}
+.phDialog .wlWorkspace .wlTrend button[aria-pressed="true"],
+.phDialog .wlWorkspace .wlTrend button:hover {
+  background: #edf8f5;
+  color: var(--sea);
+}
+.wlTrend b:last-child {
+  text-align: right;
+}
+.wlTrend i {
+  height: 10px;
+  position: relative;
+}
+.wlTrend i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #35435c;
+}
+@media (max-width: 1020px) {
+  .wlWorkspace .csControls {
+    grid-template-columns: 1fr 1.35fr 0.9fr;
+    gap: 8px;
+  }
+  .wlMethod {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .wlWorkspace .csControls label:nth-child(2) {
+    grid-row: auto;
+  }
+  .wlWorkspace .csControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wlMethod {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .wlMethod label {
+    flex: 1 0 100%;
+  }
+  .wlMethod label select {
+    flex: 1;
+  }
+}
+@media (max-width: 530px) {
+  .wlPair {
+    gap: 6px;
+  }
+  .wlEstimate {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+  .wlEstimate strong,
+  .wlMetric strong {
+    font-size: 20px;
+  }
+  .wlKey,
+  .phDialog .wlWorkspace .wlTrend button,
+  .phDialog .wlWorkspace .wlScore tbody button {
+    font-size: 11px;
+  }
+  .wlMeasures small {
+    font-size: 10px;
+  }
+  .wlMeasures th:first-child {
+    width: 31%;
+  }
+}

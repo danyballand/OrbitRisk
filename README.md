@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare nearby vineyard forecasts](docs/WINE_LOCAL.md) across five harvest seasons. Test whether frost timing, local weather anomalies, soil water and satellite vegetation help identify which department is more exposed.
+
 [Compare local and wider vineyard risk](docs/WINE_CALIBRATION.md) with historical probability calibration. Separate errors in the expected share of declines each year from errors in ranking departments.
 
 [Test vineyard alert thresholds](docs/WINE_MODELS.md) across four forecasting methods. Map missed declines and false alarms, compare rankings within each year and inspect how weather and satellite measurements affect the predictions.

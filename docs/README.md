@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Nearby vineyard forecasts](WINE_LOCAL.md) evaluates local risk rankings, frost episodes and retrospective soil and satellite measurements on matched department pairs.
 - [Wine risk calibration](WINE_CALIBRATION.md) compares local weather forecasts with estimates from the rest of the network using only earlier, published harvests.
 - [Vineyard alerts and models](WINE_MODELS.md) evaluates four methods and 15 thresholds on matched harvests and maps the results by year.
 - [Four vineyard forecast dates](WINE_CALENDAR.md) compares matched harvests, training histories and updated vineyard footprints from May to August.

@@ -7,6 +7,9 @@ de 27,8 % à 45,3 % après correction. La part observée est de 63,7 %.
 Le score de Brier passe de 0,3584 à 0,2626. L’essentiel du gain vient
 de la réduction de l’erreur sur le niveau annuel.
 
+La [phase 41](WINE_LOCAL.md) examine la précision du classement entre
+départements proches, notamment après ajout des dates et durées du gel.
+
 [Ouvrir Entraînement → Calibration](http://127.0.0.1:8000/map/?view=calibration&crop=wine&zone=33&year=2025&month=7&model=calibrated).
 À gauche, le département choisi sert d’exemple. À droite, le bilan utilise
 les cas comparables du mois sélectionné. Choisir « 2025 uniquement », puis
