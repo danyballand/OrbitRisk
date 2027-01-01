@@ -35,7 +35,7 @@ export function PilotControls({
   year,
   children,
 }: Pick<PilotProps, "token" | "changeCrop" | "select" | "choose" | "code"> & {
-  view: "parcelles" | "saison" | "cultures";
+  view: "parcelles" | "saison" | "cultures" | "adate";
   data: { crop: Crop; version: string };
   choices: Crop[];
   site: Location;
@@ -46,6 +46,7 @@ export function PilotControls({
 }) {
   const [busy, downloading] = useState(false);
   const [error, warn] = useState("");
+  const labels = view === "adate" ? crops : parcelCrops;
   async function save() {
     warn("");
     downloading(true);
@@ -61,7 +62,7 @@ export function PilotControls({
     <>
       <div className="csControls">
         <label>
-          Culture
+          {view === "adate" ? "Récolte à vérifier" : "Culture"}
           <select
             aria-label="Culture"
             value={data.crop}
@@ -69,13 +70,15 @@ export function PilotControls({
           >
             {choices.map((c) => (
               <option key={c} value={c}>
-                {parcelCrops[c]}
+                {labels[c]}
               </option>
             ))}
           </select>
         </label>
         <label>
-          Département · zone pilote
+          {view === "adate"
+            ? "Département · site central"
+            : "Département · zone pilote"}
           <select
             aria-label="Département étudié"
             value={site.department}

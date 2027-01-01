@@ -124,7 +124,8 @@ export async function api<T>(
     | "signals"
     | "selection"
     | "phenology"
-    | "fields" = "world",
+    | "fields"
+    | "dated" = "world",
 ): Promise<T> {
   const res = await fetch("/v2/" + scope + "/" + path, {
     ...init,

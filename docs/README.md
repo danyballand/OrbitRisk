@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Forecasts with version cutoffs](DATED.md) replays July 1 from 2022 to 2025 using dated Sentinel-2 and SYNOP observations, with an independent check of crop rotation.
 - [Sentinel-2 by crop](FIELDS.md) compares whole sites and annual parcel masks on identical dates for five crops, with georeferenced imagery and an offline report.
 - [Crop calendars and early warnings](PHENOLOGY.md) evaluates thermal time, vegetation trajectories and three surveillance budgets from 2019 to 2025.
 - [Yield model selection](SELECTION.md) compares historical selection, abstention and first alerts on held-out regions.

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitRisk · Le 1er juillet, que savait-on ?</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f5;
+        color: #172e40;
+        font:
+          16px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1140px, 94%);
+        margin: 26px auto;
+      }
+      header,
+      .bar,
+      .controls,
+      .label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header {
+        color: #006c5f;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      header b {
+        font-size: 21px;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 43px);
+        letter-spacing: -0.04em;
+        margin: 28px 0 4px;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      p {
+        margin: 8px 0;
+        color: #435c71;
+      }
+      section {
+        margin: 19px 0;
+        padding: 24px;
+        border: 1px solid #d6e0e5;
+        border-radius: 16px;
+        background: white;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 550;
+        color: #465b6f;
+      }
+      select {
+        max-width: 100%;
+        padding: 8px 26px 8px 10px;
+        background: white;
+        border-radius: 7px;
+        border: 1px solid #aebfca;
+        font-size: 15px;
+        color: #143048;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid #dbe4e9;
+        padding: 11px;
+      }
+      th {
+        font-size: 13px;
+        color: #3a5368;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      button {
+        color: #00695c;
+        border: none;
+        font: inherit;
+        font-weight: 600;
+        background: none;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 0;
+      }
+      tr.current {
+        background: #e5f4f0;
+      }
+      small,
+      footer,
+      .muted {
+        color: #486377;
+        font-size: 14px;
+      }
+      #callout {
+        border-left: 3px solid #018577;
+        padding-left: 13px;
+        margin: 12px 0;
+      }
+      #detail {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 24px;
+        margin-top: 22px;
+      }
+      #tiles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 6px;
+        image-rendering: pixelated;
+      }
+      figcaption {
+        font-size: 13px;
+        text-align: center;
+        color: #41596c;
+      }
+      #verdict {
+        margin-top: 0;
+        font-size: 17px;
+        font-weight: 650;
+        color: #006c5f;
+      }
+      #actual {
+        border-top: 1px solid #dbe4e9;
+        margin-top: 14px;
+        padding-top: 12px;
+      }
+      #dates {
+        font-size: 14px;
+      }
+      td span {
+        display: none;
+      }
+      footer {
+        margin-bottom: 26px;
+      }
+      @media (max-width: 850px) {
+        section {
+          padding: 16px;
+        }
+        #detail {
+          grid-template-columns: 1fr;
+        }
+        table,
+        tbody,
+        td,
+        th,
+        tr {
+          display: block;
+        }
+        tr {
+          padding: 12px;
+          border: 1px solid #dae4e9;
+          border-radius: 10px;
+          margin-bottom: 8px;
+        }
+        td {
+          display: flex;
+          justify-content: space-between;
+          gap: 15px;
+        }
+        th,
+        td {
+          border: none;
+          padding: 3px 0;
+        }
+        td span {
+          display: inline;
+          color: #456075;
+          text-align: left;
+        }
+        th {
+          font-size: 16px;
+        }
+        thead {
+          display: none;
+        }
+        label,
+        .controls {
+          width: 100%;
+          min-width: 0;
+        }
+        #detail > * {
+          min-width: 0;
+        }
+        figcaption {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>OrbitRisk</b
+        ><span>France métropolitaine · 30 départements · 90 zones</span>
+      </header>
+      <h1>Le 1er juillet, que savait-on déjà ?</h1>
+      <p>
+        À partir des températures et des images de mai, une règle de vigilance
+        repère les territoires à surveiller. Les rendements publiés ensuite
+        permettent de vérifier si la récolte a baissé d’au moins 10 % par
+        rapport aux cinq années précédentes.
+      </p>
+      <section>
+        <div class="bar">
+          <h2>Une ou trois zones par département</h2>
+          <label
+            >Bilan des campagnes<select id="scope">
+              <option value="all">2022–2025</option>
+              <option>2022</option>
+              <option>2023</option>
+              <option>2024</option>
+              <option>2025</option>
+            </select></label
+          >
+        </div>
+        <p id="coverage"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Culture</th>
+              <th>Cas évalués</th>
+              <th>Baisses</th>
+              <th>Météo seule</th>
+              <th>+ 1 zone</th>
+              <th>+ 3 zones</th>
+              <th>Fausses alertes · 3 zones</th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p class="muted">
+          Les colonnes météo et satellite donnent les nombres de baisses
+          repérées sur les mêmes récoltes. Un tiret indique qu’aucune récolte
+          n’est évaluable. Le signal est territorial et commun à toutes les
+          cultures.
+        </p>
+        <p id="callout"></p>
+        <p id="model" class="muted"></p>
+      </section>
+      <section>
+        <div class="bar">
+          <h2>Revoir un territoire</h2>
+          <div class="controls">
+            <label>Culture évaluée<select id="crop"></select></label>
+            <label>Centre de la zone pilote<select id="site"></select></label>
+            <label
+              >Année du cas<select id="year">
+                <option>2022</option>
+                <option>2023</option>
+                <option>2024</option>
+                <option selected>2025</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div id="detail">
+          <div>
+            <div id="tiles"></div>
+            <p id="dates"></p>
+          </div>
+          <div>
+            <p id="verdict"></p>
+            <p id="weather"></p>
+            <p id="signal"></p>
+            <p id="proba"></p>
+            <p id="actual"></p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Que reste-t-il des cultures déclarées deux ans plus tôt ?</h2>
+        <p id="rotation"></p>
+        <small
+          >Ce diagnostic rétrospectif utilise les déclarations de 2020 à 2025
+          pour les quatre comparaisons. Les versions du registre parcellaire
+          n’étant pas certifiées à chaque échéance, elles sont exclues des
+          prévisions.</small
+        >
+      </section>
+      <footer>
+        Les trois carrés de 2,56 km de côté doivent chacun présenter au moins 60
+        % de couverture et 25 cellules claires le même jour. Les éditions des
+        images, les relevés météo et les exemples d’apprentissage doivent être
+        datés avant le 1er juillet. Les versions disponibles aujourd’hui ne
+        reconstituent pas toutes les publications historiques. Les dates de
+        récolte locales ne sont pas garanties.<br />Copernicus Sentinel modifié
+        · Météo-France SYNOP · NOAA ISD · Douanes · Agreste · IGN / ASP
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __REPLAY_DATA__
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const { examples, crops } = JSON.parse(el("data").textContent);
+      const nf = (v, d = 1) =>
+        v == null
+          ? "—"
+          : v.toLocaleString("fr-FR", {
+              minimumFractionDigits: d,
+              maximumFractionDigits: d,
+            });
+      const sign = (v, d = 1) => (v > 0 ? "+" : "") + nf(v, d);
+      const day = (v) => (v ? v.split("-").reverse().join("/") : "inconnue");
+      for (const [k, x] of Object.entries(crops))
+        el("crop").add(new Option(x.label, k));
+      for (const r of examples
+        .filter((r) => r.year === 2025)
+        .sort((a, b) => a.code.localeCompare(b.code)))
+        el("site").add(new Option(r.code + " · " + r.name, r.code));
+      el("site").value = "33";
+      const heads = [...document.querySelectorAll("thead th")].slice(1);
+      function draw() {
+        const key = el("crop").value,
+          scope = el("scope").value,
+          y = Number(el("year").value),
+          code = el("site").value;
+        const c = crops[key],
+          sum = c.stats[scope];
+        el("coverage").textContent =
+          "Les données permettent de calculer un signal dans " +
+          sum.eligible +
+          " cas sur " +
+          sum.total +
+          ". Les autres restent sans décision.";
+        el("results").innerHTML = Object.entries(crops)
+          .map(([k, row]) => {
+            const s = row.stats[scope],
+              a = s.methods;
+            return (
+              '<tr class="' +
+              (k === key ? "current" : "") +
+              '"><th scope="row"><button data-crop="' +
+              k +
+              '" aria-pressed="' +
+              (k === key) +
+              '">' +
+              row.label +
+              "</button></th>" +
+              [s.n, s.positives, a.hot.tp, a.single.tp, a.multi.tp, a.multi.fp]
+                .map(
+                  (v, i) =>
+                    "<td><span>" +
+                    heads[i].textContent +
+                    "</span>" +
+                    (s.n || !i ? v : "—") +
+                    "</td>",
+                )
+                .join("") +
+              "</tr>"
+            );
+          })
+          .join("");
+        const same = c.overlap.filter(
+          (r) => scope === "all" || String(r.year) === scope,
+        );
+        const alerts = (k) => {
+          const tp = same.filter((r) => r[k] && r.actual).length;
+          const fp = same.filter((r) => r[k] && !r.actual).length;
+          return (
+            tp +
+            (tp > 1 ? " détections et " : " détection et ") +
+            fp +
+            (fp > 1 ? " fausses alertes" : " fausse alerte")
+          );
+        };
+        el("callout").textContent =
+          c.label +
+          " · " +
+          (same.length
+            ? "Sur " +
+              same.length +
+              (same.length > 1
+                ? " récoltes également testées"
+                : " récolte également testée") +
+              " en phase 33, la règle à trois zones donne " +
+              alerts("multi") +
+              ". Le modèle rétrospectif sur parcelles donnait " +
+              alerts("retrospective_crop") +
+              " au seuil de 50 %. Les méthodes et les sources ont changé."
+            : "Aucun cas commun avec la phase 33 sur cette sélection.");
+        const b = sum.brier;
+        el("model").textContent = sum.model_n
+          ? "Vigne · Sur " +
+            sum.model_n +
+            " récoltes, l’erreur de probabilité (score de Brier) vaut " +
+            nf(b.single, 4) +
+            " avec une zone, " +
+            nf(b.multi, 4) +
+            " avec trois zones et " +
+            nf(b.frequency, 4) +
+            " avec la fréquence historique. Une valeur plus faible indique une erreur plus faible."
+          : "Aucune probabilité supervisée évaluable sur cette sélection.";
+        const r = examples.find((r) => r.code === code && r.year === y),
+          o = c.outcomes.find((r) => r.department === code && r.year === y);
+        el("tiles").innerHTML = (r.images || [])
+          .map(
+            (src, i) =>
+              '<figure><img alt="NDVI de la zone ' +
+              (i + 1) +
+              '" src="data:image/png;base64,' +
+              src +
+              '"><figcaption>' +
+              ["Centre", "Zone 2", "Zone 3"][i] +
+              "</figcaption></figure>",
+          )
+          .join("");
+        el("dates").textContent =
+          (r.images
+            ? "NDVI du " +
+              day(r.date) +
+              ", première date commune exploitable. Le vert foncé indique un indice élevé, le gris un pixel invalide. "
+            : "") +
+          r.dates
+            .map(
+              (a) =>
+                day(a.date) +
+                " · version du " +
+                day(a.available) +
+                " · " +
+                (a.paired ? "retenue." : a.reason),
+            )
+            .join(" ");
+        el("verdict").textContent =
+          "1er juillet " +
+          y +
+          " · " +
+          (r.signal
+            ? r.signal.multi.alert
+              ? "Vigilance sur trois zones"
+              : "Pas d’alerte sur trois zones"
+            : "Sans décision");
+        el("weather").textContent =
+          "Station " +
+          r.weather.station_name +
+          " à " +
+          nf(r.weather.distance_km) +
+          " km. Température moyenne de mai " +
+          nf(r.weather.temp_c) +
+          " °C.";
+        el("signal").textContent = r.signal
+          ? "Écarts à la médiane des mois de mai de " +
+            r.history.join(", ") +
+            " · " +
+            sign(r.signal.temp_delta) +
+            " °C, NDVI " +
+            sign(r.signal.multi.ndvi_delta, 3) +
+            ", NDMI " +
+            sign(r.signal.multi.ndmi_delta, 3) +
+            ". Deux seuils atteints déclenchent la vigilance (+1 °C, −0,05 en NDVI, −0,05 en NDMI)."
+          : r.reason;
+        el("proba").textContent =
+          o.p_multi != null
+            ? "Risque modélisé pour la vigne · " +
+              nf(100 * o.p_single) +
+              " % avec une zone et " +
+              nf(100 * o.p_multi) +
+              " % avec trois zones."
+            : r.signal
+              ? o.model_reason
+              : "";
+        el("actual").textContent =
+          c.label +
+          " · Résultat connu après coup · " +
+          (o.actual == null
+            ? "Rendement ou référence manquante."
+            : sign(o.change_pct) +
+              " % par rapport aux cinq récoltes précédentes.");
+        el("rotation").textContent =
+          c.label +
+          " · Sur l’ensemble des quatre campagnes, " +
+          nf(c.retained * 100) +
+          " % des cellules de l’ancien registre étaient encore consacrées à la même culture deux ans plus tard.";
+      }
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "scope" && e.target.value !== "all")
+          el("year").value = e.target.value;
+        draw();
+      });
+      el("results").addEventListener("click", (e) => {
+        if (e.target.dataset.crop) {
+          el("crop").value = e.target.dataset.crop;
+          draw();
+        }
+      });
+      draw();
+    </script>
+  </body>
+</html>

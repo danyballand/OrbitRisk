@@ -6,6 +6,10 @@ alertes dans les deux cas.** Les 7 détections concernent toutes 2022.
 En 2025, les deux modèles manquent les 5 baisses observées. Ce pilote
 ne justifie donc pas encore de déclencher des alertes opérationnelles.
 
+La [phase 34](DATED.md) vérifie les dates des versions, passe à trois
+zones par département et rejoue le 1er juillet. Elle mesure aussi la
+part des anciennes parcelles qui portent encore la même culture deux ans après.
+
 Dans **Entraînement → Cultures**, ouvrir [le blé à Villars en mai 2025](http://127.0.0.1:8000/map/?view=cultures&crop=wheat&zone=28&year=2025&month=5).
 Changer de quinzaine pour comparer deux images ou choisir NDMI pour examiner
 l’indice d’humidité. Le menu du bilan permet d’isoler une région, une

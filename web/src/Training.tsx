@@ -29,6 +29,7 @@ import { Signals } from "./Signals";
 import { ModelSelection } from "./ModelSelection";
 import { Phenology } from "./Phenology";
 import { Fields } from "./Fields";
+import { Dated } from "./Dated";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -42,6 +43,7 @@ const modes = [
   ["selection", "Sélection", "Sélection rétrospective des modèles"],
   ["calendrier", "Calendrier", "Végétation et alertes"],
   ["cultures", "Cultures", "Sentinel-2 par culture"],
+  ["adate", "À date", "Vigilance au 1er juillet"],
 ] as const;
 
 function Choice<T extends string>({
@@ -524,6 +526,7 @@ export function Training({ token }: { token: string }) {
     selection: ModelSelection,
     calendrier: Phenology,
     cultures: Fields,
+    adate: Dated,
   }[mode];
   const specialized = Analysis != null;
   const [options, set] = useState<Options>(() => {

@@ -16,6 +16,10 @@
 .trHarvest {
   margin: 12px 0 4px;
 }
+.phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+  white-space: nowrap;
+  padding-inline: 12px;
+}
 @media (min-width: 761px) and (max-width: 1150px) {
   .trWorkspace .fcNav > span {
     display: none;

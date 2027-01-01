@@ -1,0 +1,121 @@
+{
+  "2009": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:18 GMT",
+    "published": "2014-03-28",
+    "sha256": "69a9f6493be00ddfda75832609b8ade80fdce5d1f98f03e73edbff26137a64d1",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2009-stats-recolte.xls"
+  },
+  "2010": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:18 GMT",
+    "published": "2014-03-28",
+    "sha256": "35648824027b8cae033013bef025fcf1a6bb70b2c55bcacc6505a92366173161",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2010-stats-recolte.xls"
+  },
+  "2011": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:19 GMT",
+    "published": "2014-03-28",
+    "sha256": "21e5314b0736d10d21a4196f9219cb9fce49407e9e1204c6ea7d52e5be13ff88",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2011-stats-recolte.xls"
+  },
+  "2012": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:19 GMT",
+    "published": "2014-03-28",
+    "sha256": "25cf894ad5f0a3461fd7762dd5178a754d8d1424ef1384bfbf05383518b33b83",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2012-stats-recolte.xls"
+  },
+  "2013": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:22 GMT",
+    "published": "2014-05-21",
+    "sha256": "38f05e3386cb48deced9fd40d476103b9956d0324727ba5a6c1d143d92d04ffa",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2013-stats-recolte.xls"
+  },
+  "2014": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:37 GMT",
+    "published": "2015-05-05",
+    "sha256": "cbd10582490c661cd9e9811d6550207599a82de8f039adac6a2c8fac4a813d1a",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2014-stats-recolte.xls"
+  },
+  "2015": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:48:55 GMT",
+    "published": "2016-05-12",
+    "sha256": "ab34f67d56f8e7557179c712112769c47a5334dab56f7572bf4b4fe0cd207679",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2015-stats-recolte.xls"
+  },
+  "2016": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:49:16 GMT",
+    "published": "2017-04-11",
+    "sha256": "9c249732edf95d446f06b88f7cc078e55045c8f9f2e9ed8919e3ed5484828f41",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2016-stats-recolte.xls"
+  },
+  "2017": {
+    "available": "2019-03-28",
+    "last_modified": "Thu, 28 Mar 2019 18:49:45 GMT",
+    "published": "2018-06-14",
+    "sha256": "d654037f462be3264d4bf6d8bf71a8c736e6d4ee0e103398fd313fe0183e52f0",
+    "url": "https://www.douane.gouv.fr/sites/default/files/openData/files/2017-releve-par-departement-de-la-production-des-vins.xls"
+  },
+  "2018": {
+    "available": "2019-06-13",
+    "last_modified": "Thu, 13 Jun 2019 13:55:51 GMT",
+    "published": "2019-02-22",
+    "sha256": "0b19619c8681a079e205eaa16ac2785a50b57eaf33f3e5fbd134274241aa8cc3",
+    "url": "https://www.douane.gouv.fr/sites/default/files/uploads/files/2019-06/2018-releve-par-departement-de-la-production-des-vins.xls"
+  },
+  "2019": {
+    "available": "2020-03-10",
+    "last_modified": "Tue, 10 Mar 2020 09:37:36 GMT",
+    "published": "2020-03-10",
+    "sha256": "3412dc2d010173af64ef9a6dbd10355cf4a97b85571fb49b1f6bbeaf68077e06",
+    "url": "https://www.douane.gouv.fr/sites/default/files/uploads/files/2020-03/2019%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins.xlsx"
+  },
+  "2020": {
+    "available": "2022-02-21",
+    "last_modified": "Mon, 21 Feb 2022 11:17:55 GMT",
+    "published": "2021-03-19",
+    "sha256": "6b4ea985c845a42eb6f065ffefe6f26bbf8c7b5e657a3ec76aa11793b94f4057",
+    "url": "https://www.douane.gouv.fr/sites/default/files/2022-02/21/2020%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins%20rectifi%C3%A9.xls"
+  },
+  "2021": {
+    "available": "2024-05-10",
+    "last_modified": "Fri, 10 May 2024 09:15:04 GMT",
+    "published": "2022-02-28",
+    "sha256": "951085463622a947d121c0c6d890b59487b2e5357bf904720a90dc138d7dd71e",
+    "url": "https://www.douane.gouv.fr/sites/default/files/2024-05/10/2021%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins%20d%C3%A9pt%2032%20rectifi%C3%A9.xlsx"
+  },
+  "2022": {
+    "available": "2024-05-10",
+    "last_modified": "Fri, 10 May 2024 09:09:48 GMT",
+    "published": "2023-03-03",
+    "sha256": "7611adcfa07a201623ceb16b5abcf629dfa891a66678df75d592135670e71a4e",
+    "url": "https://www.douane.gouv.fr/sites/default/files/2024-05/10/2022%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins%20d%C3%A9pt%2032%20rectifi%C3%A9.xlsx"
+  },
+  "2023": {
+    "available": "2024-07-08",
+    "last_modified": "Mon, 08 Jul 2024 08:12:49 GMT",
+    "published": "2024-03-22",
+    "sha256": "a88a9fc13cc052c811c0532554fdc4257022334952146d448e58ef954e5be183",
+    "url": "https://www.douane.gouv.fr/sites/default/files/2024-07/08/2023%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins%20OPENDATA%20rectifi%C3%A9%20au%2008-07-2024.xlsx"
+  },
+  "2024": {
+    "available": "2025-05-25",
+    "last_modified": "Sun, 25 May 2025 14:12:59 GMT",
+    "published": "2025-05-25",
+    "sha256": "3a2123796cdfff28053bad71443c35c89ba8d1f375d7c0143d8f844c23b50291",
+    "url": "https://www.douane.gouv.fr/sites/default/files/2025-05/25/2024%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins%20OPENDATA.xlsx"
+  },
+  "2025": {
+    "available": "2026-06-22",
+    "last_modified": "Mon, 22 Jun 2026 15:01:40 GMT",
+    "published": "2026-06-22",
+    "sha256": "56f08cf9000d439edad91a6a72442d6865002f2719c19bff2b093fe9b0f3d3b5",
+    "url": "https://www.douane.gouv.fr/sites/default/files/2026-06/22/2025%20-%20Relev%C3%A9%20par%20d%C3%A9partement%20de%20la%20production%20des%20vins%20OPENDATA.xlsx"
+  }
+}
