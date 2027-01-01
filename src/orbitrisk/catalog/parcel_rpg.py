@@ -88,10 +88,11 @@ def _page(raw: bytes) -> tuple[list[Data], int]:
     return features, matched
 
 
-def fetch(lon: float, lat: float, year: int) -> Data:
+def fetch(lon: float, lat: float, year: int, *, include_early: bool = False) -> Data:
     """Read a 4.1 km square, returning whole polygons for downstream rasterization."""
-    if type(year) is not int or not 2018 <= year <= 2025:
-        raise ValueError("Millésime RPG hors de la période 2018–2025.")
+    first = 2016 if include_early else 2018
+    if type(year) is not int or not first <= year <= 2025:
+        raise ValueError(f"Millésime RPG hors de la période {first}–2025.")
     if not (-6 <= lon <= 10 and 41 <= lat <= 52):
         raise ValueError("Centre RPG hors de France métropolitaine.")
     x, y = map(round, PROJECT.transform(lon, lat))

@@ -89,7 +89,7 @@ def _fit(
     ):
         raise ValueError("Région ou campagne de test incompatible.")
     if any(not r["available"] or r["available"] >= cutoff.isoformat() for r in train + test):
-        raise ValueError("Édition indisponible avant le 1er juillet.")
+        raise ValueError("Édition indisponible avant l’échéance.")
     years = sorted({r["year"] for r in train})
     last = max(years, default=None)
     audit: Data = dict(

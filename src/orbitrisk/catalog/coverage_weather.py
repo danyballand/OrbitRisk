@@ -82,7 +82,12 @@ EDITIONS = {
 def _read(year: int, month: int, *, fetch: bool = False) -> tuple[bytes, Data]:
     if year >= 2018:
         return spring._read(year, month, fetch=fetch)
-    edition, digest = EDITIONS[year, month]
+    return _read_pinned(year, month, *EDITIONS[year, month], fetch=fetch)
+
+
+def _read_pinned(
+    year: int, month: int, edition: str, digest: str, *, fetch: bool
+) -> tuple[bytes, Data]:
     modified = datetime.fromisoformat(edition)
     last = datetime(year, month, monthrange(year, month)[1], 21, tzinfo=UTC)
     if modified < last:

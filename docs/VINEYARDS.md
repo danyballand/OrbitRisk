@@ -7,6 +7,8 @@ regarde tout le carré en repère une. Dans une seconde comparaison, sur
 pas mieux que les relevés bruts. Ces essais ne justifient pas une alerte
 automatique.
 
+La [phase 38](WINE_CALENDAR.md) élargit la surface étudiée, actualise le découpage et compare quatre dates de prévision, de mai à août.
+
 Dans **Entraînement → Vignes**, choisir un département et une année.
 L’onglet Météo fonctionne pour les 96 départements métropolitains.
 Dix sites offrent aussi des images appariées. La prévision porte toujours

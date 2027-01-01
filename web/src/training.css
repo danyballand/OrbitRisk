@@ -18,12 +18,12 @@
 }
 .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
   white-space: nowrap;
-  padding-inline: 8px;
+  padding-inline: 6px;
 }
 .trWorkspace .fcNav .atSwitch {
   flex-shrink: 0;
 }
-@media (min-width: 981px) and (max-width: 1190px) {
+@media (min-width: 981px) and (max-width: 1260px) {
   .trWorkspace .fcNav > span {
     display: none;
   }

@@ -181,8 +181,23 @@ def test_spring_slots_are_explicit_and_require_the_last_of_four_assets(sample, m
     assert dates.evidence(item, month=month)["available"] is None
 
 
-@pytest.mark.parametrize("month", [2, 6, 8, 5.0, True])
-def test_evidence_rejects_non_spring_months_and_untyped_values(sample, month):
+def test_june_is_opt_in_and_still_requires_matching_asset_dates(sample):
+    item, record, path = _for_month(sample, 6)
+    with pytest.raises(ValueError, match="mois"):
+        dates.evidence(item, month=5)
+    with pytest.raises(ValueError, match="mois"):
+        dates.evidence(sample[0], month=6)
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="antérieure"):
+        dates.evidence(item, month=6)
+    for asset in record["assets"].values():
+        asset["last_modified"] = "Fri, 20 Jun 2025 16:00:00 GMT"
+    path.write_text(json.dumps(record))
+    assert dates.evidence(item, month=6)["available"] == "2025-06-20"
+
+
+@pytest.mark.parametrize("month", [2, 7, 8, 5.0, True])
+def test_evidence_rejects_months_outside_march_to_june_and_untyped_values(sample, month):
     item, _, _ = sample
     with pytest.raises(ValueError, match="mars"):
         dates.evidence(item, month=month)

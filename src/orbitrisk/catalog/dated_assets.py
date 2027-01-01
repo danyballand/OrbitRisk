@@ -39,8 +39,8 @@ def _instant(value: str) -> datetime:
 
 
 def _urls(item: Data, *, month: int = 5) -> dict[str, str]:
-    if type(month) is not int or month not in (3, 4, 5):
-        raise ValueError("Mois de campagne hors de la période mars–mai.")
+    if type(month) is not int or month not in (3, 4, 5, 6):
+        raise ValueError("Mois de campagne hors de la période mars–juin.")
     try:
         day = parcel_imagery._check(item, season=True)
     except (AttributeError, IndexError, KeyError, TypeError) as exc:

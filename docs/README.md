@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Four vineyard forecast dates](WINE_CALENDAR.md) compares matched harvests, training histories and updated vineyard footprints from May to August.
 - [Vineyards and local spring anomalies](VINEYARDS.md) compares historical vineyard footprints with full Sentinel-2 windows and checks local weather departures against past harvests.
 - [Metropolitan weather network](COVERAGE.md) tests vineyard yield forecasts on 289 harvests and checks the effect of departments sharing weather stations.
 - [Spring weather and satellite trajectories](SPRING.md) compares July forecasts for vineyard yield declines with historical frequencies on matched harvests.

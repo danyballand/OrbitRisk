@@ -33,6 +33,7 @@ import { Dated } from "./Dated";
 import { Spring } from "./Spring";
 import { Coverage } from "./Coverage";
 import { Vineyards } from "./Vineyards";
+import { WineCalendar } from "./WineCalendar";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -50,7 +51,11 @@ const modes = [
   ["printemps", "Printemps", "Prévision au 1er juillet"],
   ["reseau", "Réseau", "Rendement viticole"],
   ["vignes", "Vignes", "Parcelles et météo"],
+  ["echeances", "Échéances", "Prévisions viticoles"],
 ] as const;
+
+const wineView = (mode: string) =>
+  mode === "reseau" || mode === "vignes" || mode === "echeances";
 
 function Choice<T extends string>({
   label,
@@ -536,9 +541,10 @@ export function Training({ token }: { token: string }) {
     printemps: Spring,
     reseau: Coverage,
     vignes: Vineyards,
+    echeances: WineCalendar,
   }[mode];
   const specialized = Analysis != null;
-  const wineOnly = mode === "reseau" || mode === "vignes";
+  const wineOnly = wineView(mode);
   const [options, set] = useState<Options>(() => {
     const initial = defaults();
     if (replay || specialized) {
@@ -613,7 +619,7 @@ export function Training({ token }: { token: string }) {
               key={tab[0]}
               aria-pressed={mode === tab[0]}
               onClick={() => {
-                if (tab[0] === "reseau" || tab[0] === "vignes") {
+                if (wineView(tab[0])) {
                   select(code);
                   set({ ...options, crop: "wine" });
                 }

@@ -155,7 +155,8 @@ function App() {
       view === "adate" ||
       view === "printemps" ||
       view === "reseau" ||
-      view === "vignes"
+      view === "vignes" ||
+      view === "echeances"
     )
       return "entrainement";
     if (view === "atlas" || view === "recoltes" || view === "entrainement")

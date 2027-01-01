@@ -61,11 +61,22 @@ def folder(code: str, year: int, pos: int) -> Path:
     return ROOT / f"{code}-{year}-{dx}-{dy}"
 
 
-def collect(code: str, year: int, grid: Data, half: int, item: Data) -> None:
+def collect(
+    code: str,
+    year: int,
+    grid: Data,
+    half: int,
+    item: Data,
+    *,
+    month: int = 5,
+    positions: tuple[int, ...] = (1, 2),
+) -> None:
     for pos, w in enumerate(windows(code, grid)[1:], 1):
+        if pos not in positions:
+            continue
         dest = folder(code, year, pos)
         dest.mkdir(parents=True, exist_ok=True)
-        path = dest / f"5-{half}.npz"
+        path = dest / f"{month}-{half}.npz"
         if season_collect._cached(path, item, w):
             continue
         if not season_collect.covers(item, w):
@@ -78,7 +89,7 @@ def collect(code: str, year: int, grid: Data, half: int, item: Data) -> None:
         with NamedTemporaryFile(dir=dest, delete=False) as tmp:
             np.savez_compressed(tmp, metadata=json.dumps(scene, allow_nan=False), **arrays)
         Path(tmp.name).replace(path)
-        print(code, year, half, pos, item["id"], flush=True)
+        print(code, year, month, half, pos, item["id"], flush=True)
 
 
 def main() -> None:

@@ -174,7 +174,7 @@ def _spell(dates: list[str]) -> int:
     return longest
 
 
-def _month(series: Series, year: int, month: int) -> Data:
+def _month(series: Series, year: int, month: int, *, last_month: int = 5) -> Data:
     start = datetime(year, month, 1, tzinfo=UTC)
     days = monthrange(year, month)[1]
     temperatures = {}
@@ -198,9 +198,8 @@ def _month(series: Series, year: int, month: int) -> Data:
     )
     frost = sorted({d.date().isoformat() for d, v in temperatures.items() if v < 0})
     hot = sorted({d.date().isoformat() for d, v in temperatures.items() if v >= HOT_C})
-    # The 00:00 rain report of the next month closes each month except May.
-    # No June edition or measurement before March is used.
-    rain = _rain(series, start, days * 8 - int(month == 5))
+    # The final month ends at 21 UTC. Earlier months include the next 00 UTC report.
+    rain = _rain(series, start, days * 8 - int(month == last_month))
     return dict(
         year=year,
         month=month,
@@ -218,9 +217,9 @@ def _month(series: Series, year: int, month: int) -> Data:
     )
 
 
-def _season(months: list[Data]) -> Data:
-    if [m["month"] for m in months] != list(MONTHS) or len({m["year"] for m in months}) != 1:
-        raise ValueError("Il faut mars, avril et mai de la même année.")
+def _season(months: list[Data], *, expected: tuple[int, ...] = MONTHS) -> Data:
+    if [m["month"] for m in months] != list(expected) or len({m["year"] for m in months}) != 1:
+        raise ValueError("Les mois attendus doivent être ordonnés et appartenir à la même année.")
     rain_ok = all(m["rain_mm"] is not None for m in months)
     temp_ok = all(m["temp_c"] is not None for m in months)
     valid = sum(m["rain_valid"] for m in months)
