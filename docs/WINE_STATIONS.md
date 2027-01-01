@@ -1,5 +1,8 @@
 # Phase 43 — Que change la distance à la station météo ?
 
+La [phase 44](WINE_RISKS.md) étend les prévisions datées aux séquences
+sèches, aux fortes chaleurs et aux pluies intenses sur le réseau métropolitain.
+
 [Explorer le gel du 7 avril 2021 en Gironde](http://127.0.0.1:8000/map/?view=stations&crop=wine&zone=33&year=2021&position=0&variant=dense&episode=2021-04-07)
 dans **Entraînement → Gel → Stations et images**. Sélectionner la source
 météo ou la série satellite pour changer un seul paramètre. Le calendrier

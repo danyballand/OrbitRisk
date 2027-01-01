@@ -16,53 +16,36 @@
 .trHarvest {
   margin: 12px 0 4px;
 }
-.phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-  white-space: nowrap;
-  padding-inline: 3px;
+.trWorkspace .fcNav > span {
+  display: none;
 }
 .trWorkspace .fcNav .atSwitch {
-  flex-shrink: 0;
+  width: 100%;
+  flex-wrap: wrap;
 }
-@media (min-width: 1191px) and (max-width: 1390px) {
-  .trWorkspace .fcNav > span {
-    display: none;
-  }
+.phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
+  white-space: nowrap;
+  flex: 1 1 auto;
+  padding-inline: 2px;
+  font-size: 11.5px;
+}
+@media (max-width: 1230px) {
   .trWorkspace .fcNav .atSwitch {
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@media (max-width: 655px) {
+  .trWorkspace .fcNav .atSwitch {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 405px) {
+  .trWorkspace .fcNav .atSwitch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-    flex: 1;
-    padding-inline: 3px;
-    font-size: 11.5px;
-  }
-}
-@media (max-width: 1190px) {
-  .trWorkspace .fcNav > span {
-    display: none;
-  }
-  .trWorkspace .fcNav .atSwitch {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-    flex: 1 0 18%;
-    padding-inline: 2px;
     font-size: 11px;
-  }
-}
-@media (max-width: 650px) {
-  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-    flex-basis: 18%;
-  }
-}
-@media (max-width: 510px) {
-  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-    flex-basis: 23%;
-  }
-}
-@media (max-width: 380px) {
-  .phDialog .atWorkspace.trWorkspace .fcNav .atSwitch button {
-    flex-basis: 30%;
   }
 }
 .trWorkspace {

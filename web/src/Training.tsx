@@ -39,6 +39,7 @@ import { WineCalibration } from "./WineCalibration";
 import { WineLocal } from "./WineLocal";
 import { WineFrost } from "./WineFrost";
 import { WineStations } from "./WineStations";
+import { WineRisks } from "./WineRisks";
 
 const modes = [
   ["entrainement", "Données", "Jeu de données"],
@@ -61,6 +62,7 @@ const modes = [
   ["calibration", "Calibration", "Risque viticole"],
   ["voisins", "Voisins", "Risque local"],
   ["gel", "Gel", "Gel et vignes"],
+  ["multirisque", "Multirisque", "Aléas viticoles"],
 ] as const;
 
 const wineView = (mode: string) =>
@@ -70,7 +72,8 @@ const wineView = (mode: string) =>
   mode === "seuils" ||
   mode === "calibration" ||
   mode === "voisins" ||
-  mode === "gel";
+  mode === "gel" ||
+  mode === "multirisque";
 
 function Choice<T extends string>({
   label,
@@ -564,6 +567,7 @@ export function Training({ token }: { token: string }) {
     calibration: WineCalibration,
     voisins: WineLocal,
     gel: stations ? WineStations : WineFrost,
+    multirisque: WineRisks,
   }[mode];
   const specialized = Analysis != null;
   const wineOnly = wineView(mode);
@@ -578,7 +582,8 @@ export function Training({ token }: { token: string }) {
     return initial;
   });
   const [picked, choose] = useState(
-    Number(params.get("year")) || (mode === "gel" ? 2021 : 2025),
+    Number(params.get("year")) ||
+      (mode === "gel" || mode === "multirisque" ? 2021 : 2025),
   );
   const [selected, select] = useState(
     () => departments.find((d) => d.code === params.get("zone"))?.code,

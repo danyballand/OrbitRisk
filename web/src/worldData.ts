@@ -134,7 +134,8 @@ export async function api<T>(
     | "wine-calibration"
     | "wine-local"
     | "wine-frost"
-    | "wine-stations" = "world",
+    | "wine-stations"
+    | "wine-risks" = "world",
 ): Promise<T> {
   const res = await fetch("/v2/" + scope + "/" + path, {
     ...init,

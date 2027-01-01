@@ -10,6 +10,7 @@ type Props = {
   year: number;
   delta: boolean;
   mode?: "risk" | "event" | "error";
+  fixedCuts?: readonly [number, number, number, number];
   categories?: readonly { label: string; color: string; dark: boolean }[];
   abstention?: { label: string; color: string };
   riskLabel?: string;
@@ -102,6 +103,7 @@ export function HarvestMap({
   year,
   delta,
   mode,
+  fixedCuts,
   categories,
   abstention,
   riskLabel = "Probabilité",
@@ -114,7 +116,9 @@ export function HarvestMap({
   }>();
   const { cuts, colors, single } = categories
     ? { cuts: [], colors: categories.map((c) => c.color), single: undefined }
-    : scale(values, delta, mode, unit);
+    : fixedCuts
+      ? { cuts: fixedCuts, colors: sequential, single: undefined }
+      : scale(values, delta, mode, unit);
   const signed = mode === "error" || (!mode && delta);
   const suffix = mode === "risk" || (!mode && delta) ? "%" : unit;
   const description =
@@ -302,9 +306,11 @@ export function HarvestMap({
             title={
               mode
                 ? description
-                : delta
-                  ? "Variation en pourcentage"
-                  : "Seuils par quintiles de l’année choisie"
+                : fixedCuts
+                  ? "Échelle fixe pour toutes les campagnes"
+                  : delta
+                    ? "Variation en pourcentage"
+                    : "Seuils par quintiles de l’année choisie"
             }
           >
             <div className="hmColors">
