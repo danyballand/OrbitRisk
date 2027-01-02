@@ -54,7 +54,7 @@ python -m orbitrisk.catalog examples/catalog_vignes.json
 python -m orbitrisk.catalog.sync
 python -m orbitrisk.catalog.raster
 python scripts/prepare_map.py
-uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
+ORBITRISK_ENV=local uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 Build before starting Uvicorn. The FastAPI application serves the compiled

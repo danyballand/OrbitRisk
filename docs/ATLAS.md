@@ -168,7 +168,7 @@ processus local depuis la racine du dépôt.
 
 ```sh
 (cd web && npm ci && npm run build)
-ORBITRISK_LOCAL_WORLD=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
+ORBITRISK_ENV=local ORBITRISK_LOCAL_WORLD=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 Sur le Mac configuré, le lanceur `scripts/cadastre-local serve` active déjà

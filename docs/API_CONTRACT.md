@@ -298,7 +298,7 @@ and up to ten prior years. The source season's starting month/day must be no
 later than the target's. Indices default to NDMI alone. Use P1M or P1D–P366D.
 The first day of date_range anchors the buckets. Changing it can shift periods.
 
-Start the server with `uvicorn orbitrisk.api.main:app`. With the configured
+Start the server with `ORBITRISK_ENV=local uvicorn orbitrisk.api.main:app`. With the configured
 API key in ORBITRISK_API_KEY, run this from the checkout root to query Béziers.
 
 ```bash
