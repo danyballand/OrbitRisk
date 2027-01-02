@@ -106,7 +106,7 @@ A technical prototype that turns satellite images into an auditable drought-stre
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![2022 drought check on 10 French vineyard parcels](docs/images/drought-2022-results.svg)
+**[V2 vineyard replay, July–August 2021–2023](docs/DROUGHT_REPLAY.md).** The absolute signal fired in **10 of 13** evaluable parcel-summers classified as non-dry by station rainfall. Four also reached a low seasonal percentile during an episode.
 
 - **Problem:** parametric insurance pays out automatically when a measured index crosses a threshold, so the insurer needs a drought signal per parcel that it can verify, not a black-box score.
 - **Input:** a vineyard parcel polygon (GeoJSON) and a date range.
@@ -115,7 +115,7 @@ A technical prototype that turns satellite images into an auditable drought-stre
 
 ## Overview
 
-OrbitRisk is a FastAPI service and CLI. It is a proof of concept: it has been run on 10 real French vineyard parcels for the July-August 2022 drought, it is not used in production, and it has no customers.
+OrbitRisk is a FastAPI and CLI prototype. The drought pilot follows the same 10 French vineyard parcels over three summers. It has no production deployments or customers.
 
 The design choice that matters most is that the engine prefers saying "not sure" to overclaiming. A parcel is accepted only if its water-stress index is low in absolute terms, low compared with that parcel's own history, and backed by enough clean pixels. Anything else is flagged for review with a named reason.
 
@@ -147,13 +147,34 @@ flowchart LR
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Results at a glance
+## V2 drought replay
+
+[Protocol committed before calculation](docs/DROUGHT_PROTOCOL.md) · [All 30 cases and limits](docs/DROUGHT_REPLAY.md) · [CSV](docs/drought/cases.csv)
+
+Each summer uses the three preceding years. The absolute trigger requires two consecutive 10-day periods with smoothed NDMI ≤ 0.15. Gaps reset the sequence. A separate check flags at least one seasonal percentile ≤ 0.25 during an episode. Image quality is reported independently.
+
+| July–August | Trigger / evaluable | Trigger and low percentile | Trigger / evaluable non-dry | Both / evaluable non-dry |
+|---|---:|---:|---:|---:|
+| 2021 | 7/10 | 3/10 | 6/8 | 2/8 |
+| 2022 | **9/10** | 8/10 | 2/3 | 2/3 |
+| 2023 | 7/7 | 3/7 | 2/2 | 0/2 |
+| Total | 23/27 | 14/27 | **10/13 (76.9%)** | **4/13 (30.8%)** |
+
+The independent [Météo-France](https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes) control labels a summer dry when its two-month rainfall is at or below the station’s 1991–2020 20th percentile. Of 15 non-dry cases, two lacked consecutive usable images. All 12 dry cases triggered, nine with a low percentile. Three cases had no eligible station. One of these also lacked consecutive images, leaving 25 cases with both measurements.
+
+**2023 sensitivity.** The 2022 drought in the reference can mask a low percentile. Replacing 2022 with 2019 raised the count from 3/7 to 5/7, adding Bordeaux Right Bank 02 and Sauternes 01. The absolute trigger stayed at 7/7 with identical target images. [Paired results](docs/drought/sensitivity.csv)
+
+### Archived 2022 pilot (V1)
+
+![Archived V1 results on 10 vineyard parcels](docs/images/drought-2022-results.svg)
+
+V1 counted a trigger at Béziers 01 across a missing period. V2 resets smoothing there, which explains the difference from the archived result below. [Continuity audit](docs/TEMPORAL_AUDIT.md)
 
 July-August 2022 run on 10 vineyard parcels taken from the public IGN RPG 2023 register (5 around Bordeaux, 5 in Languedoc). Figures come from [reports/bordeaux-2022-batch-validation.md](reports/bordeaux-2022-batch-validation.md) and [reports/languedoc-2022-batch-validation.md](reports/languedoc-2022-batch-validation.md).
 
 | | Parcels | What it means |
 | --- | ---: | --- |
-| Analysed | 10 | All 10 showed an absolute NDMI trigger (smoothed NDMI below 0.15 for 2 periods) |
+| Analysed | 10 | The archived V1 rule counted a trigger on all 10 parcels |
 | Accepted | 6 | Trigger present, unusually dry versus the parcel's own 2019-2021 history, no quality warning |
 | Ambiguous | 4 | Trigger present, but at least one check failed, so the result goes to review |
 | Rejected | 0 | No parcel hit a hard failure (for example fewer than 20 valid pixels, no baseline, or every period clouded out) |
@@ -167,7 +188,7 @@ Why the 4 ambiguous parcels were not reported as drought:
 | Minervois 02 | 0.56 | Low NDMI is normal for this parcel at this time of year; one cloudy period |
 | Béziers 01 | 0.64 | Not dry for its own history; final August composite was 95% cloud with 127 valid pixels |
 
-**Example of an avoided false positive.** Minervois 02 has a smoothed NDMI around -0.03 for the whole window, which is lower than the accepted Pic Saint-Loup 02 parcel and well under the 0.15 trigger. A fixed-threshold rule would have flagged it. Its seasonal percentile never drops below 0.56, so compared with its own 2019-2021 observations it was not unusually dry, and OrbitRisk keeps it ambiguous (left panel of the figure above).
+**Example of historical review.** Minervois 02 has a smoothed NDMI around -0.03 for the whole window, which is lower than the accepted Pic Saint-Loup 02 parcel and well under the 0.15 trigger. A fixed-threshold rule would have flagged it. Its seasonal percentile never drops below 0.56, so compared with its own 2019-2021 observations it was not unusually dry, and OrbitRisk keeps it ambiguous (left panel of the figure above).
 
 A separate mask benchmark on one parcel (Bordeaux Right Bank 01) compared the raw parcel average with the RPG crop outline. The outline covered 87% of the analysed pixels; masking out the rest reduced mean valid pixels per period from 3,341 to 2,606, which was still enough for the drought signal, and the benchmark rated the crop mask `improved` ([report](reports/rpg-2023-first-real-mask-benchmark.md)).
 
@@ -227,7 +248,7 @@ pip install -e ".[dev]"
 orbitrisk replay-2022
 ```
 
-`replay-2022` runs offline and prints the 2022 verdict for each of the 10 parcels from the tracked results:
+`replay-2022` runs offline and prints the archived V1 verdict for each of the 10 parcels from the tracked results:
 
 ```text
 Parcel                  Region     Verdict    Min pct  Min px  Reasons
@@ -246,9 +267,10 @@ To go further: `pytest` runs the test suite, and `ORBITRISK_ENV=local uvicorn or
 ## Validation and limitations
 
 - **Resolution.** Sentinel-2 pixels are 10 m. That is enough for a parcel-level signal on reasonably large parcels, not for separating vine rows from the soil between them. Many parcel edges contain mixed pixels (vines plus roads, hedges, roofs or bare soil).
-- **Clouds.** Cloudy periods reduce the number of usable pixels. OrbitRisk flags them instead of filling them in, which is why all 4 ambiguous parcels carry a quality warning.
+- **Clouds.** Cloudy periods reduce the number of usable pixels. All four ambiguous cases in the archived V1 pilot carry a quality warning.
 - **No ground truth.** The repository contains no insurance claims, yield losses or field observations. "Accepted" means the parcel passed the documented rules during a known drought, not that a loss was confirmed. There is no supervised model for the same reason.
-- **One event.** Validation covers a single drought window (July-August 2022). No non-drought window has been run yet, so the false-positive rate is unknown.
+- **Rainfall proxy.** Disagreement with a nearby rain gauge cannot establish a false alarm at vine level. Totals can hide dry spells. Eight stations, overlapping reference years and three shared summers limit generalisation.
+- **V2 coverage.** All 60 annual image collections succeeded. Of 210 target periods, 16 were missing and 46 unusable. V2 retained 16 poor and one moderate observation among the 148 usable periods. Three 2023 cases had no adjacent usable pair and remain indeterminate.
 - **Small sample.** 10 parcels in two regions. The mask benchmark covers one parcel.
 - **Prototype status.** Not deployed, not used by any insurer. The dry-run endpoint returns placeholder values; live runs use Planetary Computer.
 
@@ -271,7 +293,7 @@ scripts/           Data-pack builder and README figure renderer
 
 OrbitRisk is a working proof of concept, maintained as an open-source project. The next steps, in order:
 
-1. **Measure false positives.** Run the same parcels on non-drought summers (for example 2021 and 2023) and report how often the engine triggers when it should not.
+1. **Review the [rainfall comparison](docs/DROUGHT_REPLAY.md).** The current replay keeps the published V2 thresholds. A stricter rule remains untested.
 2. **Widen the sample.** More parcels and regions beyond Bordeaux and Languedoc, and the mask benchmark on more than one parcel.
 3. **Other crops.** Test whether the rules transfer beyond vineyards, starting with crops already covered by the IGN RPG register.
 
