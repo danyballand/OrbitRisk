@@ -4,12 +4,14 @@ import csv
 import hashlib
 import io
 import json
+import math
 from collections import Counter
 from copy import deepcopy
 from zipfile import ZipFile
 
 import pytest
 from fastapi.testclient import TestClient
+from replay_assertions import assert_replay
 
 from orbitrisk.api import auth
 from orbitrisk.api.main import app
@@ -40,6 +42,23 @@ def test_alerts_are_local_and_authenticated(client, monkeypatch, suffix):
     assert client.get(path.replace("wheat", "rice")).status_code == 422
     monkeypatch.delenv("ORBITRISK_LOCAL_WORLD")
     assert client.get(path).status_code == 403
+
+
+def _assert_calibrated_alert(row, recalculated):
+    assert_replay(recalculated, row["calibrated"])
+    threshold = row["threshold"]
+    if threshold is None:
+        assert row["alert"] is None
+    else:
+        assert row["alert"] is (row["calibrated"] >= threshold)
+        assert row["alert"] is (recalculated >= threshold)
+
+
+def test_roundoff_must_not_change_an_alert_at_the_threshold():
+    row = dict(calibrated=0.5, threshold=0.5, alert=True)
+    _assert_calibrated_alert(row, math.nextafter(0.5, 1.0))
+    with pytest.raises(AssertionError):
+        _assert_calibrated_alert(row, math.nextafter(0.5, 0.0))
 
 
 @pytest.mark.parametrize("crop", CROPS)
@@ -75,13 +94,7 @@ def test_all_actual_decisions_and_periods_are_consistent(crop):
             if cal["status"] == "insufficient":
                 assert row["calibrated"] is row["alert"] is None and not row["paired"]
             else:
-                assert row["calibrated"] == pytest.approx(
-                    calibration.apply(cal, row["balanced"]), abs=1e-14
-                )
-                if cal["threshold"] is None:
-                    assert row["alert"] is None
-                else:
-                    assert row["alert"] is (row["calibrated"] >= row["threshold"])
+                _assert_calibrated_alert(row, calibration.apply(cal, row["balanced"]))
             if row["paired"]:
                 case = year, row["department"]
                 common.setdefault(month, set()).add(case)
