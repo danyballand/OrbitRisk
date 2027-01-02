@@ -1,6 +1,10 @@
 """Reproduce the outer scores and check the isolated history used for selection."""
 
+import json
+from zipfile import ZipFile
+
 import pytest
+from replay_assertions import assert_forest_probability
 
 from orbitrisk.catalog import signals
 from orbitrisk.timeseries import backtest, selection_history, signal_features, signal_models
@@ -60,13 +64,26 @@ def test_default_replay_reproduces_published_signals(panel):
     archived = {r["id"]: r for r in period["rows"] if r["region"] == "24"}
     data = signal_features.dataset("wheat", 6)
     forecasts, audit = signal_models.replay("wheat", 6, data, panel, "24", 2023)
+    with ZipFile(signals.SNAPSHOT) as archive:
+        folds = json.loads(archive.read("wheat/folds.json"))
+    published = next(
+        f
+        for f in folds
+        if (f["panel"], f["region"], f["year"], f["month"]) == (panel, "24", 2023, 6)
+    )
+    assert audit["train_sha256"] == published["train_sha256"]
     assert audit["error"] is None and archived
     assert {row["id"] for row in forecasts} == set(archived)
     for row in forecasts:
         expected = archived[row["id"]]
         assert row["frequency"] == expected["frequency"]
-        for algo in ("forest", "logit"):
-            assert row["predictions"][algo] == pytest.approx(expected["predictions"][algo])
+        assert row["x"] == expected["x"]
+        assert row["actual"] == expected["actual"]
+        assert row["predictions"]["logit"] == pytest.approx(expected["predictions"]["logit"])
+        forest = row["predictions"]["forest"]
+        assert forest.keys() == expected["predictions"]["forest"].keys()
+        for method, probability in forest.items():
+            assert_forest_probability(probability, expected["predictions"]["forest"][method])
 
 
 def test_history_excludes_entire_region_embargo_and_future_on_both_panels(monkeypatch):

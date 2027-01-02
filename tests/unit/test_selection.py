@@ -5,6 +5,7 @@ from typing import get_args
 from zipfile import ZipFile
 
 import pytest
+from replay_assertions import assert_replay
 
 from orbitrisk.catalog import harvest, selection, signals
 from orbitrisk.timeseries import selection as experiment
@@ -42,9 +43,8 @@ def test_exact_replay_on_every_campaign_and_region(crop):
     with ZipFile(selection.SNAPSHOT) as archive:
         batches = json.loads(archive.read(f"{crop}/history.json"))
     report = selection.report(crop)
-    assert experiment.evaluate(batches, source) == {
-        k: v for k, v in report.items() if k not in ("version", "files")
-    }
+    expected = {k: v for k, v in report.items() if k not in ("version", "files")}
+    assert_replay(experiment.evaluate(batches, source), expected)
     for panel, original in zip(report["panels"], source["panels"], strict=True):
         assert len(panel["periods"]) == 16
         for period, paired in zip(panel["periods"], original["periods"], strict=True):

@@ -11,12 +11,13 @@ import pytest
 from fastapi.testclient import TestClient
 from rasterio.io import MemoryFile
 from rasterio.transform import Affine
+from replay_assertions import assert_forest_probability
 
 from orbitrisk.api import auth
 from orbitrisk.api.main import app
 from orbitrisk.catalog import parcel_scenes as scenes
 from orbitrisk.catalog.parcel_sites import SITES, YEARS
-from orbitrisk.timeseries import forecast, parcel_backtest
+from orbitrisk.timeseries import parcel_backtest
 
 BASE = "/v2/atlas/parcel-"
 HEADERS = {"X-API-Key": "dev-orbitrisk-key"}
@@ -124,5 +125,14 @@ def test_real_hindcasts_can_be_recomputed_offline(crop):
     for a, b in zip(new["folds"], original["folds"], strict=True):
         assert a["train_ids"] == b["train_ids"] and a["test_ids"] == b["test_ids"]
         assert a["last_year"] <= a["year"] - 2
-    if new["sklearn_version"] == original["sklearn_version"]:
-        assert forecast._json(new["rows"]) == forecast._json(original["rows"])
+        assert a["models"].keys() == b["models"].keys()
+        for name, fit in a["models"].items():
+            for field in ("train_sha256", "test_x_sha256", "outside_n"):
+                assert fit[field] == b["models"][name][field]
+    methods = {"weather", "department_ndvi", "local", "crop"}
+    for row, archived in zip(new["rows"], original["rows"], strict=True):
+        assert row.keys() == archived.keys()
+        for key in archived.keys() - methods:
+            assert row[key] == archived[key]
+        for key in methods:
+            assert_forest_probability(row[key], archived[key])

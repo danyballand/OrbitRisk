@@ -8,6 +8,7 @@ from typing import get_args
 from zipfile import ZipFile
 
 import pytest
+from replay_assertions import assert_replay
 
 from orbitrisk.catalog import dated, fields, harvest
 from orbitrisk.timeseries import dated as replay
@@ -91,6 +92,9 @@ def inputs():
 def test_poison_unavailable_observations_and_unseen_harvests():
     sites, sources = inputs()
     original, _ = harvest.load()
+    clean, clean_folds = replay.replay("wine", sites, original, sources["harvest"])
+    original_rows = dated.predictions(clean | dict(crop="wine"))
+    assert_replay(original_rows, dated.predictions(dated.report("wine")))
     modified = original.model_copy(deep=True)
     for r in modified.records:
         if r.crop == "wine" and r.year >= 2024:
@@ -103,7 +107,6 @@ def test_poison_unavailable_observations_and_unseen_harvests():
                 if not shot["available"] or shot["available"] >= "2025-07-01":
                     shot["windows"] = []
     replayed, folds = replay.replay("wine", sites, modified, sources["harvest"])
-    original_rows = dated.predictions(dated.report("wine"))
     altered = dated.predictions(replayed | dict(crop="wine"))
     assert any(a["actual"] != b["actual"] for a, b in zip(original_rows, altered, strict=True))
     for a, b in zip(original_rows, altered, strict=True):
@@ -111,7 +114,8 @@ def test_poison_unavailable_observations_and_unseen_harvests():
             del a[k], b[k]
         assert a == b
     with ZipFile(dated.SNAPSHOT) as z:
-        assert folds == json.loads(z.read("wine/folds.json"))
+        assert_replay(clean_folds, json.loads(z.read("wine/folds.json")))
+    assert folds == clean_folds
 
 
 def test_models_rebuilt_from_coefficients_with_no_region_or_date_leak():

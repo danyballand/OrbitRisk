@@ -75,7 +75,9 @@ def test_all_actual_decisions_and_periods_are_consistent(crop):
             if cal["status"] == "insufficient":
                 assert row["calibrated"] is row["alert"] is None and not row["paired"]
             else:
-                assert row["calibrated"] == calibration.apply(cal, row["balanced"])
+                assert row["calibrated"] == pytest.approx(
+                    calibration.apply(cal, row["balanced"]), abs=1e-14
+                )
                 if cal["threshold"] is None:
                     assert row["alert"] is None
                 else:

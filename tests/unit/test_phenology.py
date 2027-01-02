@@ -7,6 +7,7 @@ from typing import get_args
 from zipfile import ZipFile
 
 import pytest
+from replay_assertions import assert_replay
 
 from orbitrisk.catalog import harvest, phenology
 from orbitrisk.timeseries import phenology as analysis
@@ -81,7 +82,7 @@ def test_all_published_scores_replay_on_the_same_harvest_cases(crop):
             expected = {k: logit(r["x"], fit) for k, fit in fold["models"].items()}
             expected["blend"] = 0.25 * expected["trajectory"] + 0.75 * r["frequency"]
             assert r["predictions"] == pytest.approx(expected, abs=1e-12)
-    assert analysis.with_budget(data, 10)["summary"] == data["summary"]
+    assert_replay(analysis.with_budget(data, 10)["summary"], data["summary"])
 
 
 def test_other_monitoring_shares_leave_model_scores_and_default_report_unchanged():

@@ -7,6 +7,7 @@ from statistics import mean
 from zipfile import ZipFile
 
 import pytest
+from replay_assertions import assert_replay
 
 from orbitrisk.catalog import coverage, harvest, spring
 from orbitrisk.timeseries import coverage as replay
@@ -97,6 +98,12 @@ def test_changed_test_production_and_prior_region_yields_cannot_alter_forecasts(
     data = coverage.report()
     inputs = [{k: v for k, v in s.items() if k != "seasons"} for s in data["sites"]]
     snapshot = harvest.load()[0].model_copy(deep=True)
+    # Compare the clean and poisoned replays exactly on this runtime. Only
+    # comparing against the archived fit involves another numerical backend.
+    clean, _, _ = replay.replay(
+        inputs, weather, snapshot, sources["harvest"], spring.report("wine")
+    )
+    assert_replay(clean["sites"], data["sites"])
     for r in snapshot.records:
         if r.crop == "wine" and (r.year >= 2024 or REGIONS[r.department] == "75"):
             object.__setattr__(r, "production", 0.0)
@@ -107,7 +114,7 @@ def test_changed_test_production_and_prior_region_yields_cannot_alter_forecasts(
     )
     both = [
         (r, q)
-        for a, b in zip(data["sites"], altered["sites"], strict=True)
+        for a, b in zip(clean["sites"], altered["sites"], strict=True)
         if a["region"] == "75"
         for r, q in zip(a["seasons"], b["seasons"], strict=True)
     ]
