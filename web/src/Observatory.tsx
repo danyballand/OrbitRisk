@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   ChartNoAxesCombined,
   Wheat,
+  Globe2,
   Download,
   Earth,
   Grape,
@@ -21,6 +22,8 @@ import {
 } from "./observatoryData";
 import { ClimateShift } from "./ClimateShift";
 import { EarthShift } from "./EarthShift";
+import { International } from "./International";
+import { globalCrops, type GlobalCrop } from "./internationalData";
 import { SeasonYields } from "./SeasonYields";
 import { Preharvest } from "./Preharvest";
 import { LandPotential } from "./LandPotential";
@@ -34,11 +37,13 @@ const icons = {
   potentiel: Sprout,
   avant: Grape,
   rendements: Wheat,
+  monde: Globe2,
   parcelles: Scan,
   fiabilite: ChartNoAxesCombined,
 };
 const paths = {
   rendements: "yields",
+  monde: "international",
   parcelles: "parcels",
   fiabilite: "reliability",
 };
@@ -112,7 +117,7 @@ function StudyView({
   token: string;
   offline?: Offline;
   path: string;
-  crop: Crop;
+  crop: Crop | GlobalCrop;
   query: Query;
   update: (args: Query) => void;
 }) {
@@ -175,7 +180,9 @@ function StudyView({
     controls,
     download: <DownloadReport {...{ data, path, token, offline }} />,
   };
-  return "seasons_sha256" in data ? (
+  return "international_sha256" in data ? (
+    <International data={data} {...props} />
+  ) : "seasons_sha256" in data ? (
     <SeasonYields data={data} {...props} />
   ) : "issued_sha256" in data ? (
     <Preharvest data={data} {...props} />
@@ -212,15 +219,17 @@ export function Observatory({
     keyOf(
       keys,
       initial.tab,
-      offline?.reports["yields/wheat"]
-        ? "rendements"
-        : offline?.reports.preharvest
-          ? "avant"
-          : offline?.reports.land
-            ? "potentiel"
-            : offline?.reports.earth
-              ? "territoires"
-              : "climat",
+      offline?.reports["international/maize"]
+        ? "monde"
+        : offline?.reports["yields/wheat"]
+          ? "rendements"
+          : offline?.reports.preharvest
+            ? "avant"
+            : offline?.reports.land
+              ? "potentiel"
+              : offline?.reports.earth
+                ? "territoires"
+                : "climat",
     ),
   );
   const [selections, set] = useState<Record<Tab, Query>>(() => ({
@@ -229,16 +238,20 @@ export function Observatory({
     potentiel: {},
     avant: {},
     rendements: {},
+    monde: {},
     parcelles: {},
     fiabilite: {},
     [tab]: initial,
   }));
   const query = selections[tab];
-  const crop = keyOf(
-    Object.keys(crops) as Crop[],
-    query.crop,
-    tab === "parcelles" ? "wine" : "wheat",
-  );
+  const crop =
+    tab === "monde"
+      ? keyOf(Object.keys(globalCrops) as GlobalCrop[], query.crop, "maize")
+      : keyOf(
+          Object.keys(crops) as Crop[],
+          query.crop,
+          tab === "parcelles" ? "wine" : "wheat",
+        );
   const path =
     tab === "climat"
       ? "climate"

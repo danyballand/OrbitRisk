@@ -1,0 +1,160 @@
+.obGrid.inGrid header select {
+  width: auto;
+  max-width: 100%;
+  height: 31px;
+  background-color: #f6f9fc;
+}
+.inGrid .inMap {
+  border: 1px solid #dfe9f1;
+  border-radius: 10px;
+  background: #f5f9fc;
+  padding: 6px;
+}
+.inMap svg,
+.inTrack svg {
+  height: auto;
+  stroke-width: 1;
+  display: block;
+  width: 100%;
+}
+.inMap path[role="button"] {
+  cursor: pointer;
+}
+.inMap path[role="button"]:hover {
+  filter: brightness(0.91);
+}
+.inKey {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  font-size: 11px;
+  color: #516379;
+  text-align: center;
+}
+.inKey b {
+  display: block;
+  height: 8px;
+  margin-bottom: 5px;
+  border-radius: 2px;
+}
+.inGrid .inCaption,
+.inSeries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12px;
+}
+.inGrid .inCaption {
+  justify-content: space-between;
+}
+.inCaption strong,
+.inSeries {
+  font-weight: 650;
+  color: #243b58;
+}
+.inTrack text {
+  font: 12px system-ui;
+  fill: #52677b;
+}
+.inGrid table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.inGrid table th:first-child {
+  width: 33%;
+}
+.inGrid .obMethods th:first-child {
+  width: 40%;
+}
+.inGrid article[aria-label="Calendrier et météo"] th:first-child {
+  width: 42%;
+}
+.inGrid p {
+  font-size: 12px;
+}
+.inGrid .obBadge,
+.inGrid .obNote {
+  font-weight: 550;
+}
+@media (max-width: 1050px) {
+  .inGrid th,
+  .inGrid td {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 875px) {
+  .inGrid .obCol {
+    display: contents;
+  }
+  .inGrid article[aria-label="Comparaison des récoltes"] {
+    grid-row: 2;
+  }
+  .inGrid article[aria-label="Bilan des modèles"] {
+    grid-row: 4;
+  }
+}
+@media (max-width: 640px) {
+  .inGrid .inKey {
+    font-size: 10px;
+  }
+  .inTrack text {
+    font-size: 15px;
+  }
+  .inGrid .inCaption,
+  .inSeries {
+    font-size: 11px;
+  }
+  .inGrid table th:first-child {
+    width: 26%;
+  }
+  .inGrid .obMethods th:first-child {
+    width: 39%;
+  }
+}
+.inStability {
+  display: grid;
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.inStability h4 {
+  margin: 0;
+  font-size: 14px;
+}
+.inStability .inCaption {
+  color: var(--faint);
+  font-size: 11px;
+}
+.inBars {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  height: 108px;
+  background: linear-gradient(
+    transparent calc(50% - 0.5px),
+    #b0c2d5 calc(50% - 0.5px),
+    #b0c2d5 calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+.phDialog .obGrid .inBars button:not(.maplibregl-ctrl button) {
+  position: relative;
+  border-radius: 4px;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+.phDialog
+  .obGrid
+  .inBars
+  button:is(:hover, [aria-pressed="true"]):not(.maplibregl-ctrl button) {
+  background: rgba(38, 105, 159, 0.09);
+  box-shadow: inset 0 0 0 1px #accbe4;
+}
+.inBars span {
+  position: absolute;
+  left: 15%;
+  width: 70%;
+  border-radius: 2px;
+}

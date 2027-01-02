@@ -1,13 +1,22 @@
-# Observatoire agricole · phases 52 à 76
+# Observatoire agricole · phases 52 à 81
 
 Lancer `./scripts/cadastre-local serve` depuis le dépôt sur le Mac configuré,
 puis ouvrir [Évolutions → Observatoire](http://127.0.0.1:8000/map/?view=observatoire).
 Chaque onglet conserve les paramètres de l’étude dans l’adresse. Pour
 consulter les mêmes données sans serveur, ouvrir `bilan.html` dans le dossier
-extrait de l’archive. Garder les dix-neuf ZIP à côté du fichier HTML pour pouvoir
+extrait de l’archive. Garder les 24 ZIP à côté du fichier HTML pour pouvoir
 télécharger les données.
 
-## Sept questions à explorer
+## Huit questions à explorer
+
+### La météo améliore-t-elle les estimations d’un pays à l’autre ?
+
+[Comparer le maïs brésilien et français](http://127.0.0.1:8000/map/?view=observatoire&tab=monde&crop=maize&iso=BRA&peer=FRA&year=2025&method=specific).
+Le volet [International](INTERNATIONAL.md) relie les séries FAOSTAT de
+1981 à 2025 aux calendriers régionaux et aux anomalies climatiques.
+Comparer la météo par culture à la tendance étrangère sur les 21 campagnes
+du bilan. Le gain moyen du maïs dépend fortement de 2022.
+Les estimations sont rétrospectives.
 
 ### L’humidité du sol améliore-t-elle les estimations ?
 
@@ -94,7 +103,8 @@ python -m orbitrisk.catalog.climate_shift_build
 python -m orbitrisk.catalog.parcel_change_build --verify
 python -m pytest -q tests/unit/test_{climate_shift,parcel_change,crop_robustness,observatory}.py
 python -m pytest -q tests/unit/test_earth*.py tests/unit/test_land.py tests/unit/test_preharvest.py tests/unit/test_season_*.py
-python scripts/observatory_benchmark.py --output reports/phases72-76
+python -m pytest -q tests/unit/test_global_*.py tests/unit/test_international.py
+python scripts/observatory_benchmark.py --output reports/phases77-81
 ```
 
 Le rapport embarque les données et les images. Les téléchargements associés

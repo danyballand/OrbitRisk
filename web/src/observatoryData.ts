@@ -1,3 +1,4 @@
+import type { InternationalData } from "./internationalData";
 import type { YieldData } from "./seasonYieldData";
 import type { PreharvestData } from "./preharvestData";
 import type { Land } from "./landData";
@@ -13,6 +14,7 @@ export const tabs = {
   parcelles: "Suivi parcellaire",
   avant: "Avant récolte",
   rendements: "Rendements",
+  monde: "International",
   fiabilite: "Fiabilité des prévisions",
 };
 export type Tab = keyof typeof tabs;
@@ -170,7 +172,14 @@ export type Parcels = {
 };
 
 export type Study =
-  Climate | Earth | Land | YieldData | PreharvestData | Reliability | Parcels;
+  | InternationalData
+  | Climate
+  | Earth
+  | Land
+  | YieldData
+  | PreharvestData
+  | Reliability
+  | Parcels;
 export type Offline = {
   reports: Record<string, Study>;
   images: Record<string, string>;

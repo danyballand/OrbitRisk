@@ -18,6 +18,8 @@ PATHS = (
     "earth",
     "land",
     "preharvest",
+    "international/wheat",
+    "international/rice",
     "yields/wheat",
     "yields/wine",
     "parcels/carrot",
@@ -55,6 +57,8 @@ def test_rejects_bad_route_or_unknown_crop(client, suffix):
         "parcels/other",
         "reliability/other",
         "yields/other",
+        "international/wine",
+        "parcels/rice",
     ):
         assert client.get(BASE + route + suffix).status_code == 422
 

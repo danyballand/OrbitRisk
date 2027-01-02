@@ -2,6 +2,7 @@
 
 ## Results
 
+- [International yield comparisons](INTERNATIONAL.md) combine [national yields](GLOBAL_HARVEST.md), [regional crop calendars](GLOBAL_CALENDAR.md) and [geographic tests](GLOBAL_TRANSFER.md) across five crops.
 - [Spring yields across five crops](SEASON_YIELDS.md) compares [satellite soil moisture](SEASON_SOIL.md), [local weather anomalies](SEASON_CLIMATE.md) and [nonlinear models](SEASON_MODELS.md) on matched harvests.
 - [Pre-harvest wine yields](PREHARVEST.md) estimates wine yields from dated inputs and compares three issue dates on matched harvests.
 - [Agricultural potential](LAND_POTENTIAL.md) combines soil, slope, water deficits and climate, compares the results with Landsat cropland cover and evaluates historical yields in France.

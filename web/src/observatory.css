@@ -559,7 +559,7 @@
     font-size: 12px;
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .obNav svg {
     display: none;
   }
@@ -609,9 +609,6 @@
   .obRoot .obNav button {
     grid-column: span 3;
   }
-  .obRoot .obNav button:nth-child(n + 5) {
-    grid-column: span 4;
-  }
 
   .phDialog .obNav button:not(.maplibregl-ctrl button) {
     justify-content: center;
@@ -628,6 +625,10 @@
   }
 }
 @media (max-width: 360px) {
+  .phDialog .obNav button:not(.maplibregl-ctrl button) {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
   .obGrid {
     padding: 6px;
   }
