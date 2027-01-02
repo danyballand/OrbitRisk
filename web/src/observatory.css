@@ -557,12 +557,12 @@
     font-size: 12px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 955px) {
   .obNav svg {
     display: none;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .obGrid h3 {
     font-size: 15px;
   }
@@ -607,9 +607,7 @@
   .obRoot .obNav button {
     grid-column: span 2;
   }
-  .obRoot .obNav button:nth-last-child(-n + 2) {
-    grid-column: span 3;
-  }
+
   .phDialog .obNav button:not(.maplibregl-ctrl button) {
     justify-content: center;
     padding: 6px 2px 9px;

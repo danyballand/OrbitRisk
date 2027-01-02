@@ -162,7 +162,7 @@ dépôt et les dépendances web installées.
 
 ```sh
 python -m pytest -q tests/unit/test_land.py tests/unit/test_observatory.py
-python scripts/observatory_benchmark.py --output reports/phases62-66
+python scripts/observatory_benchmark.py --output reports/phases67-71
 ```
 
 Seule la reconstruction des couches à partir des sources requiert

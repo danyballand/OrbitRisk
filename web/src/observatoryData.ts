@@ -1,3 +1,4 @@
+import type { PreharvestData } from "./preharvestData";
 import type { Land } from "./landData";
 import type { ReactNode } from "react";
 import { type Crop } from "./harvestData";
@@ -9,6 +10,7 @@ export const tabs = {
   territoires: "Territoires",
   potentiel: "Potentiel",
   parcelles: "Suivi parcellaire",
+  avant: "Avant récolte",
   fiabilite: "Fiabilité des prévisions",
 };
 export type Tab = keyof typeof tabs;
@@ -165,7 +167,8 @@ export type Parcels = {
   legend: { value: number; color: string }[];
 };
 
-export type Study = Climate | Earth | Land | Reliability | Parcels;
+export type Study =
+  Climate | Earth | Land | PreharvestData | Reliability | Parcels;
 export type Offline = {
   reports: Record<string, Study>;
   images: Record<string, string>;

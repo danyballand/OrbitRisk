@@ -13,7 +13,7 @@ from orbitrisk.api.main import app
 from orbitrisk.catalog import climate_shift, crop_robustness, harvest, parcel_change
 
 BASE = "/v2/observatory/"
-PATHS = ("climate", "earth", "land", "parcels/carrot", "reliability/wine")
+PATHS = ("climate", "earth", "land", "preharvest", "parcels/carrot", "reliability/wine")
 
 
 @pytest.fixture

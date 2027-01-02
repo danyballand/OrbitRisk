@@ -1,13 +1,21 @@
-# Observatoire agricole · phases 52 à 66
+# Observatoire agricole · phases 52 à 71
 
 Lancer `./scripts/cadastre-local serve` depuis le dépôt sur le Mac configuré,
 puis ouvrir [Évolutions → Observatoire](http://127.0.0.1:8000/map/?view=observatoire).
 Chaque onglet conserve les paramètres de l’étude dans l’adresse. Pour
 consulter les mêmes données sans serveur, ouvrir `bilan.html` dans le dossier
-extrait de l’archive. Garder les treize ZIP à côté du fichier HTML pour pouvoir
+extrait de l’archive. Garder les quatorze ZIP à côté du fichier HTML pour pouvoir
 télécharger les données.
 
-## Cinq questions à explorer
+## Six questions à explorer
+
+### Que pouvait-on estimer avant la récolte ?
+
+[Rejouer les bulletins viticoles de Gironde en 2025](http://127.0.0.1:8000/map/?view=observatoire&tab=avant&zone=33&year=2025&month=7&panel=image).
+Les [phases 67 à 71](PREHARVEST.md) estiment le rendement en hl/ha et le
+risque de baisse aux 1er mai, juin et juillet. Comparer les sources datées
+et les images Sentinel-2, puis révéler le résultat publié. La commande
+locale accepte également de nouveaux relevés pour un bulletin individuel.
 
 ### Où le climat, le sol, le relief et l’eau sont-ils compatibles ?
 
@@ -77,8 +85,8 @@ installées, exécuter depuis la racine du dépôt les commandes suivantes.
 python -m orbitrisk.catalog.climate_shift_build
 python -m orbitrisk.catalog.parcel_change_build --verify
 python -m pytest -q tests/unit/test_{climate_shift,parcel_change,crop_robustness,observatory}.py
-python -m pytest -q tests/unit/test_earth*.py tests/unit/test_land.py
-python scripts/observatory_benchmark.py --output reports/phases62-66
+python -m pytest -q tests/unit/test_earth*.py tests/unit/test_land.py tests/unit/test_preharvest.py
+python scripts/observatory_benchmark.py --output reports/phases67-71
 ```
 
 Le rapport embarque les données et les images. Les téléchargements associés

@@ -1,0 +1,106 @@
+.pvChoice,
+.pvPictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pvMap {
+  height: clamp(335px, 46vh, 505px);
+  position: relative;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.pvGrid .pvReveal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--faint);
+}
+.phDialog .obGrid .pvReveal button:not(.maplibregl-ctrl button) {
+  background: var(--sea);
+  color: white;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 12px;
+}
+.phDialog .obGrid .pvReveal button:hover:not(.maplibregl-ctrl button) {
+  background: #005e55;
+}
+.pvActual {
+  display: grid;
+  gap: 6px;
+  border-left: 3px solid #3475ad;
+  background: #f0f5fb;
+  padding: 12px;
+  border-radius: 4px;
+}
+.pvPictures figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  min-width: 0;
+}
+.pvPictures img {
+  width: 100%;
+  max-width: 210px;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  image-rendering: pixelated;
+}
+.pvPictures figcaption {
+  font-size: 11px;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  color: var(--faint);
+}
+.pvPictures b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.pvScene {
+  overflow-wrap: anywhere;
+}
+.pvGrid .obMetrics > div {
+  min-width: 84px;
+}
+.pvGrid .obMetrics > div:first-child {
+  min-width: 107px;
+}
+.pvGrid .obMetrics strong {
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+@media (max-width: 875px) {
+  .pvGrid .obCol {
+    display: contents;
+  }
+  .pvGrid article[aria-label="Bilan des prévisions"] {
+    order: 1;
+  }
+}
+@media (max-width: 560px) {
+  .pvGrid .obMetrics > div {
+    min-width: 64px;
+  }
+  .pvGrid .obMetrics > div:first-child {
+    min-width: 82px;
+  }
+  .pvGrid .obMetrics strong {
+    font-size: 13px;
+  }
+  .pvGrid .obMethods thead th:last-child {
+    width: auto;
+  }
+  .pvGrid .pvMap {
+    height: 330px;
+  }
+  .pvChoice select {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+}

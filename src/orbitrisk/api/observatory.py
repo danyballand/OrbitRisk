@@ -8,13 +8,21 @@ from fastapi import APIRouter, Depends, Header, Response
 
 from orbitrisk.api.auth import require_api_key
 from orbitrisk.api.world import local
-from orbitrisk.catalog import climate_shift, crop_robustness, earth, harvest, land, parcel_change
+from orbitrisk.catalog import (
+    climate_shift,
+    crop_robustness,
+    earth,
+    harvest,
+    land,
+    parcel_change,
+    preharvest,
+)
 from orbitrisk.timeseries import forecast
 
 router = APIRouter(
     prefix="/v2/observatory", dependencies=[Depends(require_api_key), Depends(local)]
 )
-Single = Literal["climate", "earth", "land"]
+Single = Literal["climate", "earth", "land", "preharvest"]
 Study = Literal["parcels", "reliability"]
 
 
@@ -24,9 +32,11 @@ def _data(study: Study, crop: harvest.Crop) -> dict[str, Any]:
     return crop_robustness.report(crop)
 
 
-@lru_cache(maxsize=13)
+@lru_cache(maxsize=14)
 def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
-    if study == "land":
+    if study == "preharvest":
+        data = preharvest.report()
+    elif study == "land":
         data = land.report()
     elif study == "earth":
         data = earth.report()
@@ -38,7 +48,7 @@ def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> byt
     return forecast._json(data)
 
 
-@lru_cache(maxsize=13)
+@lru_cache(maxsize=14)
 def _compressed(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
     return gzip.compress(_body(study, crop, version), compresslevel=3, mtime=0)
 
@@ -94,6 +104,16 @@ def land_report(accept_encoding: str = Header(default="")) -> Response:
 @router.get("/land/export")
 def land_archive() -> Response:
     return _zip("land", land.report()["version"], land.bundle())
+
+
+@router.get("/preharvest")
+def preharvest_report(accept_encoding: str = Header(default="")) -> Response:
+    return _response("preharvest", None, preharvest.report()["version"], accept_encoding)
+
+
+@router.get("/preharvest/export")
+def preharvest_archive() -> Response:
+    return _zip("preharvest", preharvest.report()["version"], preharvest.bundle())
 
 
 @router.get("/{study}/{crop}")

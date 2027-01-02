@@ -3,6 +3,7 @@ import {
   ChartNoAxesCombined,
   Download,
   Earth,
+  Grape,
   Grid2X2,
   Scan,
   Sprout,
@@ -19,6 +20,7 @@ import {
 } from "./observatoryData";
 import { ClimateShift } from "./ClimateShift";
 import { EarthShift } from "./EarthShift";
+import { Preharvest } from "./Preharvest";
 import { LandPotential } from "./LandPotential";
 import { ParcelChange } from "./ParcelChange";
 import { CropRobustness } from "./CropRobustness";
@@ -28,6 +30,7 @@ const icons = {
   climat: Earth,
   territoires: Grid2X2,
   potentiel: Sprout,
+  avant: Grape,
   parcelles: Scan,
   fiabilite: ChartNoAxesCombined,
 };
@@ -136,7 +139,7 @@ function StudyView({
       </div>
     );
   const controls =
-    tab === "climat" || tab === "territoires" || tab === "potentiel" ? null : (
+    tab !== "fiabilite" && tab !== "parcelles" ? null : (
       <label>
         Culture {tab === "parcelles" ? "de référence · 2025" : ""}
         <select
@@ -165,7 +168,9 @@ function StudyView({
     controls,
     download: <DownloadReport {...{ data, path, token, offline }} />,
   };
-  return "caps" in data ? (
+  return "issued_sha256" in data ? (
+    <Preharvest data={data} {...props} />
+  ) : "caps" in data ? (
     <LandPotential data={data} {...props} />
   ) : "grid" in data ? (
     <EarthShift data={data} {...props} />
@@ -198,17 +203,20 @@ export function Observatory({
     keyOf(
       keys,
       initial.tab,
-      offline?.reports.land
-        ? "potentiel"
-        : offline?.reports.earth
-          ? "territoires"
-          : "climat",
+      offline?.reports.preharvest
+        ? "avant"
+        : offline?.reports.land
+          ? "potentiel"
+          : offline?.reports.earth
+            ? "territoires"
+            : "climat",
     ),
   );
   const [selections, set] = useState<Record<Tab, Query>>(() => ({
     climat: {},
     territoires: {},
     potentiel: {},
+    avant: {},
     parcelles: {},
     fiabilite: {},
     [tab]: initial,
@@ -226,7 +234,9 @@ export function Observatory({
         ? "earth"
         : tab === "potentiel"
           ? "land"
-          : paths[tab] + "/" + crop;
+          : tab === "avant"
+            ? "preharvest"
+            : paths[tab] + "/" + crop;
   function update(values: Query) {
     set((prev) => ({ ...prev, [tab]: { ...prev[tab], ...values } }));
   }

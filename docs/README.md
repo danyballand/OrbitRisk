@@ -2,6 +2,7 @@
 
 ## Results
 
+- [Pre-harvest wine yields](PREHARVEST.md) estimates wine yields from dated inputs and compares three issue dates on matched harvests.
 - [Agricultural potential](LAND_POTENTIAL.md) combines soil, slope, water deficits and climate, compares the results with Landsat cropland cover and evaluates historical yields in France.
 - [Climate territories](CLIMATE_TERRITORIES.md) maps [persistent changes](EARTH_SHIFT.md) on a [fixed global climate grid](EARTH_GRID.md) and checks how the results vary across products and spatial scales.
 - [Agricultural observatory](OBSERVATORY.md) brings together [climate suitability](CLIMATE_SHIFT.md), [field changes](PARCEL_CHANGE.md) and [forecast stability](CROP_ROBUSTNESS.md) in one dashboard with an offline edition.

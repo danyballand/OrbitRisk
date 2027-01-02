@@ -118,8 +118,8 @@ vérifier les choix, les centiles et la reconstruction des scores, lancer
 
 Pour retrouver l’interface et ces résultats sans lancer le serveur, installer
 les dépendances du dossier `web`, puis exécuter depuis la racine du dépôt
-`python scripts/observatory_benchmark.py --output reports/phases62-66`.
+`python scripts/observatory_benchmark.py --output reports/phases67-71`.
 Ouvrir `bilan.html` dans le navigateur et choisir **Fiabilité des prévisions**.
-Le rapport embarque les cinq vues, les observations et les images. Pour que
-les téléchargements restent accessibles, conserver les treize ZIP à côté du
+Le rapport embarque les six vues, les observations et les images. Pour que
+les téléchargements restent accessibles, conserver les quatorze ZIP à côté du
 fichier HTML lors d’un déplacement.
