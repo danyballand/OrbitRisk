@@ -164,6 +164,8 @@ The independent [Météo-France](https://www.data.gouv.fr/datasets/donnees-clima
 
 **2023 sensitivity.** The 2022 drought in the reference can mask a low percentile. Replacing 2022 with 2019 raised the count from 3/7 to 5/7, adding Bordeaux Right Bank 02 and Sauternes 01. The absolute trigger stayed at 7/7 with identical target images. [Paired results](docs/drought/sensitivity.csv)
 
+**[Two consecutive low percentiles](docs/DROUGHT_PERSISTENCE.md).** Requiring two adjacent 10-day periods at or below 0.25 in the same V2 episode reduced the combined count from **4/13 to 3/13** in non-dry summers and from **9/12 to 7/12** in dry summers. The absolute trigger stayed at 23/27. Station rainfall alone cannot establish whether the vines were stressed. This offline comparison leaves V2 unchanged.
+
 ### Archived 2022 pilot (V1)
 
 ![Archived V1 results on 10 vineyard parcels](docs/images/drought-2022-results.svg)
@@ -293,7 +295,7 @@ scripts/           Data-pack builder and README figure renderer
 
 OrbitRisk is a working proof of concept, maintained as an open-source project. The next steps, in order:
 
-1. **Review the [rainfall comparison](docs/DROUGHT_REPLAY.md).** The current replay keeps the published V2 thresholds. A stricter rule remains untested.
+1. **Review the [rainfall comparison](docs/DROUGHT_REPLAY.md).** The [two-period check](docs/DROUGHT_PERSISTENCE.md) excluded one non-dry case and two dry cases.
 2. **Widen the sample.** More parcels and regions beyond Bordeaux and Languedoc, and the mask benchmark on more than one parcel.
 3. **Other crops.** Test whether the rules transfer beyond vineyards, starting with crops already covered by the IGN RPG register.
 
