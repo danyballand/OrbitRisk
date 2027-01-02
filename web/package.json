@@ -5,7 +5,8 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:smoke": "ORBITRISK_SMOKE=1 playwright test tests/harvest.spec.ts tests/alerts.spec.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.2",

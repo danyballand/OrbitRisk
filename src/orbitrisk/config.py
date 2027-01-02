@@ -4,11 +4,13 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEV_API_KEY = "dev-orbitrisk-key"
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="", extra="ignore")
 
-    orbitrisk_env: str = Field(default="local", alias="ORBITRISK_ENV")
+    orbitrisk_env: str = Field(default="production", alias="ORBITRISK_ENV")
     data_provider: str = Field(default="planetary-computer", alias="ORBITRISK_DATA_PROVIDER")
     sentinelhub_client_id: str | None = Field(default=None, alias="SENTINELHUB_CLIENT_ID")
     sentinelhub_client_secret: str | None = Field(default=None, alias="SENTINELHUB_CLIENT_SECRET")
@@ -27,7 +29,7 @@ class Settings(BaseSettings):
     default_resolution_m: int = Field(default=10, alias="ORBITRISK_DEFAULT_RESOLUTION_M")
     min_valid_pixels: int = Field(default=20, alias="ORBITRISK_MIN_VALID_PIXELS")
     cache_dir: Path = Field(default=Path("data/cache"), alias="ORBITRISK_CACHE_DIR")
-    api_keys: str = Field(default="dev-orbitrisk-key", alias="ORBITRISK_API_KEYS")
+    api_keys: str | None = Field(default=None, alias="ORBITRISK_API_KEYS")
     rate_limit_per_minute: int = Field(default=60, alias="ORBITRISK_RATE_LIMIT_PER_MINUTE")
 
     @property
@@ -36,7 +38,13 @@ class Settings(BaseSettings):
 
     @property
     def api_key_set(self) -> set[str]:
-        return {key.strip() for key in self.api_keys.split(",") if key.strip()}
+        local = self.orbitrisk_env == "local"
+        if self.api_keys is None:
+            return {DEV_API_KEY} if local else set()
+        keys = {key.strip() for key in self.api_keys.split(",") if key.strip()}
+        if not local:
+            keys.discard(DEV_API_KEY)
+        return keys
 
 
 @lru_cache

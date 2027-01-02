@@ -186,20 +186,21 @@ def issue(
     meta: Data = dict(
         n=len(train), years=years, latest=max((r["available"] for r in train), default=None)
     )
+    models: dict[str, Data] = {}
     audit = meta | dict(
         as_of=cutoff.isoformat(),
         region=region,
         excluded=sorted(excluded),
         panel=panel,
         examples=train,
-        models={},
+        models=models,
     )
     out: Data = {}
     if len(train) < MIN_TRAIN or len(years) < 2 or not tests:
         return out, audit
     for method in PANELS[panel]:
         results, params = _estimate(train, tests, method)
-        audit["models"][method] = params
+        models[method] = params
         for row, result in zip(tests, results, strict=True):
             out.setdefault(row["code"], dict(**meta, predictions={}))["predictions"][method] = (
                 result

@@ -11,25 +11,55 @@ Python 3.11 or newer. `rasterio` needs a GDAL runtime; CI installs `gdal-bin` an
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,spatial,vision,harvest,forecast,land]"
 ```
 
 ## Checks
 
 ```bash
 ruff check .
+mypy src/orbitrisk
 pytest
 ```
 
-Both run in CI on every push and pull request ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
+[CI](../.github/workflows/ci.yml) runs these checks on pushes and pull requests,
+with a dedicated [PostGIS test database](CADASTRE.md). The web job also runs
+six Chromium tests against the built map and local API. To replay them with
+the packaged harvest and alert data, leave port 8765 free and run
+
+```bash
+cd web
+npm ci
+npm run build
+npx playwright install --only-shell chromium
+npm run test:smoke
+```
+
+### Random forest replay
+
+The published archives are the reference for the parcel and selection history
+tests. On macOS 27.0.1 ARM64 with CPython 3.11.1, scikit-learn 1.8.0,
+NumPy 2.4.6 and SciPy 1.17.1, all 656 checked probabilities matched exactly
+at `0caf600`. Retraining on Linux x86-64 produced small differences with the
+same library versions. The tests allow at most 1/96 in absolute probability
+(one tree's maximum contribution) and require the same decision at 50%.
+The cause remains open in [#27](https://github.com/danyballand/OrbitRisk/issues/27).
 
 ## Environment
 
-Copy `.env.example` to `.env` and fill the Sentinel Hub credentials when ready.
+For local development only, copy `.env.example` to `.env` and keep the API
+bound to loopback. This opts into `ORBITRISK_ENV=local` and the public
+`dev-orbitrisk-key`. The local launcher also selects this mode by default.
 
 ```bash
 cp .env.example .env
 ```
+
+The API and Docker image default to `production`. Outside `local`, protected
+routes require an explicit comma-separated `ORBITRISK_API_KEYS` list.
+The development key is ignored even when included in this list. With no
+valid keys, protected routes reject all credentials. Supply deployment keys
+at runtime and keep the local example file out of deployments.
 
 The default POC provider is Planetary Computer/STAC to avoid burning Sentinel Hub
 processing units during development. Sentinel Hub remains the intended production/demo
