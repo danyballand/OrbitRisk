@@ -68,7 +68,7 @@ provider once the numerical pipeline is validated.
 ## Running the API
 
 ```bash
-uvicorn orbitrisk.api.main:app --reload
+ORBITRISK_ENV=local uvicorn orbitrisk.api.main:app --reload
 curl http://127.0.0.1:8000/health
 ```
 

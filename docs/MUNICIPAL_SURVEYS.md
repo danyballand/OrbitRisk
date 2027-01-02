@@ -35,7 +35,7 @@ The Mac launcher enables the single local worker. For a separate local
 installation run one Uvicorn process from the checkout.
 
 ```bash
-ORBITRISK_LOCAL_SURVEYS=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
+ORBITRISK_ENV=local ORBITRISK_LOCAL_SURVEYS=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 The browser runs the default two editions with a cutoff of 0.75. The CLI

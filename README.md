@@ -241,7 +241,7 @@ BEZIERS_01              languedoc  ambiguous  0.64     127     seasonal_percenti
 10 parcels analysed: 6 accepted, 4 ambiguous, 0 rejected
 ```
 
-To go further: `pytest` runs the test suite, and `uvicorn orbitrisk.api.main:app --reload` starts the API (the default `POST /v1/risk/quote` returns a deterministic dry-run response). Live Sentinel-2 runs against Planetary Computer, the other CLI commands and API keys are covered in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+To go further: `pytest` runs the test suite, and `ORBITRISK_ENV=local uvicorn orbitrisk.api.main:app --reload` starts the API (the default `POST /v1/risk/quote` returns a deterministic dry-run response). Live Sentinel-2 runs against Planetary Computer, the other CLI commands and API keys are covered in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Validation and limitations
 

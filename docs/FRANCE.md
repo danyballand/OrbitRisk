@@ -21,7 +21,7 @@ The Mac launcher enables the France runner. On another machine use the
 
 ```sh
 (cd web && npm ci && npm run build)
-ORBITRISK_LOCAL_FRANCE=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
+ORBITRISK_ENV=local ORBITRISK_LOCAL_FRANCE=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 The runner accepts authenticated loopback requests only. Keep the default

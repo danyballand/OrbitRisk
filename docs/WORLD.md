@@ -146,7 +146,7 @@ Après [installation de la carte](MAP.md), recompile l’interface avec
 `cd web && npm ci && npm run build`. Sur le Mac configuré, le lanceur
 `scripts/cadastre-local serve` active la collecte. Pour un autre poste,
 depuis la racine du dépôt dans l’environnement Python du projet, lance
-`ORBITRISK_LOCAL_WORLD=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000`.
+`ORBITRISK_ENV=local ORBITRISK_LOCAL_WORLD=1 uvicorn orbitrisk.api.main:app --host 127.0.0.1 --port 8000`.
 Utilise un seul processus. L’API vérifie la clé `X-API-Key` et l’accès local.
 
 | Route | Usage |
