@@ -1,0 +1,112 @@
+.syStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 18px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #814507;
+  background: #fff2dc;
+}
+.syStatus[data-dated="true"] {
+  background: #dff4ef;
+  color: #006458;
+}
+.syGrid .obMetrics > div {
+  min-width: 92px;
+}
+.syGrid .obMetrics strong {
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+.syGrid .obMetrics > div:last-child {
+  color: #265579;
+  background: #e6eff9;
+}
+.syGrid .obMetrics > div:nth-child(2) {
+  color: #006458;
+  background: #e2f5ee;
+}
+.sySample,
+.syContrast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.sySample select {
+  flex: 1;
+  min-width: min(100%, 180px);
+}
+.syContrast {
+  border-left: 3px solid #3475ad;
+  background: #f0f5fb;
+  padding: 9px;
+  color: #23486c;
+}
+.syContrast strong {
+  font-size: 14px;
+}
+.syChart {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.syChart > span {
+  color: var(--faint);
+  font-size: 11px;
+}
+.phDialog .obGrid .syChart button:not(.maplibregl-ctrl button) {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 37px minmax(0, 1fr) 64px;
+  background: #fff;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: right;
+  padding: 5px;
+  border-radius: 4px;
+}
+.phDialog
+  .obGrid
+  .syChart
+  button:is(:hover, [aria-pressed="true"]):not(.maplibregl-ctrl button) {
+  background: #e5f5f2;
+  color: #006458;
+}
+.syTrack {
+  position: relative;
+  background: linear-gradient(to right, #466079 1px, transparent 1px) center/1px
+    100% no-repeat;
+  height: 16px;
+}
+.syTrack i {
+  position: absolute;
+  background: var(--sea);
+  top: 3px;
+  height: 10px;
+  border-radius: 2px;
+}
+@media (max-width: 875px) {
+  .syGrid .obCol {
+    display: contents;
+  }
+  .syGrid article[aria-label="Mesures du printemps"] {
+    order: 1;
+  }
+}
+@media (max-width: 640px) {
+  .syGrid .obMetrics > div {
+    min-width: 70px;
+  }
+  .syGrid .obMetrics strong {
+    font-size: 13px;
+  }
+  .syStatus {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}

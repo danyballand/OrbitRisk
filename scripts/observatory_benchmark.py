@@ -16,6 +16,7 @@ from orbitrisk.catalog import (
     parcel_change,
     parcel_scenes,
     preharvest,
+    season_yields,
 )
 from orbitrisk.timeseries.forecast import _json
 
@@ -100,6 +101,7 @@ def _data(out: Path) -> Data:
     add("earth", earth.report(), earth.bundle())
     seen: dict[str, str] = {}
     for crop in get_args(harvest.Crop):
+        add("yields/" + crop, season_yields.report(crop), season_yields.bundle(crop))
         add("reliability/" + crop, crop_robustness.report(crop), crop_robustness.bundle(crop))
         fields = parcel_change.report(crop)
         add("parcels/" + crop, fields, parcel_change.bundle(crop))
@@ -142,7 +144,7 @@ def build(out: Path, web: Path = WEB) -> None:
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--output", type=Path, default=Path("reports/phases67-71"))
+    cli.add_argument("--output", type=Path, default=Path("reports/phases72-76"))
     cli.add_argument("--web", type=Path, default=WEB, help="Dossier web avec Vite installé.")
     args = cli.parse_args()
     build(args.output, args.web)

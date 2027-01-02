@@ -61,7 +61,9 @@
   background: transparent;
   color: var(--faint);
   border-radius: 0;
-  padding: 9px 13px 12px;
+  padding: 9px 10px 12px;
+  min-width: 0;
+  white-space: normal;
   line-height: 1.35;
 }
 .phDialog .obNav button[aria-pressed="true"]:not(.maplibregl-ctrl button) {
@@ -557,7 +559,7 @@
     font-size: 12px;
   }
 }
-@media (max-width: 955px) {
+@media (max-width: 1100px) {
   .obNav svg {
     display: none;
   }
@@ -602,10 +604,13 @@
   .obRoot .obNav {
     gap: 0;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
   .obRoot .obNav button {
-    grid-column: span 2;
+    grid-column: span 3;
+  }
+  .obRoot .obNav button:nth-child(n + 5) {
+    grid-column: span 4;
   }
 
   .phDialog .obNav button:not(.maplibregl-ctrl button) {

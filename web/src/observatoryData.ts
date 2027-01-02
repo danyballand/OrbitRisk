@@ -1,3 +1,4 @@
+import type { YieldData } from "./seasonYieldData";
 import type { PreharvestData } from "./preharvestData";
 import type { Land } from "./landData";
 import type { ReactNode } from "react";
@@ -11,6 +12,7 @@ export const tabs = {
   potentiel: "Potentiel",
   parcelles: "Suivi parcellaire",
   avant: "Avant récolte",
+  rendements: "Rendements",
   fiabilite: "Fiabilité des prévisions",
 };
 export type Tab = keyof typeof tabs;
@@ -168,7 +170,7 @@ export type Parcels = {
 };
 
 export type Study =
-  Climate | Earth | Land | PreharvestData | Reliability | Parcels;
+  Climate | Earth | Land | YieldData | PreharvestData | Reliability | Parcels;
 export type Offline = {
   reports: Record<string, Study>;
   images: Record<string, string>;

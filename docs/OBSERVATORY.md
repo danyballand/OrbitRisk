@@ -1,13 +1,21 @@
-# Observatoire agricole · phases 52 à 71
+# Observatoire agricole · phases 52 à 76
 
 Lancer `./scripts/cadastre-local serve` depuis le dépôt sur le Mac configuré,
 puis ouvrir [Évolutions → Observatoire](http://127.0.0.1:8000/map/?view=observatoire).
 Chaque onglet conserve les paramètres de l’étude dans l’adresse. Pour
 consulter les mêmes données sans serveur, ouvrir `bilan.html` dans le dossier
-extrait de l’archive. Garder les quatorze ZIP à côté du fichier HTML pour pouvoir
+extrait de l’archive. Garder les dix-neuf ZIP à côté du fichier HTML pour pouvoir
 télécharger les données.
 
-## Six questions à explorer
+## Sept questions à explorer
+
+### L’humidité du sol améliore-t-elle les estimations ?
+
+[Comparer six méthodes sur le blé tendre](http://127.0.0.1:8000/map/?view=observatoire&tab=rendements&crop=wheat&zone=28&year=2024&month=7&panel=microwave).
+Dans [Rendements](SEASON_YIELDS.md), choisir une culture, une date et un
+département. Comparer les erreurs sur les mêmes récoltes et vérifier les
+effets du retrait d’une campagne ou d’une région. Le sol et les mesures
+satellite sont rétrospectifs. Seule la vigne offre ici un volet daté.
 
 ### Que pouvait-on estimer avant la récolte ?
 
@@ -85,8 +93,8 @@ installées, exécuter depuis la racine du dépôt les commandes suivantes.
 python -m orbitrisk.catalog.climate_shift_build
 python -m orbitrisk.catalog.parcel_change_build --verify
 python -m pytest -q tests/unit/test_{climate_shift,parcel_change,crop_robustness,observatory}.py
-python -m pytest -q tests/unit/test_earth*.py tests/unit/test_land.py tests/unit/test_preharvest.py
-python scripts/observatory_benchmark.py --output reports/phases67-71
+python -m pytest -q tests/unit/test_earth*.py tests/unit/test_land.py tests/unit/test_preharvest.py tests/unit/test_season_*.py
+python scripts/observatory_benchmark.py --output reports/phases72-76
 ```
 
 Le rapport embarque les données et les images. Les téléchargements associés

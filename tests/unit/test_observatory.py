@@ -13,7 +13,16 @@ from orbitrisk.api.main import app
 from orbitrisk.catalog import climate_shift, crop_robustness, harvest, parcel_change
 
 BASE = "/v2/observatory/"
-PATHS = ("climate", "earth", "land", "preharvest", "parcels/carrot", "reliability/wine")
+PATHS = (
+    "climate",
+    "earth",
+    "land",
+    "preharvest",
+    "yields/wheat",
+    "yields/wine",
+    "parcels/carrot",
+    "reliability/wine",
+)
 
 
 @pytest.fixture
@@ -40,7 +49,13 @@ def test_observatory_requires_authentication_and_local_session(client, monkeypat
 
 @pytest.mark.parametrize("suffix", ["", "/export"])
 def test_rejects_bad_route_or_unknown_crop(client, suffix):
-    for route in ("unknown/wine", "climate/wine", "parcels/other", "reliability/other"):
+    for route in (
+        "unknown/wine",
+        "climate/wine",
+        "parcels/other",
+        "reliability/other",
+        "yields/other",
+    ):
         assert client.get(BASE + route + suffix).status_code == 422
 
 

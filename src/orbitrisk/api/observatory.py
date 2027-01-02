@@ -16,6 +16,7 @@ from orbitrisk.catalog import (
     land,
     parcel_change,
     preharvest,
+    season_yields,
 )
 from orbitrisk.timeseries import forecast
 
@@ -23,16 +24,18 @@ router = APIRouter(
     prefix="/v2/observatory", dependencies=[Depends(require_api_key), Depends(local)]
 )
 Single = Literal["climate", "earth", "land", "preharvest"]
-Study = Literal["parcels", "reliability"]
+Study = Literal["parcels", "reliability", "yields"]
 
 
 def _data(study: Study, crop: harvest.Crop) -> dict[str, Any]:
+    if study == "yields":
+        return season_yields.report(crop)
     if study == "parcels":
         return parcel_change.report(crop)
     return crop_robustness.report(crop)
 
 
-@lru_cache(maxsize=14)
+@lru_cache(maxsize=19)
 def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
     if study == "preharvest":
         data = preharvest.report()
@@ -48,7 +51,7 @@ def _body(study: Study | Single, crop: harvest.Crop | None, version: str) -> byt
     return forecast._json(data)
 
 
-@lru_cache(maxsize=14)
+@lru_cache(maxsize=19)
 def _compressed(study: Study | Single, crop: harvest.Crop | None, version: str) -> bytes:
     return gzip.compress(_body(study, crop, version), compresslevel=3, mtime=0)
 
@@ -123,5 +126,6 @@ def report(study: Study, crop: harvest.Crop, accept_encoding: str = Header(defau
 
 @router.get("/{study}/{crop}/export")
 def archive(study: Study, crop: harvest.Crop) -> Response:
-    data = parcel_change.bundle(crop) if study == "parcels" else crop_robustness.bundle(crop)
+    module = {"parcels": parcel_change, "reliability": crop_robustness, "yields": season_yields}
+    data = module[study].bundle(crop)
     return _zip(f"{study}-{crop}", _data(study, crop)["version"], data)

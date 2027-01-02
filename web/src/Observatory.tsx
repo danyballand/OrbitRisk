@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ChartNoAxesCombined,
+  Wheat,
   Download,
   Earth,
   Grape,
@@ -20,6 +21,7 @@ import {
 } from "./observatoryData";
 import { ClimateShift } from "./ClimateShift";
 import { EarthShift } from "./EarthShift";
+import { SeasonYields } from "./SeasonYields";
 import { Preharvest } from "./Preharvest";
 import { LandPotential } from "./LandPotential";
 import { ParcelChange } from "./ParcelChange";
@@ -31,10 +33,15 @@ const icons = {
   territoires: Grid2X2,
   potentiel: Sprout,
   avant: Grape,
+  rendements: Wheat,
   parcelles: Scan,
   fiabilite: ChartNoAxesCombined,
 };
-const paths = { parcelles: "parcels", fiabilite: "reliability" };
+const paths = {
+  rendements: "yields",
+  parcelles: "parcels",
+  fiabilite: "reliability",
+};
 const keys = Object.keys(tabs) as Tab[];
 
 function DownloadReport({
@@ -168,7 +175,9 @@ function StudyView({
     controls,
     download: <DownloadReport {...{ data, path, token, offline }} />,
   };
-  return "issued_sha256" in data ? (
+  return "seasons_sha256" in data ? (
+    <SeasonYields data={data} {...props} />
+  ) : "issued_sha256" in data ? (
     <Preharvest data={data} {...props} />
   ) : "caps" in data ? (
     <LandPotential data={data} {...props} />
@@ -203,13 +212,15 @@ export function Observatory({
     keyOf(
       keys,
       initial.tab,
-      offline?.reports.preharvest
-        ? "avant"
-        : offline?.reports.land
-          ? "potentiel"
-          : offline?.reports.earth
-            ? "territoires"
-            : "climat",
+      offline?.reports["yields/wheat"]
+        ? "rendements"
+        : offline?.reports.preharvest
+          ? "avant"
+          : offline?.reports.land
+            ? "potentiel"
+            : offline?.reports.earth
+              ? "territoires"
+              : "climat",
     ),
   );
   const [selections, set] = useState<Record<Tab, Query>>(() => ({
@@ -217,6 +228,7 @@ export function Observatory({
     territoires: {},
     potentiel: {},
     avant: {},
+    rendements: {},
     parcelles: {},
     fiabilite: {},
     [tab]: initial,
@@ -246,7 +258,7 @@ export function Observatory({
     const params = new URLSearchParams({ view: "observatoire", tab });
     for (const [k, v] of Object.entries(query))
       if (k !== "view" && k !== "tab" && v) params.set(k, v);
-    if (tab === "parcelles" || tab === "fiabilite") params.set("crop", crop);
+    if (tab in paths) params.set("crop", crop);
     if (offline) url.hash = params.toString();
     else url.search = params.toString();
     history.replaceState(history.state, "", url);

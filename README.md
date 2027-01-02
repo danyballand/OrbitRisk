@@ -2,6 +2,8 @@
 
 **Geospatial platform preview** — [Explore cadastral changes on the interactive map](docs/MAP.md) for two municipalities in Gironde across four editions from 2020 to 2025.
 
+[Compare spring yield estimates across five French crops](docs/SEASON_YIELDS.md) using weather anomalies, modelled soil water and satellite surface moisture. Explore the error by department, season and model, with the dated wine replay evaluated separately.
+
 [Replay pre-harvest wine yield estimates](docs/PREHARVEST.md) in May, June and July using dated weather observations and Sentinel-2 vegetation and moisture indices. Compare each estimate with the published harvest or compute a new bulletin from local observations.
 
 [Explore agricultural potential](docs/LAND_POTENTIAL.md) by combining climate, soil, slope and seasonal water deficits across 2,424 cells. Compare the results with satellite observations of cropland and test the models on French yields from 2020 to 2025.
